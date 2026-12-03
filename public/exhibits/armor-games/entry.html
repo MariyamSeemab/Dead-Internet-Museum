@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Armor Games - Free Online Games</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #161616 linear-gradient(#2b2b2b, #161616 260px) no-repeat; color: #ccc; font: 12px Arial, Helvetica, sans-serif; height: 100vh; overflow-y: auto; }
+  header { background: linear-gradient(#444, #1c1c1c); border-bottom: 2px solid #f60; padding: 8px 20px; display: flex; align-items: center; gap: 20px; position: sticky; top: 0; z-index: 3; }
+  .logo { display: flex; align-items: center; gap: 6px; font: bold 22px Impact, 'Arial Black', sans-serif; color: #fff; letter-spacing: 1px; cursor: pointer; text-shadow: 0 2px 0 #000; }
+  .logo .sh { font-size: 26px; }
+  .logo em { color: #f60; font-style: normal; }
+  nav span { color: #ddd; font-weight: bold; margin-right: 12px; cursor: pointer; text-transform: uppercase; font-size: 11px; padding: 4px 6px; border-radius: 3px; }
+  nav span:hover, nav span.on { background: #f60; color: #000; }
+  .search { margin-left: auto; }
+  .search input { padding: 4px 6px; border: 1px solid #555; background: #111; color: #fff; width: 160px; }
+  .wrap { max-width: 980px; margin: 14px auto; padding: 0 12px; }
+  .feature { display: flex; gap: 14px; background: #222; border: 1px solid #3a3a3a; padding: 12px; margin-bottom: 14px; cursor: pointer; }
+  .feature .art { width: 260px; height: 140px; background: linear-gradient(135deg, #3c6, #063); display: flex; align-items: center; justify-content: center; font-size: 70px; border: 2px solid #f60; }
+  .feature h2 { color: #fff; font: bold 22px Impact, sans-serif; letter-spacing: 1px; }
+  .feature .tag { background: #f60; color: #000; font-weight: bold; padding: 1px 6px; font-size: 10px; display: inline-block; margin-bottom: 6px; }
+  .feature p { line-height: 1.5; margin: 6px 0; }
+  .playbtn { background: linear-gradient(#f93, #c40); color: #fff; border: 1px solid #000; padding: 6px 18px; font: bold 13px Arial; cursor: pointer; border-radius: 3px; text-shadow: 0 1px 0 #000; }
+  h3.sec { color: #f60; font: bold 14px Arial; text-transform: uppercase; border-bottom: 1px solid #333; padding-bottom: 4px; margin-bottom: 8px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+  .card { background: #222; border: 1px solid #333; cursor: pointer; transition: border-color .15s; }
+  .card:hover { border-color: #f60; }
+  .card .th { height: 86px; display: flex; align-items: center; justify-content: center; font-size: 42px; }
+  .card .t { padding: 5px 6px 0; color: #fff; font-weight: bold; }
+  .card .m { padding: 2px 6px 6px; color: #888; font-size: 10px; display: flex; justify-content: space-between; }
+  .stars { color: #f90; letter-spacing: -1px; }
+  .gp { display: none; }
+  .gphead { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .gphead h2 { color: #fff; font: bold 24px Impact, sans-serif; letter-spacing: 1px; }
+  .back { background: #333; color: #ddd; border: 1px solid #555; padding: 3px 8px; cursor: pointer; }
+  .gamebox { background: #000; border: 3px solid #333; padding: 8px; display: flex; flex-direction: column; align-items: center; }
+  canvas { background: #4a7a2c; display: block; cursor: crosshair; }
+  .hud { display: flex; gap: 8px; align-items: center; width: 576px; padding: 6px 0 0; flex-wrap: wrap; }
+  .hud b { color: #fc3; }
+  .tw { background: #333; border: 2px solid #555; color: #fff; padding: 3px 8px; cursor: pointer; font-size: 11px; }
+  .tw.on { border-color: #f60; background: #532; }
+  .flash { width: 576px; height: 360px; background: #111; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: #aaa; text-align: center; cursor: pointer; }
+  .flash .ic { font-size: 60px; filter: grayscale(.4); }
+  .below { display: flex; gap: 14px; margin-top: 12px; }
+  .box { background: #222; border: 1px solid #333; padding: 10px; }
+  .rate span { font-size: 22px; cursor: pointer; color: #555; }
+  .rate span.on { color: #f90; }
+  .cmt { border-bottom: 1px solid #333; padding: 6px 0; display: flex; gap: 8px; }
+  .cmt .av { width: 32px; height: 32px; background: #333; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+  .cmt b { color: #f93; }
+  .cmt .up { color: #888; cursor: pointer; font-size: 10px; margin-left: 6px; }
+  .cmt .up:hover { color: #fc3; }
+  textarea { width: 100%; height: 50px; background: #111; color: #eee; border: 1px solid #444; padding: 4px; font: 12px Arial; resize: none; }
+  .about { background: #2a1a0a; border: 1px solid #f60; padding: 10px; margin-top: 14px; line-height: 1.5; }
+  .about h4 { color: #f93; margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo" onclick="home()"><span class="sh">🛡️</span>ARMOR <em>GAMES</em></div>
+  <nav id="nav"></nav>
+  <div class="search"><input id="q" placeholder="Search games..." oninput="home()"></div>
+</header>
+<div class="wrap">
+  <div id="homeView">
+    <div class="feature" onclick="openGame(0)"><div class="art">🏰</div>
+      <div><span class="tag">FEATURED GAME</span><h2>KINGDOM GATE DEFENSE</h2>
+        <p>The goblin horde marches down the old road. Build archer towers, cannons and frost mages to hold the gate. Twelve waves, one kingdom.</p>
+        <p class="stars" id="featStars"></p><button class="playbtn">▶ PLAY NOW</button></div></div>
+    <h3 class="sec" id="secTitle">Hot Games</h3>
+    <div class="grid" id="grid"></div>
+    <div class="about"><h4>About this exhibit: Armor Games (2005–)</h4>
+      Armor Games was one of the big Flash game portals of the 2000s, known for hand-picking quality titles and sponsoring indie developers, who were paid to put the portal's logo and links inside their games. Strategy, tower-defense, puzzle and RPG games drew large audiences. Players rated games and argued in the comments under each one.
+      <br><br>When browsers ended Flash support in 2020, much of the catalogue stopped running. The site is still around, but the era of the Flash portal is over and players moved to app stores, Steam and HTML5 games.
+      <br><br><b>Try:</b> play Kingdom Gate Defense (place towers, start waves, click a tower to upgrade it), rate games, post and upvote comments, and browse by category.</div>
+  </div>
+  <div class="gp" id="gameView">
+    <div class="gphead"><button class="back" onclick="home()">◀ Back</button><h2 id="gTitle"></h2><span id="gMeta" style="color:#888"></span></div>
+    <div class="gamebox" id="gameBox"></div>
+    <div class="below">
+      <div class="box" style="width:260px"><h3 class="sec">Rate this game</h3><div class="rate" id="rate"></div><div id="rateTxt" style="margin-top:4px;color:#888"></div>
+        <h3 class="sec" style="margin-top:12px">Description</h3><p id="gDesc" style="line-height:1.5"></p></div>
+      <div class="box" style="flex:1"><h3 class="sec">Comments (<span id="cCount"></span>)</h3>
+        <textarea id="cText" maxlength="300" placeholder="Leave a comment as Guest_Gamer..."></textarea>
+        <div style="text-align:right;margin:4px 0 6px"><button class="playbtn" style="padding:3px 12px" onclick="addComment()">Post</button></div>
+        <div id="comments"></div></div>
+    </div>
+  </div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const cats = ['All', 'Action', 'Strategy', 'Puzzle', 'Adventure', 'Shooting', 'Sports'];
+let cat = 'All';
+const games = [
+  { t: 'Kingdom Gate Defense', ic: '🏰', c: 'Strategy', bg: '#264', play: true, sum: 4.6 * 812, n: 812, plays: 2145332, d: 'Classic tower defense. Place towers beside the road and survive 12 waves of goblins.' },
+  { t: 'Shift Shadow', ic: '🌓', c: 'Puzzle', bg: '#333', sum: 4.4 * 530, n: 530, plays: 1802211, d: 'Flip between light and dark worlds to reach the exit.' },
+  { t: 'Crimson Knight', ic: '⚔️', c: 'Action', bg: '#622', sum: 4.1 * 301, n: 301, plays: 930144, d: 'Hack-and-slash through the cursed keep.' },
+  { t: 'Sky Courier', ic: '🎈', c: 'Adventure', bg: '#358', sum: 3.9 * 210, n: 210, plays: 455120, d: 'Deliver letters by balloon across a floating archipelago.' },
+  { t: 'Mech Siege 2', ic: '🤖', c: 'Shooting', bg: '#445', sum: 4.2 * 640, n: 640, plays: 1290553, d: 'Pilot a mech, upgrade weapons, flatten the invasion.' },
+  { t: 'Puck Panic', ic: '🏒', c: 'Sports', bg: '#468', sum: 3.5 * 120, n: 120, plays: 210430, d: 'Arcade air hockey with power-ups.' },
+  { t: 'Gem Alchemist', ic: '🧪', c: 'Puzzle', bg: '#536', sum: 4.0 * 390, n: 390, plays: 780002, d: 'Mix colored gems into potions in this match-3 puzzler.' },
+  { t: 'Desert Convoy', ic: '🚚', c: 'Strategy', bg: '#863', sum: 3.8 * 260, n: 260, plays: 512870, d: 'Escort supply trucks across hostile dunes.' },
+  { t: 'Ninja Rope', ic: '🥷', c: 'Action', bg: '#222', sum: 4.3 * 450, n: 450, plays: 1100340, d: 'Swing from rooftop to rooftop with a grappling hook.' },
+  { t: 'Cave Explorer', ic: '🔦', c: 'Adventure', bg: '#432', sum: 3.7 * 170, n: 170, plays: 330905, d: 'Point-and-click mystery in a forgotten mine.' },
+  { t: 'Turret Rush', ic: '🎯', c: 'Shooting', bg: '#533', sum: 3.6 * 140, n: 140, plays: 288111, d: 'Hold the turret, aim with the mouse, survive.' },
+  { t: 'Golf Galaxy', ic: '⛳', c: 'Sports', bg: '#373', sum: 4.0 * 220, n: 220, plays: 402220, d: 'Mini golf with planetary gravity.' },
+];
+const names = ['TowerKing88', 'xXGoblinSlayerXx', 'puzzlequeen', 'Mr_Flash', 'speedrunner_k', 'casual_cat', 'ArmorFan2007'];
+const avs = ['🧙', '🐱', '👽', '🦊', '🐸', '🤠', '🐼'];
+const generic = ['first! jk this game is great', 'Took me an hour to beat level 9', 'Needs a mute button for the music', '5/5 more like this please', 'The sequel was better imo', 'Armor always picks the good ones'];
+games.forEach((g, i) => { g.my = 0; g.comments = [0, 1, 2].map(k => ({ u: names[(i + k * 2) % names.length], a: avs[(i + k) % avs.length], t: g.play ? ['Frost towers + cannons near the bend = win', 'wave 10 is brutal', 'upgrade your arrows to level 3 early'][k] : generic[(i + k) % generic.length], up: 3 + (i * 7 + k * 5) % 40, voted: false })); });
+const stars = v => '★★★★★'.slice(0, Math.round(v)) + '☆☆☆☆☆'.slice(0, 5 - Math.round(v));
+const avg = g => g.sum / g.n;
+let cur = null;
+
+function renderNav() { $('nav').innerHTML = cats.map(c => `<span class="${c === cat ? 'on' : ''}" onclick="cat='${c}';home()">${c}</span>`).join(''); }
+function home() {
+  stopTD(); cur = null; renderNav();
+  $('homeView').style.display = 'block'; $('gameView').style.display = 'none';
+  const q = $('q').value.trim().toLowerCase();
+  const list = games.map((g, i) => [g, i]).filter(([g]) => (cat === 'All' || g.c === cat) && g.t.toLowerCase().includes(q));
+  $('secTitle').textContent = q ? `Search results for "${$('q').value.trim()}"` : cat === 'All' ? 'Hot Games' : cat + ' Games';
+  $('grid').innerHTML = list.length ? list.map(([g, i]) => `<div class="card" onclick="openGame(${i})"><div class="th" style="background:${g.bg}">${g.ic}</div><div class="t">${g.t}</div><div class="m"><span class="stars">${stars(avg(g))}</span><span>${(g.plays / 1000).toFixed(0)}k plays</span></div></div>`).join('') : '<p style="color:#888">No games found.</p>';
+  $('featStars').textContent = stars(avg(games[0])) + ' ' + avg(games[0]).toFixed(2) + ' / 5';
+}
+function openGame(i) {
+  cur = games[i]; cur.plays++;
+  $('homeView').style.display = 'none'; $('gameView').style.display = 'block';
+  $('gTitle').textContent = cur.t.toUpperCase(); $('gMeta').textContent = `${cur.c} · ${cur.plays.toLocaleString()} plays`; $('gDesc').textContent = cur.d;
+  if (cur.play) { $('gameBox').innerHTML = `<canvas id="cv" width="576" height="360"></canvas><div class="hud" id="hud"></div>`; startTD(); }
+  else { stopTD(); $('gameBox').innerHTML = `<div class="flash" id="fl"><div class="ic">${cur.ic}</div><b style="color:#fff;font-size:16px">${cur.t}</b><div style="border:1px solid #555;padding:8px 14px;background:#222">🧩 Click to enable Adobe Flash Player</div></div>`;
+    $('fl').onclick = () => { $('fl').innerHTML = `<div class="ic">🧩</div><b style="color:#f93">Adobe Flash Player is no longer supported</b><div>Flash reached end-of-life on December 31, 2020.<br>This game can't run in a modern browser.</div><button class="playbtn" onclick="event.stopPropagation();openGame(0)">Play Kingdom Gate Defense instead</button>`; }; }
+  renderRate(); renderComments(); window.scrollTo(0, 0);
+}
+function renderRate() {
+  $('rate').innerHTML = [1, 2, 3, 4, 5].map(k => `<span class="${k <= (cur.my || Math.round(avg(cur))) ? 'on' : ''}" onclick="rateGame(${k})" onmouseover="hoverRate(${k})" onmouseout="renderRate()">★</span>`).join('');
+  $('rateTxt').textContent = `${avg(cur).toFixed(2)} / 5 from ${cur.n} votes` + (cur.my ? ` · your vote: ${cur.my}` : '');
+}
+function hoverRate(k) { [...$('rate').children].forEach((s, i) => s.className = i < k ? 'on' : ''); }
+function rateGame(k) { if (cur.my) { cur.sum -= cur.my; cur.n--; } cur.my = k; cur.sum += k; cur.n++; renderRate(); }
+function renderComments() {
+  $('cCount').textContent = cur.comments.length;
+  $('comments').innerHTML = cur.comments.map((c, i) => `<div class="cmt"><div class="av">${c.a}</div><div><b>${esc(c.u)}</b> <span style="color:#666;font-size:10px">${c.when || 'a while ago'}</span><span class="up" onclick="upvote(${i})">▲ ${c.up}${c.voted ? ' ✓' : ''}</span><div style="margin-top:2px">${esc(c.t)}</div></div></div>`).join('');
+}
+function upvote(i) { const c = cur.comments[i]; c.voted = !c.voted; c.up += c.voted ? 1 : -1; renderComments(); }
+function addComment() {
+  const t = $('cText').value.trim(); if (!t) return;
+  cur.comments.unshift({ u: 'Guest_Gamer', a: '🎮', t, up: 0, voted: false, when: 'just now' }); $('cText').value = ''; renderComments();
+  setTimeout(() => { if (!cur) return; cur.comments.unshift({ u: names[Math.floor(Math.random() * names.length)], a: '💬', t: ['agreed', 'lol same', 'try the frost towers', 'nah you just need more cannons', 'good point'][Math.floor(Math.random() * 5)], up: 0, voted: false, when: 'just now' }); renderComments(); }, 2500);
+}
+
+// ---------- Tower defense ----------
+const C = 36, COLS = 16, ROWS = 10;
+const path = [[0, 2], [5, 2], [5, 7], [10, 7], [10, 1], [14, 1], [14, 5], [15, 5]];
+const T = { arrow: { n: '🏹 Archer', cost: 50, r: 2.6, rate: 24, dmg: 8, col: '#a63' }, cannon: { n: '💥 Cannon', cost: 100, r: 2.2, rate: 60, dmg: 22, splash: 1, col: '#555' }, frost: { n: '❄️ Frost', cost: 80, r: 2.2, rate: 40, dmg: 3, slow: 1, col: '#59c' } };
+let S, raf = null, sel = 'arrow';
+const pathCells = new Set();
+for (let k = 0; k < path.length - 1; k++) { let [x, y] = path[k]; const [x2, y2] = path[k + 1]; while (x !== x2 || y !== y2) { pathCells.add(x + ',' + y); x += Math.sign(x2 - x); y += Math.sign(y2 - y); } pathCells.add(x2 + ',' + y2); }
+function resetTD() { S = { gold: 150, lives: 20, wave: 0, towers: [], creeps: [], shots: [], queue: 0, spawnT: 0, active: false, over: false, win: false, speed: 1, msg: 'Place towers, then press Start Wave' }; }
+function startTD() {
+  resetTD(); const cv = $('cv');
+  cv.onclick = e => { const r = cv.getBoundingClientRect(); const cx = Math.floor((e.clientX - r.left) * cv.width / r.width / C), cy = Math.floor((e.clientY - r.top) * cv.height / r.height / C); clickCell(cx, cy); };
+  renderHud(); if (!raf) loop();
+}
+function stopTD() { if (raf) cancelAnimationFrame(raf); raf = null; }
+function clickCell(x, y) {
+  if (S.over) return;
+  const t = S.towers.find(t => t.x === x && t.y === y);
+  if (t) { const cost = T[t.k].cost * t.lv; if (t.lv >= 3) S.msg = 'Tower already at max level'; else if (S.gold < cost) S.msg = `Upgrade needs ${cost} gold`; else { S.gold -= cost; t.lv++; S.msg = `${T[t.k].n} upgraded to level ${t.lv}`; } }
+  else if (pathCells.has(x + ',' + y)) S.msg = "Can't build on the road";
+  else if (S.gold < T[sel].cost) S.msg = 'Not enough gold!';
+  else { S.gold -= T[sel].cost; S.towers.push({ x, y, k: sel, lv: 1, cd: 0 }); S.msg = `${T[sel].n} built`; }
+  renderHud();
+}
+function startWave() { if (S.active || S.over) return; S.wave++; S.queue = 6 + S.wave * 2; S.active = true; S.msg = `Wave ${S.wave} incoming!`; renderHud(); }
+function renderHud() {
+  $('hud').innerHTML = Object.keys(T).map(k => `<button class="tw ${k === sel ? 'on' : ''}" onclick="sel='${k}';renderHud()">${T[k].n} $${T[k].cost}</button>`).join('') +
+    `<button class="playbtn" style="padding:3px 10px" onclick="startWave()" ${S.active || S.over ? 'disabled' : ''}>Start Wave ${S.wave + 1}</button>
+    <button class="tw" onclick="S.speed=S.speed===1?2:1;renderHud()">⏩ x${S.speed}</button><button class="tw" onclick="startTD()">↺ Restart</button>
+    <span>💰 <b>${S.gold}</b></span><span>❤️ <b>${S.lives}</b></span><span>🌊 <b>${S.wave}/12</b></span><span style="color:#aaa;width:100%">${S.msg}</span>`;
+}
+const center = ([x, y]) => [x * C + C / 2, y * C + C / 2];
+function tick() {
+  if (S.over) return;
+  if (S.active && S.queue > 0 && --S.spawnT <= 0) { const hp = 20 + S.wave * 14 + (S.wave > 8 ? S.wave * 10 : 0); S.creeps.push({ seg: 0, p: center(path[0]), hp, max: hp, sp: .9 + S.wave * .05, slow: 0, boss: S.queue === 1 && S.wave % 4 === 0 }); if (S.creeps[S.creeps.length - 1].boss) { S.creeps[S.creeps.length - 1].hp *= 5; S.creeps[S.creeps.length - 1].max *= 5; } S.queue--; S.spawnT = 34; }
+  S.creeps.forEach(c => {
+    const tgt = center(path[c.seg + 1]); const dx = tgt[0] - c.p[0], dy = tgt[1] - c.p[1], d = Math.hypot(dx, dy), v = c.sp * (c.slow > 0 ? .5 : 1);
+    if (c.slow > 0) c.slow--;
+    if (d <= v) { c.p = tgt; c.seg++; if (c.seg >= path.length - 1) { c.dead = true; S.lives -= c.boss ? 5 : 1; } } else { c.p = [c.p[0] + dx / d * v, c.p[1] + dy / d * v]; }
+  });
+  S.towers.forEach(t => {
+    if (t.cd > 0) { t.cd--; return; }
+    const def = T[t.k], [tx, ty] = center([t.x, t.y]), range = (def.r + (t.lv - 1) * .4) * C;
+    const target = S.creeps.filter(c => !c.dead && Math.hypot(c.p[0] - tx, c.p[1] - ty) < range).sort((a, b) => b.seg - a.seg)[0];
+    if (!target) return;
+    t.cd = def.rate; const dmg = def.dmg * t.lv;
+    (def.splash ? S.creeps.filter(c => Math.hypot(c.p[0] - target.p[0], c.p[1] - target.p[1]) < C * 1.1) : [target]).forEach(c => { c.hp -= dmg; if (def.slow) c.slow = 50; });
+    S.shots.push({ a: [tx, ty], b: [...target.p], col: def.col, life: 6 });
+  });
+  S.creeps.forEach(c => { if (!c.dead && c.hp <= 0) { c.dead = true; S.gold += c.boss ? 40 : 5 + Math.floor(S.wave / 2); } });
+  const before = S.creeps.length; S.creeps = S.creeps.filter(c => !c.dead); S.shots = S.shots.filter(s => --s.life > 0);
+  if (S.lives <= 0) { S.lives = 0; S.over = true; S.msg = `💀 The gate has fallen on wave ${S.wave}. Press Restart.`; renderHud(); }
+  else if (S.active && S.queue === 0 && !S.creeps.length) { S.active = false; S.gold += 25; if (S.wave >= 12) { S.over = S.win = true; S.msg = '🏆 Victory! The kingdom is saved.'; } else S.msg = `Wave ${S.wave} cleared! +25 gold bonus`; renderHud(); }
+  else if (before !== S.creeps.length) renderHud();
+}
+function draw() {
+  const cv = $('cv'); if (!cv) return; const g = cv.getContext('2d');
+  for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) { g.fillStyle = pathCells.has(x + ',' + y) ? '#b8955a' : (x + y) % 2 ? '#4a7a2c' : '#518432'; g.fillRect(x * C, y * C, C, C); }
+  g.font = '24px serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText('🏰', ...center(path[path.length - 1]));
+  S.towers.forEach(t => { const [x, y] = center([t.x, t.y]); g.fillStyle = T[t.k].col; g.fillRect(x - 14, y - 14, 28, 28); g.fillStyle = '#fc3'; g.font = 'bold 9px Arial'; g.fillText('★'.repeat(t.lv), x, y + 11); g.font = '16px serif'; g.fillText(T[t.k].n.split(' ')[0], x, y - 2); });
+  S.shots.forEach(s => { g.strokeStyle = s.col === '#555' ? '#f60' : s.col; g.lineWidth = 2; g.beginPath(); g.moveTo(...s.a); g.lineTo(...s.b); g.stroke(); });
+  S.creeps.forEach(c => { g.font = (c.boss ? 30 : 20) + 'px serif'; g.fillText(c.boss ? '👹' : '👺', c.p[0], c.p[1]); if (c.slow > 0) { g.fillStyle = '#9cf8'; g.beginPath(); g.arc(c.p[0], c.p[1], 12, 0, 7); g.fill(); }
+    g.fillStyle = '#300'; g.fillRect(c.p[0] - 12, c.p[1] - 18, 24, 3); g.fillStyle = '#e33'; g.fillRect(c.p[0] - 12, c.p[1] - 18, 24 * Math.max(0, c.hp / c.max), 3); });
+  if (S.over) { g.fillStyle = '#000a'; g.fillRect(0, 0, cv.width, cv.height); g.fillStyle = S.win ? '#fc3' : '#e33'; g.font = 'bold 34px Impact'; g.fillText(S.win ? 'VICTORY!' : 'GAME OVER', cv.width / 2, cv.height / 2); }
+}
+function loop() { for (let i = 0; i < S.speed; i++) tick(); draw(); raf = requestAnimationFrame(loop); }
+home();
+</script>
+
+<!-- back-to-museum -->
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StumbleUpon Toolbar (2007)</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #3a6ea5; height: 100vh; display: flex; align-items: center; justify-content: center; gap: 30px; font-family: Tahoma, Verdana, sans-serif; font-size: 12px; }
+  .win { width: 700px; height: 580px; background: #ece9d8; border: 1px solid #0831d9; border-radius: 8px 8px 0 0; box-shadow: 0 20px 50px rgba(0,0,0,0.45); display: flex; flex-direction: column; overflow: hidden; position: relative; }
+  .title { background: linear-gradient(#0997ff, #0053ee 10%, #0050ee 45%, #0066ff 90%, #0055dd); color: #fff; font-weight: bold; padding: 5px 8px; display: flex; align-items: center; gap: 6px; text-shadow: 1px 1px #003; }
+  .title .btns { margin-left: auto; display: flex; gap: 2px; }
+  .title .btns span { width: 21px; height: 21px; border: 1px solid #fff; border-radius: 3px; background: linear-gradient(#3c8cf3, #1158e0); display: flex; align-items: center; justify-content: center; font-size: 11px; }
+  .title .btns span.x { background: linear-gradient(#e57a5c, #c4401d); }
+  .menu { display: flex; gap: 2px; padding: 2px 4px; border-bottom: 1px solid #c5c2b2; }
+  .menu span { padding: 2px 6px; cursor: pointer; }
+  .menu span:hover { background: #316ac5; color: #fff; }
+  .addr { display: flex; align-items: center; gap: 4px; padding: 4px 8px; border-bottom: 1px solid #c5c2b2; }
+  .addr .url { flex: 1; background: #fff; border: 1px solid #7f9db9; padding: 3px 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .su { display: flex; align-items: center; gap: 5px; padding: 4px 8px; background: linear-gradient(#fdfdfb, #e3e1d4); border-bottom: 1px solid #b5b2a2; }
+  .logo { font: bold 13px Arial; color: #333; display: flex; align-items: center; gap: 4px; margin-right: 4px; }
+  .logo i { width: 18px; height: 18px; border-radius: 50%; background: #eb4924; color: #fff; font: bold 9px Arial; display: flex; align-items: center; justify-content: center; font-style: normal; }
+  .sbtn { background: linear-gradient(#fff, #dcdad0); border: 1px solid #9a988c; border-radius: 3px; padding: 3px 7px; cursor: pointer; font: 11px Tahoma; display: flex; align-items: center; gap: 3px; }
+  .sbtn:hover { border-color: #316ac5; }
+  .sbtn.stumble { font-weight: bold; font-size: 13px; background: linear-gradient(#5aa0ff, #1c5fd0); color: #fff; border-color: #1546a0; padding: 3px 12px; }
+  .sbtn.on-up { background: linear-gradient(#cff7c5, #57c44a); }
+  .sbtn.on-down { background: linear-gradient(#ffd0c8, #e05a40); color: #fff; }
+  .counter { margin-left: auto; color: #555; font-size: 11px; }
+  .page { flex: 1; background: #fff; overflow: auto; position: relative; }
+  .status { padding: 2px 8px; border-top: 1px solid #c5c2b2; color: #444; font-size: 11px; display: flex; justify-content: space-between; }
+  .loading { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; flex-direction: column; gap: 10px; background: #fff; font: 14px Arial; color: #666; z-index: 3; }
+  .loading.on { display: flex; }
+  .spin { width: 36px; height: 36px; border: 5px solid #eee; border-top-color: #eb4924; border-radius: 50%; animation: sp 0.7s linear infinite; }
+  @keyframes sp { to { transform: rotate(360deg); } }
+  .pop { position: absolute; top: 104px; background: #fff; border: 1px solid #888; box-shadow: 2px 2px 6px rgba(0,0,0,0.3); padding: 8px 10px; z-index: 6; display: none; min-width: 180px; }
+  .pop.on { display: block; }
+  .pop h4 { font-size: 12px; margin-bottom: 5px; color: #eb4924; }
+  .pop label { display: block; padding: 2px 0; cursor: pointer; }
+  .pop input[type=text] { width: 100%; padding: 3px; margin: 3px 0; border: 1px solid #7f9db9; font: 11px Tahoma; }
+  .pop .row { display: flex; gap: 4px; margin-top: 5px; flex-wrap: wrap; }
+  .toast { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); background: #ffffe1; border: 1px solid #000; padding: 5px 10px; z-index: 7; display: none; }
+  .page a { color: #00c; cursor: pointer; }
+  .info { width: 300px; color: #fff; line-height: 1.55; font-size: 13px; }
+  .info h1 { font: bold 26px Arial; margin-bottom: 6px; }
+  .info .box { background: rgba(255,255,255,0.14); padding: 10px; border-radius: 6px; margin-top: 10px; }
+  .odds div { display: flex; align-items: center; gap: 6px; font-size: 11px; margin: 2px 0; }
+  .odds .lbl { width: 80px; }
+  .odds .bar { height: 8px; background: #ffb199; border-radius: 4px; transition: width 0.3s; }
+  .favs a { color: #fff; cursor: pointer; text-decoration: underline; display: block; font-size: 11px; }
+</style>
+</head>
+<body>
+<div class="win">
+  <div class="title">🌐 <span id="winTitle">StumbleUpon - Microsoft Internet Explorer</span><div class="btns"><span>_</span><span>□</span><span class="x">✕</span></div></div>
+  <div class="menu"><span onclick="toast('File menu is disabled in the museum.')">File</span><span onclick="toast('Edit menu is disabled in the museum.')">Edit</span><span onclick="toggleTb()">View</span><span onclick="openPop('favPop', this)">Favorites</span><span onclick="openPop('intPop', this)">Tools</span><span onclick="toast('Tip: press Stumble! and rate pages with the thumbs.')">Help</span></div>
+  <div class="addr">
+    <button class="sbtn" onclick="back()">◀ Back</button><button class="sbtn" onclick="fwd()">▶</button><button class="sbtn" onclick="reload()">↻</button><button class="sbtn" onclick="home()">🏠</button>
+    <span style="color:#666">Address</span><div class="url" id="url">http://www.stumbleupon.com/</div>
+  </div>
+  <div class="su" id="suBar">
+    <div class="logo"><i>su</i>StumbleUpon</div>
+    <button class="sbtn stumble" onclick="stumble()">🎲 Stumble!</button>
+    <button class="sbtn" id="upBtn" onclick="rate('up')">👍 I like it!</button>
+    <button class="sbtn" id="downBtn" onclick="rate('down')">👎</button>
+    <button class="sbtn" id="intBtn" onclick="openPop('intPop', this)">All ▾</button>
+    <button class="sbtn" onclick="openPop('sharePop', this)">✉ Send to</button>
+    <span class="counter" id="counter">Stumbles: 0</span>
+  </div>
+  <div class="page" id="page"></div>
+  <div class="loading" id="loading" style="top:104px;bottom:20px"><div class="spin"></div>Stumbling...</div>
+  <div class="status"><span id="status">Done</span><span>🌐 Internet</span></div>
+  <div class="pop" id="intPop"><h4>Your interests</h4><div id="intList"></div><div class="row"><button class="sbtn" onclick="closePops()">OK</button></div></div>
+  <div class="pop" id="sharePop" style="width:230px"><h4>Send this page to a friend</h4>
+    <input type="text" id="shFriend" placeholder="Friend's name or email" maxlength="40">
+    <input type="text" id="shNote" placeholder="Add a note (optional)" maxlength="80">
+    <div class="row"><button class="sbtn" onclick="share('friend')">Send</button><button class="sbtn" onclick="share('Facebook')">Facebook</button><button class="sbtn" onclick="share('Twitter')">Twitter</button><button class="sbtn" onclick="share('Digg')">Digg</button></div>
+  </div>
+  <div class="pop" id="favPop"><h4>★ Favorites (thumbed up)</h4><div id="favList"></div></div>
+  <div class="toast" id="toast"></div>
+</div>
+
+<div class="info">
+  <h1>StumbleUpon, 2001-2018</h1>
+  <p>StumbleUpon was a browser toolbar with one big button. Press <b>Stumble!</b> and it took you to a random web page picked from your interests. Thumbs up or down taught it what you liked. It was a discovery engine for the strange, small web of personal sites, blogs and toys.</p>
+  <div class="box">📉 Founded in 2001, bought by eBay in 2007 and later bought back by its founders. Traffic faded as social feeds took over discovery, and in 2018 StumbleUpon shut down and was folded into a new service called Mix.</div>
+  <div class="box"><b>Your next stumble odds</b><div class="odds" id="odds"></div></div>
+  <div class="box"><b>Stats:</b> <span id="stats"></span><div class="favs" id="favSide"></div></div>
+  <p style="margin-top:10px"><b>Try:</b> Stumble a few times, thumb up one topic again and again, and watch the odds shift. Change interests with "All ▾", send a page to a friend, follow a webring.</p>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const topics = {
+  'Humor': { em: ['😂', '🦆', '🍌', '🐒', '🤡', '🧀'], names: ['lolzone', 'ducksarefunny', 'randomhumor', 'thecheesefactory', 'sillywalks'], tag: 'funny stuff, updated every tuesday (mostly)',
+    heads: ['Reasons My Cat Is Plotting Against Me', 'A Duck Walked Into a Bar', 'Things Overheard at the Grocery Store', 'Signs That Should Not Exist'],
+    items: ['The banana incident', 'Office chair races', 'Pun of the day', 'The unexpected goose', 'Bad clip art hall of fame', 'My uncle tries the internet'],
+    bits: ['I am not making this up.', 'My mom says this site is "a lot".', 'Send me your jokes and I might post them!'], toy: ['Quack the duck', '🦆', 'quacked'] },
+  'Science': { em: ['🔬', '🧪', '🧬', '⚛️', '🦠', '🧲'], names: ['tinyatoms', 'labnotebook', 'whyisthesky', 'kitchenchemistry'], tag: 'science for curious people',
+    heads: ['How Big Is a Billion, Really?', 'Watch Cornstarch Act Like a Solid', 'The Physics of Toast Landing Butter-Side Down', 'Your Body Has More Bacteria Than You Think'],
+    items: ['Magnets explained badly', 'Homemade lava lamp', 'Why ice floats', 'Mentos and soda, scientifically', 'The tardigrade fan page', 'A scale model of an atom'],
+    bits: ['Please wear goggles.', 'This was my 8th grade science fair project.', 'Corrections welcome in the guestbook.'], toy: ['Split an atom', '⚛️', 'split'] },
+  'Space': { em: ['🚀', '🪐', '🌌', '🛰️', '🌑', '☄️'], names: ['orbitwatch', 'spacepics4u', 'nightskylog', 'marsfanclub'], tag: 'looking up since 1998',
+    heads: ['If the Moon Were One Pixel', 'Photos From My Backyard Telescope', 'What Would Happen If You Fell Into Jupiter?', 'A Tour of the Solar System in Text'],
+    items: ['Saturn through a 4 inch scope', 'The ISS flying over my house', 'Meteor shower calendar', 'Pluto: still a planet in our hearts', 'How rockets work', 'Comet hunting tips'],
+    bits: ['Clear skies!', 'Best viewed at night, obviously.', 'All photos taken by me unless noted.'], toy: ['Launch a rocket', '🚀', 'launched'] },
+  'Music': { em: ['🎸', '🎹', '🥁', '🎧', '📻', '🎺'], names: ['basementtapes', 'chordfinder', 'mixtapemaker', 'garageband-diaries'], tag: 'tabs, reviews and noise',
+    heads: ['Learn 3 Chords, Play 1000 Songs', 'The Best Albums Nobody Bought', 'How to Make a Drum Kit From Buckets', 'My Band Played Its First Gig'],
+    items: ['Guitar tabs archive', 'Online piano (click the keys!)', 'Mixtape track lists', 'Concert ticket stub scans', 'Gear I cannot afford', 'Our demo (download, 3MB)'],
+    bits: ['Rock on.', 'Our MySpace page has more songs.', 'Turn your speakers up.'], toy: ['Hit the drum', '🥁', 'drummed'] },
+  'Cooking': { em: ['🍳', '🥧', '🌮', '🍜', '🧁', '🥞'], names: ['grandmasrecipes', 'dormroomchef', 'pancakeproject', 'spicyspoon'], tag: 'recipes that actually work',
+    heads: ['Ramen 12 Ways for Under a Dollar', 'The Perfect Pancake, Scientifically', 'My Grandma\'s Pie (Finally Written Down)', 'Cooking With Only a Microwave'],
+    items: ['Microwave mug cake', 'Five-minute salsa', 'Grandma\'s apple pie', 'Instant noodle upgrades', 'Pancake flipping technique', 'Spice rack basics'],
+    bits: ['Serves 2 (or 1 hungry student).', 'Do not skip the butter.', 'Photos coming soon when I get a camera.'], toy: ['Flip the pancake', '🥞', 'flipped'] },
+  'Retro Games': { em: ['👾', '🕹️', '🎮', '💾', '🏆', '🍄'], names: ['8bitshrine', 'cheatcodecentral', 'arcadememories', 'pixelpalace'], tag: 'for people who blew into cartridges',
+    heads: ['Every Cheat Code I Know', 'The Arcade That Closed in My Town', 'Ranking Every Console I Have Owned', 'How to Beat Level 4 (Finally)'],
+    items: ['Cheat code archive', 'High score table', 'Cartridge repair guide', 'Sprite art gallery', 'Arcade cabinet restoration', 'Save file graveyard'],
+    bits: ['Up up down down left right left right...', 'Player 2 press start.', 'Sign my guestbook!'], toy: ['Insert coin', '🪙', 'inserted a coin'] },
+  'DIY': { em: ['🔨', '🪚', '🧰', '📐', '🪴', '💡'], names: ['garagehacks', 'fixitfriday', 'duct-tape-world', 'makerbench'], tag: 'build it yourself',
+    heads: ['Make a Lamp From an Old Teapot', 'Things You Can Fix With Duct Tape', 'Build a Bookshelf in One Afternoon', 'Window Garden on a Budget'],
+    items: ['Duct tape wallet', 'Bike repair basics', 'Teapot lamp', 'Shoebox speaker', 'Pallet bench', 'Herb garden in jars'],
+    bits: ['Measure twice, cut once.', 'Not responsible for lost fingers.', 'Step-by-step photos below.'], toy: ['Hammer the nail', '🔨', 'hammered'] },
+  'Photography': { em: ['📷', '🌄', '🌃', '🌁', '🏞️', '🌅'], names: ['lenscraft', 'fstopdaily', 'grainypixels', 'goldenhourclub'], tag: 'pictures worth a thousand words',
+    heads: ['Long Exposure Shots That Melt Your Brain', 'Why Film Is Not Dead (Yet)', 'My Pinhole Camera Made From a Shoebox', 'One Photo a Day for a Year'],
+    items: ['Night skyline', 'Foggy bridge', 'Macro: a bee', 'Light painting', 'Rainy window', 'Old film scans'],
+    bits: ['Shot on a 3.2 megapixel point-and-shoot.', 'Tripod, 30 second exposure, ISO 100.', 'No Photoshop, I promise.'], toy: ['Take a photo', '📸', 'snapped'] },
+};
+const palettes = [['#336699', '#eef3f8'], ['#993300', '#fff8ee'], ['#006633', '#f0fff0'], ['#660066', '#fbf0ff'], ['#cc3300', '#fffbe6'], ['#222222', '#f4f4f4'], ['#003366', '#ffffee'], ['#cc0066', '#fff0f6']];
+const fonts = ['Georgia, serif', 'Verdana, sans-serif', "'Comic Sans MS', cursive", "'Courier New', monospace", "'Trebuchet MS', sans-serif", "'Times New Roman', serif"];
+const tlds = ['.com', '.net', '.org', '.blogspot.com', '.tripod.com', '.freewebs.com'];
+const interests = new Set(['Humor', 'Science', 'Photography', 'Retro Games', 'Space']);
+const weights = {}; Object.keys(topics).forEach(k => weights[k] = 1);
+let stumbles = 0, history = [], hpos = -1, favs = [], shares = 0, uid = 0, loadingNow = false, current = null;
+
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(t._h); t._h = setTimeout(() => t.style.display = 'none', 2200); }
+function pickTopic() {
+  const pool = [...interests];
+  const total = pool.reduce((s, k) => s + weights[k], 0);
+  let r = Math.random() * total;
+  for (const k of pool) { r -= weights[k]; if (r <= 0) return k; }
+  return pool[pool.length - 1];
+}
+function makeSite(topic) {
+  const T = topics[topic], pal = pick(palettes), name = pick(T.names);
+  return { id: ++uid, topic, name, url: 'http://www.' + name + pick(tlds) + '/' + pick(['', 'index.html', '~home/', 'blog/', 'pages/cool.htm']),
+    layout: pick(['blog', 'gallery', 'list', 'toy']), head: pick(T.heads), head2: pick(T.heads), color: pal[0], bg: pal[1], font: pick(fonts),
+    em: pick(T.em), hits: 1000 + Math.floor(Math.random() * 90000), rating: null, delta: 0, clicks: 0,
+    items: [...T.items].sort(() => Math.random() - 0.5) };
+}
+function siteHtml(s) {
+  const T = topics[s.topic];
+  const head = `<div style="background:${s.color};color:#fff;padding:14px 18px"><div style="font-size:26px;font-weight:bold">${s.em} ${s.name}</div><div style="opacity:.8">${T.tag}</div></div>`;
+  const foot = `<div style="text-align:center;padding:14px;color:#888;font-size:11px;border-top:1px dashed #ccc;margin-top:14px">You are visitor <span style="background:#000;color:#0f0;font-family:monospace;padding:1px 4px">${String(s.hits).padStart(6, '0')}</span> · Best viewed in 800x600 · <a data-ring="1">${s.topic} Webring ⟶</a></div>`;
+  let body = '';
+  if (s.layout === 'blog') {
+    body = `<div style="display:flex;gap:16px;padding:16px"><div style="flex:1">
+      <h2 style="color:${s.color}">${s.head}</h2><p style="color:#999;font-size:11px;margin:2px 0 8px">Posted by webmaster · ${pick(['March', 'June', 'October'])} ${2003 + Math.floor(Math.random() * 5)}</p>
+      <p style="line-height:1.6">${pick(T.bits)} ${s.items[0]} changed my life, and ${s.items[1].toLowerCase()} is a close second. ${pick(T.bits)}</p>
+      <div style="font-size:70px;text-align:center;margin:10px">${s.em}</div>
+      <h2 style="color:${s.color};margin-top:10px">${s.head2}</h2><p style="line-height:1.6">${pick(T.bits)} More on ${s.items[2].toLowerCase()} next week.</p></div>
+      <div style="width:150px;background:#fff;border:1px solid #ccc;padding:8px;font-size:11px"><b>Links</b>${s.items.slice(3).map(i => `<div>» <a data-ring="1">${i}</a></div>`).join('')}<br><b>About me</b><p>Just a person who likes ${s.topic.toLowerCase()}.</p></div></div>`;
+  } else if (s.layout === 'gallery') {
+    body = `<div style="padding:16px"><h2 style="color:${s.color};margin-bottom:10px">${s.head}</h2><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+      ${s.items.map((it, i) => `<div style="background:#fff;border:3px solid ${s.color};text-align:center;padding:10px"><div style="font-size:46px">${T.em[i % T.em.length]}</div><div style="font-size:11px">${it}</div></div>`).join('')}</div></div>`;
+  } else if (s.layout === 'list') {
+    body = `<div style="padding:16px"><h2 style="color:${s.color}">Top ${s.items.length}: ${s.head}</h2><ol style="margin:10px 0 0 24px;line-height:1.9;font-size:14px">
+      ${s.items.map(it => `<li><b>${it}</b> <span style="color:#777">- ${pick(T.bits)}</span></li>`).join('')}</ol></div>`;
+  } else {
+    body = `<div style="padding:30px;text-align:center"><h2 style="color:${s.color}">${T.toy[0]}!</h2><p>A very important page on the internet.</p>
+      <div style="font-size:90px;margin:14px;user-select:none">${T.toy[1]}</div><button data-toy="1" style="font-size:16px;padding:8px 20px;cursor:pointer">${T.toy[0]}</button>
+      <p style="margin-top:12px">You have ${T.toy[2]} <b>${s.clicks}</b> time${s.clicks === 1 ? '' : 's'}. ${s.clicks >= 10 ? 'You should probably stumble on. 🙂' : 'The world record is 31,337.'}</p></div>`;
+  }
+  return `<div style="font-family:${s.font};background:${s.bg};min-height:100%">${head}${body}${foot}</div>`;
+}
+function homeHtml() {
+  return `<div style="padding:24px;font-family:Arial"><h1 style="color:#eb4924">stumbleupon</h1><p style="font-size:15px;margin:8px 0">Discover new sites. Press <b>Stumble!</b> on the toolbar.</p>
+    <p style="color:#555;line-height:1.6">Rate pages with 👍 and 👎. Every thumb tells StumbleUpon what to show you next. Pick topics with the <b>All ▾</b> menu.</p>
+    <p style="margin-top:14px;color:#777">Your interests: ${[...interests].join(', ')}</p></div>`;
+}
+function render() {
+  $('page').innerHTML = current ? siteHtml(current) : homeHtml();
+  $('url').textContent = current ? current.url : 'http://www.stumbleupon.com/';
+  $('winTitle').textContent = (current ? current.name + ' - ' + current.topic : 'StumbleUpon') + ' - Microsoft Internet Explorer';
+  $('upBtn').className = 'sbtn' + (current && current.rating === 'up' ? ' on-up' : '');
+  $('downBtn').className = 'sbtn' + (current && current.rating === 'down' ? ' on-down' : '');
+  $('counter').textContent = 'Stumbles: ' + stumbles;
+  $('intBtn').textContent = (interests.size === Object.keys(topics).length ? 'All' : interests.size + ' topics') + ' ▾';
+  renderSide();
+}
+function renderSide() {
+  const pool = [...interests], total = pool.reduce((s, k) => s + weights[k], 0);
+  $('odds').innerHTML = pool.map(k => { const p = Math.round(weights[k] / total * 100); return `<div><span class="lbl">${k}</span><span class="bar" style="width:${p * 1.6}px"></span>${p}%</div>`; }).join('');
+  $('stats').textContent = `${stumbles} stumbles · ${favs.length} liked · ${shares} shared`;
+  $('favSide').innerHTML = favs.slice(-4).map(f => `<a onclick="openFav(${f.id})">★ ${f.name} (${f.topic})</a>`).join('');
+}
+function go(site) { history = history.slice(0, hpos + 1); history.push(site); hpos = history.length - 1; current = site; render(); $('page').scrollTop = 0; }
+function stumble(topic) {
+  if (loadingNow) return;
+  closePops(); loadingNow = true; stumbles++;
+  $('loading').classList.add('on'); $('status').textContent = 'Stumbling...';
+  setTimeout(() => {
+    loadingNow = false; $('loading').classList.remove('on'); $('status').textContent = 'Done';
+    go(makeSite(topic || pickTopic()));
+  }, 450);
+}
+function back() { if (hpos > 0) { current = history[--hpos]; render(); } else if (current) { current = null; hpos = -1; render(); } else toast('No previous page.'); }
+function fwd() { if (hpos < history.length - 1) { current = history[++hpos]; render(); } else toast('No next page.'); }
+function reload() { $('status').textContent = 'Reloading...'; setTimeout(() => { render(); $('status').textContent = 'Done'; }, 250); }
+function home() { current = null; render(); }
+function rate(dir) {
+  if (!current) { toast('Stumble to a page first, then rate it.'); return; }
+  const s = current, t = s.topic;
+  if (s.rating) { weights[t] = Math.max(0.1, weights[t] - s.delta); if (s.rating === 'up') favs = favs.filter(f => f !== s); }
+  if (s.rating === dir) { s.rating = null; s.delta = 0; toast('Rating removed.'); render(); return; }
+  const before = weights[t];
+  weights[t] = Math.max(0.1, weights[t] + (dir === 'up' ? 1 : -0.6));
+  s.delta = weights[t] - before; s.rating = dir;
+  if (dir === 'up') { favs.push(s); toast(`👍 Liked! You'll see more ${t}.`); }
+  else toast(`👎 Got it, less ${t} from now on.`);
+  render();
+}
+function openPop(id, btn) {
+  const p = $(id), wasOn = p.classList.contains('on');
+  closePops();
+  if (wasOn) return;
+  if (id === 'intPop') renderInterests();
+  if (id === 'favPop') $('favList').innerHTML = favs.length ? favs.map(f => `<div><a style="color:#00c;cursor:pointer" onclick="openFav(${f.id})">${f.name}</a> <span style="color:#888">${f.topic}</span></div>`).join('') : '<i>Thumb up pages to save them here.</i>';
+  if (id === 'sharePop' && !current) { toast('Stumble to a page before sending it.'); return; }
+  p.style.left = Math.min(btn.offsetLeft, 700 - 250) + 'px';
+  p.style.top = (btn.offsetTop + btn.offsetHeight + 2) + 'px';
+  p.classList.add('on');
+}
+function closePops() { document.querySelectorAll('.pop').forEach(p => p.classList.remove('on')); }
+function renderInterests() {
+  $('intList').innerHTML = Object.keys(topics).map(k => `<label><input type="checkbox" ${interests.has(k) ? 'checked' : ''} onchange="toggleInt('${k}', this)"> ${topics[k].em[0]} ${k}</label>`).join('');
+}
+function toggleInt(k, box) {
+  if (!box.checked && interests.size === 1) { box.checked = true; toast('Keep at least one interest.'); return; }
+  box.checked ? interests.add(k) : interests.delete(k);
+  render();
+}
+function share(where) {
+  if (!current) return;
+  const friend = $('shFriend').value.trim(), note = $('shNote').value.trim();
+  if (where === 'friend' && !friend) { toast('Type a friend\'s name first.'); return; }
+  shares++; closePops();
+  toast(where === 'friend' ? `✉ Sent "${current.name}" to ${friend}${note ? ' with your note' : ''}.` : `Shared "${current.name}" on ${where}.`);
+  if (where === 'friend') $('page').insertAdjacentHTML('afterbegin', `<div style="background:#ffffe1;border-bottom:1px solid #cc9;padding:6px 10px;font-family:Tahoma">✉ Sent to <b>${esc(friend)}</b>${note ? ': "' + esc(note) + '"' : ''}</div>`);
+  $('shFriend').value = ''; $('shNote').value = '';
+  renderSide();
+}
+function openFav(id) { const f = favs.find(x => x.id === id); if (f) { closePops(); go(f); } }
+function toggleTb() { const b = $('suBar'); b.style.display = b.style.display === 'none' ? 'flex' : 'none'; toast('View → Toolbars → StumbleUpon ' + (b.style.display === 'none' ? 'hidden' : 'shown')); }
+$('page').addEventListener('click', e => {
+  if (e.target.dataset.toy && current) { current.clicks++; render(); }
+  else if (e.target.dataset.ring && current) { e.preventDefault(); stumble(current.topic); }
+});
+document.addEventListener('keydown', e => { if (e.key === ' ' && e.target.tagName !== 'INPUT') { e.preventDefault(); stumble(); } });
+render();
+</script>
+
+<!-- back-to-museum -->
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

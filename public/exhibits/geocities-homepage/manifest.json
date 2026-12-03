@@ -1,0 +1,25 @@
+{
+  "id": "geocities-homepage",
+  "title": "Geocities Personal Homepage",
+  "wing": "websites",
+  "yearsActive": [1994, 2009],
+  "era": "1990s-dialup",
+  "summary": "A classic personal homepage from the Geocities era, complete with under construction GIFs, visitor counters, and rainbow dividers.",
+  "whyItDied": "Yahoo acquired Geocities in 1999 and shut it down in 2009, citing business model challenges. Millions of personal pages vanished overnight.",
+  "whatReplacedIt": "Social media profiles (Facebook, MySpace) replaced personal homepages as the primary means of self-expression online.",
+  "mode": "reconstructed",
+  "entry": "entry.html",
+  "behaviorNotes": [
+    "Auto-playing MIDI background music",
+    "Animated GIFs everywhere",
+    "Guest book for visitors",
+    "Hit counter that never stops",
+    "Marquee scrolling text"
+  ],
+  "interactions": ["click", "type"],
+  "provenance": {
+    "model": "Claude",
+    "promptVersion": "1.0",
+    "date": "2026-12-01"
+  }
+}

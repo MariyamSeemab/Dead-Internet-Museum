@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Desktop PC Tower - Dead Internet Museum</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #fff;
+      padding: 20px;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .container {
+      max-width: 1000px;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 20px;
+      padding: 40px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+    
+    h1 {
+      text-align: center;
+      font-size: 48px;
+      margin-bottom: 30px;
+      text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+    }
+    
+    .pc-image {
+      text-align: center;
+      font-size: 120px;
+      margin: 30px 0;
+    }
+    
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin: 30px 0;
+    }
+    
+    .info-card {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 20px;
+      border-radius: 10px;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    .info-card h3 {
+      color: #ffeb3b;
+      margin-bottom: 10px;
+    }
+    
+    .specs {
+      background: rgba(0, 0, 0, 0.5);
+      padding: 20px;
+      border-radius: 10px;
+      margin: 20px 0;
+    }
+    
+    .specs h3 {
+      color: #4CAF50;
+      margin-bottom: 15px;
+    }
+    
+    .spec-line {
+      margin: 8px 0;
+      padding-left: 20px;
+    }
+    
+    .coming-soon {
+      text-align: center;
+      font-size: 24px;
+      color: #ffeb3b;
+      margin-top: 30px;
+      padding: 20px;
+      border: 2px dashed rgba(255, 235, 59, 0.5);
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🖥️ Desktop PC Tower 🖥️</h1>
+    
+    <div class="pc-image">🏢</div>
+    
+    <div class="specs">
+      <h3>⚙️ Typical Late 90s/Early 2000s Specs</h3>
+      <div class="spec-line">🔸 Intel Pentium III or AMD Athlon processor</div>
+      <div class="spec-line">🔸 128-512 MB of RAM</div>
+      <div class="spec-line">🔸 20-80 GB Hard Drive</div>
+      <div class="spec-line">🔸 56K Dial-Up Modem (built-in!)</div>
+      <div class="spec-line">🔸 CD-ROM or DVD-ROM Drive</div>
+      <div class="spec-line">🔸 Floppy Disk Drive (3.5")</div>
+      <div class="spec-line">🔸 Windows 98 / ME / XP</div>
+    </div>
+    
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>📅 The Era</h3>
+        <p><strong>Years:</strong> 1980s - 2010s<br>
+        <strong>Peak:</strong> 1995-2010<br>
+        The beige (later black) tower under every desk. This was THE computer for home and office.</p>
+      </div>
+      
+      <div class="info-card">
+        <h3>💀 Why It Died</h3>
+        <p>
+          Laptops became powerful enough for most tasks. Tablets and smartphones emerged. 
+          Why have a bulky tower when you can have everything in a thin laptop or tablet?
+        </p>
+      </div>
+      
+      <div class="info-card">
+        <h3>🔄 What Replaced It</h3>
+        <p>
+          Laptops, ultrabooks, tablets, all-in-one PCs, and smartphones. 
+          The desktop PC lives on mainly for gaming and professional workstations.
+        </p>
+      </div>
+      
+      <div class="info-card">
+        <h3>🎮 Fun Facts</h3>
+        <p>
+          • The floppy drive was obsolete but included until ~2005<br>
+          • Dial-up modems stayed until broadband took over<br>
+          • Everyone had a drawer full of random cables
+        </p>
+      </div>
+    </div>
+    
+    <div class="coming-soon">
+      🚧 Full interactive exhibit coming soon! 🚧<br>
+      <small style="font-size: 16px; margin-top: 10px; display: block;">
+        Will include: Boot sequence simulation, Windows 98 startup sound, 
+        screensaver demos, and more!
+      </small>
+    </div>
+  </div>
+
+<!-- back-to-museum -->
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

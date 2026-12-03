@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>/v/ - Video Games</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: linear-gradient(#fed6af 0, #ffe 220px) no-repeat, #ffe; font: 10pt Arial, Helvetica, sans-serif; color: #800000; padding-bottom: 20px; }
+  a { cursor: pointer; }
+  .boardlist { font-size: 9pt; padding: 3px 6px; color: #b86; }
+  .boardlist a { color: #800000; text-decoration: none; }
+  .boardlist a:hover { color: #e00; text-decoration: underline; }
+  .boardlist a.on { font-weight: bold; color: #e00; }
+  .boardlist .right { float: right; }
+  .banner { width: 300px; height: 100px; margin: 10px auto 4px; border: 1px solid #800; display: flex; align-items: center; justify-content: center; flex-direction: column; font: bold 15px Tahoma, sans-serif; color: #fff; text-shadow: 1px 1px 0 #600; cursor: pointer; user-select: none; }
+  .banner span { font-size: 34px; }
+  .logo { text-align: center; font: bold 24pt Tahoma, sans-serif; color: #af0a0f; letter-spacing: -2px; margin-top: 4px; }
+  .subtitle { text-align: center; font-size: 9pt; color: #800; }
+  hr { border: none; border-top: 1px solid #d9bfb7; clear: both; margin: 6px 0; }
+  .mode { background: #e04000; color: #fff; text-align: center; font-weight: bold; padding: 2px; display: none; }
+  .mode a { color: #fff; }
+  .form table { margin: 0 auto; border-spacing: 1px; }
+  .pb { background: #ea8; border: 1px solid #800; color: #800; font-weight: bold; padding: 0 5px; font-size: 10pt; }
+  .form input[type=text], .form textarea, .form select { font: 10pt Arial; border: 1px solid #aaa; width: 270px; padding: 1px 2px; }
+  .form textarea { height: 84px; resize: vertical; }
+  .form button { font: 10pt Arial; }
+  .rules { font-size: 8pt; color: #800; margin: 3px auto; width: 380px; padding-left: 18px; }
+  .notice { text-align: center; font-weight: bold; color: #cc1105; min-height: 16px; }
+  .thread { padding: 0 8px; overflow: hidden; }
+  .op { overflow: hidden; padding: 2px; }
+  .op.hl, .op.hov { background: #f0c0b0; }
+  .fileinfo { font-size: 9pt; margin-left: 20px; }
+  .fileinfo a { color: #0000ee; text-decoration: underline; }
+  .thumb { float: left; width: 160px; height: 120px; margin: 3px 20px 5px 20px; display: flex; align-items: center; justify-content: center; font-size: 64px; border: 1px solid #c9a; cursor: pointer; transition: all .15s; }
+  .thumb.sm { width: 96px; height: 72px; font-size: 38px; margin: 3px 12px 5px 12px; }
+  .thumb.big { width: 340px; height: 250px; font-size: 150px; }
+  .sub { color: #cc1105; font-weight: bold; }
+  .nm { color: #117743; font-weight: bold; }
+  a.nm { color: #34345c; text-decoration: underline; }
+  .no a { color: #800; text-decoration: none; } .no a:hover { color: #e00; }
+  .rl { color: #0000ee; text-decoration: underline; }
+  .rwrap { display: flex; align-items: flex-start; }
+  .dd { color: #b86; padding: 4px 4px 0 2px; }
+  .reply { background: #f0e0d6; border: 1px solid #d9bfb7; border-left: none; border-top: none; padding: 3px 6px; max-width: 92%; margin: 2px 0; overflow: hidden; }
+  .reply.hl, .reply.hov { background: #f0c0b0; border-color: #d99f91; }
+  blockquote { margin: 8px 40px 8px 40px; word-wrap: break-word; }
+  .gt { color: #789922; }
+  .ql { color: #000080; text-decoration: underline; }
+  .omit { color: #707070; font-size: 9pt; margin: 4px 0 4px 40px; }
+  .checked { background: #789922; color: #fff; font-size: 8pt; padding: 0 4px; border-radius: 2px; margin-left: 4px; font-weight: bold; }
+  .checked.get { background: #cc1105; }
+  .empty { text-align: center; color: #707070; padding: 30px; }
+  .about { max-width: 720px; margin: 14px auto 0; background: #f0e0d6; border: 1px solid #d9bfb7; padding: 10px 14px; line-height: 1.55; color: #333; }
+  .about b { color: #800; }
+</style>
+</head>
+<body>
+<div class="boardlist" id="boardlist"></div>
+<div class="banner" id="banner" onclick="nextBanner()" title="Click for another banner"></div>
+<div class="logo" id="logo"></div>
+<div class="subtitle" id="subtitle"></div>
+<hr>
+<div class="mode" id="mode">Posting mode: Reply &nbsp; <a onclick="openThread(null)">[Return]</a></div>
+<div id="form" class="form">
+  <table>
+    <tr><td class="pb">Name</td><td><input type="text" id="fName" placeholder="Anonymous" maxlength="40"></td></tr>
+    <tr><td class="pb">E-mail</td><td><input type="text" id="fEmail" style="width:190px" maxlength="40" oninput="$('fSage').checked=this.value.trim().toLowerCase()==='sage'"> <label><input type="checkbox" id="fSage" onchange="$('fEmail').value=this.checked?'sage':''"> sage</label></td></tr>
+    <tr><td class="pb">Subject</td><td><input type="text" id="fSub" style="width:200px" maxlength="60"> <button type="button" onclick="submitPost()">Submit</button></td></tr>
+    <tr><td class="pb">Comment</td><td><textarea id="fCom" maxlength="2000"></textarea></td></tr>
+    <tr><td class="pb">File</td><td><select id="fFile"></select></td></tr>
+  </table>
+  <ul class="rules">
+    <li>Supported file types are: JPG, PNG, GIF. (In this museum: emoji only.)</li>
+    <li>New threads require a file. Replies do not.</li>
+    <li>Start a line with &gt; for greentext. Type &gt;&gt;number to quote a post.</li>
+    <li>Type "sage" in E-mail to reply without bumping the thread.</li>
+  </ul>
+</div>
+<div class="notice" id="notice"></div>
+<hr>
+<div id="threads"></div>
+<div class="about">
+  <b>4chan (2003–present).</b> Christopher Poole ("moot"), then 15, launched 4chan in October 2003 as an English-language take on Japan's Futaba Channel imageboards. Posting was anonymous, there were no accounts, and old threads vanished once they fell off the last page. That format gave the early internet a lot of its slang: greentext stories, "bump", "sage", and checking post numbers for "dubs". This is the beige-and-maroon "Yotsuba" layout of around 2008. Poole sold the site in 2015 to Hiroyuki Nishimura, the founder of 2channel. 4chan still runs, but this exhibit shows only the harmless side of the old imageboard format, and every post is fictional.<br>
+  <b>Try:</b> start a line with &gt; for greentext, click a post number to quote it, hover or click a &gt;&gt;link, type "sage" to reply without bumping, start a new thread (you need an image), and hope your post number ends in dubs.
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const pad = n => String(n).padStart(2, '0');
+const boards = {
+  a: { name: 'Anime & Manga', threads: [] }, c: { name: 'Cute', threads: [] }, g: { name: 'Technology', threads: [] },
+  sci: { name: 'Science & Math', threads: [] }, m: { name: 'Mecha', threads: [] }, o: { name: 'Auto', threads: [] },
+  tg: { name: 'Traditional Games', threads: [] }, tv: { name: 'Television & Film', threads: [] }, v: { name: 'Video Games', threads: [] },
+  ck: { name: 'Food & Cooking', threads: [] }, co: { name: 'Comics & Cartoons', threads: [] }, mu: { name: 'Music', threads: [] }
+};
+const IMGS = [['🐱', '#ffe0b0', 'cat'], ['🎮', '#d8e0ff', 'controller'], ['🍕', '#ffe4c4', 'pizza'], ['🐸', '#d8f0c8', 'frog'], ['🤖', '#e0e0e0', 'robot'], ['🌸', '#ffd6e8', 'sakura'], ['🦆', '#fff3b0', 'duck'], ['💾', '#d0e4f0', 'floppy']];
+const BANNERS = [['🍀', 'Welcome to the museum', '#3a7a3a'], ['🐸', 'Lurk moar (politely)', '#5a8a2a'], ['📺', 'Posted from a Wii', '#7a3a7a'], ['💾', 'Remember to bump', '#2a5a8a'], ['🎂', 'Happy birthday, mystery poster', '#a0522d']];
+const POOL = ['bump', 'This thread is great, keep it going.', 'Lurking since 2006, first time posting. Hello everyone.', '>tfw nobody to share this thread with\n>then remember you guys exist', '@q\nThis.', '@q\nCan confirm.', '@q\nTell me more.', '@q\nCitation needed.', '>be me\n>reading this thread\n>forget to eat lunch\n>no regrets', 'Saving this whole thread to my hard drive.', '@q\nI laughed way too hard at this.', 'Mods are asleep, post cute animals 🐱', '@q\n>implying\nOkay fine, you are right.', 'Checking in from the library computer.'];
+let postNo = 1834500 + Math.floor(Math.random() * 400), clock = new Date(2008, 0, 15, 14, 2).getTime(), bumpSeq = 0;
+let cur = 'v', view = null, bannerIdx = 0, noticeTimer;
+
+function nextNo() { postNo += 1 + Math.floor(Math.random() * 9); return postNo; }
+function stamp() {
+  clock += 60000 * (1 + Math.floor(Math.random() * 4));
+  const d = new Date(clock), days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  return `${pad(d.getMonth() + 1)}/${pad(d.getDate())}/${String(d.getFullYear()).slice(2)}(${days[d.getDay()]})${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+function mkImg(i) { const m = IMGS[i]; return { e: m[0], bg: m[1], file: String(clock) + Math.floor(100 + Math.random() * 900) + '.jpg', orig: m[2] + '.jpg', kb: 20 + Math.floor(Math.random() * 200), big: false }; }
+function mkPost(com, name, img, sub, email) { return { no: nextNo(), name: name || 'Anonymous', email: email || '', sub: sub || '', com, img: img || null, time: stamp() }; }
+
+const seed = {
+  v: [
+    { sticky: true, sub: 'Welcome to /v/', img: 1, com: 'This is a board for the discussion of video games.\nBe nice to each other. Use spoilers.\n>inb4 "just like the old days"', r: [] },
+    { sub: 'Snake thread', img: 3, com: 'Post your best Nokia Snake high score.\nMine is 2481. I will not be taking questions.', r: ['>still has a 3310\n>battery still full from 2003\nThat phone will outlive us all.', '@0\nSnake II is the superior version. Maze levels or bust.', '@2\n>maze levels\nThe maze levels were a mistake and you know it.', 'I got 3000 once but nobody was around to see it.', '@4\nPics or it didn\'t happen.'] },
+    { sub: 'Wii Sports bowling', img: 1, com: '>be me\n>finally get a Wii after waiting in line\n>set up bowling for the family\n>grandma has never played a video game\n>she bowls three perfect games in a row\nI am no longer the gamer of the family.', r: ['@0\nGrandma confirmed for pro gamer. Get her on the tournament circuit.', '>forgot the wrist strap\n>remote flies into the couch cushions\nWe got lucky that day.', 'Wrist strap gang checking in.', '@1\nShe has been training for this her whole life.'] },
+    { sub: 'Is Mario Kart Wii worth it?', img: 6, com: 'Is the wheel worth it or is it just a plastic circle?', r: ['@0\nIt is a plastic circle. It is also the best plastic circle I own.', 'Blue shell ruined my friendships. 9/10.', '@2\n>9/10\nWhat was the missing point for?', '@3\nThe friendships.'] }
+  ],
+  a: [
+    { sub: 'Winter 2008 season thread', img: 5, com: 'What are you watching this season? I have 14 shows on my list and no free time.', r: ['@0\n>14 shows\nMy hero. I only kept the one with the giant robots.', 'Rewatching an old mecha series instead of keeping up. No regrets.', '>waiting for the fansub\n>refresh every 5 minutes\n>it comes out at 3am\nThe true fan experience.'] },
+    { sub: 'MS Paint mascot thread', img: 0, com: 'Rules: MS Paint only. Stick figures welcome. I\'ll start.', r: ['Drew a cat with a sword. It looks like a potato holding a stick.', '@1\nThe potato is strong. I believe in it.'] },
+    { sub: 'Marathon snacks', img: 2, com: 'Planning a 26-episode marathon this weekend. Tea or coffee?', r: ['Green tea. You will feel like a main character.', '@1\nI drank 9 cups and now I can hear colors.', '@0\nBring snacks and a blanket. Comfy marathon is best marathon.'] }
+  ],
+  g: [
+    { sub: 'Post your desktop', img: 4, com: 'Just installed Ubuntu 7.10 and wireless worked on the first try.\nIs this the year of the Linux desktop?', r: ['@0\n>wireless worked on the first try\nPics or it didn\'t happen.', 'Still on XP. It just works.', '@0\nEvery year is the year of the Linux desktop if you believe.'] },
+    { sub: 'Build thread', img: 7, com: 'Building a new PC. Is 2GB of RAM overkill?', r: ['@0\nNobody will ever need more than 2GB. Mark my words.', '@1\nSaving this post for the future.'] }
+  ]
+};
+for (const b in seed) seed[b].forEach(t => {
+  const posts = [mkPost(t.com, 'Anonymous', mkImg(t.img), t.sub)];
+  t.r.forEach(c => posts.push(mkPost(c.replace(/@(\d)/g, (m, i) => '>>' + posts[+i].no))));
+  boards[b].threads.push({ posts, bumped: ++bumpSeq, sticky: !!t.sticky });
+});
+
+function repeats(no) { const s = String(no); let n = 1; while (n < s.length && s[s.length - 1 - n] === s[s.length - 1]) n++; return n; }
+function checkLabel(no) {
+  if (no % 100000 === 0) return 'GET';
+  const r = repeats(no);
+  return r >= 2 ? ['', '', 'dubs', 'trips', 'quads', 'quints'][Math.min(r, 5)] : '';
+}
+function fmt(com) {
+  return esc(com).split('\n').map(l => {
+    const h = l.replace(/&gt;&gt;(\d+)/g, '<a class="ql" onclick="ql($1)" onmouseover="hov($1,1)" onmouseout="hov($1,0)">&gt;&gt;$1</a>');
+    return /^&gt;(?!&gt;\d)/.test(l) ? '<span class="gt">' + h + '</span>' : h;
+  }).join('<br>');
+}
+function threadOf(no) { return boards[cur].threads.find(t => t.posts.some(p => p.no === no)); }
+function fileHtml(p, small) {
+  if (!p.img) return '';
+  const i = p.img;
+  return `<div class="fileinfo">File: <a onclick="toggleImg(${p.no})">${i.file}</a>-(${i.kb} KB, 400x300, ${esc(i.orig)})</div><div class="thumb${small ? ' sm' : ''}${i.big ? ' big' : ''}" style="background:${i.bg}" onclick="toggleImg(${p.no})" title="Click to expand">${i.e}</div>`;
+}
+function head(p, isOp, t) {
+  const ck = checkLabel(p.no);
+  const nm = p.email ? `<a class="nm" title="mailto:${esc(p.email)}">${esc(p.name)}</a>` : `<span class="nm">${esc(p.name)}</span>`;
+  return `${p.sub ? `<span class="sub">${esc(p.sub)}</span> ` : ''}${nm} ${p.time} <span class="no"><a onclick="ql(${p.no})" title="Link to this post">No.</a><a onclick="quote(${p.no})" title="Quote this post">${p.no}</a></span>`
+    + (ck ? `<span class="checked${ck === 'GET' ? ' get' : ''}">${ck}</span>` : '')
+    + (isOp && t.sticky ? ' 📌 🔒' : '')
+    + (isOp && view === null ? ` &nbsp;[<a class="rl" onclick="openThread(${p.no})">Reply</a>]` : '');
+}
+function threadHtml(t, full) {
+  const op = t.posts[0];
+  let reps = t.posts.slice(1), omitted = 0;
+  if (!full && reps.length > 3) { omitted = reps.length - 3; reps = reps.slice(-3); }
+  return `<div class="thread"><div class="op" id="p${op.no}">${fileHtml(op, false)}${head(op, true, t)}<blockquote>${fmt(op.com)}</blockquote></div>`
+    + (omitted ? `<div class="omit">${omitted} post${omitted > 1 ? 's' : ''} omitted. Click <a class="rl" onclick="openThread(${op.no})">Reply</a> to view.</div>` : '')
+    + reps.map(p => `<div class="rwrap"><span class="dd">&gt;&gt;</span><div class="reply" id="p${p.no}">${head(p, false, t)}${p.img ? '<br>' + fileHtml(p, true) : ''}<blockquote>${fmt(p.com)}</blockquote></div></div>`).join('')
+    + '</div>';
+}
+function render() {
+  const names = Object.keys(boards);
+  $('boardlist').innerHTML = '[' + names.slice(0, 9).map(b => `<a class="${b === cur ? 'on' : ''}" title="${boards[b].name}" onclick="setBoard('${b}')">${b}</a>`).join(' / ') + '] ['
+    + names.slice(9).map(b => `<a class="${b === cur ? 'on' : ''}" title="${boards[b].name}" onclick="setBoard('${b}')">${b}</a>`).join(' / ') + ']'
+    + '<span class="right">[<a onclick="setBoard(\'v\')">Home</a>]</span>';
+  $('logo').textContent = `/${cur}/ - ${boards[cur].name}`;
+  document.title = $('logo').textContent;
+  const total = boards[cur].threads.reduce((s, t) => s + t.posts.length, 0);
+  $('subtitle').textContent = `${boards[cur].threads.length} threads, ${total} posts on this board. Latest post: No.${postNo}`;
+  $('mode').style.display = view === null ? 'none' : 'block';
+  if (view !== null) {
+    const t = threadOf(view);
+    if (!t) { view = null; return render(); }
+    $('threads').innerHTML = threadHtml(t, true) + '<hr><div style="padding:0 8px">[<a class="rl" onclick="openThread(null)">Return</a>]</div>';
+  } else {
+    const list = [...boards[cur].threads].sort((a, b) => (b.sticky - a.sticky) || (b.bumped - a.bumped));
+    $('threads').innerHTML = list.length ? list.map(t => threadHtml(t, false)).join('<hr>') : '<div class="empty">No threads on this board yet. Pick a file and start one!</div>';
+  }
+}
+function setBoard(b) { cur = b; view = null; render(); window.scrollTo(0, 0); }
+function openThread(no) { view = no; render(); window.scrollTo(0, 0); }
+function toggleImg(no) { const t = threadOf(no); const p = t && t.posts.find(x => x.no === no); if (p && p.img) { p.img.big = !p.img.big; render(); } }
+function hov(no, on) { const el = $('p' + no); if (el) el.classList.toggle('hov', !!on); }
+function ql(no) {
+  let el = $('p' + no);
+  if (!el) {
+    const t = threadOf(no);
+    if (!t) { flash(`>>${no}: that post does not exist on /${cur}/ (404).`); return; }
+    view = t.posts[0].no; render(); el = $('p' + no);
+  }
+  el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  el.classList.add('hl'); setTimeout(() => el.classList.remove('hl'), 1800);
+}
+function quote(no) {
+  if (view === null) { const t = threadOf(no); if (t) { view = t.posts[0].no; render(); } }
+  const f = $('fCom');
+  f.value += (f.value && !f.value.endsWith('\n') ? '\n' : '') + '>>' + no + '\n';
+  f.focus(); window.scrollTo(0, 0);
+}
+function flash(msg) { $('notice').textContent = msg; clearTimeout(noticeTimer); noticeTimer = setTimeout(() => $('notice').textContent = '', 6000); }
+function submitPost() {
+  const com = $('fCom').value.replace(/\s+$/, ''), fi = $('fFile').value, email = $('fEmail').value.trim();
+  const sage = email.toLowerCase() === 'sage', img = fi === '' ? null : mkImg(+fi), b = boards[cur];
+  if (view === null && !img) { flash('Error: No file selected. New threads need an image.'); return; }
+  if (!com.trim() && !img) { flash('Error: No text entered.'); return; }
+  const t = view !== null ? threadOf(view) : null;
+  if (t && t.sticky) { flash('Error: You cannot reply to this thread anymore (it is locked).'); return; }
+  const p = mkPost(com, $('fName').value.trim() || 'Anonymous', img, $('fSub').value.trim(), email);
+  if (t) { t.posts.push(p); if (!sage) t.bumped = ++bumpSeq; }
+  else { b.threads.push({ posts: [p], bumped: ++bumpSeq, sticky: false }); view = p.no; }
+  $('fCom').value = ''; $('fSub').value = ''; $('fFile').value = '';
+  const ck = checkLabel(p.no);
+  flash(ck === 'GET' ? `Post successful! No.${p.no}. GET!!! Screenshot this.` : ck ? `Post successful! No.${p.no}. Check 'em: ${ck}!` : `Post successful! No.${p.no}${t ? (sage ? ' (saged, thread not bumped)' : ' (thread bumped)') : ' (new thread created)'}`);
+  render(); setTimeout(() => ql(p.no), 60);
+}
+function nextBanner() {
+  bannerIdx = (bannerIdx + 1) % BANNERS.length;
+  const [e, txt, bg] = BANNERS[bannerIdx];
+  $('banner').style.background = `linear-gradient(135deg, ${bg}, #800000)`;
+  $('banner').innerHTML = `<span>${e}</span>${txt}`;
+}
+setInterval(() => {
+  const ts = boards[cur].threads.filter(t => !t.sticky);
+  if (!ts.length) return;
+  const vt = view !== null ? threadOf(view) : null;
+  const t = vt && !vt.sticky && Math.random() < 0.6 ? vt : pick(ts);
+  const q = pick(t.posts), sage = Math.random() < 0.25;
+  t.posts.push(mkPost(pick(POOL).replace('@q', '>>' + q.no), 'Anonymous', Math.random() < 0.15 ? mkImg(Math.floor(Math.random() * IMGS.length)) : null, '', sage ? 'sage' : ''));
+  if (!sage) t.bumped = ++bumpSeq;
+  render();
+}, 8000);
+$('fFile').innerHTML = '<option value="">(no file)</option>' + IMGS.map((m, i) => `<option value="${i}">${m[0]} ${m[2]}.jpg</option>`).join('');
+bannerIdx = -1; nextBanner(); render();
+</script>
+
+<!-- back-to-museum -->
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

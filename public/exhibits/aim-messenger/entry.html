@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>AOL Instant Messenger</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: "Tahoma", "Arial", sans-serif;
+      font-size: 11px;
+      background: #c0c0c0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
+    .window {
+      background: #ece9d8;
+      border: 2px outset #fff;
+      box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+      width: 240px;
+    }
+    .title-bar {
+      background: linear-gradient(to bottom, #0a246a 0%, #0a246a 8%, #0053ee 10%, #0053ee 92%, #003cd7 95%, #003cd7 100%);
+      padding: 3px 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+      font-weight: bold;
+      cursor: move;
+    }
+    .title-bar-text {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .title-bar-controls button {
+      background: #c0c0c0;
+      border: 1px outset #fff;
+      width: 16px;
+      height: 14px;
+      font-size: 10px;
+      line-height: 1;
+      cursor: pointer;
+      margin-left: 2px;
+    }
+    .menu-bar {
+      background: #ece9d8;
+      padding: 2px;
+      border-bottom: 1px solid #fff;
+    }
+    .content {
+      padding: 8px;
+      background: #fff;
+    }
+    .search-box {
+      width: 100%;
+      padding: 2px;
+      border: 1px inset #808080;
+      margin-bottom: 8px;
+    }
+    .buddy-list {
+      max-height: 350px;
+      overflow-y: auto;
+      border: 1px inset #808080;
+      background: #fff;
+    }
+    .buddy-group {
+      margin: 0;
+    }
+    .group-header {
+      background: #dfdfdf;
+      padding: 3px 5px;
+      font-weight: bold;
+      cursor: pointer;
+      border-bottom: 1px solid #808080;
+      user-select: none;
+    }
+    .group-header:hover {
+      background: #cfcfcf;
+    }
+    .buddy {
+      padding: 4px 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .buddy:hover {
+      background: #cfe3ff;
+    }
+    .buddy-icon {
+      width: 16px;
+      height: 16px;
+      border-radius: 2px;
+    }
+    .status-online {
+      background: #ffeb3b;
+    }
+    .status-away {
+      background: #ff9800;
+    }
+    .status-offline {
+      background: #9e9e9e;
+    }
+    .buddy-name {
+      flex: 1;
+      font-size: 11px;
+    }
+    .status-online .buddy-name {
+      color: #000;
+      font-weight: bold;
+    }
+    .status-away .buddy-name {
+      color: #666;
+      font-style: italic;
+    }
+    .status-offline .buddy-name {
+      color: #999;
+    }
+    
+    /* IM Window */
+    .im-window {
+      position: fixed;
+      width: 400px;
+      display: none;
+    }
+    .im-window.active {
+      display: block;
+    }
+    .im-content {
+      height: 250px;
+      overflow-y: auto;
+      padding: 8px;
+      background: #fff;
+      border: 1px inset #808080;
+      font-size: 11px;
+    }
+    .im-message {
+      margin-bottom: 8px;
+    }
+    .im-sender {
+      font-weight: bold;
+      color: #0000ff;
+    }
+    .im-sender.me {
+      color: #ff0000;
+    }
+    .im-input-area {
+      padding: 8px;
+      background: #ece9d8;
+    }
+    .im-input {
+      width: 100%;
+      height: 60px;
+      padding: 4px;
+      border: 1px inset #808080;
+      font-family: "Tahoma", "Arial", sans-serif;
+      font-size: 11px;
+      resize: none;
+    }
+    .im-toolbar {
+      display: flex;
+      gap: 4px;
+      margin-top: 4px;
+    }
+    .im-button {
+      background: #ece9d8;
+      border: 1px outset #fff;
+      padding: 4px 12px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .im-button:active {
+      border-style: inset;
+    }
+    .typing-indicator {
+      color: #666;
+      font-style: italic;
+      font-size: 10px;
+      margin-top: 4px;
+      height: 14px;
+    }
+    .status-bar {
+      background: #ece9d8;
+      border-top: 1px solid #fff;
+      padding: 2px 4px;
+      font-size: 10px;
+      color: #000;
+    }
+  </style>
+</head>
+<body>
+  <div class="window" id="buddy-list">
+    <div class="title-bar">
+      <div class="title-bar-text">
+        <span style="color: #ffeb3b;">●</span>
+        <span>Buddy List - xXxJ3NNYxXx</span>
+      </div>
+      <div class="title-bar-controls">
+        <button>_</button>
+        <button>□</button>
+        <button>×</button>
+      </div>
+    </div>
+    <div class="menu-bar">
+      <span style="padding: 2px 8px;">My AIM</span>
+      <span style="padding: 2px 8px;">People</span>
+      <span style="padding: 2px 8px;">Help</span>
+    </div>
+    <div class="content">
+      <input type="text" class="search-box" placeholder="Search buddies...">
+      
+      <div class="buddy-list">
+        <div class="buddy-group">
+          <div class="group-header">▼ BFFs (3/5)</div>
+          <div class="buddy status-online" data-username="SarahCool94">
+            <div class="buddy-icon status-online"></div>
+            <div class="buddy-name">SarahCool94</div>
+          </div>
+          <div class="buddy status-away" data-username="MikeTheMan">
+            <div class="buddy-icon status-away"></div>
+            <div class="buddy-name">MikeTheMan</div>
+          </div>
+          <div class="buddy status-online" data-username="LizzyLuvsU">
+            <div class="buddy-icon status-online"></div>
+            <div class="buddy-name">LizzyLuvsU</div>
+          </div>
+          <div class="buddy status-offline" data-username="TommyBoy99">
+            <div class="buddy-icon status-offline"></div>
+            <div class="buddy-name">TommyBoy99</div>
+          </div>
+          <div class="buddy status-offline" data-username="AngelaAngel">
+            <div class="buddy-icon status-offline"></div>
+            <div class="buddy-name">AngelaAngel</div>
+          </div>
+        </div>
+        
+        <div class="buddy-group">
+          <div class="group-header">▼ School (2/8)</div>
+          <div class="buddy status-online" data-username="StudyBuddy2000">
+            <div class="buddy-icon status-online"></div>
+            <div class="buddy-name">StudyBuddy2000</div>
+          </div>
+          <div class="buddy status-away" data-username="ClassmateJoe">
+            <div class="buddy-icon status-away"></div>
+            <div class="buddy-name">ClassmateJoe</div>
+          </div>
+        </div>
+        
+        <div class="buddy-group">
+          <div class="group-header">▼ Family (0/3)</div>
+          <div class="buddy status-offline" data-username="Mom2004">
+            <div class="buddy-icon status-offline"></div>
+            <div class="buddy-name">Mom2004</div>
+          </div>
+          <div class="buddy status-offline" data-username="BigBro">
+            <div class="buddy-icon status-offline"></div>
+            <div class="buddy-name">BigBro</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="status-bar">
+      Away: "BRB getting snacks! 🍕"
+    </div>
+  </div>
+  
+  <!-- IM Window Template (hidden by default) -->
+  <div class="window im-window" id="im-window" style="left: 280px; top: 20px;">
+    <div class="title-bar">
+      <div class="title-bar-text">
+        <span>Instant Message from <span id="im-buddy-name">Friend</span></span>
+      </div>
+      <div class="title-bar-controls">
+        <button>_</button>
+        <button>□</button>
+        <button onclick="closeIM()">×</button>
+      </div>
+    </div>
+    <div class="im-content" id="im-content"></div>
+    <div class="im-input-area">
+      <div class="typing-indicator" id="typing-indicator"></div>
+      <textarea class="im-input" id="im-input" placeholder="Type your message here..."></textarea>
+      <div class="im-toolbar">
+        <button class="im-button" onclick="sendMessage()">Send</button>
+        <button class="im-button">Insert</button>
+        <button class="im-button">Warn</button>
+        <button class="im-button">Block</button>
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    let currentBuddy = null;
+    let messageHistory = {};
+    
+    // Click buddy to open IM
+    document.querySelectorAll('.buddy').forEach(buddy => {
+      buddy.addEventListener('click', () => {
+        const username = buddy.dataset.username;
+        const isOnline = buddy.classList.contains('status-online') || buddy.classList.contains('status-away');
+        
+        if (!isOnline) {
+          alert(username + ' is offline. Your message will be delivered when they sign on.');
+          return;
+        }
+        
+        openIM(username);
+      });
+    });
+    
+    function openIM(username) {
+      currentBuddy = username;
+      const imWindow = document.getElementById('im-window');
+      const buddyNameEl = document.getElementById('im-buddy-name');
+      const imContent = document.getElementById('im-content');
+      
+      buddyNameEl.textContent = username;
+      imWindow.classList.add('active');
+      
+      // Load or create message history
+      if (!messageHistory[username]) {
+        messageHistory[username] = [];
+        // Add initial message from buddy
+        setTimeout(() => {
+          addMessage(username, getGreeting(username));
+        }, 500);
+      }
+      
+      // Display messages
+      imContent.innerHTML = '';
+      messageHistory[username].forEach(msg => {
+        addMessage(msg.sender, msg.text, false);
+      });
+      
+      document.getElementById('im-input').focus();
+    }
+    
+    function closeIM() {
+      document.getElementById('im-window').classList.remove('active');
+      currentBuddy = null;
+    }
+    
+    function getGreeting(username) {
+      const greetings = {
+        'SarahCool94': 'OMG hey!!! did u see the new episode last night???',
+        'LizzyLuvsU': 'hiiii!!! whats up?? :D',
+        'StudyBuddy2000': 'hey! got the homework done yet?',
+        'MikeTheMan': 'yo! wanna play some CS later?',
+        'ClassmateJoe': 'sup'
+      };
+      return greetings[username] || 'Hey! What\'s up?';
+    }
+    
+    function addMessage(sender, text, save = true) {
+      const imContent = document.getElementById('im-content');
+      const messageDiv = document.createElement('div');
+      messageDiv.className = 'im-message';
+      
+      const senderSpan = document.createElement('span');
+      senderSpan.className = sender === currentBuddy ? 'im-sender' : 'im-sender me';
+      senderSpan.textContent = sender + ': ';
+      
+      const textSpan = document.createElement('span');
+      textSpan.textContent = text;
+      
+      messageDiv.appendChild(senderSpan);
+      messageDiv.appendChild(textSpan);
+      imContent.appendChild(messageDiv);
+      
+      // Scroll to bottom
+      imContent.scrollTop = imContent.scrollHeight;
+      
+      // Save to history
+      if (save && currentBuddy) {
+        if (!messageHistory[currentBuddy]) {
+          messageHistory[currentBuddy] = [];
+        }
+        messageHistory[currentBuddy].push({ sender, text });
+      }
+    }
+    
+    function sendMessage() {
+      const input = document.getElementById('im-input');
+      const text = input.value.trim();
+      
+      if (!text || !currentBuddy) return;
+      
+      addMessage('xXxJ3NNYxXx', text);
+      input.value = '';
+      
+      // Show typing indicator
+      const typingIndicator = document.getElementById('typing-indicator');
+      typingIndicator.textContent = currentBuddy + ' is typing...';
+      
+      // Buddy responds after a delay
+      setTimeout(() => {
+        typingIndicator.textContent = '';
+        const response = getBuddyResponse(currentBuddy, text);
+        addMessage(currentBuddy, response);
+      }, 1500 + Math.random() * 1500);
+    }
+    
+    function getBuddyResponse(username, userMessage) {
+      const responses = {
+        'SarahCool94': [
+          'OMG YES!!! i cant believe what happened!',
+          'LOL!! so true!!',
+          'wait really?? tell me more!',
+          'that is SO crazy!',
+          'haha yeah!! :D'
+        ],
+        'LizzyLuvsU': [
+          'aww thats so sweet! <3',
+          'yaaas!! love it!',
+          'omg sameee!!',
+          'hehe u r the best! ^_^',
+          'cant wait!! ttyl! <3'
+        ],
+        'StudyBuddy2000': [
+          'nice! i still have like 3 problems left',
+          'yeah that one was hard',
+          'did you understand problem 5?',
+          'cool, want to study together tomorrow?'
+        ],
+        'MikeTheMan': [
+          'sweet!! ill be on around 8',
+          'lol owned!',
+          'dude that would be sick',
+          'yeah man, sounds good',
+          'k cool, cya later'
+        ],
+        'ClassmateJoe': [
+          'cool',
+          'yeah',
+          'k',
+          'lol',
+          'nice'
+        ]
+      };
+      
+      const buddyResponses = responses[username] || ['cool', 'yeah', 'nice'];
+      return buddyResponses[Math.floor(Math.random() * buddyResponses.length)];
+    }
+    
+    // Enter to send
+    document.getElementById('im-input').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+      }
+    });
+    
+    // Door sound simulation (console message)
+    setInterval(() => {
+      const online = document.querySelectorAll('.buddy.status-online').length;
+      console.log('🚪 AIM sounds: ' + online + ' buddies online');
+    }, 10000);
+  </script>
+
+<!-- back-to-museum -->
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

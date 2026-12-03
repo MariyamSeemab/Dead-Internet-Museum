@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Path - Personal Network (2010-2011)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #000;
+            color: white;
+            overflow-x: hidden;
+        }
+        .device {
+            width: 375px;
+            height: 667px;
+            margin: 20px auto;
+            background: #1a1a1a;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            position: relative;
+        }
+        .status-bar {
+            height: 20px;
+            background: rgba(0,0,0,0.3);
+            display: flex;
+            justify-content: space-between;
+            padding: 0 15px;
+            align-items: center;
+            font-size: 11px;
+        }
+        .header {
+            background: linear-gradient(135deg, #ee0979 0%, #ff6a00 100%);
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+        .logo {
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+        .tagline {
+            font-size: 11px;
+            opacity: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .limit-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255,255,255,0.3);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .feed {
+            height: 547px;
+            overflow-y: auto;
+            background: #0a0a0a;
+        }
+        .feed::-webkit-scrollbar {
+            width: 0;
+        }
+        .post {
+            background: #1a1a1a;
+            margin: 10px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        .post-header {
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+        .post-info {
+            flex: 1;
+        }
+        .author-name {
+            font-weight: 600;
+            font-size: 15px;
+            margin-bottom: 3px;
+        }
+        .post-time {
+            font-size: 12px;
+            color: #888;
+        }
+        .post-type {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            color: #aaa;
+            margin-top: 3px;
+        }
+        .type-icon {
+            font-size: 14px;
+        }
+        .post-content {
+            padding: 0 15px 15px 15px;
+        }
+        .post-text {
+            line-height: 1.5;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+        .post-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+        .post-location {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            color: #aaa;
+            margin-top: 10px;
+        }
+        .post-music {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,255,255,0.05);
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+        .album-art {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+        .music-info {
+            flex: 1;
+        }
+        .song-title {
+            font-weight: 600;
+            font-size: 13px;
+        }
+        .artist-name {
+            font-size: 12px;
+            color: #888;
+        }
+        .post-actions {
+            display: flex;
+            padding: 12px 15px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            gap: 20px;
+        }
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            color: #888;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .action-btn:hover {
+            color: #ff6a00;
+        }
+        .action-btn.active {
+            color: #ee0979;
+        }
+        .fab {
+            position: fixed;
+            bottom: 80px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ee0979 0%, #ff6a00 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(238, 9, 121, 0.4);
+            transition: transform 0.2s;
+        }
+        .fab:hover {
+            transform: scale(1.1);
+        }
+        .moment-wheel {
+            position: fixed;
+            bottom: 150px;
+            right: 30px;
+            display: none;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .moment-wheel.active {
+            display: flex;
+        }
+        .moment-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.2s;
+            animation: slideIn 0.3s ease-out;
+        }
+        .moment-btn:hover {
+            background: rgba(255,255,255,0.25);
+            transform: scale(1.1);
+        }
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            width: 375px;
+            height: 60px;
+            background: #1a1a1a;
+            display: flex;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        .nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .nav-item:hover {
+            background: rgba(255,255,255,0.05);
+        }
+        .nav-icon {
+            font-size: 22px;
+        }
+        .nav-label {
+            font-size: 10px;
+            color: #888;
+        }
+        .intimate-indicator {
+            background: rgba(238, 9, 121, 0.2);
+            border: 1px solid rgba(238, 9, 121, 0.4);
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            margin: 15px;
+            text-align: center;
+            color: #ff6a00;
+        }
+    </style>
+</head>
+<body>
+    <div class="device">
+        <div class="status-bar">
+            <div>9:41 AM</div>
+            <div>●●●●● 100%</div>
+        </div>
+        
+        <div class="header">
+            <div class="logo">Path</div>
+            <div class="tagline">Share life with those who matter</div>
+            <div class="limit-badge">12 of 50</div>
+        </div>
+
+        <div class="intimate-indicator">
+            🔒 Your private journal with your closest 50 people
+        </div>
+
+        <div class="feed" id="feed">
+            <!-- Posts will be generated here -->
+        </div>
+
+        <div class="fab" id="fab">+</div>
+        <div class="moment-wheel" id="momentWheel">
+            <div class="moment-btn" data-type="thought" title="Thought">💭</div>
+            <div class="moment-btn" data-type="photo" title="Photo">📷</div>
+            <div class="moment-btn" data-type="location" title="Place">📍</div>
+            <div class="moment-btn" data-type="music" title="Music">🎵</div>
+            <div class="moment-btn" data-type="sleep" title="Sleep">😴</div>
+            <div class="moment-btn" data-type="movie" title="Movie">🎬</div>
+        </div>
+
+        <div class="bottom-nav">
+            <div class="nav-item">
+                <div class="nav-icon">📖</div>
+                <div class="nav-label">Timeline</div>
+            </div>
+            <div class="nav-item">
+                <div class="nav-icon">👥</div>
+                <div class="nav-label">Friends</div>
+            </div>
+            <div class="nav-item">
+                <div class="nav-icon">⚙️</div>
+                <div class="nav-label">Settings</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const posts = [
+            {
+                author: 'Sarah', initial: 'S', color: '#667eea',
+                type: 'photo', icon: '📷', text: 'Perfect morning at the farmer\'s market!',
+                image: '🌻', time: '2 hours ago', location: 'Union Square Market',
+                likes: 8, comments: 3
+            },
+            {
+                author: 'Mike', initial: 'M', color: '#f093fb',
+                type: 'music', icon: '🎵', text: 'This song has been on repeat all day',
+                song: 'Rolling in the Deep', artist: 'Adele',
+                time: '5 hours ago', likes: 12, comments: 5
+            },
+            {
+                author: 'Emily', initial: 'E', color: '#4facfe',
+                type: 'thought', icon: '💭', text: 'Sometimes you just need to take a step back and appreciate how far you\'ve come. Grateful for this journey.',
+                time: '8 hours ago', likes: 15, comments: 7
+            },
+            {
+                author: 'David', initial: 'D', color: '#43e97b',
+                type: 'location', icon: '📍', text: 'Sunday brunch with the family!',
+                location: 'Blue Bottle Coffee', image: '☕',
+                time: '12 hours ago', likes: 6, comments: 2
+            },
+            {
+                author: 'Lisa', initial: 'L', color: '#fa709a',
+                type: 'sleep', icon: '😴', text: 'Finally got a full 8 hours. Feeling recharged!',
+                time: '14 hours ago', likes: 9, comments: 4
+            },
+            {
+                author: 'James', initial: 'J', color: '#fee140',
+                type: 'movie', icon: '🎬', text: 'Movie night! This one was incredible.',
+                image: '🎥', time: '1 day ago', likes: 11, comments: 6
+            }
+        ];
+
+        const likedPosts = new Set();
+        
+        function renderPosts() {
+            const feed = document.getElementById('feed');
+            feed.innerHTML = '';
+            
+            posts.forEach((post, index) => {
+                const postEl = document.createElement('div');
+                postEl.className = 'post';
+                
+                let contentHTML = `<div class="post-text">${post.text}</div>`;
+                
+                if (post.image) {
+                    contentHTML += `<div class="post-image">${post.image}</div>`;
+                }
+                
+                if (post.location) {
+                    contentHTML += `
+                        <div class="post-location">
+                            <span>📍</span>
+                            <span>${post.location}</span>
+                        </div>
+                    `;
+                }
+                
+                if (post.song) {
+                    contentHTML += `
+                        <div class="post-music">
+                            <div class="album-art"></div>
+                            <div class="music-info">
+                                <div class="song-title">${post.song}</div>
+                                <div class="artist-name">${post.artist}</div>
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                postEl.innerHTML = `
+                    <div class="post-header">
+                        <div class="avatar" style="background: linear-gradient(135deg, ${post.color} 0%, ${post.color}dd 100%)">
+                            ${post.initial}
+                        </div>
+                        <div class="post-info">
+                            <div class="author-name">${post.author}</div>
+                            <div class="post-time">${post.time}</div>
+                            <div class="post-type">
+                                <span class="type-icon">${post.icon}</span>
+                                <span>${post.type}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        ${contentHTML}
+                    </div>
+                    <div class="post-actions">
+                        <div class="action-btn like-btn ${likedPosts.has(index) ? 'active' : ''}" data-index="${index}">
+                            <span>${likedPosts.has(index) ? '❤️' : '🤍'}</span>
+                            <span class="like-count">${post.likes + (likedPosts.has(index) ? 1 : 0)}</span>
+                        </div>
+                        <div class="action-btn">
+                            <span>💬</span>
+                            <span>${post.comments}</span>
+                        </div>
+                    </div>
+                `;
+                
+                feed.appendChild(postEl);
+            });
+        }
+
+        // Like functionality
+        document.addEventListener('click', (e) => {
+            const likeBtn = e.target.closest('.like-btn');
+            if (likeBtn) {
+                const index = parseInt(likeBtn.dataset.index);
+                if (likedPosts.has(index)) {
+                    likedPosts.delete(index);
+                } else {
+                    likedPosts.add(index);
+                }
+                renderPosts();
+            }
+        });
+
+        // FAB and moment wheel
+        const fab = document.getElementById('fab');
+        const momentWheel = document.getElementById('momentWheel');
+        let wheelOpen = false;
+
+        fab.addEventListener('click', () => {
+            wheelOpen = !wheelOpen;
+            momentWheel.classList.toggle('active');
+            fab.textContent = wheelOpen ? '×' : '+';
+        });
+
+        document.querySelectorAll('.moment-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const type = btn.dataset.type;
+                const typeIcons = {
+                    thought: '💭', photo: '📷', location: '📍',
+                    music: '🎵', sleep: '😴', movie: '🎬'
+                };
+                
+                const newPost = {
+                    author: 'You',
+                    initial: 'Y',
+                    color: '#ee0979',
+                    type: type,
+                    icon: typeIcons[type],
+                    text: `Just shared a ${type} moment!`,
+                    time: 'Just now',
+                    likes: 0,
+                    comments: 0
+                };
+                
+                if (['photo', 'location', 'movie'].includes(type)) {
+                    newPost.image = typeIcons[type];
+                }
+                
+                posts.unshift(newPost);
+                renderPosts();
+                
+                wheelOpen = false;
+                momentWheel.classList.remove('active');
+                fab.textContent = '+';
+                
+                // Update friend count
+                const limitBadge = document.querySelector('.limit-badge');
+                const current = parseInt(limitBadge.textContent.split(' ')[0]);
+                if (current < 50) {
+                    limitBadge.textContent = `${current} of 50`;
+                }
+            });
+        });
+
+        renderPosts();
+    </script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Periscope</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: linear-gradient(135deg, #3fa4c4, #1b5f7a);
+    height: 100vh; display: flex; align-items: center; justify-content: center; gap: 50px;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+  }
+  .phone { width: 300px; height: 600px; background: #111; border-radius: 40px; padding: 14px; box-shadow: 0 25px 60px rgba(0,0,0,0.5); }
+  .screen { width: 100%; height: 100%; background: #f5f8fa; border-radius: 28px; overflow: hidden; position: relative; display: flex; flex-direction: column; }
+  .statusbar { height: 22px; display: flex; justify-content: space-between; padding: 4px 18px; font-size: 11px; font-weight: bold; background: #fff; }
+  .header { background: #fff; padding: 6px 12px 10px; display: flex; align-items: center; justify-content: center; position: relative; border-bottom: 1px solid #e1e8ed; }
+  .header .logo { width: 30px; height: 30px; border-radius: 50%; background: #3fa4c4; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 15px; }
+  .content { flex: 1; overflow-y: auto; }
+  .tabbar { display: flex; background: #fff; border-top: 1px solid #e1e8ed; }
+  .tabbar div { flex: 1; text-align: center; padding: 8px 0; cursor: pointer; font-size: 18px; color: #999; }
+  .tabbar div.on { color: #3fa4c4; }
+  .tabbar .cam { color: #fff; background: #d34836; border-radius: 50%; width: 40px; height: 40px; flex: none; margin: 2px 8px; display: flex; align-items: center; justify-content: center; }
+  .section { padding: 10px 12px 4px; font-size: 11px; color: #8899a6; font-weight: bold; text-transform: uppercase; }
+  .card { display: flex; gap: 10px; padding: 8px 12px; background: #fff; border-bottom: 1px solid #eef2f5; cursor: pointer; }
+  .card:hover { background: #eef7fa; }
+  .thumb { width: 64px; height: 64px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 28px; position: relative; flex-shrink: 0; }
+  .badge { position: absolute; bottom: 3px; left: 3px; font-size: 8px; font-weight: bold; color: #fff; padding: 1px 4px; border-radius: 3px; }
+  .badge.live { background: #d34836; } .badge.replay { background: #3fa4c4; }
+  .card .t { font-weight: bold; font-size: 13px; } .card .s { font-size: 11px; color: #8899a6; margin-top: 2px; }
+  .map { height: 100%; background: #cfe8f0; position: relative; overflow: hidden; }
+  .map .land { position: absolute; background: #b9d9b0; border-radius: 40%; }
+  .pin { position: absolute; width: 16px; height: 16px; border-radius: 50%; border: 2px solid #fff; cursor: pointer; transform: translate(-50%, -50%); box-shadow: 0 1px 4px rgba(0,0,0,0.4); }
+  .pin.live { background: #d34836; animation: pulse 1.5s infinite; } .pin.replay { background: #3fa4c4; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 8px rgba(211,72,54,0.2); } }
+  .watch { position: absolute; inset: 0; background: #000; color: #fff; display: none; flex-direction: column; z-index: 10; }
+  .watch.show { display: flex; }
+  .video { flex: 1; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .video .bg { position: absolute; inset: 0; }
+  .video .em { position: relative; font-size: 100px; animation: sway 4s ease-in-out infinite; }
+  @keyframes sway { 50% { transform: translateX(8px) scale(1.04); } }
+  .top-ov { position: absolute; top: 28px; left: 10px; right: 10px; display: flex; justify-content: space-between; align-items: center; z-index: 3; }
+  .pill { background: rgba(0,0,0,0.45); border-radius: 14px; padding: 4px 9px; font-size: 12px; display: flex; gap: 6px; align-items: center; }
+  .pill .lv { background: #d34836; border-radius: 3px; padding: 0 4px; font-weight: bold; font-size: 10px; }
+  .pill .rp { background: #3fa4c4; border-radius: 3px; padding: 0 4px; font-weight: bold; font-size: 10px; }
+  .x { background: rgba(0,0,0,0.5); border: none; color: #fff; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; }
+  .chat { position: absolute; left: 8px; right: 70px; bottom: 54px; display: flex; flex-direction: column; gap: 4px; z-index: 3; }
+  .chat div { display: flex; gap: 5px; align-items: flex-start; animation: up 0.3s; }
+  .chat .dot { width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0; }
+  .chat .bubble { background: rgba(255,255,255,0.9); color: #222; border-radius: 8px; padding: 3px 7px; font-size: 11px; }
+  .chat .joined .bubble { background: rgba(0,0,0,0.4); color: #ddd; font-style: italic; }
+  @keyframes up { from { opacity: 0; transform: translateY(10px); } }
+  .hearts { position: absolute; right: 18px; bottom: 54px; width: 50px; height: 70%; pointer-events: none; z-index: 2; }
+  .heart { position: absolute; bottom: 0; font-size: 22px; animation: float 2.4s ease-out forwards; }
+  @keyframes float { 0% { transform: translate(0, 0) scale(0.5); opacity: 1; } 100% { transform: translate(var(--dx), -320px) scale(1.1); opacity: 0; } }
+  .tap-zone { position: absolute; inset: 60px 0 54px 0; z-index: 1; cursor: pointer; }
+  .scrub { display: none; padding: 4px 10px; background: rgba(0,0,0,0.85); align-items: center; gap: 6px; font-size: 10px; }
+  .scrub.show { display: flex; } .scrub input { flex: 1; }
+  .bottom { display: flex; gap: 6px; padding: 8px; background: rgba(0,0,0,0.85); }
+  .bottom input { flex: 1; border-radius: 16px; border: none; padding: 7px 12px; font-size: 12px; }
+  .bottom button { background: #3fa4c4; border: none; color: #fff; border-radius: 16px; padding: 0 12px; font-weight: bold; cursor: pointer; }
+  .profile { padding: 16px; text-align: center; }
+  .profile .big { width: 80px; height: 80px; border-radius: 50%; background: #3fa4c4; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 36px; margin: 0 auto 8px; }
+  .stats { display: flex; justify-content: space-around; margin: 12px 0; }
+  .stats b { display: block; font-size: 18px; color: #3fa4c4; }
+  .info { max-width: 360px; color: #fff; line-height: 1.6; font-size: 14px; }
+  .info h1 { font-size: 38px; margin-bottom: 8px; }
+  .info .box { background: rgba(0,0,0,0.2); padding: 10px; border-radius: 8px; margin-top: 10px; }
+</style>
+</head>
+<body>
+<div class="phone"><div class="screen">
+  <div class="statusbar"><span>Carrier</span><span id="clock">9:41</span><span>🔋</span></div>
+  <div class="header"><div class="logo">📍</div></div>
+  <div class="content" id="content"></div>
+  <div class="tabbar">
+    <div id="t-list" class="on" onclick="go('list')">☰</div>
+    <div id="t-map" onclick="go('map')">🌍</div>
+    <div class="cam" onclick="broadcast()">📹</div>
+    <div id="t-people" onclick="go('people')">👥</div>
+    <div id="t-me" onclick="go('me')">👤</div>
+  </div>
+
+  <div class="watch" id="watch">
+    <div class="video">
+      <div class="bg" id="bg"></div><div class="em" id="em"></div>
+      <div class="top-ov"><div class="pill"><span id="who">@user</span><span id="state" class="lv">LIVE</span>👁 <span id="viewers">0</span></div><button class="x" onclick="leave()">✕</button></div>
+      <div class="tap-zone" onclick="heart(true)" title="Tap to send hearts"></div>
+      <div class="hearts" id="hearts"></div>
+      <div class="chat" id="chat"></div>
+    </div>
+    <div class="scrub" id="scrub"><span id="scrubT">0:00</span><input type="range" id="scrubR" min="0" max="100" value="0" oninput="scrubTo(this.value)"><span>replay</span></div>
+    <div class="bottom"><input id="msg" placeholder="Say something..." onkeydown="if(event.key==='Enter')say()"><button onclick="say()">Send</button></div>
+  </div>
+</div></div>
+
+<div class="info">
+  <h1>Periscope</h1>
+  <p>Twitter bought Periscope before it launched and released it in March 2015, just after Meerkat. It had live video from your phone, a world map of broadcasts, and <b>hearts</b> that float up the screen every time viewers tap.</p>
+  <div class="box">🔁 Unlike Meerkat, broadcasts were saved as <b>replays</b> for 24 hours. Later they were kept forever. Replays even played back the chat in sync.</div>
+  <div class="box">💀 Twitter moved Periscope's features into the main Twitter app and shut Periscope down in March 2021.</div>
+  <p style="margin-top:10px"><b>Try:</b> tap the video to send hearts, chat, explore the map, watch a replay with the scrubber, or press 📹 to broadcast.</p>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const colors = ['#e74c3c', '#3498db', '#2ecc71', '#f1c40f', '#9b59b6', '#1abc9c', '#e67e22'];
+const heartColors = ['❤️', '💙', '💚', '💛', '💜', '🧡'];
+const casts = [
+  { who: '@nasa', t: 'Live from mission control 🚀', em: '🚀', bg: 'linear-gradient(#000428,#004e92)', v: 18200, live: true, x: 28, y: 52, place: 'Houston, TX' },
+  { who: '@tokyo_walks', t: 'Shibuya crossing at night', em: '🌃', bg: 'linear-gradient(#41295a,#2f0743)', v: 950, live: true, x: 82, y: 40, place: 'Tokyo, Japan' },
+  { who: '@puppycam', t: 'Puppies napping 🐶', em: '🐶', bg: 'linear-gradient(#f6d365,#fda085)', v: 4300, live: true, x: 48, y: 30, place: 'London, UK' },
+  { who: '@safari_live', t: 'Elephants at the waterhole', em: '🐘', bg: 'linear-gradient(#c79081,#dfa579)', v: 2100, live: false, x: 55, y: 66, place: 'Kenya', dur: 300 },
+  { who: '@nycchef', t: 'Pizza dough tutorial', em: '🍕', bg: 'linear-gradient(#ff512f,#f09819)', v: 760, live: false, x: 30, y: 38, place: 'New York, NY', dur: 240 },
+];
+const users = ['@anna', '@marco_it', '@jp_fan', '@dave99', '@sarah.k', '@leo', '@br_user', '@kim'];
+const lines = ['hi from Brazil!! 🇧🇷', 'so cool', 'what camera is that?', 'love this ❤', 'say hi to me pls', 'where is this?', 'first!', 'amazing view', 'turn left!', 'hello from Italy'];
+let view = 'list', timers = [], cur = null, mine = false, following = new Set(['@nasa']), hearts = 0, myCasts = [];
+
+function go(v) {
+  view = v;
+  ['list', 'map', 'people', 'me'].forEach(k => $('t-' + k).classList.toggle('on', k === v));
+  const c = $('content');
+  if (v === 'list') {
+    c.innerHTML = `<div class="section">● Live</div>` + casts.filter(x => x.live).map(card).join('') +
+      `<div class="section">Replays (24h)</div>` + casts.filter(x => !x.live).map(card).join('');
+  } else if (v === 'map') {
+    c.innerHTML = `<div class="map"><div class="land" style="left:10%;top:20%;width:30%;height:50%"></div><div class="land" style="left:42%;top:15%;width:22%;height:30%"></div><div class="land" style="left:45%;top:48%;width:18%;height:35%"></div><div class="land" style="left:66%;top:20%;width:28%;height:40%"></div>
+      ${casts.map((x, i) => `<div class="pin ${x.live ? 'live' : 'replay'}" style="left:${x.x}%;top:${x.y}%" title="${x.t}" onclick="watch(${i})"></div>`).join('')}
+      <div style="position:absolute;bottom:8px;left:8px;background:#fff;padding:4px 8px;border-radius:4px;font-size:10px"><span style="color:#d34836">●</span> Live <span style="color:#3fa4c4">●</span> Replay</div></div>`;
+  } else if (v === 'people') {
+    c.innerHTML = `<div class="section">Most loved</div>` + casts.map(x => `<div class="card" style="align-items:center"><div class="thumb" style="width:40px;height:40px;border-radius:50%;background:${x.bg};font-size:18px">${x.em}</div><div style="flex:1"><div class="t">${x.who}</div><div class="s">❤ ${(x.v * 37).toLocaleString()} hearts</div></div><button onclick="follow('${x.who}')" style="border:1px solid #3fa4c4;background:${following.has(x.who) ? '#3fa4c4;color:#fff' : '#fff;color:#3fa4c4'};border-radius:12px;padding:3px 10px;cursor:pointer">${following.has(x.who) ? 'Following' : 'Follow'}</button></div>`).join('');
+  } else {
+    c.innerHTML = `<div class="profile"><div class="big">🙂</div><b>@you</b><div class="stats"><div><b>${following.size}</b>following</div><div><b>${hearts.toLocaleString()}</b>hearts given</div><div><b>${myCasts.length}</b>broadcasts</div></div>
+      ${myCasts.length ? myCasts.map(m => `<div class="card"><div class="thumb" style="background:${m.bg}">${m.em}<span class="badge replay">REPLAY</span></div><div><div class="t">${m.t}</div><div class="s">${m.v} viewers · ❤ ${m.h}</div></div></div>`).join('') : '<p style="color:#8899a6">Tap 📹 to go live.</p>'}</div>`;
+  }
+}
+function card(x) {
+  const i = casts.indexOf(x);
+  return `<div class="card" onclick="watch(${i})"><div class="thumb" style="background:${x.bg}">${x.em}<span class="badge ${x.live ? 'live' : 'replay'}">${x.live ? 'LIVE' : 'REPLAY'}</span></div><div><div class="t">${x.t}</div><div class="s">${x.who} · ${x.place}<br>👁 ${x.v.toLocaleString()} ${x.live ? 'watching' : 'viewers'}</div></div></div>`;
+}
+function follow(w) { following.has(w) ? following.delete(w) : following.add(w); go('people'); }
+
+function watch(i) { cur = casts[i]; mine = false; open(cur); }
+function open(x) {
+  stop();
+  $('who').textContent = x.who; $('em').textContent = x.em; $('bg').style.background = x.bg;
+  $('viewers').textContent = x.v; $('chat').innerHTML = ''; $('hearts').innerHTML = '';
+  $('state').className = x.live ? 'lv' : 'rp'; $('state').textContent = x.live ? 'LIVE' : 'REPLAY';
+  $('scrub').classList.toggle('show', !x.live);
+  $('watch').classList.add('show');
+  if (x.live) {
+    timers.push(setInterval(() => $('viewers').textContent = Math.max(1, +$('viewers').textContent + Math.floor(Math.random() * 9) - 3), 1000));
+    timers.push(setInterval(randomEvent, 1200));
+    timers.push(setInterval(() => heart(false), 350));
+  } else {
+    let t = 0;
+    $('scrubR').max = x.dur;
+    timers.push(setInterval(() => { t++; if (t > x.dur) return; $('scrubR').value = t; $('scrubT').textContent = fmt(t); if (t % 3 === 0) randomEvent(); if (t % 2 === 0) heart(false); }, 1000));
+  }
+}
+function fmt(s) { return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+function scrubTo(v) { $('scrubT').textContent = fmt(+v); $('chat').innerHTML = ''; addChat({ sys: true, t: `Replaying chat from ${fmt(+v)}` }); }
+function randomEvent() {
+  const u = users[Math.floor(Math.random() * users.length)];
+  if (Math.random() < 0.25) addChat({ u, joined: true, t: `${u} joined` });
+  else addChat({ u, t: lines[Math.floor(Math.random() * lines.length)] });
+}
+function addChat(m) {
+  const c = $('chat'); const d = document.createElement('div');
+  if (m.joined || m.sys) d.className = 'joined';
+  const col = colors[(m.u || 'x').length % colors.length];
+  d.innerHTML = `<span class="dot" style="background:${col}"></span><span class="bubble">${m.joined || m.sys ? m.t : `<b>${m.u}</b> ${m.t}`}</span>`;
+  c.appendChild(d);
+  while (c.children.length > 6) c.firstChild.remove();
+}
+function heart(isMe) {
+  const h = document.createElement('span');
+  h.className = 'heart';
+  h.textContent = isMe ? '❤️' : heartColors[Math.floor(Math.random() * heartColors.length)];
+  h.style.setProperty('--dx', (Math.random() * 40 - 20) + 'px');
+  h.style.left = (Math.random() * 20) + 'px';
+  $('hearts').appendChild(h);
+  setTimeout(() => h.remove(), 2400);
+  if (isMe) { hearts++; if (mine) myCasts[myCasts.length - 1].h++; }
+}
+function esc(t) { return t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])); }
+function say() {
+  const v = $('msg').value.trim(); if (!v) return;
+  addChat({ u: '@you', t: esc(v) }); $('msg').value = '';
+  if (cur && cur.live && Math.random() > 0.4) setTimeout(() => addChat({ u: cur.who, t: `hi @you! 👋` }), 1500);
+}
+function stop() { timers.forEach(clearInterval); timers = []; }
+function leave() {
+  stop(); $('watch').classList.remove('show');
+  if (mine) { mine = false; alert('Broadcast ended. Your replay is saved for 24 hours and will appear on your profile.'); go('me'); }
+}
+function broadcast() {
+  const t = prompt('What are you seeing now?', 'Hello Periscope!');
+  if (t === null) return;
+  mine = true; cur = null;
+  const x = { who: '@you', t: esc(t || 'Untitled'), em: '🤳', bg: 'linear-gradient(#3fa4c4,#1b5f7a)', v: 1, live: true, h: 0 };
+  myCasts.push(x);
+  open(x);
+  addChat({ sys: true, t: '📢 Your followers have been notified. Location: shared.' });
+  timers.push(setInterval(() => { x.v = +$('viewers').textContent; }, 1000));
+}
+
+setInterval(() => { const d = new Date(); $('clock').textContent = d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0'); }, 1000);
+go('list');
+</script>
+
+<!-- back-to-museum -->
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>reddit: the front page of the internet</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{background:#fff;font:normal x-small verdana,arial,helvetica,sans-serif;color:#222}
+#sr{background:#f0f0f0;border-bottom:1px solid #ccc;padding:2px 6px;font-size:10px;color:#555;white-space:nowrap;overflow:hidden}
+#hdr{background:#cee3f8;border-bottom:1px solid #5f99cf;padding:4px 8px;display:flex;align-items:end;gap:10px}
+#logo{font-size:28px;font-weight:bold;color:#000;letter-spacing:-1px}#logo span{color:#ff4500}
+.tab{background:#eff7ff;border:1px solid #5f99cf;border-bottom:0;padding:2px 8px;font-weight:bold;color:#369;margin-bottom:-1px}
+.user{margin-left:auto;font-size:11px;padding-bottom:4px} .user a{color:#369}
+.wrap{display:grid;grid-template-columns:1fr 300px;gap:10px;padding:10px}
+.post{display:flex;gap:8px;padding:6px 0;border-bottom:1px solid #eee}.rank{width:24px;color:#c6c6c6;font-size:16px;text-align:right}
+.votes{width:40px;text-align:center;color:#c6c6c6;font-size:13px;font-weight:bold}.votes .up{color:#ff8b60}.votes .down{color:#9494ff}
+.thumb{width:70px;height:52px;background:#eee;border:1px solid #ccc;display:flex;align-items:center;justify-content:center;color:#999;font-size:10px}
+.title a{color:#0000ff;font-size:16px;text-decoration:none}.title a:visited{color:#551a8b}
+.meta{color:#888;font-size:10px;margin-top:2px}.meta a{color:#369;text-decoration:none}
+.side .box{border:1px solid #ccc;margin-bottom:10px}.box h4{background:#cee3f8;padding:5px 8px;font-size:12px;color:#369}
+.box .inner{padding:8px;font-size:11px;line-height:1.5} .btn{display:block;background:#5f99cf;color:#fff;text-align:center;padding:7px;font-weight:bold;text-decoration:none;border-radius:3px;margin-bottom:6px}
+</style>
+</head>
+<body>
+<div id="sr">my subreddits - front - all - random - pics - funny - gaming - askreddit - worldnews - news - todayilearned - gifs</div>
+<div id="hdr"><div id="logo">reddit<span></span></div><div class="tab">hot</div><div class="tab" style="background:#fff">new</div><div class="tab" style="background:#fff">rising</div><div class="tab" style="background:#fff">controversial</div><div class="user"><a href="#">username</a> (1421) | <a href="#">preferences</a> | <a href="#">logout</a></div></div>
+<div class="wrap">
+  <main>
+    <div class="post"><div class="rank">1</div><div class="votes"><div class="up">▲</div>5231<div class="down">▼</div></div><div class="thumb">img</div><div><div class="title"><a href="#">I took this photo of a foggy morning in my town</a> <span style="color:#888;font-size:10px">(i.imgur.com)</span></div><div class="meta">submitted 4 hours ago by <a href="#">photoguy</a> to <a href="#">r/pics</a> <br><a href="#"><b>842 comments</b></a> share save hide</div></div></div>
+    <div class="post"><div class="rank">2</div><div class="votes"><div class="up">▲</div>4102<div class="down">▼</div></div><div class="thumb">self</div><div><div class="title"><a href="#">TIL that the original Reddit was written in Lisp</a> <span style="color:#888;font-size:10px">(en.wikipedia.org)</span></div><div class="meta">submitted 5 hours ago by <a href="#">historynerd</a> to <a href="#">r/todayilearned</a> <br><a href="#"><b>233 comments</b></a> share save hide</div></div></div>
+    <div class="post"><div class="rank">3</div><div class="votes"><div class="up">▲</div>3890<div class="down">▼</div></div><div class="thumb">img</div><div><div class="title"><a href="#">When the code finally compiles on the first try</a> <span style="color:#888;font-size:10px">(i.imgur.com)</span></div><div class="meta">submitted 3 hours ago by <a href="#">devlife</a> to <a href="#">r/funny</a> <br><a href="#"><b>517 comments</b></a> share save hide</div></div></div>
+  </main>
+  <aside class="side">
+    <div class="box"><div class="inner"><a class="btn" href="#">Submit a new link</a><a class="btn" href="#">Submit a new text post</a></div></div>
+    <div class="box"><h4>about reddit</h4><div class="inner">The old Reddit: simple, dense, and community-powered. Upvotes decide what rises.</div></div>
+  </aside>
+</div>
+
+<!-- back-to-museum -->
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

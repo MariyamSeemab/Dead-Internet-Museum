@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pinterest Boards (2010-2014)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f0f0f0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            background: #bd081c;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 8px 8px 0 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+        .search-bar {
+            flex: 1;
+            max-width: 500px;
+            margin: 0 30px;
+        }
+        .search-bar input {
+            width: 100%;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            font-size: 14px;
+            outline: none;
+        }
+        .user-menu {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            font-size: 14px;
+        }
+        .board-header {
+            background: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 0 0 8px 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        .board-title {
+            font-size: 36px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .board-description {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+        .board-stats {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            font-size: 14px;
+            color: #999;
+        }
+        .board-actions {
+            margin-top: 20px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+        .btn {
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+        }
+        .btn-follow {
+            background: #bd081c;
+            color: white;
+        }
+        .btn-follow:hover {
+            background: #a00717;
+        }
+        .btn-share {
+            background: #f0f0f0;
+            color: #333;
+        }
+        .btn-share:hover {
+            background: #e0e0e0;
+        }
+        .masonry-grid {
+            column-count: 4;
+            column-gap: 20px;
+        }
+        @media (max-width: 1200px) {
+            .masonry-grid { column-count: 3; }
+        }
+        @media (max-width: 800px) {
+            .masonry-grid { column-count: 2; }
+        }
+        @media (max-width: 500px) {
+            .masonry-grid { column-count: 1; }
+        }
+        .pin {
+            break-inside: avoid;
+            margin-bottom: 20px;
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .pin:hover {
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            transform: translateY(-2px);
+        }
+        .pin-image {
+            width: 100%;
+            display: block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+        }
+        .pin-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 72px;
+            transition: background 0.2s;
+        }
+        .pin:hover .pin-overlay {
+            background: rgba(0,0,0,0.1);
+        }
+        .pin-content {
+            padding: 15px;
+        }
+        .pin-title {
+            font-weight: 600;
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 8px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .pin-description {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.4;
+            margin-bottom: 10px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .pin-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: #999;
+        }
+        .pin-avatar {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 10px;
+            color: white;
+        }
+        .pin-actions {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            display: none;
+            gap: 8px;
+        }
+        .pin:hover .pin-actions {
+            display: flex;
+        }
+        .pin-action-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            transition: all 0.2s;
+        }
+        .pin-action-btn:hover {
+            transform: scale(1.1);
+        }
+        .repin-btn {
+            background: #bd081c;
+            color: white;
+        }
+        .add-pin-fab {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #bd081c;
+            color: white;
+            border: none;
+            font-size: 32px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(189, 8, 28, 0.4);
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .add-pin-fab:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 16px rgba(189, 8, 28, 0.5);
+        }
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .modal.active {
+            display: flex;
+        }
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+        }
+        .modal-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-label {
+            display: block;
+            font-weight: 600;
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        .form-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .form-input:focus {
+            border-color: #bd081c;
+        }
+        textarea.form-input {
+            resize: vertical;
+            min-height: 80px;
+        }
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">Pinterest</div>
+            <div class="search-bar">
+                <input type="text" placeholder="Search for ideas">
+            </div>
+            <div class="user-menu">
+                <span>Home</span>
+                <span style="font-weight: 600;">Your Boards</span>
+                <span>Profile</span>
+            </div>
+        </div>
+
+        <div class="board-header">
+            <div class="board-title">Dream Home Ideas</div>
+            <div class="board-description">Inspiration for my future home renovation and interior design</div>
+            <div class="board-stats">
+                <span><strong>47</strong> Pins</span>
+                <span><strong>1.2k</strong> Followers</span>
+                <span>Created <strong>Jan 2012</strong></span>
+            </div>
+            <div class="board-actions">
+                <button class="btn btn-follow">Follow Board</button>
+                <button class="btn btn-share">Share</button>
+            </div>
+        </div>
+
+        <div class="masonry-grid" id="pinsContainer">
+            <!-- Pins will be generated here -->
+        </div>
+
+        <button class="add-pin-fab" id="addPinBtn">+</button>
+    </div>
+
+    <div class="modal" id="addPinModal">
+        <div class="modal-content">
+            <div class="modal-title">Add a Pin</div>
+            <form id="addPinForm">
+                <div class="form-group">
+                    <label class="form-label">Title</label>
+                    <input type="text" class="form-input" id="pinTitle" placeholder="Add a title" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea class="form-input" id="pinDescription" placeholder="What's this pin about?"></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Icon (emoji)</label>
+                    <input type="text" class="form-input" id="pinIcon" placeholder="🏠" maxlength="2">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-share" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="btn btn-follow">Pin It</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const pins = [
+            { icon: '🏠', height: 300, title: 'Modern Scandinavian Living Room', description: 'Minimalist design with natural wood accents and plenty of natural light', author: 'Sarah', repins: 234 },
+            { icon: '🛋️', height: 400, title: 'Cozy Reading Nook Ideas', description: 'Perfect corner with built-in shelves and comfortable seating', author: 'Emma', repins: 567 },
+            { icon: '🍽️', height: 250, title: 'Farmhouse Kitchen Design', description: 'White cabinets with marble countertops and vintage fixtures', author: 'Mike', repins: 892 },
+            { icon: '🛏️', height: 350, title: 'Bedroom Organization Hacks', description: 'Smart storage solutions for small spaces', author: 'Lisa', repins: 445 },
+            { icon: '🌿', height: 280, title: 'Indoor Plant Arrangements', description: 'Greenery that transforms any room into a peaceful oasis', author: 'David', repins: 678 },
+            { icon: '🚿', height: 380, title: 'Luxury Bathroom Spa', description: 'Rain shower and freestanding tub with natural stone tiles', author: 'Amy', repins: 321 },
+            { icon: '💡', height: 320, title: 'Statement Lighting Fixtures', description: 'Pendant lights that become the focal point of your space', author: 'Chris', repins: 234 },
+            { icon: '🪴', height: 290, title: 'Vertical Garden Wall', description: 'Living wall with herbs and succulents for small apartments', author: 'Julia', repins: 556 },
+            { icon: '🏡', height: 340, title: 'Exterior Curb Appeal', description: 'Front porch makeover with modern landscaping', author: 'Tom', repins: 423 },
+            { icon: '🎨', height: 310, title: 'Accent Wall Color Ideas', description: 'Bold paint choices that add personality without overwhelming', author: 'Nina', repins: 789 },
+            { icon: '🪟', height: 270, title: 'Window Treatment Inspiration', description: 'Layered curtains and Roman shades for elegance', author: 'Mark', repins: 345 },
+            { icon: '🔥', height: 360, title: 'Fireplace Design Gallery', description: 'Stone and wood burning fireplaces as centerpieces', author: 'Kate', repins: 567 },
+            { icon: '📚', height: 330, title: 'Home Library Design', description: 'Floor-to-ceiling bookshelves with rolling ladder', author: 'Paul', repins: 891 },
+            { icon: '🍴', height: 295, title: 'Dining Room Table Settings', description: 'Elegant tablescapes for entertaining guests', author: 'Anna', repins: 234 },
+            { icon: '🛁', height: 370, title: 'Clawfoot Tub Bathroom', description: 'Vintage charm meets modern functionality', author: 'Steve', repins: 456 },
+            { icon: '🌟', height: 315, title: 'Bedroom String Lights', description: 'Soft ambient lighting for a dreamy atmosphere', author: 'Mia', repins: 678 }
+        ];
+
+        const colors = [
+            'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+            'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
+            'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
+            'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)',
+            'linear-gradient(135deg, #fa709a 0%, #fee140 100%)',
+            'linear-gradient(135deg, #30cfd0 0%, #330867 100%)',
+            'linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)',
+            'linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%)'
+        ];
+
+        function renderPins() {
+            const container = document.getElementById('pinsContainer');
+            container.innerHTML = '';
+            
+            pins.forEach((pin, index) => {
+                const pinEl = document.createElement('div');
+                pinEl.className = 'pin';
+                
+                const colorIndex = index % colors.length;
+                
+                pinEl.innerHTML = `
+                    <div class="pin-image" style="height: ${pin.height}px; background: ${colors[colorIndex]};">
+                        <div class="pin-overlay">${pin.icon}</div>
+                        <div class="pin-actions">
+                            <button class="pin-action-btn repin-btn" onclick="repinItem(${index})">📌</button>
+                            <button class="pin-action-btn" onclick="sharePin(${index})">🔗</button>
+                        </div>
+                    </div>
+                    <div class="pin-content">
+                        <div class="pin-title">${pin.title}</div>
+                        <div class="pin-description">${pin.description}</div>
+                        <div class="pin-meta">
+                            <div class="pin-avatar">${pin.author[0]}</div>
+                            <span>${pin.author}</span>
+                            <span style="margin-left: auto;">${pin.repins} repins</span>
+                        </div>
+                    </div>
+                `;
+                
+                container.appendChild(pinEl);
+            });
+        }
+
+        window.repinItem = function(index) {
+            const pin = pins[index];
+            pin.repins++;
+            renderPins();
+            showNotification('📌 Repinned to your board!');
+        };
+
+        window.sharePin = function(index) {
+            showNotification('🔗 Link copied to clipboard!');
+        };
+
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: #333;
+                color: white;
+                padding: 15px 30px;
+                border-radius: 8px;
+                z-index: 10000;
+                animation: slideDown 0.3s ease-out;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideUp 0.3s ease-out';
+                setTimeout(() => notification.remove(), 300);
+            }, 2000);
+        }
+
+        // Add pin modal
+        const addPinBtn = document.getElementById('addPinBtn');
+        const addPinModal = document.getElementById('addPinModal');
+        const cancelBtn = document.getElementById('cancelBtn');
+        const addPinForm = document.getElementById('addPinForm');
+
+        addPinBtn.addEventListener('click', () => {
+            addPinModal.classList.add('active');
+        });
+
+        cancelBtn.addEventListener('click', () => {
+            addPinModal.classList.remove('active');
+        });
+
+        addPinModal.addEventListener('click', (e) => {
+            if (e.target === addPinModal) {
+                addPinModal.classList.remove('active');
+            }
+        });
+
+        addPinForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const newPin = {
+                icon: document.getElementById('pinIcon').value || '📌',
+                height: 250 + Math.floor(Math.random() * 150),
+                title: document.getElementById('pinTitle').value,
+                description: document.getElementById('pinDescription').value,
+                author: 'You',
+                repins: 0
+            };
+            
+            pins.unshift(newPin);
+            renderPins();
+            
+            addPinModal.classList.remove('active');
+            addPinForm.reset();
+            
+            showNotification('✨ Pin added to your board!');
+        });
+
+        // Animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideDown {
+                from { transform: translateX(-50%) translateY(-100px); opacity: 0; }
+                to { transform: translateX(-50%) translateY(0); opacity: 1; }
+            }
+            @keyframes slideUp {
+                from { transform: translateX(-50%) translateY(0); opacity: 1; }
+                to { transform: translateX(-50%) translateY(-100px); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        renderPins();
+    </script>
+</body>
+</html>

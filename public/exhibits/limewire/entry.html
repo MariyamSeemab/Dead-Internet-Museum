@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>LimeWire - P2P File Sharing</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #2a2a2a; overflow: hidden; }
+        .limewire-window { width: 100%; height: 100vh; background: linear-gradient(to bottom, #2a2a2a, #1a1a1a); display: flex; flex-direction: column; }
+        .title-bar { background: linear-gradient(to bottom, #4a7ba7, #2d5a7b); color: white; padding: 8px 15px; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 20px; font-weight: bold; display: flex; align-items: center; gap: 10px; }
+        .logo-lime { color: #7bc043; }
+        .search-bar { background: #1a1a1a; padding: 15px; border-bottom: 2px solid #7bc043; }
+        .search-box { display: flex; gap: 10px; }
+        .search-input { flex: 1; padding: 10px; background: #2a2a2a; border: 2px solid #4a4a4a; border-radius: 5px; color: white; font-size: 14px; }
+        .search-btn { background: linear-gradient(to bottom, #7bc043, #5a9032); color: white; border: none; padding: 10px 30px; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        .search-btn:hover { background: linear-gradient(to bottom, #8bd053, #6aa042); }
+        .main-area { flex: 1; display: flex; }
+        .sidebar { width: 200px; background: #2a2a2a; border-right: 1px solid #4a4a4a; padding: 15px; }
+        .sidebar-item { padding: 10px; margin-bottom: 5px; border-radius: 5px; cursor: pointer; color: #ccc; font-size: 13px; display: flex; align-items: center; gap: 8px; }
+        .sidebar-item:hover { background: #3a3a3a; color: white; }
+        .sidebar-item.active { background: #7bc043; color: white; }
+        .results-area { flex: 1; overflow-y: auto; }
+        .results-header { background: #2a2a2a; padding: 10px 15px; border-bottom: 1px solid #4a4a4a; color: #7bc043; font-weight: bold; display: flex; justify-content: space-between; }
+        .result-item { background: #1a1a1a; padding: 15px; margin: 10px; border-radius: 5px; border-left: 3px solid #7bc043; display: flex; justify-content: space-between; align-items: center; }
+        .result-item:hover { background: #2a2a2a; }
+        .result-info { flex: 1; }
+        .result-name { color: white; font-weight: bold; margin-bottom: 5px; }
+        .result-meta { color: #999; font-size: 12px; display: flex; gap: 15px; }
+        .download-btn { background: #7bc043; color: white; border: none; padding: 8px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        .download-btn:hover { background: #8bd053; }
+        .downloads-panel { background: #2a2a2a; border-top: 2px solid #7bc043; padding: 15px; height: 150px; overflow-y: auto; }
+        .download-title { color: #7bc043; font-weight: bold; margin-bottom: 10px; }
+        .download-item { background: #1a1a1a; padding: 10px; margin-bottom: 8px; border-radius: 5px; }
+        .download-name { color: white; font-size: 12px; margin-bottom: 5px; }
+        .progress-bar { background: #3a3a3a; height: 8px; border-radius: 4px; overflow: hidden; }
+        .progress-fill { background: linear-gradient(to right, #7bc043, #5a9032); height: 100%; transition: width 0.3s; }
+        .download-stats { color: #999; font-size: 11px; margin-top: 5px; display: flex; justify-content: space-between; }
+        .warning-banner { background: #ff6b35; color: white; padding: 10px 15px; text-align: center; font-weight: bold; }
+        .file-type { background: #4a7ba7; color: white; padding: 2px 8px; border-radius: 3px; font-size: 10px; font-weight: bold; }
+        .speed-indicator { color: #7bc043; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="limewire-window">
+        <div class="title-bar">
+            <div class="logo">
+                <span style="font-size: 24px;">🍋</span>
+                <span class="logo-lime">Lime</span><span>Wire</span>
+            </div>
+            <div style="color: #ccc; font-size: 12px;">PRO 5.5.16</div>
+        </div>
+
+        <div class="warning-banner">
+            ⚠️ Remember: Some files may contain viruses or malware. Download at your own risk!
+        </div>
+
+        <div class="search-bar">
+            <div class="search-box">
+                <input type="text" class="search-input" id="searchInput" placeholder="Search for files..." value="Linkin Park - In The End.mp3">
+                <button class="search-btn" onclick="search()">🔍 Search</button>
+            </div>
+        </div>
+
+        <div class="main-area">
+            <div class="sidebar">
+                <div class="sidebar-item active">📥 Search</div>
+                <div class="sidebar-item">📂 Library</div>
+                <div class="sidebar-item">⬇️ Downloads</div>
+                <div class="sidebar-item">⬆️ Uploads</div>
+                <div class="sidebar-item">🌐 Connections</div>
+                <div class="sidebar-item">⚙️ Options</div>
+            </div>
+
+            <div class="results-area">
+                <div class="results-header">
+                    <span>Search Results (247 files found)</span>
+                    <span>Sort by: Quality ▼</span>
+                </div>
+
+                <div class="result-item">
+                    <div class="result-info">
+                        <div class="result-name">🎵 Linkin_Park_-_In_The_End.mp3</div>
+                        <div class="result-meta">
+                            <span class="file-type">MP3</span>
+                            <span>4.2 MB</span>
+                            <span class="speed-indicator">⚡ Fast</span>
+                            <span>128 kbps</span>
+                            <span>👥 847 sources</span>
+                        </div>
+                    </div>
+                    <button class="download-btn" onclick="download('Linkin Park - In The End.mp3', 4.2)">Download</button>
+                </div>
+
+                <div class="result-item">
+                    <div class="result-info">
+                        <div class="result-name">🎵 Linkin Park - In The End (Official Music Video).mp3</div>
+                        <div class="result-meta">
+                            <span class="file-type">MP3</span>
+                            <span>3.8 MB</span>
+                            <span class="speed-indicator">⚡ Fast</span>
+                            <span>192 kbps</span>
+                            <span>👥 523 sources</span>
+                        </div>
+                    </div>
+                    <button class="download-btn" onclick="download('Linkin Park - In The End (HQ).mp3', 3.8)">Download</button>
+                </div>
+
+                <div class="result-item">
+                    <div class="result-info">
+                        <div class="result-name">🎵 linkin_park_in_the_end_REAL_NOT_VIRUS.mp3.exe</div>
+                        <div class="result-meta">
+                            <span class="file-type" style="background: #ff0000;">EXE</span>
+                            <span>127 KB</span>
+                            <span style="color: #ff6b35;">⚠️ Suspicious</span>
+                            <span>👥 1 source</span>
+                        </div>
+                    </div>
+                    <button class="download-btn" style="background: #666;" onclick="virus()">Download</button>
+                </div>
+
+                <div class="result-item">
+                    <div class="result-info">
+                        <div class="result-name">🎬 The_Matrix_Reloaded_FULL_MOVIE_2003.avi</div>
+                        <div class="result-meta">
+                            <span class="file-type">AVI</span>
+                            <span>698 MB</span>
+                            <span style="color: #ffd700;">💎 Excellent</span>
+                            <span>DivX</span>
+                            <span>👥 234 sources</span>
+                        </div>
+                    </div>
+                    <button class="download-btn" onclick="download('The Matrix Reloaded.avi', 698)">Download</button>
+                </div>
+
+                <div class="result-item">
+                    <div class="result-info">
+                        <div class="result-name">📁 Adobe_Photoshop_CS2_FULL_CRACK_KEYGEN.zip</div>
+                        <div class="result-meta">
+                            <span class="file-type">ZIP</span>
+                            <span>234 MB</span>
+                            <span style="color: #ff9900;">⚠️ Cracked</span>
+                            <span>👥 89 sources</span>
+                        </div>
+                    </div>
+                    <button class="download-btn" onclick="download('Adobe Photoshop CS2.zip', 234)">Download</button>
+                </div>
+
+                <div class="result-item">
+                    <div class="result-info">
+                        <div class="result-name">🎮 GTA_San_Andreas_Full_Game_NO_CD_CRACK.rar</div>
+                        <div class="result-meta">
+                            <span class="file-type">RAR</span>
+                            <span>1.4 GB</span>
+                            <span style="color: #ff9900;">⚠️ Cracked</span>
+                            <span>👥 156 sources</span>
+                        </div>
+                    </div>
+                    <button class="download-btn" onclick="download('GTA San Andreas.rar', 1400)">Download</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="downloads-panel">
+            <div class="download-title">⬇️ Active Downloads (3)</div>
+            <div class="download-item">
+                <div class="download-name">🎵 Linkin Park - In The End.mp3</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress1" style="width: 67%;"></div>
+                </div>
+                <div class="download-stats">
+                    <span>67% complete (2.8 MB of 4.2 MB)</span>
+                    <span class="speed-indicator">↓ 156 KB/s • 12 sources</span>
+                </div>
+            </div>
+            <div class="download-item">
+                <div class="download-name">🎬 The Matrix Reloaded.avi</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress2" style="width: 23%;"></div>
+                </div>
+                <div class="download-stats">
+                    <span>23% complete (160 MB of 698 MB)</span>
+                    <span class="speed-indicator">↓ 42 KB/s • 7 sources</span>
+                </div>
+            </div>
+            <div class="download-item">
+                <div class="download-name">🎵 Eminem - Without Me.mp3</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress3" style="width: 94%;"></div>
+                </div>
+                <div class="download-stats">
+                    <span>94% complete (4.5 MB of 4.8 MB)</span>
+                    <span class="speed-indicator">↓ 203 KB/s • 24 sources</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function search() {
+            alert('🔍 Searching the Gnutella network...\n\nFound 247 results for:\n"' + document.getElementById('searchInput').value + '"\n\nRemember: Check file sizes and sources to avoid fakes!');
+        }
+
+        function download(filename, size) {
+            alert('⬇️ Starting Download\n\nFile: ' + filename + '\nSize: ' + size + ' MB\nSources: ' + Math.floor(Math.random() * 500 + 50) + '\n\nDownload started!\n\n⚠️ Warning: Downloading copyrighted content is illegal!');
+        }
+
+        function virus() {
+            alert('⚠️ VIRUS DETECTED!\n\nFile: linkin_park_in_the_end_REAL_NOT_VIRUS.mp3.exe\n\nThis file is suspicious:\n• EXE file disguised as MP3\n• Only 1 source\n• File size too small (127 KB)\n\nDO NOT DOWNLOAD!\n\nThis is exactly how people got viruses on LimeWire!');
+        }
+
+        // Animate progress bars
+        setInterval(() => {
+            ['progress1', 'progress2', 'progress3'].forEach(id => {
+                const bar = document.getElementById(id);
+                let width = parseInt(bar.style.width);
+                if (width < 100) {
+                    bar.style.width = (width + Math.random() * 2) + '%';
+                }
+            });
+        }, 1000);
+
+        // Show LimeWire history
+        setTimeout(() => {
+            if (confirm('🍋 LimeWire History (2000-2010)\n\n• Peak: 50M+ monthly users\n• Shared 1.5+ billion files\n• Shut down by RIAA lawsuit\n• Fined $105 million\n• Source of countless viruses\n\nDid you use LimeWire to download music?\n\nClick OK for more info')) {
+                alert('💿 What people downloaded on LimeWire:\n\n• Music (mostly illegal MP3s)\n• Movies (usually cam-rips)\n• Software (all cracked/pirated)\n• Viruses disguised as files\n• Porn (accidentally)\n\n"I did not have sexual relations with that MP3 download" - Everyone who got a virus\n\nLimeWire: Where 128kbps was "high quality" 🎵');
+            }
+        }, 12000);
+    </script>
+
+<!-- back-to-museum -->
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "id": "dial-up-modem",
+  "title": "56K Dial-Up Modem",
+  "wing": "hardware",
+  "yearsActive": [1980, 2010],
+  "era": "1980s-2000s",
+  "summary": "The iconic screeching sound of connecting to the internet through your phone line at a blazing 56 Kbps.",
+  "whyItDied": "Broadband (DSL, cable) offered 100x faster speeds without tying up phone lines.",
+  "whatReplacedIt": "DSL, cable internet, fiber optic, 4G/5G",
+  "mode": "reconstructed"
+}

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Internet Explorer 6 - Dead Internet Museum</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: "Tahoma", "MS Sans Serif", sans-serif;
+      background: #0054e3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .ie-window {
+      width: 100%;
+      max-width: 1000px;
+      background: #fff;
+      border: 3px outset #d4d0c8;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    }
+    .title-bar {
+      background: linear-gradient(180deg, #0054e3 0%, #0040c0 100%);
+      padding: 3px 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+      font-weight: bold;
+      font-size: 11px;
+    }
+    .title { display: flex; align-items: center; gap: 5px; }
+    .ie-icon { font-size: 16px; }
+    .window-controls { display: flex; gap: 2px; }
+    .window-btn {
+      width: 21px; height: 21px;
+      background: #d4d0c8;
+      border: 1px outset #fff;
+      font-size: 11px; cursor: pointer;
+      display: flex; align-items: center;
+      justify-content: center;
+      color: #000;
+    }
+    .menu-bar {
+      background: #ece9d8;
+      padding: 2px 5px;
+      font-size: 11px;
+      border-bottom: 1px solid #bbb;
+    }
+    .menu-bar span {
+      padding: 3px 8px;
+      cursor: pointer;
+      display: inline-block;
+    }
+    .menu-bar span:hover {
+      background: #316ac5;
+      color: white;
+    }
+    .toolbar {
+      background: #f1ede5;
+      padding: 5px;
+      border-bottom: 1px solid #bbb;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px;
+    }
+    .toolbar-btn {
+      padding: 4px 8px;
+      background: #f1ede5;
+      border: 1px outset #fff;
+      font-size: 11px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .toolbar-btn:active { border-style: inset; }
+    .address-bar {
+      background: #fff;
+      padding: 5px;
+      border-bottom: 2px groove #d4d0c8;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .address-label {
+      font-size: 11px;
+      font-weight: bold;
+    }
+    .address-input {
+      flex: 1;
+      padding: 3px 5px;
+      border: 1px inset #d4d0c8;
+      font-size: 11px;
+    }
+    .go-btn {
+      padding: 3px 15px;
+      background: #f1ede5;
+      border: 1px outset #fff;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .content-area {
+      height: 500px;
+      overflow-y: auto;
+      background: white;
+      padding: 20px;
+    }
+    .activex-warning {
+      background: #fff9e6;
+      border: 2px solid #ff9900;
+      padding: 15px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .activex-warning button {
+      padding: 5px 15px;
+      background: #f1ede5;
+      border: 1px outset #fff;
+      cursor: pointer;
+    }
+    .webpage {
+      font-family: Arial;
+      line-height: 1.6;
+    }
+    .webpage h1 {
+      color: #0054e3;
+      margin-bottom: 15px;
+    }
+    .bsod {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #0000aa;
+      color: white;
+      padding: 40px;
+      font-family: "Lucida Console", monospace;
+      font-size: 14px;
+      z-index: 9999;
+    }
+    .bsod.show { display: block; }
+    .status-bar {
+      background: #f1ede5;
+      padding: 2px 5px;
+      border-top: 1px solid #bbb;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+    }
+    .info-box {
+      background: #e6f3ff;
+      border: 2px solid #0054e3;
+      border-radius: 8px;
+      padding: 20px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="ie-window">
+    <div class="title-bar">
+      <div class="title">
+        <span class="ie-icon">🌐</span>
+        <span>Microsoft Internet Explorer</span>
+      </div>
+      <div class="window-controls">
+        <div class="window-btn">_</div>
+        <div class="window-btn">□</div>
+        <div class="window-btn" onclick="closeIE()">×</div>
+      </div>
+    </div>
+    
+    <div class="menu-bar">
+      <span>File</span>
+      <span>Edit</span>
+      <span>View</span>
+      <span>Favorites</span>
+      <span>Tools</span>
+      <span>Help</span>
+    </div>
+    
+    <div class="toolbar">
+      <div class="toolbar-btn">⬅ Back</div>
+      <div class="toolbar-btn">➡ Forward</div>
+      <div class="toolbar-btn">⏹ Stop</div>
+      <div class="toolbar-btn" onclick="refresh()">🔄 Refresh</div>
+      <div class="toolbar-btn">🏠 Home</div>
+      <div class="toolbar-btn">🔍 Search</div>
+      <div class="toolbar-btn">⭐ Favorites</div>
+      <div class="toolbar-btn">📧 Mail</div>
+      <div class="toolbar-btn">🖨️ Print</div>
+    </div>
+    
+    <div class="address-bar">
+      <span class="address-label">Address</span>
+      <input type="text" class="address-input" value="http://www.microsoft.com/ie6" readonly />
+      <button class="go-btn">Go</button>
+    </div>
+    
+    <div class="content-area">
+      <div class="activex-warning">
+        <div>⚠️</div>
+        <div style="flex: 1;">
+          <strong>Security Warning:</strong> This page contains ActiveX controls that might not be safe. 
+          Click here to allow blocked content.
+        </div>
+        <button onclick="allowActiveX()">Allow</button>
+      </div>
+      
+      <div class="webpage">
+        <h1>Welcome to Internet Explorer 6</h1>
+        
+        <p><strong>Released:</strong> August 27, 2001</p>
+        <p><strong>Market Share Peak:</strong> 95% (2003)</p>
+        <p><strong>Finally Died:</strong> 2015 (14 years later!)</p>
+        
+        <h3 style="color: #ff0000; margin-top: 30px;">🚨 Why Everyone Hated It:</h3>
+        <ul style="margin: 15px 0 15px 30px; line-height: 2;">
+          <li>Security vulnerabilities everywhere</li>
+          <li>Didn't follow web standards</li>
+          <li>Caused "Best viewed in IE6" notices</li>
+          <li>Made web developers cry daily</li>
+          <li>Constant ActiveX and popup problems</li>
+        </ul>
+        
+        <h3 style="color: #0054e3; margin-top: 30px;">💀 Why It Finally Died:</h3>
+        <ul style="margin: 15px 0 15px 30px; line-height: 2;">
+          <li>Firefox (2004) offered better security & tabs</li>
+          <li>Chrome (2008) was faster and cleaner</li>
+          <li>Microsoft itself begged people to stop using it</li>
+          <li>Websites stopped supporting it</li>
+        </ul>
+        
+        <div class="info-box">
+          <h3>🎮 Try These IE6 "Features":</h3>
+          <p><strong>• Trigger BSOD:</strong> <button onclick="triggerBSOD()" style="padding: 5px 10px; cursor: pointer;">Click Here</button></p>
+          <p><strong>• Allow ActiveX:</strong> See the security warning above</p>
+          <p><strong>• Close Window:</strong> Click the X (might take 3 tries)</p>
+          <p style="margin-top: 15px; font-style: italic; color: #666;">
+            💡 Remember downloading 10 toolbars and not knowing why IE was so slow? Good times... 😅
+          </p>
+        </div>
+        
+        <div style="margin-top: 30px; padding: 20px; background: #f0f0f0; border: 1px solid #ccc;">
+          <h3>📊 IE6 by the Numbers:</h3>
+          <p>• <strong>13 years</strong> as the most-used browser</p>
+          <p>• <strong>600+</strong> documented security vulnerabilities</p>
+          <p>• <strong>Millions</strong> of web developers traumatized</p>
+          <p>• <strong>$0</strong> - Cost to download (came with Windows)</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="status-bar">
+      <span>🔒 This site uses a security certificate</span>
+      <span>⚠️ Popup Blocker: 23 popups blocked</span>
+      <span>Done</span>
+    </div>
+  </div>
+  
+  <div class="bsod" id="bsod">
+    <pre>
+A problem has been detected and Windows has been shut down to prevent damage
+to your computer.
+
+INTERNET_EXPLORER_6_FAULT
+
+If this is the first time you've seen this Stop error screen,
+restart your computer. If this screen appears again, follow
+these steps:
+
+Check to make sure any new hardware or software is properly installed.
+If this is a new installation, ask your hardware or software manufacturer
+for any Windows updates you might need.
+
+If problems continue, disable or remove any newly installed hardware
+or software. Disable BIOS memory options such as caching or shadowing.
+If you need to use Safe Mode to remove or disable components, restart
+your computer, press F8 to select Advanced Startup Options, and then
+select Safe Mode.
+
+Technical information:
+
+*** STOP: 0x0000000E (0xC0000005, 0x00000000, 0x00000000, 0x00000000)
+
+*** iexplore.exe - Address 0x77F5D843 base at 0x77F50000, DateStamp 0x3f80a98d
+
+Beginning dump of physical memory
+Physical memory dump complete.
+Contact your system administrator or technical support group for further assistance.
+    </pre>
+  </div>
+  
+  <script>
+    function triggerBSOD() {
+      document.getElementById('bsod').classList.add('show');
+      setTimeout(() => {
+        document.getElementById('bsod').classList.remove('show');
+        alert('Just kidding! But IE6 really did cause BSODs...\n\nPress OK to recover 😅');
+      }, 3000);
+    }
+    
+    function allowActiveX() {
+      alert('⚠️ ActiveX Control Loaded!\n\nYour computer is now:\n' +
+            '✓ 73% more vulnerable\n' +
+            '✓ Running 15 background processes\n' +
+            '✓ Sending data to unknown servers\n\n' +
+            'Welcome to 2001! 🎉');
+    }
+    
+    function closeIE() {
+      if (confirm('Are you sure you want to close this window?')) {
+        if (confirm('Really close? You have unsaved changes!')) {
+          alert('IE6.exe has stopped responding...\n\n' +
+                '(This was normal. You\'d force-quit via Task Manager)');
+        }
+      }
+    }
+    
+    function refresh() {
+      alert('🔄 Refreshing...\n\nEstimated time: 2 minutes\n\n' +
+            '(IE6 was SLOW. And it cached everything wrong.)');
+    }
+  </script>
+
+<!-- back-to-museum -->
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Filters (2010-2012)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #fafafa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .device {
+            width: 375px;
+            background: white;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+        .header {
+            background: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #dbdbdb;
+        }
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo {
+            font-family: 'Lobster', cursive;
+            font-size: 28px;
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .camera-icon {
+            font-size: 28px;
+        }
+        .header-actions {
+            display: flex;
+            gap: 15px;
+            font-size: 24px;
+        }
+        .photo-container {
+            position: relative;
+            width: 375px;
+            height: 375px;
+            background: #000;
+            overflow: hidden;
+        }
+        .photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        .filters {
+            background: #fff;
+            padding: 15px 0;
+            overflow-x: auto;
+            white-space: nowrap;
+            border-bottom: 1px solid #dbdbdb;
+        }
+        .filters::-webkit-scrollbar {
+            height: 0;
+        }
+        .filter-option {
+            display: inline-block;
+            text-align: center;
+            margin: 0 10px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .filter-option:first-child {
+            margin-left: 15px;
+        }
+        .filter-option:hover {
+            transform: scale(1.05);
+        }
+        .filter-preview {
+            width: 70px;
+            height: 70px;
+            border-radius: 8px;
+            margin-bottom: 5px;
+            overflow: hidden;
+            border: 3px solid transparent;
+            transition: border-color 0.2s;
+        }
+        .filter-option.active .filter-preview {
+            border-color: #0095f6;
+        }
+        .filter-preview canvas {
+            width: 100%;
+            height: 100%;
+        }
+        .filter-name {
+            font-size: 11px;
+            color: #262626;
+            font-weight: 500;
+        }
+        .controls {
+            background: #fff;
+            padding: 20px;
+        }
+        .control-group {
+            margin-bottom: 20px;
+        }
+        .control-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #262626;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .control-value {
+            color: #0095f6;
+        }
+        input[type="range"] {
+            width: 100%;
+            height: 2px;
+            background: #dbdbdb;
+            outline: none;
+            -webkit-appearance: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            background: #0095f6;
+            cursor: pointer;
+            border-radius: 50%;
+        }
+        .caption-area {
+            padding: 15px 20px;
+            border-top: 1px solid #dbdbdb;
+        }
+        .caption-input {
+            width: 100%;
+            border: none;
+            outline: none;
+            font-size: 14px;
+            resize: none;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 10px;
+            background: #fafafa;
+            border-radius: 8px;
+        }
+        .share-btn {
+            width: calc(100% - 40px);
+            margin: 15px 20px;
+            padding: 12px;
+            background: #0095f6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .share-btn:hover {
+            background: #0084e0;
+        }
+        .retro-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(0,0,0,0.6);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body>
+    <div class="device">
+        <div class="header">
+            <div class="header-left">
+                <span class="camera-icon">📷</span>
+                <div class="logo">Instagram</div>
+            </div>
+            <div class="header-actions">
+                <span>⚙️</span>
+            </div>
+        </div>
+
+        <div class="photo-container">
+            <canvas id="mainCanvas"></canvas>
+            <div class="retro-badge">Classic 2010-2012 Era</div>
+        </div>
+
+        <div class="filters">
+            <div class="filter-option active" data-filter="normal">
+                <div class="filter-preview">
+                    <canvas class="preview-canvas"></canvas>
+                </div>
+                <div class="filter-name">Normal</div>
+            </div>
+            <div class="filter-option" data-filter="1977">
+                <div class="filter-preview">
+                    <canvas class="preview-canvas"></canvas>
+                </div>
+                <div class="filter-name">1977</div>
+            </div>
+            <div class="filter-option" data-filter="toaster">
+                <div class="filter-preview">
+                    <canvas class="preview-canvas"></canvas>
+                </div>
+                <div class="filter-name">Toaster</div>
+            </div>
+            <div class="filter-option" data-filter="nashville">
+                <div class="filter-preview">
+                    <canvas class="preview-canvas"></canvas>
+                </div>
+                <div class="filter-name">Nashville</div>
+            </div>
+            <div class="filter-option" data-filter="kelvin">
+                <div class="filter-preview">
+                    <canvas class="preview-canvas"></canvas>
+                </div>
+                <div class="filter-name">Kelvin</div>
+            </div>
+            <div class="filter-option" data-filter="xpro2">
+                <div class="filter-preview">
+                    <canvas class="preview-canvas"></canvas>
+                </div>
+                <div class="filter-name">X-Pro II</div>
+            </div>
+            <div class="filter-option" data-filter="earlybird">
+                <div class="filter-preview">
+                    <canvas class="preview-canvas"></canvas>
+                </div>
+                <div class="filter-name">Earlybird</div>
+            </div>
+            <div class="filter-option" data-filter="walden">
+                <div class="filter-preview">
+                    <canvas class="preview-canvas"></canvas>
+                </div>
+                <div class="filter-name">Walden</div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="control-group">
+                <div class="control-label">
+                    <span>Brightness</span>
+                    <span class="control-value" id="brightnessValue">0</span>
+                </div>
+                <input type="range" id="brightness" min="-50" max="50" value="0">
+            </div>
+            <div class="control-group">
+                <div class="control-label">
+                    <span>Contrast</span>
+                    <span class="control-value" id="contrastValue">0</span>
+                </div>
+                <input type="range" id="contrast" min="-50" max="50" value="0">
+            </div>
+            <div class="control-group">
+                <div class="control-label">
+                    <span>Saturation</span>
+                    <span class="control-value" id="saturationValue">0</span>
+                </div>
+                <input type="range" id="saturation" min="-100" max="100" value="0">
+            </div>
+        </div>
+
+        <div class="caption-area">
+            <textarea class="caption-input" placeholder="Write a caption..." rows="3"></textarea>
+        </div>
+
+        <button class="share-btn">Share</button>
+    </div>
+
+    <script>
+        const mainCanvas = document.getElementById('mainCanvas');
+        const mainCtx = mainCanvas.getContext('2d');
+        let currentFilter = 'normal';
+        let brightness = 0;
+        let contrast = 0;
+        let saturation = 0;
+
+        // Create a gradient as sample image
+        mainCanvas.width = 375;
+        mainCanvas.height = 375;
+
+        function drawSampleImage() {
+            // Sky
+            const skyGradient = mainCtx.createLinearGradient(0, 0, 0, 200);
+            skyGradient.addColorStop(0, '#87CEEB');
+            skyGradient.addColorStop(1, '#98D8E8');
+            mainCtx.fillStyle = skyGradient;
+            mainCtx.fillRect(0, 0, 375, 200);
+
+            // Sun
+            mainCtx.fillStyle = '#FFD700';
+            mainCtx.beginPath();
+            mainCtx.arc(300, 80, 40, 0, Math.PI * 2);
+            mainCtx.fill();
+
+            // Mountains
+            mainCtx.fillStyle = '#8B7355';
+            mainCtx.beginPath();
+            mainCtx.moveTo(0, 200);
+            mainCtx.lineTo(150, 100);
+            mainCtx.lineTo(300, 180);
+            mainCtx.lineTo(375, 150);
+            mainCtx.lineTo(375, 200);
+            mainCtx.closePath();
+            mainCtx.fill();
+
+            // Ground
+            const groundGradient = mainCtx.createLinearGradient(0, 200, 0, 375);
+            groundGradient.addColorStop(0, '#90EE90');
+            groundGradient.addColorStop(1, '#228B22');
+            mainCtx.fillStyle = groundGradient;
+            mainCtx.fillRect(0, 200, 375, 175);
+
+            // Trees
+            for (let i = 0; i < 5; i++) {
+                const x = 50 + i * 70;
+                const y = 220 + Math.random() * 40;
+                mainCtx.fillStyle = '#654321';
+                mainCtx.fillRect(x - 5, y, 10, 60);
+                mainCtx.fillStyle = '#228B22';
+                mainCtx.beginPath();
+                mainCtx.arc(x, y, 25, 0, Math.PI * 2);
+                mainCtx.fill();
+            }
+
+            // Flowers
+            for (let i = 0; i < 20; i++) {
+                const x = Math.random() * 375;
+                const y = 250 + Math.random() * 100;
+                const colors = ['#FF69B4', '#FFD700', '#FF4500', '#9370DB'];
+                mainCtx.fillStyle = colors[Math.floor(Math.random() * colors.length)];
+                mainCtx.beginPath();
+                mainCtx.arc(x, y, 4, 0, Math.PI * 2);
+                mainCtx.fill();
+            }
+        }
+
+        drawSampleImage();
+        const originalImageData = mainCtx.getImageData(0, 0, 375, 375);
+
+        // Filter definitions
+        const filters = {
+            normal: { brightness: 0, contrast: 0, saturation: 0, sepia: 0, vignette: 0 },
+            '1977': { brightness: 10, contrast: 15, saturation: -10, sepia: 20, vignette: 0.3 },
+            toaster: { brightness: -10, contrast: 25, saturation: 20, sepia: 15, vignette: 0.4 },
+            nashville: { brightness: 20, contrast: -10, saturation: 30, sepia: 10, vignette: 0.2 },
+            kelvin: { brightness: 15, contrast: 20, saturation: 40, sepia: 0, vignette: 0.3 },
+            xpro2: { brightness: -15, contrast: 35, saturation: 25, sepia: 0, vignette: 0.5 },
+            earlybird: { brightness: 5, contrast: 10, saturation: -20, sepia: 30, vignette: 0.4 },
+            walden: { brightness: 25, contrast: -5, saturation: 50, sepia: 5, vignette: 0.1 }
+        };
+
+        function applyFilter() {
+            mainCtx.putImageData(originalImageData, 0, 0);
+            
+            const filter = filters[currentFilter];
+            const totalBrightness = filter.brightness + brightness;
+            const totalContrast = filter.contrast + contrast;
+            const totalSaturation = filter.saturation + saturation;
+            
+            const imageData = mainCtx.getImageData(0, 0, 375, 375);
+            const data = imageData.data;
+            
+            for (let i = 0; i < data.length; i += 4) {
+                let r = data[i];
+                let g = data[i + 1];
+                let b = data[i + 2];
+                
+                // Brightness
+                r += totalBrightness * 2.55;
+                g += totalBrightness * 2.55;
+                b += totalBrightness * 2.55;
+                
+                // Contrast
+                const contrastFactor = (259 * (totalContrast + 255)) / (255 * (259 - totalContrast));
+                r = contrastFactor * (r - 128) + 128;
+                g = contrastFactor * (g - 128) + 128;
+                b = contrastFactor * (b - 128) + 128;
+                
+                // Saturation
+                const gray = 0.2989 * r + 0.5870 * g + 0.1140 * b;
+                const satFactor = (totalSaturation + 100) / 100;
+                r = gray + (r - gray) * satFactor;
+                g = gray + (g - gray) * satFactor;
+                b = gray + (b - gray) * satFactor;
+                
+                // Sepia
+                if (filter.sepia > 0) {
+                    const sepiaR = (r * 0.393) + (g * 0.769) + (b * 0.189);
+                    const sepiaG = (r * 0.349) + (g * 0.686) + (b * 0.168);
+                    const sepiaB = (r * 0.272) + (g * 0.534) + (b * 0.131);
+                    const sepiaFactor = filter.sepia / 100;
+                    r = r * (1 - sepiaFactor) + sepiaR * sepiaFactor;
+                    g = g * (1 - sepiaFactor) + sepiaG * sepiaFactor;
+                    b = b * (1 - sepiaFactor) + sepiaB * sepiaFactor;
+                }
+                
+                data[i] = Math.max(0, Math.min(255, r));
+                data[i + 1] = Math.max(0, Math.min(255, g));
+                data[i + 2] = Math.max(0, Math.min(255, b));
+            }
+            
+            mainCtx.putImageData(imageData, 0, 0);
+            
+            // Vignette
+            if (filter.vignette > 0) {
+                const gradient = mainCtx.createRadialGradient(187.5, 187.5, 0, 187.5, 187.5, 300);
+                gradient.addColorStop(0, 'rgba(0,0,0,0)');
+                gradient.addColorStop(1, `rgba(0,0,0,${filter.vignette})`);
+                mainCtx.fillStyle = gradient;
+                mainCtx.fillRect(0, 0, 375, 375);
+            }
+        }
+
+        // Filter selection
+        document.querySelectorAll('.filter-option').forEach(option => {
+            const previewCanvas = option.querySelector('.preview-canvas');
+            const previewCtx = previewCanvas.getContext('2d');
+            previewCanvas.width = 70;
+            previewCanvas.height = 70;
+            
+            // Draw preview
+            previewCtx.drawImage(mainCanvas, 0, 0, 375, 375, 0, 0, 70, 70);
+            
+            option.addEventListener('click', () => {
+                document.querySelectorAll('.filter-option').forEach(opt => opt.classList.remove('active'));
+                option.classList.add('active');
+                currentFilter = option.dataset.filter;
+                applyFilter();
+            });
+        });
+
+        // Update previews
+        function updatePreviews() {
+            document.querySelectorAll('.filter-option').forEach(option => {
+                const filterName = option.dataset.filter;
+                const previewCanvas = option.querySelector('.preview-canvas');
+                const previewCtx = previewCanvas.getContext('2d');
+                
+                previewCtx.drawImage(mainCanvas, 0, 0, 375, 375, 0, 0, 70, 70);
+            });
+        }
+
+        updatePreviews();
+
+        // Manual controls
+        document.getElementById('brightness').addEventListener('input', (e) => {
+            brightness = parseInt(e.target.value);
+            document.getElementById('brightnessValue').textContent = brightness;
+            applyFilter();
+        });
+
+        document.getElementById('contrast').addEventListener('input', (e) => {
+            contrast = parseInt(e.target.value);
+            document.getElementById('contrastValue').textContent = contrast;
+            applyFilter();
+        });
+
+        document.getElementById('saturation').addEventListener('input', (e) => {
+            saturation = parseInt(e.target.value);
+            document.getElementById('saturationValue').textContent = saturation;
+            applyFilter();
+        });
+
+        // Share button
+        document.querySelector('.share-btn').addEventListener('click', () => {
+            alert('Photo shared! 📸\n\nYour filtered photo would be posted to your Instagram feed.');
+        });
+    </script>
+</body>
+</html>

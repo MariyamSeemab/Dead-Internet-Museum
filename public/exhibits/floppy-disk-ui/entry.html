@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>3.5" Floppy Disk - 1.44 MB of Power</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Courier New', monospace; background: linear-gradient(135deg, #2c3e50, #34495e); display: flex; align-items: center; justify-content: center; min-height: 100vh; overflow: hidden; }
+        .floppy-container { text-align: center; }
+        .floppy-disk { width: 350px; height: 350px; background: linear-gradient(135deg, #3498db, #2980b9); border-radius: 20px; position: relative; box-shadow: 0 20px 60px rgba(0,0,0,0.5), inset 0 -5px 20px rgba(0,0,0,0.3); margin: 0 auto 30px; border: 3px solid #2c3e50; }
+        .disk-label { position: absolute; top: 30px; left: 50%; transform: translateX(-50%); width: 250px; height: 220px; background: white; border: 2px solid #2c3e50; border-radius: 5px; padding: 15px; }
+        .label-text { font-size: 11px; margin-bottom: 5px; }
+        .label-title { font-size: 16px; font-weight: bold; margin-bottom: 10px; text-align: center; border-bottom: 2px solid #000; padding-bottom: 5px; }
+        .label-lines { margin-top: 10px; }
+        .label-line { height: 15px; border-bottom: 1px solid #ccc; margin-bottom: 8px; }
+        .metal-shutter { position: absolute; bottom: 30px; left: 30px; width: 80px; height: 60px; background: linear-gradient(to bottom, #bdc3c7, #95a5a6); border: 2px solid #7f8c8d; border-radius: 3px; box-shadow: inset 0 -2px 5px rgba(0,0,0,0.3); }
+        .shutter-hole { position: absolute; top: 15px; left: 10px; width: 60px; height: 8px; background: #34495e; border-radius: 2px; }
+        .write-protect { position: absolute; top: 30px; right: 30px; width: 20px; height: 20px; background: #000; border: 2px solid #7f8c8d; cursor: pointer; }
+        .write-protect.open { background: transparent; }
+        .hub-hole { position: absolute; bottom: 80px; left: 50%; transform: translateX(-50%); width: 50px; height: 50px; background: #2c3e50; border-radius: 50%; border: 3px solid #34495e; box-shadow: inset 0 2px 10px rgba(0,0,0,0.5); }
+        .info-panel { background: rgba(44,62,80,0.95); color: white; padding: 30px; border-radius: 15px; max-width: 500px; margin: 0 auto; box-shadow: 0 10px 40px rgba(0,0,0,0.5); }
+        .info-title { font-size: 24px; margin-bottom: 20px; color: #3498db; text-align: center; }
+        .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; }
+        .info-item { background: rgba(52,152,219,0.1); padding: 10px; border-radius: 5px; border-left: 3px solid #3498db; }
+        .info-label { color: #95a5a6; font-size: 11px; margin-bottom: 3px; }
+        .info-value { color: white; font-size: 16px; font-weight: bold; }
+        .action-buttons { display: flex; gap: 10px; margin-top: 20px; }
+        .btn { flex: 1; padding: 12px; background: #3498db; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; font-family: 'Courier New', monospace; }
+        .btn:hover { background: #2980b9; }
+        .terminal { background: #000; color: #00ff00; padding: 15px; border-radius: 5px; margin-top: 20px; font-size: 12px; height: 150px; overflow-y: auto; }
+        .terminal-line { margin-bottom: 5px; }
+        .blink { animation: blink 1s infinite; }
+        @keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
+    </style>
+</head>
+<body>
+    <div class="floppy-container">
+        <div class="floppy-disk" onclick="insertDisk()">
+            <div class="disk-label">
+                <div class="label-title">MY BACKUP</div>
+                <div class="label-text">Date: 03/15/1998</div>
+                <div class="label-text">Contents: Important Files</div>
+                <div class="label-lines">
+                    <div class="label-line"></div>
+                    <div class="label-line"></div>
+                    <div class="label-line"></div>
+                    <div class="label-line"></div>
+                    <div class="label-line"></div>
+                </div>
+                <div style="text-align: center; margin-top: 15px; font-size: 10px; color: #666;">
+                    IBM 2HD<br>1.44 MB
+                </div>
+            </div>
+            <div class="metal-shutter">
+                <div class="shutter-hole"></div>
+                <div class="shutter-hole" style="top: 35px;"></div>
+            </div>
+            <div class="write-protect" id="writeProtect" onclick="toggleWriteProtect(event)" title="Write Protect Tab"></div>
+            <div class="hub-hole"></div>
+        </div>
+
+        <div class="info-panel">
+            <div class="info-title">💾 3.5" Floppy Disk</div>
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-label">CAPACITY</div>
+                    <div class="info-value">1.44 MB</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">FORMAT</div>
+                    <div class="info-value">FAT12</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">TRACKS</div>
+                    <div class="info-value">80</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">SECTORS</div>
+                    <div class="info-value">18/track</div>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn" onclick="formatDisk()">Format Disk</button>
+                <button class="btn" onclick="copyFiles()">Copy Files</button>
+                <button class="btn" onclick="scanDisk()">Scan Disk</button>
+            </div>
+
+            <div class="terminal" id="terminal">
+                <div class="terminal-line">A:\> <span class="blink">_</span></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let writeProtected = false;
+        let terminalOutput = [];
+
+        function addTerminalLine(text) {
+            terminalOutput.push(text);
+            const terminal = document.getElementById('terminal');
+            terminal.innerHTML = terminalOutput.map(line => 
+                `<div class="terminal-line">${line}</div>`
+            ).join('') + '<div class="terminal-line">A:\\> <span class="blink">_</span></div>';
+            terminal.scrollTop = terminal.scrollHeight;
+        }
+
+        function toggleWriteProtect(e) {
+            e.stopPropagation();
+            writeProtected = !writeProtected;
+            document.getElementById('writeProtect').classList.toggle('open');
+            addTerminalLine(writeProtected ? 
+                'Write protection: ENABLED' : 
+                'Write protection: DISABLED'
+            );
+        }
+
+        function insertDisk() {
+            addTerminalLine('');
+            addTerminalLine('Floppy disk inserted in drive A:');
+            addTerminalLine('Reading boot sector...');
+            setTimeout(() => {
+                addTerminalLine('Volume label: MY BACKUP');
+                addTerminalLine('File system: FAT12');
+                addTerminalLine('Total space: 1.44 MB');
+                addTerminalLine('Used space: 892 KB');
+                addTerminalLine('Free space: 552 KB');
+            }, 500);
+        }
+
+        function formatDisk() {
+            if (writeProtected) {
+                addTerminalLine('');
+                addTerminalLine('ERROR: Disk is write-protected!');
+                addTerminalLine('Remove write protection tab to format.');
+                alert('⚠️ Write Protection Enabled!\n\nCannot format disk while write-protected.\n\nMove the write-protect tab to the closed position.');
+                return;
+            }
+
+            if (confirm('⚠️ Format Disk A:\n\nFormatting will ERASE all data on this disk.\n\nAre you sure you want to continue?')) {
+                addTerminalLine('');
+                addTerminalLine('FORMAT A: /Q');
+                addTerminalLine('');
+                addTerminalLine('Formatting 1.44M');
+                let progress = 0;
+                const formatInterval = setInterval(() => {
+                    progress += 10;
+                    addTerminalLine(`${progress}% complete`);
+                    if (progress >= 100) {
+                        clearInterval(formatInterval);
+                        addTerminalLine('');
+                        addTerminalLine('Format complete.');
+                        addTerminalLine('1,457,664 bytes total disk space');
+                        addTerminalLine('1,457,664 bytes available on disk');
+                        addTerminalLine('');
+                        addTerminalLine('Volume label (11 characters, ENTER for none)? _');
+                    }
+                }, 300);
+            }
+        }
+
+        function copyFiles() {
+            if (writeProtected) {
+                addTerminalLine('');
+                addTerminalLine('ERROR: Cannot write to disk!');
+                addTerminalLine('Disk is write-protected.');
+                alert('⚠️ Write Protection Enabled!\n\nCannot copy files to write-protected disk.');
+                return;
+            }
+
+            addTerminalLine('');
+            addTerminalLine('COPY C:\\DOCUMENTS\\*.* A:');
+            addTerminalLine('');
+            const files = [
+                'LETTER.DOC',
+                'RESUME.DOC',
+                'BUDGET.XLS',
+                'PHOTO.BMP'
+            ];
+            
+            let i = 0;
+            const copyInterval = setInterval(() => {
+                if (i < files.length) {
+                    addTerminalLine(`Copying ${files[i]}...`);
+                    i++;
+                } else {
+                    clearInterval(copyInterval);
+                    addTerminalLine('');
+                    addTerminalLine(`${files.length} file(s) copied`);
+                    addTerminalLine('523,776 bytes copied');
+                }
+            }, 800);
+        }
+
+        function scanDisk() {
+            addTerminalLine('');
+            addTerminalLine('SCANDISK A:');
+            addTerminalLine('');
+            addTerminalLine('Microsoft ScanDisk');
+            addTerminalLine('Checking disk...');
+            
+            setTimeout(() => {
+                addTerminalLine('Phase 1: Checking file system');
+                setTimeout(() => {
+                    addTerminalLine('Phase 2: Checking sectors');
+                    setTimeout(() => {
+                        addTerminalLine('Phase 3: Checking directories');
+                        setTimeout(() => {
+                            addTerminalLine('');
+                            addTerminalLine('ScanDisk found no errors on this disk.');
+                            addTerminalLine('');
+                            addTerminalLine('1,457,664 bytes total disk space');
+                            addTerminalLine('523,776 bytes in 4 files');
+                            addTerminalLine('933,888 bytes available');
+                        }, 500);
+                    }, 500);
+                }, 500);
+            }, 500);
+        }
+
+        // Show floppy facts
+        setTimeout(() => {
+            if (confirm('💾 Floppy Disk Facts (1970s-2000s)\n\n• 1.44 MB capacity\n• Could fit 1-2 songs or 400 pages of text\n• Read/write speed: ~50 KB/s\n• Lifespan: 10-20 years (if lucky)\n• Cost: $0.50-$2.00 each\n• Failed ALL THE TIME\n\nRemember saving your homework on floppies?\n\nClick OK for more nostalgia!')) {
+                alert('💾 Floppy Memories:\n\n• "Please insert Disk 2 of 24"\n• The satisfying *click* sound\n• Write-protect tab broke? Use tape!\n• "Disk error. Abort, Retry, Fail?"\n• Actual floppy diskette inside\n• Still the SAVE icon today! 💾\n\nFrom 8" to 5.25" to 3.5"\nRIP Floppy Disk: You held our entire lives in 1.44 MB');
+            }
+        }, 10000);
+
+        // Initial message
+        setTimeout(() => {
+            addTerminalLine('Microsoft(R) MS-DOS(R) Version 6.22');
+            addTerminalLine('(C)Copyright Microsoft Corp 1981-1994.');
+            addTerminalLine('');
+        }, 100);
+    </script>
+
+<!-- back-to-museum -->
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

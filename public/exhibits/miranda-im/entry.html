@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Miranda IM</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #3a6ea5;
+    height: 100vh; overflow: hidden;
+    font-family: Tahoma, 'MS Sans Serif', sans-serif; font-size: 11px;
+    display: flex; align-items: center; justify-content: center; gap: 18px;
+  }
+  .xp {
+    background: #ece9d8;
+    border: 1px solid #0831d9;
+    border-radius: 8px 8px 0 0;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .xp-title {
+    background: linear-gradient(#0a5fe8, #0442c4 50%, #0a5fe8);
+    color: #fff; font-weight: bold; padding: 5px 6px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .xp-title .btns { margin-left: auto; display: flex; gap: 2px; }
+  .xp-title .btns span { width: 18px; height: 18px; border-radius: 3px; border: 1px solid #fff; background: #3c81f3; display: flex; align-items: center; justify-content: center; font-size: 10px; }
+  .xp-title .btns .close { background: #e0442b; }
+  .clist { width: 190px; height: 500px; }
+  .clist-body { flex: 1; overflow-y: auto; background: #fff; border: 1px solid #7f9db9; margin: 3px; }
+  .grp { padding: 2px 4px; font-weight: bold; cursor: pointer; color: #003399; }
+  .ct { padding: 1px 4px 1px 16px; cursor: pointer; display: flex; gap: 4px; align-items: center; white-space: nowrap; }
+  .ct:hover { background: #316ac5; color: #fff; }
+  .ct.flash .ic { animation: fl 0.5s step-end infinite; }
+  @keyframes fl { 50% { opacity: 0; } }
+  .ct.off { color: #999; }
+  .bottom-bar { display: flex; align-items: center; gap: 3px; padding: 3px; }
+  .mainbtn { background: #ece9d8; border: 1px solid #003c74; border-radius: 3px; padding: 2px 6px; cursor: pointer; font: bold 11px Tahoma; }
+  .proto-icons { margin-left: auto; display: flex; gap: 3px; }
+  .proto-icons span { cursor: pointer; padding: 1px 3px; border-radius: 2px; }
+  .proto-icons span:hover { background: #c1d2ee; }
+  .popupmenu { position: absolute; background: #fff; border: 1px solid #aca899; box-shadow: 2px 2px 4px rgba(0,0,0,0.3); z-index: 50; min-width: 160px; padding: 2px; }
+  .popupmenu div { padding: 4px 18px; cursor: pointer; }
+  .popupmenu div:hover { background: #316ac5; color: #fff; }
+  .popupmenu hr { border: none; border-top: 1px solid #aca899; margin: 2px 0; }
+  .msgwin { width: 380px; height: 400px; }
+  .msgwin .log { flex: 1; overflow-y: auto; background: #fff; border: 1px solid #7f9db9; margin: 4px; padding: 4px; line-height: 1.45; }
+  .log .in { color: #c00; } .log .out { color: #00c; } .log .t { color: #888; } .log .sys { color: #080; }
+  .msgwin textarea { height: 60px; margin: 0 4px; border: 1px solid #7f9db9; resize: none; font: 11px Tahoma; padding: 3px; }
+  .msgwin .act { display: flex; justify-content: flex-end; gap: 4px; padding: 4px; }
+  .xpbtn { background: linear-gradient(#fff, #e3e3db); border: 1px solid #003c74; border-radius: 3px; padding: 3px 14px; cursor: pointer; font: 11px Tahoma; }
+  .xpbtn:hover { box-shadow: inset 0 0 0 1px #f8b336; }
+  .optwin { width: 360px; height: 400px; }
+  .opt-body { flex: 1; display: flex; margin: 4px; gap: 4px; min-height: 0; }
+  .opt-tree { width: 120px; background: #fff; border: 1px solid #7f9db9; overflow-y: auto; }
+  .opt-tree div { padding: 2px 6px; cursor: pointer; }
+  .opt-tree div.sel { background: #316ac5; color: #fff; }
+  .opt-page { flex: 1; padding: 6px; border: 1px solid #aca899; background: #f7f6f0; overflow-y: auto; }
+  .opt-page label { display: block; margin-bottom: 5px; }
+  .popup { position: fixed; right: 20px; width: 220px; background: linear-gradient(#fffbe0, #fff2a8); border: 1px solid #c9a400; border-radius: 4px; padding: 6px 8px; box-shadow: 0 3px 8px rgba(0,0,0,0.3); transition: bottom 0.3s; }
+  .info { width: 270px; color: #eaf2ff; line-height: 1.55; font-size: 13px; }
+  .info h1 { font-size: 26px; margin-bottom: 6px; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="xp clist">
+  <div class="xp-title">🌐 Miranda IM<span class="btns"><span>_</span><span class="close">×</span></span></div>
+  <div class="clist-body" id="clist"></div>
+  <div class="bottom-bar">
+    <button class="mainbtn" onclick="mainMenu(event)">Miranda ▾</button>
+    <div class="proto-icons" id="protos"></div>
+  </div>
+</div>
+
+<div class="xp msgwin hidden" id="msgwin">
+  <div class="xp-title"><span id="msgTitle">Message</span><span class="btns"><span class="close" onclick="closeMsg()">×</span></span></div>
+  <div class="log" id="log"></div>
+  <textarea id="entry" onkeydown="if(event.key==='Enter'&&event.ctrlKey)send()"></textarea>
+  <div class="act"><span style="margin-right:auto;color:#666;padding:4px" id="charcount">0 chars</span><button class="xpbtn" onclick="history()">History</button><button class="xpbtn" onclick="send()"><b>Send</b></button></div>
+</div>
+
+<div class="xp optwin hidden" id="optwin">
+  <div class="xp-title">⚙ Miranda IM Options<span class="btns"><span class="close" onclick="$('optwin').classList.add('hidden')">×</span></span></div>
+  <div class="opt-body">
+    <div class="opt-tree" id="optTree"></div>
+    <div class="opt-page" id="optPage"></div>
+  </div>
+  <div class="act" style="display:flex;justify-content:flex-end;gap:4px;padding:4px"><button class="xpbtn" onclick="$('optwin').classList.add('hidden')">OK</button></div>
+</div>
+
+<div class="info">
+  <h1>Miranda IM</h1>
+  <p>Miranda (2000-2016) was a tiny open-source chat client for Windows. The core did almost nothing by itself. Protocols such as ICQ, MSN, Jabber, AIM and IRC, along with every feature, came as <b>plugins</b> (DLLs) dropped into a folder. Power users loved it because it used very little RAM.</p>
+  <p style="margin-top:8px"><b>Try:</b> Miranda menu → Options → Plugins, then turn protocols and features on and off and watch the contact list change. Click a protocol icon to change its status, and double-click a contact to chat.</p>
+  <p style="margin-top:8px">Development moved to the Miranda NG fork in 2012.</p>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const plugins = {
+  'ICQ.dll': { on: true, proto: 'ICQ', ic: '🌼' },
+  'MSN.dll': { on: true, proto: 'MSN', ic: '🦋' },
+  'Jabber.dll': { on: true, proto: 'Jabber', ic: '💡' },
+  'IRC.dll': { on: false, proto: 'IRC', ic: '#' },
+  'AIM.dll': { on: false, proto: 'AIM', ic: '🏃' },
+  'Popup.dll': { on: true },
+  'History++.dll': { on: true },
+  'SmileyAdd.dll': { on: false },
+  'Clist_modern.dll': { on: true },
+};
+const status = { ICQ: 'Online', MSN: 'Online', Jabber: 'Online', IRC: 'Online', AIM: 'Online' };
+const stIcons = { Online: '🟢', Away: '🟡', NA: '🟠', Occupied: '🔴', DND: '⛔', 'Free for chat': '💬', Invisible: '👻', Offline: '⚫' };
+const contacts = [
+  { n: 'Andriy', p: 'ICQ', g: 'Friends', s: 'Online' }, { n: 'Kasia', p: 'ICQ', g: 'Friends', s: 'Away' },
+  { n: 'boss@company.com', p: 'MSN', g: 'Work', s: 'Online' }, { n: 'Lena', p: 'MSN', g: 'Friends', s: 'Online' },
+  { n: 'dev@jabber.org', p: 'Jabber', g: 'Work', s: 'Online' }, { n: '#miranda', p: 'IRC', g: 'Channels', s: 'Online' },
+  { n: 'aimbuddy', p: 'AIM', g: 'Friends', s: 'Online' }, { n: 'Pavel', p: 'ICQ', g: 'Friends', s: 'Offline' },
+];
+const replies = ['ok', 'hehe', 'Miranda uses 2 MB of RAM, try that with MSN Messenger :)', 'which plugin is that?', 'brb', 'cool', 'did you update History++?'];
+const logs = {}; let cur = -1; const flash = {};
+const smileys = { ':)': '🙂', ':D': '😃', ';)': '😉', ':(': '🙁', ':P': '😛' };
+
+function protoOn(p) { const k = Object.keys(plugins).find(k => plugins[k].proto === p); return k && plugins[k].on; }
+
+function renderClist() {
+  const groups = {};
+  contacts.forEach((c, i) => {
+    if (!protoOn(c.p)) return;
+    (groups[c.g] = groups[c.g] || []).push(i);
+  });
+  $('clist').innerHTML = Object.keys(groups).map(g => `<div class="grp">− ${g}</div>` + groups[g].map(i => {
+    const c = contacts[i]; const pOff = status[c.p] === 'Offline';
+    const st = pOff ? 'Offline' : c.s;
+    return `<div class="ct ${flash[i] ? 'flash' : ''} ${st === 'Offline' ? 'off' : ''}" ondblclick="openMsg(${i})" oncontextmenu="ctxMenu(event,${i})"><span class="ic">${flash[i] ? '✉' : stIcons[st]}</span>${c.n}</div>`;
+  }).join('')).join('') || '<div style="padding:10px;color:#888">No protocol plugins loaded.<br>Options → Plugins</div>';
+  $('protos').innerHTML = Object.values(plugins).filter(p => p.proto && p.on).map(p => `<span title="${p.proto}: ${status[p.proto]}" onclick="protoMenu(event,'${p.proto}')">${p.ic}${stIcons[status[p.proto]]}</span>`).join('');
+}
+
+function openMsg(i) {
+  cur = i; flash[i] = false;
+  logs[i] = logs[i] || [];
+  $('msgwin').classList.remove('hidden');
+  $('msgTitle').textContent = `${contacts[i].n} (${contacts[i].p}) - ${contacts[i].s}`;
+  renderLog(); renderClist(); $('entry').focus();
+}
+function closeMsg() { $('msgwin').classList.add('hidden'); cur = -1; }
+function emo(t) { if (!plugins['SmileyAdd.dll'].on) return t; return t.replace(/:\)|:D|;\)|:\(|:P/g, m => smileys[m]); }
+function esc(t) { return t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])); }
+function renderLog() {
+  $('log').innerHTML = logs[cur].map(m => m.sys ? `<div class="sys">${m.t}</div>` : `<div><span class="t">${m.time}</span> <b class="${m.me ? 'out' : 'in'}">${m.me ? 'Me' : contacts[cur].n}:</b> ${emo(esc(m.t))}</div>`).join('');
+  $('log').scrollTop = 1e6;
+}
+function now() { const d = new Date(); return d.toTimeString().slice(0, 5); }
+function send() {
+  const t = $('entry').value.trim();
+  if (!t || cur < 0) return;
+  const c = contacts[cur], i = cur;
+  if (status[c.p] === 'Offline') { logs[i].push({ sys: true, t: `Cannot send: ${c.p} protocol is offline.` }); renderLog(); return; }
+  logs[i].push({ me: true, t, time: now() });
+  $('entry').value = ''; $('charcount').textContent = '0 chars'; renderLog();
+  if (c.s === 'Offline') { logs[i].push({ sys: true, t: 'Message will be delivered when contact comes online (offline message).' }); renderLog(); return; }
+  setTimeout(() => {
+    logs[i].push({ t: c.s === 'Away' ? '[Auto-reply] I am away from my computer.' : replies[Math.floor(Math.random() * replies.length)], time: now() });
+    if (cur === i) renderLog(); else { flash[i] = true; renderClist(); popup(c.n, 'New message'); }
+  }, 1000 + Math.random() * 2000);
+}
+$('entry').addEventListener('input', () => $('charcount').textContent = $('entry').value.length + ' chars');
+function history() {
+  if (!plugins['History++.dll'].on) return alert('History plugin not loaded.');
+  alert(`History++ for ${contacts[cur].n}\n\n` + (logs[cur].filter(m => !m.sys).map(m => `[${m.time}] ${m.me ? 'Me' : contacts[cur].n}: ${m.t}`).join('\n') || '(no events)'));
+}
+
+let popups = 0;
+function popup(title, text) {
+  if (!plugins['Popup.dll'].on) return;
+  const p = document.createElement('div');
+  p.className = 'popup'; p.style.bottom = (20 + popups * 60) + 'px'; popups++;
+  p.innerHTML = `<b>✉ ${title}</b><br>${text}`;
+  document.body.appendChild(p);
+  setTimeout(() => { p.remove(); popups--; }, 3500);
+}
+
+function showMenu(e, items) {
+  e.preventDefault();
+  document.querySelectorAll('.popupmenu').forEach(m => m.remove());
+  const m = document.createElement('div');
+  m.className = 'popupmenu';
+  items.forEach(it => {
+    if (it === '-') { m.appendChild(document.createElement('hr')); return; }
+    const d = document.createElement('div'); d.textContent = it[0]; d.onclick = () => { m.remove(); it[1](); }; m.appendChild(d);
+  });
+  document.body.appendChild(m);
+  m.style.left = Math.min(e.clientX, innerWidth - 180) + 'px';
+  m.style.top = Math.max(0, e.clientY - m.offsetHeight) + 'px';
+  setTimeout(() => document.addEventListener('click', function h() { m.remove(); document.removeEventListener('click', h); }), 0);
+}
+function mainMenu(e) {
+  showMenu(e, [['Find/Add Contacts...', addContact], ['Options...', openOptions], '-', ['Status: Online (all)', () => setAll('Online')], ['Status: Away (all)', () => setAll('Away')], ['Status: Offline (all)', () => setAll('Offline')], '-', ['Help/About', () => alert('Miranda IM 0.9\nSmaller, faster, easier.\nhttp://www.miranda-im.org')], ['Exit', () => alert('Exit disabled in the museum.')]]);
+}
+function protoMenu(e, p) { showMenu(e, Object.keys(stIcons).map(s => [`${stIcons[s]} ${s}`, () => { status[p] = s; renderClist(); popup(p, 'Status: ' + s); }])); }
+function ctxMenu(e, i) { showMenu(e, [['Message', () => openMsg(i)], ['User Details', () => alert(`${contacts[i].n}\nProtocol: ${contacts[i].p}\nGroup: ${contacts[i].g}\nStatus: ${contacts[i].s}`)], ['Rename', () => { const n = prompt('New name:', contacts[i].n); if (n) { contacts[i].n = n; renderClist(); } }], ['Delete', () => { if (confirm('Delete ' + contacts[i].n + '?')) { contacts.splice(i, 1); renderClist(); } }]]); }
+function setAll(s) { Object.keys(status).forEach(p => status[p] = s); renderClist(); }
+function addContact() {
+  const protos = Object.values(plugins).filter(p => p.proto && p.on).map(p => p.proto);
+  const p = prompt('Protocol (' + protos.join(', ') + '):', protos[0]);
+  if (!protos.includes(p)) return alert('Protocol not loaded.');
+  const n = prompt('Contact ID / nickname:');
+  if (n) { contacts.push({ n, p, g: 'Friends', s: 'Online' }); renderClist(); popup(n, 'Added to contact list'); }
+}
+
+const optPages = {
+  Plugins: () => Object.keys(plugins).map(k => `<label><input type="checkbox" ${plugins[k].on ? 'checked' : ''} onchange="plugins['${k}'].on=this.checked;renderClist()"> ${k}${plugins[k].proto ? ' <i>(protocol)</i>' : ''}</label>`).join('') + '<p style="color:#666;margin-top:6px">Changes apply instantly (real Miranda needed a restart!)</p>',
+  'Contact List': () => '<label><input type="checkbox" checked> Hide offline users</label><label><input type="checkbox" checked> Show groups</label><label><input type="checkbox"> Always on top</label>',
+  Popups: () => `<label><input type="checkbox" ${plugins['Popup.dll'].on ? 'checked' : ''} onchange="plugins['Popup.dll'].on=this.checked"> Enable popups</label><button class="xpbtn" onclick="popup('Preview','This is a popup')">Preview</button>`,
+  Skins: () => '<label><input type="radio" name="s" checked> Windows XP Luna</label><label><input type="radio" name="s"> Modern Contact List skin</label><label><input type="radio" name="s"> Tabbed SRMM</label>',
+  Network: () => '<label>Use proxy: <input type="checkbox"></label><label>Port range: <input value="1024-65535" size="12"></label>',
+};
+let optSel = 'Plugins';
+function openOptions() { $('optwin').classList.remove('hidden'); renderOpt(); }
+function renderOpt() {
+  $('optTree').innerHTML = Object.keys(optPages).map(k => `<div class="${k === optSel ? 'sel' : ''}" onclick="optSel='${k}';renderOpt()">${k}</div>`).join('');
+  $('optPage').innerHTML = `<b>${optSel}</b><br><br>` + optPages[optSel]();
+}
+
+setInterval(() => {
+  const pool = contacts.map((c, i) => i).filter(i => protoOn(contacts[i].p) && status[contacts[i].p] !== 'Offline' && contacts[i].s === 'Online');
+  if (!pool.length) return;
+  const i = pool[Math.floor(Math.random() * pool.length)];
+  logs[i] = logs[i] || [];
+  logs[i].push({ t: replies[Math.floor(Math.random() * replies.length)], time: now() });
+  if (cur === i) renderLog(); else { flash[i] = true; renderClist(); popup(contacts[i].n, 'New message'); }
+}, 16000);
+
+renderClist();
+</script>
+
+<!-- back-to-museum -->
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

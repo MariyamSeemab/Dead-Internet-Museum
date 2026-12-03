@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Welcome to My Homepage!!!</title>
+  <style>
+    body {
+      background: #000080;
+      color: #FFFF00;
+      font-family: "Comic Sans MS", cursive;
+      margin: 0;
+      padding: 20px;
+      background-image: url('data:image/gif;base64,R0lGODlhCgAKAIABAAAAAP///yH5BAEKAAEALAAAAAAKAAoAAAIRjI+py+0NhJq03ou21ovzjxQAOw==');
+    }
+    h1 {
+      text-align: center;
+      color: #FF00FF;
+      text-shadow: 2px 2px #00FFFF;
+      animation: rainbow 2s infinite;
+    }
+    @keyframes rainbow {
+      0% { color: #FF00FF; }
+      25% { color: #00FFFF; }
+      50% { color: #FFFF00; }
+      75% { color: #00FF00; }
+      100% { color: #FF00FF; }
+    }
+    .container {
+      background: white;
+      color: black;
+      padding: 20px;
+      border: 5px ridge gold;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .construction {
+      text-align: center;
+      animation: blink 1s infinite;
+    }
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+    .counter {
+      background: #000;
+      color: #0f0;
+      padding: 10px;
+      font-family: "Courier New", monospace;
+      text-align: center;
+      border: 2px solid #0f0;
+      display: inline-block;
+    }
+    marquee {
+      background: yellow;
+      padding: 10px;
+      font-weight: bold;
+      color: red;
+    }
+    .guestbook {
+      background: #ffffcc;
+      padding: 15px;
+      margin: 20px 0;
+      border: 2px dashed #000;
+    }
+    .guestbook input, .guestbook textarea {
+      width: 100%;
+      margin: 5px 0;
+      padding: 5px;
+      font-family: "Comic Sans MS", cursive;
+    }
+    .guestbook button {
+      background: #ff69b4;
+      color: white;
+      border: 3px outset #ff1493;
+      padding: 10px 20px;
+      font-family: "Comic Sans MS", cursive;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .guestbook button:active {
+      border-style: inset;
+    }
+    .entry {
+      background: #fff;
+      border: 2px solid #000;
+      padding: 10px;
+      margin: 10px 0;
+    }
+    img {
+      image-rendering: pixelated;
+    }
+    hr {
+      border: none;
+      height: 10px;
+      background: linear-gradient(to right, red, orange, yellow, green, blue, indigo, violet);
+    }
+    .flame {
+      display: inline-block;
+      animation: flicker 0.3s infinite;
+    }
+    @keyframes flicker {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🌟 Welcome to J3NNY's Cyber Space!!! 🌟</h1>
+    
+    <marquee>⭐ NEW! Check out my Tamagotchi tips below! ⭐ Last updated: Never LOL ⭐</marquee>
+    
+    <div class="construction" style="margin: 20px 0;">
+      <img src="data:image/gif;base64,R0lGODlhPAAWAPcAAAAAAAAAMwAAZgAAmQAAzAAA/wArAAArMwArZgArmQArzAAr/wBVAABVMwBVZgBVmQBVzABV/wCAAACAMwCAZgCAmQCAzACA/wCqAACqMwCqZgCqmQCqzACq/wDVAADVMwDVZgDVmQDVzADV/wD/AAD/MwD/ZgD/mQD/zAD//zMAADMAMzMAZjMAmTMAzDMA/zMrADMrMzMrZjMrmTMrzDMr/zNVADNVMzNVZjNVmTNVzDNV/zOAADOAMzOAZjOAmTOAzDOA/zOqADOqMzOqZjOqmTOqzDOq/zPVADPVMzPVZjPVmTPVzDPV/zP/ADP/MzP/ZjP/mTP/zDP//2YAAGYAM2YAZmYAmWYAzGYA/2YrAGYrM2YrZmYrmWYrzGYr/2ZVAGZVM2ZVZmZVmWZVzGZV/2aAAGaAM2aAZmaAmWaAzGaA/2aqAGaqM2aqZmaqmWaqzGaq/2bVAGbVM2bVZmbVmWbVzGbV/2b/AGb/M2b/Zmb/mWb/zGb//5kAAJkAM5kAZpkAmZkAzJkA/5krAJkrM5krZpkrmZkrzJkr/5lVAJlVM5lVZplVmZlVzJlV/5mAAJmAM5mAZpmAmZmAzJmA/5mqAJmqM5mqZpmqmZmqzJmq/5nVAJnVM5nVZpnVmZnVzJnV/5n/AJn/M5n/Zpn/mZn/zJn//8wAAMwAM8wAZswAmcwAzMwA/8wrAMwrM8wrZswrmcwrzMwr/8xVAMxVM8xVZsxVmcxVzMxV/8yAAMyAM8yAZsyAmcyAzMyA/8yqAMyqM8yqZsyqmcyqzMyq/8zVAMzVM8zVZszVmczVzMzV/8z/AMz/M8z/Zsz/mcz/zMz///8AAP8AM/8AZv8Amf8AzP8A//8rAP8rM/8rZv8rmf8rzP8r//9VAP9VM/9VZv9Vmf9VzP9V//+AAP+AM/+AZv+Amf+AzP+A//+qAP+qM/+qZv+qmf+qzP+q///VAP/VM//VZv/Vmf/VzP/V////AP//M///Zv//mf//zP///wAAAAAAAAAAAAAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQAAAAAACwAAAAAPAAWAAAI/wD/CRxIsKDBgwgTKlzIsKHDhxAjSpxIsaLFixgzatzIsaPHjyBDihxJsqTJkyhTqlzJsqXLlzBjypxJs6bNmzhz6tzJs6fPn0CDCh1KtKjRo0iTKl3KtKnTp1CjSp1KtarVq1izat3KtavXr2DDih1LtqzZs2jTql3Ltq3bt3Djyp1Lt67du3jz6t3Lt6/fv4ADCx5MuLDhw4gTK17MuLHjx5AjS55MubLly5gza97MubPnz6BDix5NurTp06hTq17NurXr17Bjy55Nu7bt27hz697Nu7fv38CDCx9OvLjx48iTK1/OvLnz59CjS59Ovbr169iza9/Ovbv37+DDi/8fT768+fPo06tfz769+/fw48ufT7++/fv48+vfz7+///8ABijggAQWaOCBCCao4IIMNujggxBGKOGEFFZo4YUYZqjhhhx26OGHIIYo4ogklmjiiSimqOKKLLbo4oswxijjjDTWaOONOOao44489ujjj0AGKeSQRBZp5JFIJqnkkkw26eSTUEYp5ZRUVmnllVhmqeWWXHbp5ZdghinmmGSWaeaZaKap5ppstunmm3DGKeecdNZp55145qnnnnz26eefgAYq6KCEFmrooYgmquiijDbq6KOQRirppJRWaumlmGaq6aacdurpp6CGKuqopJZq6qmopqrqqqy26uqrsMYq66y01mrrrbjmquuuvPbq66/ABivssMQWa+yxyCar7LLMNuvss9BGK+201FZr7bXYZqvtttx26+234IYr7rjklmvuueimq+667Lbr7rvwxivvvPTWa++9+Oar77789uvvvwAHLPDABBds8MEIJ6zwwgw37PDDEEcs8cQUV2zxxRhnrPHGHHfs8ccghyzyyCSXbPLJKKes8sost+zyyzDHLPPMNNds880456zzzjz37PPPQAct9NBEF2300UgnrfTSTDft9NNQRy311FRXbfXVWGet9dZcd+3112CHLfbYZJdt9tlop6322my37fbbcMct99x012333XjnrffefPft99+ABy744IQXbvjhiCeu+OKMN+7445BHLvnklFdu+eWYZ6755px37vnnoIcu+uiklw4IACH5BAAAAAALAAAAAAAAAAAACwALAAAII/8AS3DgQQJAhBYsuDCGQhsOFyIk6KPgQAJAhgYlKFBiRIEAACH5BAAAAAALAC0AAAAJABYAAAQ+kCSRGhqKOqmFzEhREJ1WMEhlFI3DGgRBKMzSFa7xYIUoBocZwc6jNYy2hgsUAiVkRodtxyP5fD4fDEEgADs=" alt="UNDER CONSTRUCTION" style="width: 60px; height: 22px;">
+      <br>
+      <strong>🚧 UNDER CONSTRUCTION 🚧</strong>
+    </div>
+    
+    <hr>
+    
+    <p style="text-align: center;">
+      <strong>You are visitor number:</strong><br>
+      <span class="counter" id="counter">000042</span>
+    </p>
+    
+    <hr>
+    
+    <h2>📝 About Me</h2>
+    <p>Hi!!! My name is Jenny and I'm 14 years old! I love <span class="flame">🔥</span> Backstreet Boys <span class="flame">🔥</span>, pokemon, and my tamagotchi (his name is Blobby and he's doing GREAT!).</p>
+    
+    <h2>💖 My Faves</h2>
+    <ul>
+      <li><blink>NSYNC</blink></li>
+      <li>Sailor Moon</li>
+      <li>Neopets</li>
+      <li>AIM (IM me: xXxJ3NNYxXx)</li>
+      <li>Harry Potter (I'M IN GRYFFINDOR!!!)</li>
+    </ul>
+    
+    <h2>🔗 Cool Links</h2>
+    <p>
+      <a href="#" style="color: blue;">My Best Friend's Page</a> |
+      <a href="#" style="color: blue;">Pokemon Fansite</a> |
+      <a href="#" style="color: blue;">Free Clipart!!!</a>
+    </p>
+    
+    <hr>
+    
+    <div class="guestbook">
+      <h2>📖 Sign My Guestbook!</h2>
+      <input type="text" id="name" placeholder="Your Name">
+      <input type="text" id="website" placeholder="Your Website (optional)">
+      <textarea id="message" rows="3" placeholder="Leave a message!"></textarea>
+      <button onclick="signGuestbook()">Sign It!</button>
+      
+      <div id="entries">
+        <div class="entry">
+          <strong>CoolDude99:</strong> awesome site!!! check out mine too!<br>
+          <small>Posted: 11/23/1999</small>
+        </div>
+        <div class="entry">
+          <strong>AngelGirl:</strong> omg i love BSB too!!! KTBSPA 💖<br>
+          <small>Posted: 11/20/1999</small>
+        </div>
+      </div>
+    </div>
+    
+    <hr>
+    
+    <p style="text-align: center; font-size: 10px;">
+      <em>Best viewed in Netscape Navigator 4.0+ at 800x600 resolution</em><br>
+      <img src="data:image/gif;base64,R0lGODlhLAALAPcAAAAAAP///8zMzJmZmWZmZjMzMwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACH5BAEAAAQALAAAAAAsAAsAAAgkAAcIHEiwoMGDCBMqXBghwAYAECJEmGBg4oQJAgZQqABhwgICADs=" alt="Made with Notepad" style="width: 44px; height: 11px;">
+    </p>
+  </div>
+  
+  <script>
+    // Animated counter
+    let count = 42;
+    setInterval(() => {
+      count++;
+      document.getElementById('counter').textContent = String(count).padStart(6, '0');
+    }, 3000);
+    
+    // Guestbook
+    function signGuestbook() {
+      const name = document.getElementById('name').value || 'Anonymous';
+      const website = document.getElementById('website').value;
+      const message = document.getElementById('message').value || 'No message';
+      
+      const entry = document.createElement('div');
+      entry.className = 'entry';
+      
+      const now = new Date();
+      const dateStr = (now.getMonth() + 1) + '/' + now.getDate() + '/' + now.getFullYear();
+      
+      entry.innerHTML = `<strong>${name}:</strong> ${message}${website ? ` - <a href="#">${website}</a>` : ''}<br><small>Posted: ${dateStr}</small>`;
+      
+      document.getElementById('entries').prepend(entry);
+      
+      // Clear form
+      document.getElementById('name').value = '';
+      document.getElementById('website').value = '';
+      document.getElementById('message').value = '';
+      
+      alert('Thanks for signing my guestbook!!! :D');
+    }
+    
+    // Easter egg: Konami code
+    let konamiCode = [];
+    const konamiPattern = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+    document.addEventListener('keydown', (e) => {
+      konamiCode.push(e.key);
+      konamiCode = konamiCode.slice(-10);
+      if (konamiCode.join(',') === konamiPattern.join(',')) {
+        alert('🎮 YOU FOUND THE SECRET CODE! +30 lives!!! 🎮');
+      }
+    });
+  </script>
+
+<!-- back-to-museum -->
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

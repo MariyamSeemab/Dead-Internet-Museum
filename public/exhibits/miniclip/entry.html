@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Miniclip.com - Play Free Games: Pool Practice</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: Verdana, Tahoma, Arial, sans-serif; font-size: 11px; background: #ffcc00; color: #333; }
+  .site { width: 900px; margin: 0 auto; background: #fff; border-left: 3px solid #f39200; border-right: 3px solid #f39200; }
+  .top { background: linear-gradient(#ffe14d, #ffb400); padding: 10px 14px; display: flex; align-items: center; gap: 12px; border-bottom: 3px solid #f39200; }
+  .logo { font: bold 34px 'Arial Black', Arial; color: #fff; letter-spacing: -2px; text-shadow: 0 0 0 #000, 2px 2px 0 #e06c00, -1px -1px 0 #e06c00; }
+  .logo span { color: #333; text-shadow: none; font-size: 12px; letter-spacing: 0; display: block; margin-top: -6px; }
+  .login { margin-left: auto; background: #fff7d1; border: 1px solid #f39200; border-radius: 6px; padding: 5px 8px; }
+  .login input { width: 100px; padding: 2px; border: 1px solid #c90; }
+  .obtn { background: linear-gradient(#ffa733, #ef6c00); color: #fff; border: 1px solid #b34a00; border-radius: 10px; padding: 3px 10px; font: bold 11px Verdana; cursor: pointer; }
+  .obtn:hover { background: linear-gradient(#ffbe5c, #ff7d0f); }
+  .nav { display: flex; background: #333; }
+  .nav a { color: #ffcc00; padding: 6px 13px; font-weight: bold; cursor: pointer; border-right: 1px solid #555; }
+  .nav a.on, .nav a:hover { background: #f39200; color: #fff; }
+  .cols { display: grid; grid-template-columns: 170px 1fr; gap: 10px; padding: 10px; }
+  .side h3 { background: #f39200; color: #fff; padding: 4px 6px; font-size: 12px; border-radius: 6px 6px 0 0; }
+  .side ul { list-style: none; border: 1px solid #f39200; border-top: 0; margin-bottom: 10px; }
+  .side li { padding: 5px 6px; border-bottom: 1px dotted #fc6; cursor: pointer; display: flex; gap: 6px; align-items: center; }
+  .side li:hover { background: #fff2b3; }
+  .side li .ic { font-size: 18px; }
+  .gamebox { border: 3px solid #f39200; border-radius: 8px; overflow: hidden; }
+  .gh { background: linear-gradient(#ffe14d, #ffb400); padding: 5px 8px; display: flex; justify-content: space-between; align-items: center; font-weight: bold; font-size: 13px; }
+  .stage { position: relative; background: #2b1a0d; }
+  canvas { display: block; margin: 0 auto; cursor: crosshair; }
+  .hud { display: flex; gap: 14px; padding: 6px 8px; background: #333; color: #ffcc00; font-weight: bold; align-items: center; }
+  .pw { width: 140px; height: 10px; background: #111; border: 1px solid #ffcc00; } .pw div { height: 100%; background: linear-gradient(90deg, #3c3, #ff0, #f30); width: 0; }
+  .ov { position: absolute; inset: 0; background: rgba(0,0,0,0.75); color: #fff; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; padding: 20px; }
+  .ov.on { display: flex; }
+  .ov h2 { color: #ffcc00; font: bold 22px 'Arial Black', Arial; }
+  .ov input { padding: 4px; width: 160px; }
+  .below { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .panel { border: 1px solid #f39200; border-radius: 6px; padding: 6px 8px; background: #fffbe8; }
+  .panel h4 { color: #e06c00; margin-bottom: 4px; }
+  .panel table { width: 100%; border-collapse: collapse; } .panel td { padding: 2px 3px; border-bottom: 1px dotted #fc6; }
+  .about { width: 900px; margin: 10px auto 20px; background: #fff; border: 3px solid #f39200; border-radius: 6px; padding: 10px 14px; line-height: 1.6; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="site">
+  <div class="top">
+    <div class="logo">miniclip<span>free games · free fun!</span></div>
+    <div class="login" id="login">Player: <input id="nameIn" maxlength="16" placeholder="nickname"> <button class="obtn" onclick="signIn()">Sign in</button></div>
+  </div>
+  <div class="nav" id="nav"></div>
+  <div class="cols">
+    <div class="side">
+      <h3>★ Top Games</h3><ul id="topGames"></ul>
+      <h3>New This Week</h3><ul id="newGames"></ul>
+    </div>
+    <div>
+      <div class="gamebox">
+        <div class="gh"><span id="gtitle">🎱 Pool Practice</span><span><button class="obtn" onclick="newGame()">Restart</button> <button class="obtn" id="sndBtn" onclick="toggleSound()">🔊 Sound</button></span></div>
+        <div class="stage">
+          <canvas id="cv" width="600" height="330"></canvas>
+          <div class="ov" id="ov"></div>
+        </div>
+        <div class="hud"><span>Score: <span id="score">0</span></span><span>Shots left: <span id="shots">20</span></span><span>Balls: <span id="left">15</span></span><span>Power <span class="pw"><div id="pw"></div></span></span><span id="tip" style="color:#fff;font-weight:normal">Aim with mouse · hold button to charge · release to shoot</span></div>
+      </div>
+      <div class="below">
+        <div class="panel"><h4>🏆 High Scores - Pool Practice</h4><table id="hsTable"></table></div>
+        <div class="panel"><h4>📝 Game Info</h4>Pot as many balls as you can in 20 shots. 100 points per ball, +50 per extra ball in one shot (combo). Potting the white ball (scratch) costs 50 points. Clearing the table gives a bonus of 50 per unused shot.<br><br><b>Rate this game:</b> <span id="rate"></span> <span id="rateTxt"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="about"><b>Miniclip (founded 2001, London).</b> Miniclip's bright yellow website was one of the biggest homes for free Flash games in the 2000s, with sports, puzzle and action games that were popular at school and in offices. It hosted well-known titles from many studios and later made its own hits, including the multiplayer 8 Ball Pool (2010). As players moved to phones the company shifted to mobile apps, and when Adobe ended Flash Player on December 31, 2020, the classic browser catalogue went with it. The company still exists, but the site shown here does not.<br><b>Try:</b> sign in with a nickname, aim with the mouse, hold the button to charge power and release to shoot, chain combos, avoid scratching, save your high score, rate the game, and click other games in the sidebar.</div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const cv = $('cv'), x = cv.getContext('2d');
+const T = { x: 34, y: 34, w: 532, h: 262 }, R = 9;
+const pockets = [[T.x, T.y], [T.x + T.w / 2, T.y - 4], [T.x + T.w, T.y], [T.x, T.y + T.h], [T.x + T.w / 2, T.y + T.h + 4], [T.x + T.w, T.y + T.h]];
+const COL = ['#fff', '#f5c400', '#1d4ed8', '#d61f1f', '#6b21a8', '#f07b00', '#15803d', '#7f1d1d', '#111', '#f5c400', '#1d4ed8', '#d61f1f', '#6b21a8', '#f07b00', '#15803d', '#7f1d1d'];
+let balls = [], score = 0, shots = 20, aim = 0, power = 0, charging = false, chargeT = 0, moving = false, pottedThisShot = [], over = false, player = 'Guest', sound = true, myRating = 0;
+let hs = [];
+try { hs = JSON.parse(localStorage.getItem('miniclip-pool-hs') || '[]'); } catch (e) { hs = []; }
+if (!hs.length) hs = [{ n: 'PoolShark99', s: 1650 }, { n: 'xXCueMasterXx', s: 1300 }, { n: 'bored_at_work', s: 900 }, { n: 'Kayleigh_x', s: 650 }, { n: 'n00b', s: 200 }];
+
+function newGame() {
+  balls = [{ x: 150, y: T.y + T.h / 2, vx: 0, vy: 0, n: 0, in: false }];
+  const order = [1, 9, 2, 10, 8, 3, 11, 4, 12, 5, 13, 6, 14, 7, 15]; let k = 0;
+  for (let r = 0; r < 5; r++) for (let j = 0; j <= r; j++) balls.push({ x: 420 + r * (2 * R * 0.87 + 0.5), y: T.y + T.h / 2 + (j - r / 2) * (2 * R + 0.6), vx: 0, vy: 0, n: order[k++], in: false });
+  score = 0; shots = 20; over = false; moving = false; $('ov').classList.remove('on'); hud();
+}
+function hud() {
+  $('score').textContent = score; $('shots').textContent = shots;
+  $('left').textContent = balls.filter(b => b.n && !b.in).length;
+}
+function beep(f) {
+  if (!sound) return;
+  try { const a = beep.ctx || (beep.ctx = new (window.AudioContext || window.webkitAudioContext)()); const o = a.createOscillator(), g = a.createGain(); o.frequency.value = f; g.gain.value = 0.05; o.connect(g); g.connect(a.destination); o.start(); g.gain.exponentialRampToValueAtTime(0.0001, a.currentTime + 0.12); o.stop(a.currentTime + 0.13); } catch (e) { }
+}
+function toggleSound() { sound = !sound; $('sndBtn').textContent = sound ? '🔊 Sound' : '🔇 Muted'; }
+
+function physics() {
+  const live = balls.filter(b => !b.in);
+  for (let s = 0; s < 4; s++) {
+    live.forEach(b => {
+      if (b.in) return;
+      b.x += b.vx / 4; b.y += b.vy / 4;
+      for (const [px, py] of pockets) if (Math.hypot(b.x - px, b.y - py) < 15) { b.in = true; b.vx = b.vy = 0; pottedThisShot.push(b.n); beep(220); return; }
+      if (b.x < T.x + R) { b.x = T.x + R; b.vx = Math.abs(b.vx) * 0.8; }
+      if (b.x > T.x + T.w - R) { b.x = T.x + T.w - R; b.vx = -Math.abs(b.vx) * 0.8; }
+      if (b.y < T.y + R) { b.y = T.y + R; b.vy = Math.abs(b.vy) * 0.8; }
+      if (b.y > T.y + T.h - R) { b.y = T.y + T.h - R; b.vy = -Math.abs(b.vy) * 0.8; }
+    });
+    for (let i = 0; i < live.length; i++) for (let j = i + 1; j < live.length; j++) {
+      const a = live[i], b = live[j]; if (a.in || b.in) continue;
+      const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy);
+      if (d > 0 && d < 2 * R) {
+        const nx = dx / d, ny = dy / d, ov = (2 * R - d) / 2;
+        a.x -= nx * ov; a.y -= ny * ov; b.x += nx * ov; b.y += ny * ov;
+        const rel = (a.vx - b.vx) * nx + (a.vy - b.vy) * ny;
+        if (rel > 0) { a.vx -= rel * nx; a.vy -= rel * ny; b.vx += rel * nx; b.vy += rel * ny; if (rel > 1) beep(900); }
+      }
+    }
+  }
+  let any = false;
+  live.forEach(b => { b.vx *= 0.987; b.vy *= 0.987; if (Math.hypot(b.vx, b.vy) < 0.04) b.vx = b.vy = 0; else any = true; });
+  if (moving && !any) endShot();
+  moving = any;
+}
+function endShot() {
+  moving = false;
+  const objs = pottedThisShot.filter(n => n > 0).length, scratch = pottedThisShot.includes(0);
+  if (objs) score += objs * 100 + (objs - 1) * 50;
+  let tip = objs > 1 ? `COMBO x${objs}! +${objs * 100 + (objs - 1) * 50}` : objs ? 'Nice pot! +100' : 'No balls potted.';
+  if (scratch) {
+    score = Math.max(0, score - 50); tip = 'SCRATCH! -50';
+    const cue = balls[0]; cue.in = false; cue.x = 150; cue.y = T.y + T.h / 2; cue.vx = cue.vy = 0;
+    while (balls.some(b => b !== cue && !b.in && Math.hypot(b.x - cue.x, b.y - cue.y) < 2 * R + 1)) cue.y += 2 * R;
+  }
+  $('tip').textContent = tip; pottedThisShot = [];
+  const left = balls.filter(b => b.n && !b.in).length;
+  if (left === 0) { score += shots * 50; gameOver('Table cleared! 🎉'); }
+  else if (shots <= 0) gameOver('Out of shots!');
+  hud();
+}
+function gameOver(why) {
+  over = true;
+  const rank = hs.filter(h => h.s >= score).length;
+  $('ov').innerHTML = `<h2>${why}</h2><div style="font-size:16px">Final score: <b>${score}</b></div>` + (rank < 5
+    ? `<div>New high score! Rank #${rank + 1}</div><input id="hsName" maxlength="16" value="${esc(player)}"><button class="obtn" onclick="saveScore()">Submit Score</button>`
+    : `<div>Not quite a high score. Try again?</div>`) + `<button class="obtn" onclick="newGame()">Play Again</button>`;
+  $('ov').classList.add('on');
+}
+function saveScore() {
+  const n = ($('hsName').value.trim() || 'Guest').slice(0, 16);
+  hs.push({ n, s: score }); hs.sort((a, b) => b.s - a.s); hs = hs.slice(0, 5);
+  try { localStorage.setItem('miniclip-pool-hs', JSON.stringify(hs)); } catch (e) { }
+  renderHs(); newGame();
+}
+function renderHs() { $('hsTable').innerHTML = hs.map((h, i) => `<tr><td>${i + 1}.</td><td>${esc(h.n)}</td><td style="text-align:right"><b>${h.s}</b></td></tr>`).join(''); }
+
+function drawBall(b) {
+  x.save(); x.beginPath(); x.arc(b.x, b.y, R, 0, Math.PI * 2); x.fillStyle = b.n > 8 ? '#fff' : COL[b.n]; x.fill();
+  if (b.n > 8) { x.clip(); x.fillStyle = COL[b.n]; x.fillRect(b.x - R, b.y - R * 0.55, 2 * R, R * 1.1); }
+  x.restore();
+  if (b.n) { x.fillStyle = '#fff'; x.beginPath(); x.arc(b.x, b.y, 4, 0, 7); x.fill(); x.fillStyle = '#000'; x.font = 'bold 6px Verdana'; x.textAlign = 'center'; x.fillText(b.n, b.x, b.y + 2); }
+  x.fillStyle = 'rgba(255,255,255,0.5)'; x.beginPath(); x.arc(b.x - 3, b.y - 3, 2, 0, 7); x.fill();
+}
+function draw() {
+  x.fillStyle = '#5a2f12'; x.fillRect(0, 0, 600, 330);
+  x.fillStyle = '#0d6b2f'; x.fillRect(T.x - 12, T.y - 12, T.w + 24, T.h + 24);
+  x.fillStyle = '#138a3e'; x.fillRect(T.x, T.y, T.w, T.h);
+  x.strokeStyle = 'rgba(255,255,255,0.15)'; x.beginPath(); x.moveTo(150, T.y); x.lineTo(150, T.y + T.h); x.stroke();
+  pockets.forEach(([px, py]) => { x.fillStyle = '#000'; x.beginPath(); x.arc(px, py, 14, 0, 7); x.fill(); });
+  balls.forEach(b => { if (!b.in) drawBall(b); });
+  const cue = balls[0];
+  if (!moving && !over && !cue.in) {
+    const dx = Math.cos(aim), dy = Math.sin(aim);
+    x.setLineDash([4, 4]); x.strokeStyle = 'rgba(255,255,255,0.6)'; x.beginPath(); x.moveTo(cue.x, cue.y); x.lineTo(cue.x + dx * 220, cue.y + dy * 220); x.stroke(); x.setLineDash([]);
+    const back = 14 + power * 40;
+    x.strokeStyle = '#d9a35b'; x.lineWidth = 5; x.beginPath(); x.moveTo(cue.x - dx * back, cue.y - dy * back); x.lineTo(cue.x - dx * (back + 200), cue.y - dy * (back + 200)); x.stroke(); x.lineWidth = 1;
+  }
+  // potted tray
+  balls.filter(b => b.in && b.n).forEach((b, i) => drawBall({ x: 40 + i * 20, y: 318, n: b.n }));
+}
+function loop(t) {
+  if (charging) { chargeT += 0.025; power = (1 - Math.cos(chargeT * Math.PI)) / 2; $('pw').style.width = power * 100 + '%'; }
+  physics(); draw(); requestAnimationFrame(loop);
+}
+cv.addEventListener('mousemove', e => {
+  if (moving || charging) return;
+  const r = cv.getBoundingClientRect(), mx = (e.clientX - r.left) * 600 / r.width, my = (e.clientY - r.top) * 330 / r.height;
+  aim = Math.atan2(my - balls[0].y, mx - balls[0].x);
+});
+cv.addEventListener('mousedown', () => { if (!moving && !over) { charging = true; chargeT = 0; } });
+addEventListener('mouseup', () => {
+  if (!charging) return; charging = false;
+  const sp = 1.5 + power * 15; balls[0].vx = Math.cos(aim) * sp; balls[0].vy = Math.sin(aim) * sp;
+  shots--; moving = true; pottedThisShot = []; power = 0; $('pw').style.width = '0'; beep(500); hud();
+});
+
+/* site chrome */
+const navs = ['Home', 'Sports', 'Puzzle', 'Action', 'Multiplayer', 'Shockwave', 'Downloads'];
+let navOn = 'Sports';
+function renderNav() { $('nav').innerHTML = navs.map(n => `<a class="${n === navOn ? 'on' : ''}" onclick="navOn='${n}';renderNav();$('tip').textContent='${n} section: Pool Practice is today\\'s featured game!'">${n}</a>`).join(''); }
+const others = [['⛏', 'Deep Digger'], ['🐵', 'Monkey Darts'], ['🏄', 'Wave Surfer'], ['🚁', 'Chopper Run'], ['⚽', 'Free Kick Hero'], ['🧩', 'Block Drop'], ['🏎', 'Rally Rush']];
+function renderSide() {
+  const li = (g, i) => `<li onclick="otherGame(${i})"><span class="ic">${g[0]}</span>${g[1]}</li>`;
+  $('topGames').innerHTML = '<li onclick="newGame()"><span class="ic">🎱</span><b>Pool Practice</b></li>' + others.slice(0, 4).map((g, i) => li(g, i)).join('');
+  $('newGames').innerHTML = others.slice(4).map((g, i) => li(g, i + 4)).join('');
+}
+function otherGame(i) {
+  over = true;
+  $('ov').innerHTML = `<div style="font-size:40px">${others[i][0]}</div><h2>${others[i][1]}</h2><div>This game was a Flash (.swf) file.<br>Adobe Flash Player stopped running in browsers after December 31, 2020, so it can't load here.</div><button class="obtn" onclick="newGame()">Back to Pool Practice</button>`;
+  $('ov').classList.add('on');
+}
+function signIn() {
+  const n = $('nameIn').value.trim(); if (!n) return;
+  player = n.slice(0, 16);
+  $('login').innerHTML = `Welcome back, <b>${esc(player)}</b>! 🪙 Miniclip points: <b>${Math.floor(Math.random() * 900) + 100}</b> <button class="obtn" onclick="location.reload()">Log out</button>`;
+}
+function renderRate() {
+  $('rate').innerHTML = [1, 2, 3, 4, 5].map(s => `<span style="cursor:pointer;font-size:15px;color:${s <= myRating ? '#f39200' : '#ccc'}" onclick="myRating=${s};renderRate()">★</span>`).join('');
+  $('rateTxt').textContent = myRating ? `Thanks! You rated ${myRating}/5 (avg 4.6 from 18,204 votes)` : '(avg 4.6)';
+}
+renderNav(); renderSide(); renderHs(); renderRate(); newGame(); requestAnimationFrame(loop);
+</script>
+
+<!-- back-to-museum -->
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

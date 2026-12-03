@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Kazaa - FastTrack P2P Network</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #000; overflow: hidden; }
+        .kazaa-window { width: 100%; height: 100vh; background: linear-gradient(135deg, #1a0033 0%, #330066 50%, #1a0033 100%); display: flex; flex-direction: column; }
+        .header { background: linear-gradient(to bottom, #6600cc, #4400aa); padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #9933ff; }
+        .logo { font-size: 32px; font-weight: bold; color: #fff; text-shadow: 0 0 10px #9933ff, 0 0 20px #6600cc; letter-spacing: 3px; }
+        .version { color: #9933ff; font-size: 12px; }
+        .tab-bar { background: #2a0055; display: flex; border-bottom: 2px solid #6600cc; }
+        .tab { padding: 12px 25px; color: #9933ff; cursor: pointer; border-right: 1px solid #4400aa; transition: all 0.2s; }
+        .tab:hover { background: #3a0066; }
+        .tab.active { background: #4400aa; color: white; border-bottom: 3px solid #9933ff; }
+        .content-area { flex: 1; display: flex; }
+        .sidebar { width: 200px; background: #1a0033; border-right: 2px solid #4400aa; padding: 15px; }
+        .sidebar-section { margin-bottom: 20px; }
+        .sidebar-title { color: #9933ff; font-weight: bold; font-size: 11px; margin-bottom: 10px; text-transform: uppercase; }
+        .sidebar-item { padding: 8px; margin-bottom: 5px; background: #2a0055; color: #ccc; border-radius: 3px; cursor: pointer; font-size: 12px; }
+        .sidebar-item:hover { background: #3a0066; color: white; }
+        .main-panel { flex: 1; display: flex; flex-direction: column; }
+        .search-panel { background: #2a0055; padding: 20px; border-bottom: 2px solid #4400aa; }
+        .search-box { display: flex; gap: 10px; align-items: center; }
+        .search-input { flex: 1; padding: 10px 15px; background: #1a0033; border: 2px solid #6600cc; border-radius: 5px; color: white; font-size: 14px; }
+        .search-btn { background: linear-gradient(to bottom, #9933ff, #6600cc); color: white; border: none; padding: 10px 30px; border-radius: 5px; cursor: pointer; font-weight: bold; box-shadow: 0 0 10px rgba(153,51,255,0.5); }
+        .search-btn:hover { background: linear-gradient(to bottom, #aa44ff, #7700dd); box-shadow: 0 0 20px rgba(153,51,255,0.8); }
+        .filter-bar { margin-top: 10px; display: flex; gap: 10px; }
+        .filter-btn { background: #3a0066; color: #9933ff; border: 1px solid #6600cc; padding: 5px 15px; border-radius: 15px; cursor: pointer; font-size: 11px; }
+        .filter-btn.active { background: #6600cc; color: white; }
+        .results-container { flex: 1; overflow-y: auto; padding: 15px; }
+        .result-card { background: linear-gradient(135deg, #2a0055, #1a0033); border: 1px solid #4400aa; border-left: 4px solid #9933ff; padding: 15px; margin-bottom: 10px; border-radius: 5px; display: flex; justify-content: space-between; align-items: center; transition: all 0.2s; }
+        .result-card:hover { background: linear-gradient(135deg, #3a0066, #2a0055); border-left-color: #aa44ff; transform: translateX(5px); }
+        .result-info { flex: 1; }
+        .result-title { color: white; font-weight: bold; margin-bottom: 5px; font-size: 14px; }
+        .result-meta { display: flex; gap: 15px; font-size: 11px; color: #9933ff; }
+        .meta-badge { background: #3a0066; padding: 2px 8px; border-radius: 3px; }
+        .quality-high { color: #00ff00; }
+        .quality-medium { color: #ffff00; }
+        .quality-low { color: #ff6600; }
+        .download-btn { background: linear-gradient(to bottom, #00cc00, #008800); color: white; border: none; padding: 8px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        .download-btn:hover { background: linear-gradient(to bottom, #00ff00, #00aa00); }
+        .status-bar { background: #1a0033; padding: 10px 20px; border-top: 2px solid #4400aa; display: flex; justify-content: space-between; color: #9933ff; font-size: 11px; }
+        .status-indicator { display: flex; align-items: center; gap: 5px; }
+        .indicator-dot { width: 8px; height: 8px; border-radius: 50%; background: #00ff00; animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+        .download-panel { background: #2a0055; padding: 15px; max-height: 200px; overflow-y: auto; border-top: 2px solid #6600cc; }
+        .download-item { background: #1a0033; padding: 12px; margin-bottom: 10px; border-radius: 5px; border-left: 3px solid #9933ff; }
+        .download-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+        .download-name { color: white; font-size: 12px; font-weight: bold; }
+        .download-speed { color: #00ff00; font-size: 11px; }
+        .progress-bar { background: #3a0066; height: 8px; border-radius: 4px; overflow: hidden; }
+        .progress-fill { background: linear-gradient(to right, #9933ff, #6600cc); height: 100%; transition: width 0.3s; }
+        .download-stats { display: flex; justify-content: between; margin-top: 5px; color: #9933ff; font-size: 10px; }
+        .adware-popup { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; border: 3px solid #6600cc; padding: 20px; border-radius: 10px; box-shadow: 0 0 50px rgba(153,51,255,0.8); z-index: 1000; display: none; }
+        .adware-popup.show { display: block; }
+        .popup-title { color: #6600cc; font-weight: bold; margin-bottom: 10px; }
+        .popup-btn { background: #6600cc; color: white; border: none; padding: 8px 20px; border-radius: 5px; cursor: pointer; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="kazaa-window">
+        <div class="header">
+            <div class="logo">K A Z A A</div>
+            <div class="version">v2.7.13 - FastTrack Network</div>
+        </div>
+
+        <div class="tab-bar">
+            <div class="tab active">🔍 Search</div>
+            <div class="tab">📂 My Kazaa</div>
+            <div class="tab">⬇️ Traffic</div>
+            <div class="tab">📊 Statistics</div>
+            <div class="tab">⚙️ Tools</div>
+        </div>
+
+        <div class="content-area">
+            <div class="sidebar">
+                <div class="sidebar-section">
+                    <div class="sidebar-title">Media Type</div>
+                    <div class="sidebar-item">🎵 Audio</div>
+                    <div class="sidebar-item">🎬 Video</div>
+                    <div class="sidebar-item">💿 Software</div>
+                    <div class="sidebar-item">📄 Documents</div>
+                    <div class="sidebar-item">🖼️ Images</div>
+                </div>
+                <div class="sidebar-section">
+                    <div class="sidebar-title">Network</div>
+                    <div class="sidebar-item">Connected: 2,847,392 users</div>
+                    <div class="sidebar-item">Files: 847M+</div>
+                </div>
+            </div>
+
+            <div class="main-panel">
+                <div class="search-panel">
+                    <div class="search-box">
+                        <input type="text" class="search-input" id="searchInput" placeholder="Search for music, movies, software..." value="Eminem - Lose Yourself">
+                        <button class="search-btn" onclick="search()">Search</button>
+                    </div>
+                    <div class="filter-bar">
+                        <div class="filter-btn active">All</div>
+                        <div class="filter-btn">Audio</div>
+                        <div class="filter-btn">Video</div>
+                        <div class="filter-btn">Software</div>
+                        <div class="filter-btn">High Quality Only</div>
+                    </div>
+                </div>
+
+                <div class="results-container">
+                    <div style="color: #9933ff; padding: 10px 0; font-weight: bold;">Search Results: 1,247 files found</div>
+
+                    <div class="result-card">
+                        <div class="result-info">
+                            <div class="result-title">🎵 Eminem - Lose Yourself.mp3</div>
+                            <div class="result-meta">
+                                <span class="meta-badge">MP3</span>
+                                <span>5.2 MB</span>
+                                <span class="quality-high">★★★★★ 320 kbps</span>
+                                <span>👥 1,247 sources</span>
+                            </div>
+                        </div>
+                        <button class="download-btn" onclick="download('Eminem - Lose Yourself.mp3', 5.2, 320)">Download</button>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="result-info">
+                            <div class="result-title">🎵 Eminem_Lose_Yourself_8_Mile_Soundtrack.mp3</div>
+                            <div class="result-meta">
+                                <span class="meta-badge">MP3</span>
+                                <span>4.8 MB</span>
+                                <span class="quality-high">★★★★☆ 256 kbps</span>
+                                <span>👥 892 sources</span>
+                            </div>
+                        </div>
+                        <button class="download-btn" onclick="download('Eminem - Lose Yourself (HQ).mp3', 4.8, 256)">Download</button>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="result-info">
+                            <div class="result-title">🎬 8_Mile_Full_Movie_2002_DVDRip.avi</div>
+                            <div class="result-meta">
+                                <span class="meta-badge">AVI</span>
+                                <span>698 MB</span>
+                                <span class="quality-medium">★★★☆☆ DivX</span>
+                                <span>👥 234 sources</span>
+                            </div>
+                        </div>
+                        <button class="download-btn" onclick="download('8 Mile (2002).avi', 698, 'DivX')">Download</button>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="result-info">
+                            <div class="result-title">💿 Eminem_Discography_COMPLETE_1996-2002.rar</div>
+                            <div class="result-meta">
+                                <span class="meta-badge">RAR</span>
+                                <span>847 MB</span>
+                                <span class="quality-high">★★★★★ FLAC</span>
+                                <span>👥 67 sources</span>
+                            </div>
+                        </div>
+                        <button class="download-btn" onclick="download('Eminem Discography.rar', 847, 'FLAC')">Download</button>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="result-info">
+                            <div class="result-title">🎵 eminem_lose_yourself_TOTALLY_NOT_VIRUS.mp3.exe</div>
+                            <div class="result-meta">
+                                <span class="meta-badge" style="background: #ff0000;">EXE</span>
+                                <span>89 KB</span>
+                                <span class="quality-low">⚠️ SUSPICIOUS</span>
+                                <span>👥 1 source</span>
+                            </div>
+                        </div>
+                        <button class="download-btn" style="background: #666;" onclick="showVirus()">Download</button>
+                    </div>
+
+                    <div class="result-card">
+                        <div class="result-info">
+                            <div class="result-title">💿 Windows_XP_Professional_SP2_CRACK_KEYGEN.iso</div>
+                            <div class="result-meta">
+                                <span class="meta-badge">ISO</span>
+                                <span>567 MB</span>
+                                <span class="quality-medium">★★★☆☆</span>
+                                <span>👥 445 sources</span>
+                            </div>
+                        </div>
+                        <button class="download-btn" onclick="download('Windows XP.iso', 567, 'ISO')">Download</button>
+                    </div>
+                </div>
+
+                <div class="download-panel">
+                    <div style="color: white; font-weight: bold; margin-bottom: 10px;">⬇️ Active Downloads (3)</div>
+                    <div class="download-item">
+                        <div class="download-header">
+                            <div class="download-name">🎵 Eminem - Lose Yourself.mp3</div>
+                            <div class="download-speed">↓ 234 KB/s</div>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress1" style="width: 73%;"></div>
+                        </div>
+                        <div class="download-stats">
+                            <span>73% (3.8 MB of 5.2 MB)</span>
+                            <span style="margin-left: auto;">ETA: 8 seconds • 847 sources</span>
+                        </div>
+                    </div>
+                    <div class="download-item">
+                        <div class="download-header">
+                            <div class="download-name">🎬 8 Mile (2002).avi</div>
+                            <div class="download-speed">↓ 89 KB/s</div>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress2" style="width: 34%;"></div>
+                        </div>
+                        <div class="download-stats">
+                            <span>34% (237 MB of 698 MB)</span>
+                            <span style="margin-left: auto;">ETA: 1 hour 24 min • 156 sources</span>
+                        </div>
+                    </div>
+                    <div class="download-item">
+                        <div class="download-header">
+                            <div class="download-name">🎵 50 Cent - In Da Club.mp3</div>
+                            <div class="download-speed">↓ 312 KB/s</div>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress3" style="width: 91%;"></div>
+                        </div>
+                        <div class="download-stats">
+                            <span>91% (4.1 MB of 4.5 MB)</span>
+                            <span style="margin-left: auto;">ETA: 2 seconds • 1,023 sources</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="status-bar">
+            <div class="status-indicator">
+                <div class="indicator-dot"></div>
+                <span>Connected to FastTrack Network</span>
+            </div>
+            <div>Upload: 45 KB/s • Download: 635 KB/s</div>
+            <div>Supernode: Yes • Firewalled: No</div>
+        </div>
+    </div>
+
+    <div class="adware-popup" id="adwarePopup">
+        <div class="popup-title">🎁 Congratulations! You've won!</div>
+        <div>Click here to claim your FREE iPod!</div>
+        <div>⚠️ This is the adware/spyware that came bundled with Kazaa</div>
+        <button class="popup-btn" onclick="closePopup()">Close (This was unavoidable)</button>
+    </div>
+
+    <script>
+        function search() {
+            alert('🔍 Searching FastTrack Network...\n\nSearching 2.8M+ users\n847M+ files available\n\nFound 1,247 results for:\n"' + document.getElementById('searchInput').value + '"');
+        }
+
+        function download(filename, size, quality) {
+            alert('⬇️ Starting Download\n\nFile: ' + filename + '\nSize: ' + size + ' MB\nQuality: ' + quality + '\n\nDownload added to queue!\n\n⚠️ Remember: Downloading copyrighted content is illegal!\n\nKazaa was sued for $100M+ in damages.');
+        }
+
+        function showVirus() {
+            alert('⚠️ VIRUS ALERT!\n\nFile: eminem_lose_yourself_TOTALLY_NOT_VIRUS.mp3.exe\n\n🚨 DANGER SIGNS:\n• EXE file pretending to be MP3\n• Suspiciously small (89 KB)\n• Only 1 source (not popular)\n• Filename says "NOT VIRUS" (red flag!)\n\nThis is 100% a virus/trojan!\n\nKazaa was NOTORIOUS for virus-infected files.\n\nDO NOT DOWNLOAD!');
+        }
+
+        function closePopup() {
+            document.getElementById('adwarePopup').style.display = 'none';
+        }
+
+        // Animate progress bars
+        setInterval(() => {
+            ['progress1', 'progress2', 'progress3'].forEach(id => {
+                const bar = document.getElementById(id);
+                let width = parseInt(bar.style.width);
+                if (width < 100) {
+                    bar.style.width = Math.min(100, width + Math.random() * 3) + '%';
+                }
+            });
+        }, 1000);
+
+        // Show adware popup
+        setTimeout(() => {
+            document.getElementById('adwarePopup').classList.add('show');
+        }, 8000);
+
+        // Show Kazaa history
+        setTimeout(() => {
+            if (confirm('💿 Kazaa (2001-2012)\n\n• Napster successor\n• Peak: 400M+ downloads\n• FastTrack P2P network\n• Bundled with MASSIVE adware/spyware\n• RIAA sued for $100M+\n• Shut down in 2012\n\nDid you use Kazaa?\n\nClick OK for more Kazaa facts!')) {
+                alert('🎵 Kazaa Facts:\n\n• Downloaded more than any software ever\n• Came with Cydoor, B3D, and other spyware\n• Caused millions of virus infections\n• Users shared 3+ billion files\n• Your downloads were also automatically shared\n• FBI tracked users for piracy\n\n"I definitely got viruses from Kazaa" - Everyone\n\nKazaa: The app that taught us about malware! 🦠');
+            }
+        }, 15000);
+    </script>
+
+<!-- back-to-museum -->
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Winamp - It really whips the llama's ass!</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #000;
+      font-family: "Arial", sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .winamp {
+      width: 275px;
+      background: #000;
+      border: 2px solid #666;
+      box-shadow: 0 4px 20px rgba(0,255,0,0.3);
+    }
+    .title-bar {
+      background: linear-gradient(to bottom, #4a4a4a, #2a2a2a);
+      padding: 2px 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      color: #ccc;
+      border-bottom: 1px solid #666;
+    }
+    .display {
+      background: #000;
+      padding: 8px;
+      border: 2px inset #333;
+    }
+    .lcd {
+      background: #0f0;
+      color: #000;
+      font-family: "Courier New", monospace;
+      font-size: 14px;
+      font-weight: bold;
+      padding: 4px 6px;
+      height: 24px;
+      overflow: hidden;
+      white-space: nowrap;
+      text-shadow: 0 0 3px #0f0;
+      animation: glow 2s infinite;
+    }
+    @keyframes glow {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.95; }
+    }
+    .time {
+      color: #0f0;
+      font-family: "Courier New", monospace;
+      font-size: 32px;
+      font-weight: bold;
+      text-align: center;
+      padding: 10px 0;
+      text-shadow: 0 0 5px #0f0;
+    }
+    .visualizer {
+      height: 60px;
+      background: #000;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      padding: 2px;
+      gap: 2px;
+    }
+    .vis-bar {
+      flex: 1;
+      background: linear-gradient(to top, #0f0, #0a0);
+      transition: height 0.1s;
+      animation: pulse 0.5s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+    .controls {
+      background: #1a1a1a;
+      padding: 8px;
+      display: flex;
+      gap: 4px;
+      justify-content: center;
+      border-top: 1px solid #666;
+    }
+    .btn {
+      background: linear-gradient(to bottom, #555, #333);
+      border: 1px outset #666;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 16px;
+      color: #ccc;
+      user-select: none;
+    }
+    .btn:active {
+      border-style: inset;
+      background: linear-gradient(to bottom, #333, #555);
+    }
+    .btn:hover {
+      background: linear-gradient(to bottom, #666, #444);
+    }
+    .volume-container {
+      background: #1a1a1a;
+      padding: 8px;
+      border-top: 1px solid #666;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .volume-label {
+      color: #0f0;
+      font-size: 10px;
+      font-weight: bold;
+    }
+    .volume-slider {
+      flex: 1;
+      height: 4px;
+      background: #333;
+      border: 1px inset #666;
+      position: relative;
+      cursor: pointer;
+    }
+    .volume-fill {
+      height: 100%;
+      background: linear-gradient(to right, #0f0, #0a0);
+      width: 70%;
+      transition: width 0.1s;
+    }
+    .playlist {
+      background: #000;
+      border-top: 1px solid #666;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+    .playlist-item {
+      padding: 4px 8px;
+      color: #0f0;
+      font-size: 11px;
+      font-family: "Arial", sans-serif;
+      cursor: pointer;
+      border-bottom: 1px solid #111;
+    }
+    .playlist-item:hover {
+      background: #1a1a1a;
+    }
+    .playlist-item.active {
+      background: #0a0;
+      color: #000;
+      font-weight: bold;
+    }
+    .eq-container {
+      background: #000;
+      border-top: 1px solid #666;
+      padding: 8px;
+      display: none;
+    }
+    .eq-band {
+      display: inline-block;
+      width: 20px;
+      height: 60px;
+      background: #333;
+      margin: 0 2px;
+      position: relative;
+      border: 1px inset #666;
+    }
+    .eq-slider {
+      position: absolute;
+      bottom: 50%;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: #0f0;
+      cursor: ns-resize;
+    }
+    .footer {
+      background: #2a2a2a;
+      padding: 4px;
+      text-align: center;
+      font-size: 9px;
+      color: #888;
+      border-top: 1px solid #666;
+    }
+  </style>
+</head>
+<body>
+  <div class="winamp">
+    <div class="title-bar">
+      <span>⚡ Winamp v2.91</span>
+      <span>_ □ ✕</span>
+    </div>
+    
+    <div class="display">
+      <div class="lcd" id="track-title">1. Sandstorm - Darude (03:46)</div>
+      <div class="time" id="time-display">03:46</div>
+      
+      <div class="visualizer">
+        <div class="vis-bar" style="height: 20px;"></div>
+        <div class="vis-bar" style="height: 35px;"></div>
+        <div class="vis-bar" style="height: 50px;"></div>
+        <div class="vis-bar" style="height: 40px;"></div>
+        <div class="vis-bar" style="height: 25px;"></div>
+        <div class="vis-bar" style="height: 45px;"></div>
+        <div class="vis-bar" style="height: 30px;"></div>
+        <div class="vis-bar" style="height: 20px;"></div>
+        <div class="vis-bar" style="height: 35px;"></div>
+        <div class="vis-bar" style="height: 50px;"></div>
+        <div class="vis-bar" style="height: 40px;"></div>
+        <div class="vis-bar" style="height: 25px;"></div>
+      </div>
+    </div>
+    
+    <div class="controls">
+      <div class="btn" onclick="previousTrack()" title="Previous">⏮</div>
+      <div class="btn" id="play-btn" onclick="togglePlay()" title="Play/Pause">▶</div>
+      <div class="btn" onclick="stopTrack()" title="Stop">⏹</div>
+      <div class="btn" onclick="nextTrack()" title="Next">⏭</div>
+      <div class="btn" onclick="toggleEQ()" title="Equalizer">≡</div>
+    </div>
+    
+    <div class="volume-container">
+      <span class="volume-label">VOL</span>
+      <div class="volume-slider" onclick="setVolume(event)">
+        <div class="volume-fill" id="volume-fill"></div>
+      </div>
+      <span class="volume-label" id="volume-percent">70%</span>
+    </div>
+    
+    <div class="eq-container" id="equalizer">
+      <div class="eq-band"><div class="eq-slider"></div></div>
+      <div class="eq-band"><div class="eq-slider"></div></div>
+      <div class="eq-band"><div class="eq-slider"></div></div>
+      <div class="eq-band"><div class="eq-slider"></div></div>
+      <div class="eq-band"><div class="eq-slider"></div></div>
+      <div class="eq-band"><div class="eq-slider"></div></div>
+      <div class="eq-band"><div class="eq-slider"></div></div>
+      <div class="eq-band"><div class="eq-slider"></div></div>
+    </div>
+    
+    <div class="playlist">
+      <div class="playlist-item active" data-time="3:46">1. Sandstorm - Darude</div>
+      <div class="playlist-item" data-time="4:12">2. Blue (Da Ba Dee) - Eiffel 65</div>
+      <div class="playlist-item" data-time="3:35">3. Around The World - Daft Punk</div>
+      <div class="playlist-item" data-time="4:03">4. Butterfly - Crazy Town</div>
+      <div class="playlist-item" data-time="3:28">5. Mambo No. 5 - Lou Bega</div>
+      <div class="playlist-item" data-time="3:55">6. What Is Love - Haddaway</div>
+      <div class="playlist-item" data-time="4:22">7. Barbie Girl - Aqua</div>
+      <div class="playlist-item" data-time="3:40">8. All Star - Smash Mouth</div>
+      <div class="playlist-item" data-time="4:15">9. Dragostea Din Tei - O-Zone</div>
+      <div class="playlist-item" data-time="3:50">10. Everytime We Touch - Cascada</div>
+    </div>
+    
+    <div class="footer">
+      🎵 It really whips the llama's ass! 🎵
+    </div>
+  </div>
+  
+  <script>
+    let isPlaying = false;
+    let currentTrack = 0;
+    let timeRemaining = 226; // 3:46
+    let interval = null;
+    
+    const tracks = [
+      { name: 'Sandstorm - Darude', duration: 226 },
+      { name: 'Blue (Da Ba Dee) - Eiffel 65', duration: 252 },
+      { name: 'Around The World - Daft Punk', duration: 215 },
+      { name: 'Butterfly - Crazy Town', duration: 243 },
+      { name: 'Mambo No. 5 - Lou Bega', duration: 208 },
+      { name: 'What Is Love - Haddaway', duration: 235 },
+      { name: 'Barbie Girl - Aqua', duration: 262 },
+      { name: 'All Star - Smash Mouth', duration: 220 },
+      { name: 'Dragostea Din Tei - O-Zone', duration: 255 },
+      { name: 'Everytime We Touch - Cascada', duration: 230 },
+    ];
+    
+    function formatTime(seconds) {
+      const mins = Math.floor(seconds / 60);
+      const secs = seconds % 60;
+      return `${mins}:${secs.toString().padStart(2, '0')}`;
+    }
+    
+    function updateDisplay() {
+      const track = tracks[currentTrack];
+      document.getElementById('track-title').textContent = `${currentTrack + 1}. ${track.name} (${formatTime(track.duration)})`;
+      document.getElementById('time-display').textContent = formatTime(timeRemaining);
+    }
+    
+    function togglePlay() {
+      isPlaying = !isPlaying;
+      const btn = document.getElementById('play-btn');
+      btn.textContent = isPlaying ? '⏸' : '▶';
+      
+      if (isPlaying) {
+        interval = setInterval(() => {
+          timeRemaining--;
+          if (timeRemaining <= 0) {
+            nextTrack();
+          } else {
+            updateDisplay();
+          }
+        }, 1000);
+      } else {
+        clearInterval(interval);
+      }
+    }
+    
+    function stopTrack() {
+      isPlaying = false;
+      clearInterval(interval);
+      document.getElementById('play-btn').textContent = '▶';
+      timeRemaining = tracks[currentTrack].duration;
+      updateDisplay();
+    }
+    
+    function nextTrack() {
+      currentTrack = (currentTrack + 1) % tracks.length;
+      loadTrack();
+    }
+    
+    function previousTrack() {
+      currentTrack = (currentTrack - 1 + tracks.length) % tracks.length;
+      loadTrack();
+    }
+    
+    function loadTrack() {
+      stopTrack();
+      timeRemaining = tracks[currentTrack].duration;
+      updateDisplay();
+      
+      // Update playlist highlight
+      document.querySelectorAll('.playlist-item').forEach((item, idx) => {
+        item.classList.toggle('active', idx === currentTrack);
+      });
+    }
+    
+    // Playlist clicks
+    document.querySelectorAll('.playlist-item').forEach((item, idx) => {
+      item.addEventListener('click', () => {
+        currentTrack = idx;
+        loadTrack();
+        if (isPlaying) {
+          togglePlay();
+          togglePlay();
+        }
+      });
+    });
+    
+    // Volume control
+    function setVolume(event) {
+      const slider = event.currentTarget;
+      const rect = slider.getBoundingClientRect();
+      const percent = Math.round(((event.clientX - rect.left) / rect.width) * 100);
+      
+      document.getElementById('volume-fill').style.width = percent + '%';
+      document.getElementById('volume-percent').textContent = percent + '%';
+    }
+    
+    // EQ toggle
+    function toggleEQ() {
+      const eq = document.getElementById('equalizer');
+      eq.style.display = eq.style.display === 'none' ? 'block' : 'none';
+    }
+    
+    // Visualizer animation
+    function animateVisualizer() {
+      if (!isPlaying) return;
+      
+      document.querySelectorAll('.vis-bar').forEach(bar => {
+        const height = Math.random() * 50 + 10;
+        bar.style.height = height + 'px';
+      });
+    }
+    
+    setInterval(animateVisualizer, 100);
+    
+    // Initial state
+    updateDisplay();
+  </script>
+
+<!-- back-to-museum -->
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

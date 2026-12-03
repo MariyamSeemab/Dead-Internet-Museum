@@ -1,0 +1,29 @@
+{
+  "id": "aim-messenger",
+  "title": "AOL Instant Messenger (AIM)",
+  "wing": "messengers",
+  "yearsActive": [1997, 2017],
+  "era": "2000s-broadband-early",
+  "summary": "The iconic instant messenger that defined a generation. Away messages, buddy icons, and the unforgettable door slam sound.",
+  "whyItDied": "Competition from SMS, Facebook Messenger, and other platforms. AOL discontinued AIM in December 2017.",
+  "whatReplacedIt": "WhatsApp, Facebook Messenger, iMessage, and Discord became the dominant messaging platforms.",
+  "mode": "reconstructed",
+  "entry": "entry.html",
+  "behaviorNotes": [
+    "Buddy list with online/away/offline status",
+    "Instant message windows with typing indicators",
+    "Custom away messages",
+    "Door opening/closing sounds",
+    "File transfer capability (simulated)"
+  ],
+  "interactions": ["click", "type"],
+  "audio": [
+    { "file": "door-open.mp3", "caption": "Buddy signs on" },
+    { "file": "door-close.mp3", "caption": "Buddy signs off" }
+  ],
+  "provenance": {
+    "model": "Claude",
+    "promptVersion": "1.0",
+    "date": "2026-12-01"
+  }
+}

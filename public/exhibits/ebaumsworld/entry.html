@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>eBaum's World - Funny Videos, Pictures, Jokes and Games</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #e8e8e8; font: 12px Verdana, Arial, sans-serif; color: #222; height: 100vh; overflow-y: auto; }
+  header { background: linear-gradient(#18306a, #0b1a3d); padding: 10px 20px 0; border-bottom: 4px solid #f7a400; }
+  .top { display: flex; align-items: center; gap: 16px; }
+  .logo { font: bold italic 30px 'Trebuchet MS', Arial, sans-serif; color: #fff; text-shadow: 2px 2px 0 #f7a400; cursor: pointer; }
+  .logo small { font-size: 11px; color: #9bd; font-style: normal; text-shadow: none; display: block; margin-top: -4px; }
+  .search { margin-left: auto; display: flex; gap: 4px; }
+  .search input { padding: 4px; width: 180px; border: 1px solid #000; }
+  .btn { background: linear-gradient(#ffc73b, #f39200); border: 1px solid #a60; padding: 3px 10px; font: bold 11px Verdana; cursor: pointer; border-radius: 3px; }
+  nav { display: flex; gap: 2px; margin-top: 8px; }
+  nav span { background: #2a4a8c; color: #fff; padding: 6px 14px; font-weight: bold; cursor: pointer; border-radius: 5px 5px 0 0; }
+  nav span.on { background: #f7a400; color: #000; }
+  .wrap { max-width: 980px; margin: 10px auto; display: flex; gap: 10px; padding: 0 10px; }
+  .main { flex: 1; min-width: 0; }
+  .side { width: 250px; }
+  .box { background: #fff; border: 1px solid #bbb; margin-bottom: 10px; }
+  .box h3 { background: linear-gradient(#3a5ca8, #1d3a7a); color: #fff; padding: 5px 8px; font-size: 12px; }
+  .box .in { padding: 8px; }
+  .item { display: flex; gap: 8px; padding: 6px 8px; border-bottom: 1px dotted #ccc; align-items: center; }
+  .item:hover { background: #fff8e0; }
+  .thumb { width: 80px; height: 60px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 30px; border: 1px solid #888; cursor: pointer; position: relative; }
+  .thumb .dur { position: absolute; bottom: 1px; right: 2px; background: #000c; color: #fff; font-size: 9px; padding: 0 2px; }
+  .item .t { font-weight: bold; color: #1d3a7a; cursor: pointer; font-size: 13px; }
+  .item .t:hover { text-decoration: underline; }
+  .meta { color: #777; font-size: 10px; margin-top: 2px; }
+  .vote { margin-left: auto; text-align: center; min-width: 54px; }
+  .vote button { background: none; border: 1px solid #ccc; cursor: pointer; padding: 1px 5px; font-size: 12px; }
+  .vote button.on { background: #f7a400; border-color: #a60; }
+  .vote b { display: block; margin: 2px 0; }
+  .player { background: #000; padding: 6px; }
+  .screen { height: 300px; background: #222; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 80px; cursor: pointer; }
+  .screen .cap { position: absolute; bottom: 10px; left: 0; right: 0; text-align: center; color: #ff0; font: bold 18px Impact, Arial; text-shadow: 2px 2px 0 #000; }
+  .screen .wm { position: absolute; top: 6px; right: 8px; color: #fff8; font: bold italic 12px Arial; }
+  .screen .big { position: absolute; font-size: 60px; color: #fff; }
+  .ctrls { display: flex; align-items: center; gap: 6px; color: #ccc; padding-top: 5px; font-size: 11px; }
+  .ctrls button { background: #333; color: #fff; border: 1px solid #555; padding: 2px 8px; cursor: pointer; }
+  .seek { flex: 1; height: 8px; background: #444; cursor: pointer; position: relative; }
+  .seek div { height: 100%; background: #f7a400; width: 0; }
+  .joke .pl { display: none; color: #a40; font-weight: bold; margin-top: 3px; }
+  .joke.open .pl { display: block; }
+  .sb { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .sb button { padding: 10px 4px; background: linear-gradient(#fff, #ccd); border: 2px outset #99a; cursor: pointer; font: bold 11px Verdana; border-radius: 4px; }
+  .sb button:active { border-style: inset; }
+  .call { background: #111; color: #0f0; font: 12px 'Courier New', monospace; padding: 8px; height: 130px; overflow-y: auto; margin-bottom: 8px; }
+  .call .g { color: #ff0; }
+  .pic { text-align: center; font-size: 90px; padding: 20px; background: #fafafa; border: 1px solid #ddd; }
+  .about { background: #fff8d0; border: 1px solid #da0; padding: 8px; line-height: 1.5; font-size: 11px; }
+  .cm { border-bottom: 1px dotted #ccc; padding: 4px 0; }
+  .cm b { color: #1d3a7a; }
+  .react { font-size: 40px; text-align: center; padding: 30px; cursor: pointer; color: #fff; user-select: none; }
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><div class="logo" onclick="tab('videos')">eBaum's World<small>Funny videos, pictures, jokes &amp; games since back in the day</small></div>
+    <div class="search"><input id="q" placeholder="Search eBaum's World" onkeydown="if(event.key==='Enter')tab(cur)"><button class="btn" onclick="tab(cur)">Search</button></div></div>
+  <nav id="nav"></nav>
+</header>
+<div class="wrap">
+  <div class="main" id="main"></div>
+  <div class="side">
+    <div class="box"><h3>🔥 Most Viewed Today</h3><div class="in" id="top"></div></div>
+    <div class="box"><h3>About this exhibit</h3><div class="in about">
+      <b>eBaum's World</b> started in the late 1990s as Eric Bauman's personal site and became one of the biggest humor sites of the mid-2000s: viral videos, funny pictures, jokes, Flash games and prank-call soundboards, all in one place.<br><br>
+      It was criticized for reposting other people's work without credit. YouTube (2005) and later social feeds made a separate site for viral clips much less necessary. The brand still exists under different owners, but its heyday is long gone.<br><br>
+      <b>Try:</b> play a video, vote items up or down, reveal joke punchlines, play the reaction game, and prank-call Grumpy Gus with the soundboard.</div></div>
+  </div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const tabs = { videos: '🎬 Videos', pictures: '🖼️ Pictures', jokes: '😂 Jokes', games: '🎮 Games', soundboards: '📞 Soundboards' };
+let cur = 'videos', playing = null, timer = null, muted = false, audio = null;
+const videos = [
+  { t: 'Cat Vs. Ceiling Fan', ic: '🐈', bg: '#456', d: 12, v: 2841002, s: 412, frames: [['🐈', 'Here kitty...'], ['🐈💨', 'wait for it...'], ['🌀🐈🌀', 'WHOA'], ['💫🐈💫', 'He is OK!']] },
+  { t: 'Guy Fails At Skateboard Trick', ic: '🛹', bg: '#654', d: 10, v: 1930221, s: 288, frames: [['🧍🛹', 'Watch this dude'], ['🤸', 'ollie...'], ['💥', 'BAM'], ['🤕', 'ouch']] },
+  { t: 'Dancing Baby Remix 2005', ic: '👶', bg: '#636', d: 14, v: 1204555, s: 150, frames: [['👶', 'unz'], ['🕺👶', 'unz unz'], ['👶💃', 'unz unz unz'], ['🎶👶🎶', 'DROP']] },
+  { t: 'Weatherman Gets Attacked By Bug', ic: '🦗', bg: '#357', d: 11, v: 987004, s: 201, frames: [['🧑‍💼☀️', 'Sunny tomorrow...'], ['🧑‍💼🦗', '...is that a'], ['🙀🦗', 'AAAH'], ['🧑‍💼😅', 'back to you, Jim']] },
+  { t: 'Most Amazing Bowling Shot Ever', ic: '🎳', bg: '#334', d: 9, v: 755310, s: 99, frames: [['🎳', 'one pin left'], ['🎳➡️', 'trick shot'], ['🎳💫', 'bounces off the wall?!'], ['🏆', 'STRIKE']] },
+];
+const pictures = [
+  { t: 'Dog Wearing Sunglasses', ic: '🐶🕶️', v: 655002, s: 120, cap: 'Deal with it.' },
+  { t: 'Worst Parking Job Ever', ic: '🚗🚧🚗', v: 540221, s: 88, cap: 'Took up three spots. Somehow.' },
+  { t: 'Owl Is Not Impressed', ic: '🦉', v: 410998, s: 65, cap: 'O RLY?' },
+  { t: 'Snowman Built By An Engineer', ic: '⛄📐', v: 299113, s: 41, cap: 'Load-bearing carrot.' },
+];
+const jokes = [
+  { t: 'Why did the scarecrow win an award?', p: 'Because he was outstanding in his field.', v: 98200, s: 34 },
+  { t: 'Why don\'t skeletons fight each other?', p: 'They don\'t have the guts.', v: 87120, s: 29 },
+  { t: 'What do you call a fake noodle?', p: 'An impasta.', v: 64033, s: 22 },
+  { t: 'Why did the computer go to the doctor?', p: 'It had a virus. And too many toolbars.', v: 52119, s: 40 },
+  { t: 'How do you organize a space party?', p: 'You planet.', v: 45008, s: 17 },
+];
+const all = { videos, pictures, jokes };
+Object.values(all).forEach(list => list.forEach(x => { x.my = 0; x.comments = [{ u: 'lolcopter', t: 'LMAO' }, { u: 'xX_Shredder_Xx', t: 'seen it already but still funny' }]; }));
+
+function audioCtx() { if (!audio) audio = new (window.AudioContext || window.webkitAudioContext)(); if (audio.state === 'suspended') audio.resume(); return audio; }
+function tone(f, t0, dur, type = 'square', vol = .08, f2) {
+  if (muted) return; try { const a = audioCtx(), o = a.createOscillator(), g = a.createGain(); o.type = type; o.frequency.setValueAtTime(f, a.currentTime + t0);
+    if (f2) o.frequency.linearRampToValueAtTime(f2, a.currentTime + t0 + dur); o.connect(g); g.connect(a.destination);
+    g.gain.setValueAtTime(vol, a.currentTime + t0); g.gain.exponentialRampToValueAtTime(.001, a.currentTime + t0 + dur); o.start(a.currentTime + t0); o.stop(a.currentTime + t0 + dur + .02); } catch (e) {}
+}
+function renderNav() { $('nav').innerHTML = Object.entries(tabs).map(([k, v]) => `<span class="${k === cur ? 'on' : ''}" onclick="tab('${k}')">${v}</span>`).join(''); }
+function voteBox(kind, i) { const x = all[kind][i]; return `<div class="vote"><button class="${x.my === 1 ? 'on' : ''}" onclick="vote('${kind}',${i},1)">👍</button><b>${x.s + x.my}</b><button class="${x.my === -1 ? 'on' : ''}" onclick="vote('${kind}',${i},-1)">👎</button></div>`; }
+function vote(kind, i, d) { const x = all[kind][i]; x.my = x.my === d ? 0 : d; tone(d > 0 ? 880 : 220, 0, .08); playing && playing.kind === kind && playing.i === i ? renderPlayer() : tab(cur); }
+const fmt = n => n.toLocaleString();
+const match = t => t.toLowerCase().includes($('q').value.trim().toLowerCase());
+function tab(k) {
+  stop();
+  cur = k; playing = null; renderNav(); renderTop(); const m = $('main');
+  const q = $('q').value.trim(); const head = q ? `<div style="padding:6px 8px;background:#ffe">Showing results for "<b>${esc(q)}</b>" · <a href="#" onclick="$('q').value='';tab(cur);return false">clear</a></div>` : '';
+  if (k === 'videos') m.innerHTML = `<div class="box"><h3>🎬 Viral Videos</h3>${head}${videos.map((v, i) => match(v.t) ? `<div class="item"><div class="thumb" style="background:${v.bg}" onclick="openVideo(${i})">${v.ic}<span class="dur">0:${String(v.d).padStart(2, '0')}</span></div><div><div class="t" onclick="openVideo(${i})">${v.t}</div><div class="meta">${fmt(v.v)} views · ${v.comments.length} comments</div></div>${voteBox('videos', i)}</div>` : '').join('')}</div>`;
+  if (k === 'pictures') m.innerHTML = `<div class="box"><h3>🖼️ Funny Pictures</h3>${head}${pictures.map((p, i) => match(p.t) ? `<div class="item"><div class="thumb" style="background:#eef" onclick="openPic(${i})">${p.ic}</div><div><div class="t" onclick="openPic(${i})">${p.t}</div><div class="meta">${fmt(p.v)} views</div></div>${voteBox('pictures', i)}</div>` : '').join('')}</div><div id="picView"></div>`;
+  if (k === 'jokes') m.innerHTML = `<div class="box"><h3>😂 Jokes (click to reveal the punchline)</h3>${head}${jokes.map((j, i) => match(j.t) ? `<div class="item joke ${j.open ? 'open' : ''}"><div style="cursor:pointer" onclick="openJoke(${i})"><div class="t">${j.t}</div><div class="pl">${j.p}</div><div class="meta">${fmt(j.v)} reads</div></div>${voteBox('jokes', i)}</div>` : '').join('')}</div>`;
+  if (k === 'games') { m.innerHTML = `<div class="box"><h3>🎮 Game: Reaction Test</h3><div class="in"><p>Click the box as soon as it turns green. Most eBaum's visitors score around 300 ms. Probably.</p><div class="react" id="react" style="background:#246;margin-top:8px">Click to start</div><p id="rbest" style="margin-top:6px"></p></div></div>`; setupReact(); }
+  if (k === 'soundboards') renderSoundboard();
+}
+function openJoke(i) { const j = jokes[i]; if (!j.open) { j.open = true; j.v++; tone(300, 0, .1, 'sawtooth', .06, 600); } else j.open = false; tab('jokes'); }
+function renderTop() { $('top').innerHTML = [...videos.map((v, i) => ['videos', v, i]), ...pictures.map((p, i) => ['pictures', p, i])].sort((a, b) => b[1].v - a[1].v).slice(0, 6).map(([k, x, i]) => `<div style="margin-bottom:5px">• <a href="#" onclick="${k === 'videos' ? `openVideo(${i})` : `tab('pictures');openPic(${i})`};return false">${x.t}</a><div class="meta">${fmt(x.v)} views</div></div>`).join(''); }
+
+// ---- video player simulation ----
+function openVideo(i) { stop(); cur = 'videos'; renderNav(); playing = { kind: 'videos', i, t: 0, on: false, counted: false }; renderPlayer(); }
+function renderPlayer() {
+  const v = videos[playing.i], p = playing;
+  $('main').innerHTML = `<div class="box"><h3>${v.t}</h3><div class="player"><div class="screen" id="scr" style="background:${v.bg}" onclick="togglePlay()"></div>
+    <div class="ctrls"><button onclick="togglePlay()" id="pp">▶</button><span id="tm"></span><div class="seek" id="seek"><div id="bar"></div></div><button onclick="muted=!muted;renderPlayer()">${muted ? '🔇' : '🔊'}</button></div></div>
+    <div class="in" style="display:flex;align-items:center"><div><b id="vc">${fmt(v.v)}</b> views<br><a href="#" onclick="tab('videos');return false">◀ Back to videos</a></div>${voteBox('videos', p.i)}</div>
+    <div class="in"><b>Comments</b><div id="cms">${v.comments.map(c => `<div class="cm"><b>${esc(c.u)}:</b> ${esc(c.t)}</div>`).join('')}</div>
+    <div style="display:flex;gap:4px;margin-top:6px"><input id="cmIn" maxlength="200" style="flex:1;padding:3px" placeholder="Add a comment..." onkeydown="if(event.key==='Enter')comment()"><button class="btn" onclick="comment()">Post</button></div></div></div>`;
+  $('seek').onclick = e => { const r = $('seek').getBoundingClientRect(); playing.t = (e.clientX - r.left) / r.width * v.d; frame(); };
+  frame();
+}
+function comment() { const t = $('cmIn').value.trim(); if (!t) return; videos[playing.i].comments.push({ u: 'You', t }); renderPlayer(); }
+function frame() {
+  const v = videos[playing.i], p = playing, fi = Math.min(v.frames.length - 1, Math.floor(p.t / v.d * v.frames.length));
+  const [pic, cap] = v.frames[fi], wob = p.on ? Math.sin(p.t * 9) * 8 : 0;
+  $('scr').innerHTML = p.t === 0 && !p.on ? `<div class="big">▶</div><div class="cap">Click to play</div>` : `<div style="transform:translate(${wob}px,${-Math.abs(wob)}px) scale(${1 + fi * .1})">${pic}</div><div class="cap">${cap}</div><div class="wm">eBaumsWorld.com</div>`;
+  $('bar').style.width = (p.t / v.d * 100) + '%'; $('pp').textContent = p.on ? '❚❚' : '▶';
+  $('tm').textContent = `0:${String(Math.floor(p.t)).padStart(2, '0')} / 0:${String(v.d).padStart(2, '0')}`;
+}
+function togglePlay() {
+  const p = playing, v = videos[p.i];
+  if (p.on) { stop(); frame(); return; }
+  if (p.t >= v.d) p.t = 0;
+  if (!p.counted) { p.counted = true; v.v++; $('vc').textContent = fmt(v.v); renderTop(); }
+  p.on = true; let last = -1;
+  timer = setInterval(() => { p.t = Math.min(v.d, p.t + .1); const fi = Math.floor(p.t / v.d * v.frames.length); if (fi !== last) { last = fi; tone(200 + fi * 120, 0, .15, 'triangle'); }
+    if (p.t >= v.d) { stop(); p.on = false; tone(523, 0, .2); tone(392, .2, .3); } frame(); }, 100);
+}
+function stop() { clearInterval(timer); timer = null; if (playing) playing.on = false; }
+function openPic(i) { const p = pictures[i]; p.v++; $('picView').innerHTML = `<div class="box"><h3>${p.t}</h3><div class="pic">${p.ic}<div style="font:bold 20px Impact, Arial;margin-top:8px">${p.cap}</div></div></div>`; renderTop(); }
+
+// ---- reaction game ----
+let rState = 'idle', rT0 = 0, rTo = null, rBest = null;
+function setupReact() {
+  const el = $('react'); $('rbest').textContent = rBest ? `Your best: ${rBest} ms` : '';
+  el.onclick = () => {
+    if (rState === 'idle' || rState === 'done') { rState = 'wait'; el.style.background = '#a22'; el.textContent = 'Wait for green...'; rTo = setTimeout(() => { rState = 'go'; rT0 = performance.now(); el.style.background = '#2a2'; el.textContent = 'CLICK!'; tone(1000, 0, .1); }, 1000 + Math.random() * 2500); }
+    else if (rState === 'wait') { clearTimeout(rTo); rState = 'done'; el.style.background = '#246'; el.textContent = 'Too soon! Click to retry'; tone(150, 0, .3, 'sawtooth'); }
+    else if (rState === 'go') { const ms = Math.round(performance.now() - rT0); rState = 'done'; rBest = rBest ? Math.min(rBest, ms) : ms; el.style.background = '#246'; el.textContent = `${ms} ms! Click to go again`; $('rbest').textContent = `Your best: ${rBest} ms ${rBest < 250 ? '(are you a robot?)' : ''}`; }
+  };
+}
+
+// ---- prank call soundboard ----
+let call = { on: false, mood: 0 }, log = [];
+const sounds = {
+  '📞 Ring Ring': () => { for (let i = 0; i < 2; i++) { tone(440, i * .5, .35, 'sine', .07); tone(480, i * .5, .35, 'sine', .07); } },
+  '👋 "Hello?"': () => { tone(300, 0, .15, 'sawtooth', .06, 260); tone(260, .17, .25, 'sawtooth', .06, 380); },
+  '🤔 "Uh-huh..."': () => { tone(220, 0, .12, 'sawtooth', .05); tone(260, .18, .2, 'sawtooth', .05, 240); },
+  '😡 "WHAT?!"': () => tone(500, 0, .35, 'sawtooth', .09, 800),
+  '😂 Laugh Track': () => { for (let i = 0; i < 6; i++) tone(500 - i * 20, i * .1, .08, 'square', .05); },
+  '🎵 Hold Music': () => [523, 587, 659, 523, 659, 587].forEach((f, i) => tone(f, i * .22, .2, 'triangle', .06)),
+  '🔢 Dial Tones': () => [[697, 1209], [770, 1336], [852, 1477], [941, 1336]].forEach(([a, b], i) => { tone(a, i * .15, .1, 'sine', .05); tone(b, i * .15, .1, 'sine', .05); }),
+  '🚫 Busy Signal': () => { for (let i = 0; i < 3; i++) { tone(480, i * .5, .25, 'sine', .06); tone(620, i * .5, .25, 'sine', .06); } },
+  '🙊 Sneeze': () => { tone(200, 0, .3, 'sawtooth', .04, 400); tone(900, .32, .15, 'sawtooth', .1, 300); },
+};
+const gus = {
+  '👋 "Hello?"': ['Yeah, hello? Who is this?', 'I said HELLO. Is someone there?'], '🤔 "Uh-huh..."': ['Uh-huh what? What are you uh-huhing about?', "Don't you uh-huh me!"],
+  '😡 "WHAT?!"': ["Don't you WHAT me, you called ME!", 'WHAT yourself!'], '😂 Laugh Track': ['Is this some kind of joke?', 'Oh you think this is FUNNY?'],
+  '🎵 Hold Music': ['You put ME on hold? You called me!', "I'm not waiting for this..."], '🔢 Dial Tones': ['Stop pressing buttons!', 'Beep boop beep... are you a fax machine?'],
+  '🙊 Sneeze': ['Bless you. Now who IS this?', 'Gross. Cover your mouth.'],
+};
+function renderSoundboard() {
+  $('main').innerHTML = `<div class="box"><h3>📞 Prank Call Soundboard: Grumpy Gus</h3><div class="in">
+    <p style="margin-bottom:6px">Dial Gus, then press buttons to "talk". Every sound is synthesized live with WebAudio. Mood: <b id="mood"></b></p>
+    <div class="call" id="callLog"></div>
+    <div style="margin-bottom:8px;display:flex;gap:6px"><button class="btn" onclick="dial()">${call.on ? '📴 Hang Up' : '☎️ Dial 555-0199'}</button><button class="btn" onclick="muted=!muted;renderSoundboard()">${muted ? '🔇 Unmute' : '🔊 Mute'}</button></div>
+    <div class="sb">${Object.keys(sounds).map(k => `<button onclick="press('${k.replace(/'/g, "\\'").replace(/"/g, '&quot;')}')">${k}</button>`).join('')}</div></div></div>`;
+  renderLog();
+}
+function renderLog() { if (!$('callLog')) return; $('callLog').innerHTML = log.map(l => `<div class="${l.g ? 'g' : ''}">${esc(l.t)}</div>`).join('') || '<div>Line idle. Press Dial.</div>'; $('callLog').scrollTop = 1e9;
+  $('mood').textContent = ['😐 calm', '😒 annoyed', '😠 angry', '🤬 furious'][Math.min(3, call.mood)]; }
+function addLog(t, g) { log.push({ t, g }); if (log.length > 40) log.shift(); renderLog(); }
+function dial() {
+  if (call.on) { call.on = false; tone(900, 0, .05); addLog('*click* You hung up.'); renderSoundboard(); return; }
+  call = { on: true, mood: 0 }; addLog('Dialing 555-0199...'); sounds['🔢 Dial Tones'](); renderSoundboard();
+  setTimeout(() => { sounds['📞 Ring Ring'](); addLog('*ring ring*'); }, 700);
+  setTimeout(() => { if (call.on) { addLog('GUS: Hello, Gus speaking.', true); renderLog(); } }, 2000);
+}
+function press(k) {
+  sounds[k]();
+  if (!call.on) { addLog(`(played ${k} to nobody)`); return; }
+  if (k === '🚫 Busy Signal' || k === '📞 Ring Ring') { addLog(`You: ${k}`); setTimeout(() => addLog('GUS: Is my phone broken? Hello??', true), 900); return; }
+  addLog(`You: ${k}`); call.mood++;
+  setTimeout(() => { if (!call.on) return;
+    if (call.mood >= 6) { addLog("GUS: That's it, I'm calling the phone company! *CLICK*", true); call.on = false; tone(900, 0, .05); renderSoundboard(); return; }
+    addLog('GUS: ' + gus[k][call.mood % 2], true); tone(180 + call.mood * 30, 0, .3, 'sawtooth', .04, 120); }, 900);
+}
+tab('videos');
+</script>
+
+<!-- back-to-museum -->
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

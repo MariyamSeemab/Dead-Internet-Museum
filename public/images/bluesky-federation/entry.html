@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bluesky - Decentralized Social (2023-2024)</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, sans-serif;
+            background: linear-gradient(135deg, #0085ff 0%, #00a7ff 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .device {
+            width: 375px;
+            height: 667px;
+            background: white;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            display: flex;
+            flex-direction: column;
+        }
+        .header {
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .logo {
+            font-size: 28px;
+            color: #0085ff;
+            font-weight: 700;
+        }
+        .beta-badge {
+            background: #0085ff;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+        .feed {
+            flex: 1;
+            overflow-y: auto;
+        }
+        .post {
+            padding: 20px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .post-header {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+        .user-info {
+            flex: 1;
+        }
+        .display-name {
+            font-weight: 700;
+            font-size: 15px;
+            color: #000;
+        }
+        .handle {
+            font-size: 14px;
+            color: #666;
+        }
+        .post-text {
+            font-size: 16px;
+            line-height: 1.5;
+            color: #000;
+            margin-bottom: 12px;
+        }
+        .post-actions {
+            display: flex;
+            gap: 40px;
+            color: #666;
+            font-size: 18px;
+        }
+        .action {
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .action:hover {
+            color: #0085ff;
+        }
+        .federation-badge {
+            background: #e3f2fd;
+            color: #0085ff;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 12px;
+        }
+        .compose-btn {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            width: 56px;
+            height: 56px;
+            background: #0085ff;
+            border-radius: 50%;
+            border: none;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 133, 255, 0.4);
+        }
+        .final-banner {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0,0,0,0.9);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            z-index: 100;
+            animation: fadeIn 1s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+            to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+        .banner-title {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+        .banner-text {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        .banner-subtext {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="device">
+        <div class="header">
+            <div class="logo">☁️ Bluesky</div>
+            <div class="beta-badge">PUBLIC BETA</div>
+        </div>
+
+        <div class="feed">
+            <div class="post">
+                <div class="post-header">
+                    <div class="avatar">🦋</div>
+                    <div class="user-info">
+                        <div class="display-name">Jay Graber</div>
+                        <div class="handle">@jay.bsky.social</div>
+                    </div>
+                </div>
+                <div class="post-text">
+                    Welcome to the AT Protocol! 🎉 Social media is better when it's decentralized and open.
+                </div>
+                <div class="federation-badge">
+                    <span>🌐</span>
+                    <span>Federated Network</span>
+                </div>
+                <div class="post-actions">
+                    <span class="action">↗️</span>
+                    <span class="action">💬</span>
+                    <span class="action">🔁</span>
+                    <span class="action">❤️</span>
+                </div>
+            </div>
+
+            <div class="post">
+                <div class="post-header">
+                    <div class="avatar" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">👤</div>
+                    <div class="user-info">
+                        <div class="display-name">Tech Enthusiast</div>
+                        <div class="handle">@tech.bsky.social</div>
+                    </div>
+                </div>
+                <div class="post-text">
+                    The future of social is here! No algorithms deciding what you see, just chronological posts from people you choose to follow ✨
+                </div>
+                <div class="post-actions">
+                    <span class="action">↗️</span>
+                    <span class="action">💬</span>
+                    <span class="action">🔁</span>
+                    <span class="action">❤️</span>
+                </div>
+            </div>
+
+            <div class="post">
+                <div class="post-header">
+                    <div class="avatar" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">🌟</div>
+                    <div class="user-info">
+                        <div class="display-name">Creator Network</div>
+                        <div class="handle">@creators.bsky.social</div>
+                    </div>
+                </div>
+                <div class="post-text">
+                    Own your identity, choose your algorithm, build your feed. This is what decentralized social looks like 🚀
+                </div>
+                <div class="federation-badge">
+                    <span>🔓</span>
+                    <span>Open Protocol</span>
+                </div>
+                <div class="post-actions">
+                    <span class="action">↗️</span>
+                    <span class="action">💬</span>
+                    <span class="action">🔁</span>
+                    <span class="action">❤️</span>
+                </div>
+            </div>
+        </div>
+
+        <button class="compose-btn">+</button>
+
+        <div class="final-banner" id="finalBanner">
+            <div class="banner-title">🎉</div>
+            <div class="banner-text"><strong>EXHIBIT 100 of 100</strong></div>
+            <div class="banner-text">Complete!</div>
+            <div class="banner-subtext">Social Media History 2001-2024</div>
+        </div>
+    </div>
+
+    <script>
+        // Hide banner after 5 seconds
+        setTimeout(() => {
+            document.getElementById('finalBanner').style.animation = 'fadeOut 1s forwards';
+            setTimeout(() => {
+                document.getElementById('finalBanner').style.display = 'none';
+            }, 1000);
+        }, 4000);
+
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeOut {
+                from { opacity: 1; }
+                to { opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

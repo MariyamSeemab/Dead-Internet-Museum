@@ -1,0 +1,73 @@
+name: Build and deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deploy at a time; let an in-progress deploy finish.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Type-check and build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type-check
+        run: npm run typecheck
+
+      - name: Check every exhibit has a page
+        run: |
+          node -e "
+          const fs = require('fs');
+          const src = fs.readFileSync('src/main.ts', 'utf8');
+          const start = src.indexOf('const customExhibitFolders');
+          const block = src.slice(start, src.indexOf('};', start));
+          const folders = [...block.matchAll(/:\s*'([a-z0-9-]+)'/g)].map(m => m[1]);
+          if (folders.length === 0) { console.error('No exhibit mappings found in src/main.ts'); process.exit(1); }
+          const missing = folders.filter(f => !fs.existsSync('public/exhibits/' + f + '/entry.html'));
+          if (missing.length) { console.error('Missing entry.html for: ' + missing.join(', ')); process.exit(1); }
+          console.log('All ' + folders.length + ' mapped exhibits have an entry.html');
+          "
+
+      - name: Build
+        run: npm run build
+
+      - uses: actions/configure-pages@v5
+        if: github.event_name != 'pull_request'
+
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
+        with:
+          path: dist
+
+  deploy:
+    name: Deploy
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

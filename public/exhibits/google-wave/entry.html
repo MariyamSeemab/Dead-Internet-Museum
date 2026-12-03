@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Google Wave (Preview)</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: Arial, sans-serif; font-size: 13px; background: #c9d7e8; height: 100vh; overflow: hidden; color: #222; }
+  .top { background: #fff; padding: 6px 14px; display: flex; align-items: center; gap: 14px; border-bottom: 1px solid #a8bcd6; }
+  .logo { font-size: 20px; font-weight: bold; color: #1b6ac9; }
+  .logo small { font-size: 10px; color: #e46a00; vertical-align: super; }
+  .top .right { margin-left: auto; color: #555; }
+  .app { display: grid; grid-template-columns: 210px 330px 1fr; gap: 8px; padding: 8px; height: calc(100vh - 42px); }
+  .panel { background: #fff; border-radius: 6px; border: 1px solid #a8bcd6; display: flex; flex-direction: column; overflow: hidden; }
+  .panel-h { background: linear-gradient(#e8f0fb, #cfdcef); padding: 6px 10px; font-weight: bold; color: #24456e; border-bottom: 1px solid #a8bcd6; display: flex; justify-content: space-between; align-items: center; }
+  .nav div { padding: 5px 12px; cursor: pointer; }
+  .nav div:hover { background: #eef4fc; }
+  .nav div.on { background: #d6e5f8; font-weight: bold; }
+  .contact { display: flex; align-items: center; gap: 8px; padding: 4px 10px; cursor: grab; }
+  .contact:hover { background: #eef4fc; }
+  .av { width: 26px; height: 26px; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: bold; font-size: 11px; flex-shrink: 0; }
+  .online { width: 7px; height: 7px; border-radius: 50%; background: #3c3; margin-left: auto; }
+  .search { margin: 6px; padding: 5px 8px; border: 1px solid #a8bcd6; border-radius: 3px; font: 12px Arial; }
+  .newwave { background: #1b6ac9; color: #fff; border: none; border-radius: 3px; padding: 3px 10px; cursor: pointer; font-weight: bold; }
+  .digest { padding: 8px 10px; border-bottom: 1px solid #e2e9f3; cursor: pointer; }
+  .digest:hover { background: #f3f7fd; }
+  .digest.on { background: #d6e5f8; }
+  .digest.unread .title { font-weight: bold; }
+  .digest .avs { display: flex; gap: 2px; margin-bottom: 3px; }
+  .digest .avs .av { width: 20px; height: 20px; font-size: 9px; }
+  .digest .snippet { color: #777; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .digest .count { float: right; background: #2a8a2a; color: #fff; border-radius: 8px; padding: 0 6px; font-size: 10px; }
+  .wave-head { padding: 8px 12px; border-bottom: 1px solid #e2e9f3; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .wave-head .add { width: 26px; height: 26px; border-radius: 4px; border: 1px dashed #1b6ac9; color: #1b6ac9; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 16px; }
+  .wave-head .dropzone { flex: 1; color: #999; font-size: 11px; text-align: right; }
+  .wave-head.drag { background: #eef7ee; }
+  .toolbar { display: flex; gap: 6px; padding: 5px 12px; border-bottom: 1px solid #e2e9f3; align-items: center; }
+  .toolbar button { background: #f3f7fd; border: 1px solid #c5d3e6; border-radius: 3px; padding: 2px 8px; cursor: pointer; font-size: 12px; }
+  .toolbar button.on { background: #e46a00; color: #fff; border-color: #e46a00; }
+  .playback { display: none; align-items: center; gap: 8px; padding: 5px 12px; background: #fff4e5; border-bottom: 1px solid #f0c28a; }
+  .playback.show { display: flex; }
+  .playback input { flex: 1; }
+  .blips { flex: 1; overflow-y: auto; padding: 10px 12px; }
+  .blip { display: flex; gap: 8px; margin-bottom: 10px; }
+  .blip.reply { margin-left: 34px; }
+  .blip .content { flex: 1; border-left: 3px solid #e2e9f3; padding-left: 8px; }
+  .blip.new .content { border-left-color: #2a8a2a; }
+  .blip .who { font-weight: bold; color: #24456e; font-size: 12px; }
+  .blip .who span { color: #999; font-weight: normal; font-size: 11px; margin-left: 6px; }
+  .blip .text { margin-top: 2px; line-height: 1.5; word-wrap: break-word; }
+  .blip .text .caret { display: inline-block; width: 1px; height: 14px; background: #1b6ac9; vertical-align: middle; animation: blink 0.8s step-end infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .blip .actions { font-size: 11px; margin-top: 3px; }
+  .blip .actions a { color: #1b6ac9; cursor: pointer; margin-right: 10px; }
+  .live-label { color: #e46a00; font-size: 11px; font-style: italic; }
+  .gadget { border: 1px solid #c5d3e6; border-radius: 4px; padding: 8px; margin-top: 6px; background: #f8fbff; }
+  .poll-opt { display: flex; align-items: center; gap: 6px; margin: 3px 0; cursor: pointer; }
+  .poll-bar { height: 8px; background: #1b6ac9; border-radius: 4px; transition: width 0.3s; }
+  .composer { border-top: 1px solid #e2e9f3; padding: 8px 12px; display: flex; gap: 6px; }
+  .composer textarea { flex: 1; height: 44px; border: 1px solid #a8bcd6; border-radius: 3px; padding: 5px; font: 13px Arial; resize: none; }
+  .composer button { background: #1b6ac9; color: #fff; border: none; border-radius: 3px; padding: 0 14px; cursor: pointer; font-weight: bold; }
+  .empty { margin: auto; text-align: center; color: #678; padding: 30px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<div class="top"><div class="logo">Google wave<small>preview</small></div><span style="color:#888">Your invite came through. Welcome to the future of email!</span><span class="right">you@googlewave.com</span></div>
+<div class="app">
+  <div class="panel">
+    <div class="panel-h">Navigation</div>
+    <div class="nav" id="nav"></div>
+    <div class="panel-h" style="margin-top:6px">Contacts <small style="font-weight:normal">(drag into a wave)</small></div>
+    <div id="contacts" style="overflow-y:auto"></div>
+  </div>
+  <div class="panel">
+    <div class="panel-h">Inbox <button class="newwave" onclick="newWave()">New wave</button></div>
+    <input class="search" id="search" placeholder="in:inbox" oninput="renderList()">
+    <div id="list" style="overflow-y:auto;flex:1"></div>
+  </div>
+  <div class="panel" id="wavePanel"></div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const people = {
+  me: { n: 'Me', c: '#1b6ac9' }, lars: { n: 'Lars R.', c: '#e46a00' }, jens: { n: 'Jens R.', c: '#2a8a2a' },
+  steph: { n: 'Stephanie H.', c: '#9b30b0' }, dan: { n: 'Dan P.', c: '#c62828' }, bot: { n: 'Tweety (robot)', c: '#555' },
+};
+const waves = [
+  { title: 'Welcome to Google Wave', who: ['lars', 'jens', 'me'], unread: true, blips: [
+    { by: 'lars', t: 'Hi! A wave is part conversation and part document. Anyone in it can reply anywhere, edit anything, and add gadgets.', reply: false },
+    { by: 'jens', t: 'Try typing a reply. Everyone sees your keystrokes live, letter by letter.', reply: true },
+    { by: 'lars', t: 'Hit "Playback" to replay how this wave was built, step by step.', reply: false },
+  ] },
+  { title: 'Lunch poll 🍕', who: ['steph', 'dan', 'me'], unread: true, poll: { q: 'Where for lunch Friday?', opts: [['Pizza', 2], ['Sushi', 1], ['Tacos', 0]], voted: false }, blips: [
+    { by: 'steph', t: 'Vote in the gadget below. Results update for everyone!', reply: false },
+  ] },
+  { title: 'So... what IS Wave for?', who: ['dan', 'me'], unread: false, blips: [
+    { by: 'dan', t: 'Honestly I have no idea what to use this for. Is it email? Chat? A wiki?', reply: false },
+    { by: 'me', t: 'Yes.', reply: true },
+  ] },
+];
+let cur = 0, folder = 'Inbox', playback = false, live = false;
+
+function av(p) { const x = people[p]; return `<div class="av" style="background:${x.c}" title="${x.n}">${x.n[0]}</div>`; }
+
+function renderNav() {
+  $('nav').innerHTML = ['Inbox', 'All', 'By me', 'Requests', 'Spam', 'Settings'].map(f => `<div class="${f === folder ? 'on' : ''}" onclick="folder='${f}';renderNav();renderList()">${f}${f === 'Inbox' ? ` (${waves.filter(w => w.unread).length})` : ''}</div>`).join('');
+  $('contacts').innerHTML = Object.keys(people).filter(k => k !== 'me').map(k => `<div class="contact" draggable="true" ondragstart="event.dataTransfer.setData('text', '${k}')" ondblclick="addPerson('${k}')">${av(k)}${people[k].n}${k !== 'bot' ? '<span class="online"></span>' : ''}</div>`).join('');
+}
+
+function renderList() {
+  const q = $('search').value.toLowerCase().replace('in:inbox', '').trim();
+  let list = waves.map((w, i) => [w, i]);
+  if (folder === 'By me') list = list.filter(([w]) => w.blips.some(b => b.by === 'me'));
+  if (folder === 'Spam' || folder === 'Requests') list = [];
+  if (q) list = list.filter(([w]) => (w.title + w.blips.map(b => b.t).join(' ')).toLowerCase().includes(q));
+  $('list').innerHTML = list.map(([w, i]) => `<div class="digest ${i === cur ? 'on' : ''} ${w.unread ? 'unread' : ''}" onclick="openWave(${i})">
+    <div class="avs">${w.who.map(av).join('')}</div>${w.unread ? `<span class="count">${w.blips.length}</span>` : ''}
+    <div class="title">${w.title}</div><div class="snippet">${w.blips[w.blips.length - 1].t}</div></div>`).join('') || `<div class="empty">No waves in ${folder}.</div>`;
+}
+
+function openWave(i) { cur = i; waves[i].unread = false; playback = false; renderNav(); renderList(); renderWave(); }
+
+function renderWave(limit) {
+  const w = waves[cur], p = $('wavePanel');
+  if (!w) { p.innerHTML = '<div class="empty">Select a wave</div>'; return; }
+  const shown = limit === undefined ? w.blips : w.blips.slice(0, limit);
+  p.innerHTML = `<div class="panel-h">${w.title}</div>
+    <div class="wave-head" id="whead" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" ondrop="dropPerson(event)">
+      ${w.who.map(av).join('')}<div class="add" onclick="addPersonPrompt()" title="Add participant">+</div><div class="dropzone">drop contacts here to add them</div></div>
+    <div class="toolbar"><button onclick="replyFocus()">Reply</button><button class="${playback ? 'on' : ''}" onclick="togglePlayback()">▶ Playback</button><button onclick="addGadget()">🧩 Add poll gadget</button><button onclick="addRobot()">🤖 Add robot</button></div>
+    <div class="playback ${playback ? 'show' : ''}"><span>⏮</span><input type="range" id="pb" min="0" max="${w.blips.length}" value="${limit === undefined ? w.blips.length : limit}" oninput="renderWave(+this.value)"><span id="pbLabel">${limit === undefined ? w.blips.length : limit}/${w.blips.length}</span></div>
+    <div class="blips" id="blips">${shown.map((b, j) => `<div class="blip ${b.reply ? 'reply' : ''} ${b.isNew ? 'new' : ''}">${av(b.by)}<div class="content">
+      <div class="who">${people[b.by].n}<span>${b.time || ''}</span></div><div class="text" id="bt${j}">${b.t}${b.typing ? '<span class="caret"></span>' : ''}</div>
+      <div class="actions"><a onclick="editBlip(${j})">Edit</a><a onclick="replyFocus(${j})">Reply</a></div></div></div>`).join('')}
+      ${w.poll && (limit === undefined || limit >= w.blips.length) ? renderPoll(w.poll) : ''}
+      <div id="liveTyping"></div></div>
+    <div class="composer"><textarea id="composer" placeholder="Click here to reply (others see each keystroke live)" oninput="liveType()"></textarea><button onclick="postBlip()">Done</button></div>`;
+  $('blips').scrollTop = 1e6;
+}
+
+function renderPoll(p) {
+  const total = p.opts.reduce((s, o) => s + o[1], 0) || 1;
+  return `<div class="gadget"><b>📊 ${p.q}</b>${p.opts.map((o, k) => `<div class="poll-opt" onclick="vote(${k})"><span style="width:60px">${p.voted === k ? '✔ ' : ''}${o[0]}</span><div class="poll-bar" style="width:${o[1] / total * 160}px"></div><span>${o[1]}</span></div>`).join('')}<small style="color:#888">Click to vote. Gadgets are shared state for everyone in the wave.</small></div>`;
+}
+function vote(k) {
+  const p = waves[cur].poll;
+  if (p.voted !== false) p.opts[p.voted][1]--;
+  p.voted = k; p.opts[k][1]++; renderWave();
+  setTimeout(() => { p.opts[Math.floor(Math.random() * p.opts.length)][1]++; if (waves[cur].poll === p) renderWave(); }, 2500);
+}
+function addGadget() { const w = waves[cur]; if (w.poll) return; w.poll = { q: prompt('Poll question:', 'Should we keep using Wave?') || 'Poll', opts: [['Yes', 0], ['No', 0], ['What is Wave?', 0]], voted: false }; renderWave(); }
+
+function liveType() {
+  const t = $('composer').value;
+  $('liveTyping').innerHTML = t ? `<div class="blip">${av('me')}<div class="content"><div class="who">Me <span class="live-label">typing live, visible to everyone</span></div><div class="text">${esc(t)}<span class="caret"></span></div></div></div>` : '';
+  $('blips').scrollTop = 1e6;
+}
+function esc(t) { return t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])); }
+function now() { return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); }
+
+function postBlip() {
+  const t = $('composer').value.trim();
+  if (!t) return;
+  const w = waves[cur];
+  w.blips.push({ by: 'me', t: esc(t), reply: true, time: now() });
+  renderWave(); renderList();
+  if (w.who.includes('bot')) setTimeout(() => { w.blips.push({ by: 'bot', t: '🐦 Tweeted: "' + esc(t).slice(0, 60) + '"', reply: true, time: now(), isNew: true }); renderWave(); }, 800);
+  const others = w.who.filter(p => p !== 'me' && p !== 'bot');
+  if (others.length) simulateTyping(cur, others[Math.floor(Math.random() * others.length)]);
+}
+
+function simulateTyping(wi, who) {
+  const answers = ['Whoa, I watched you type that letter by letter 😮', 'Ha, agreed!', 'Can we just use email though?', 'I edited the first blip, check it out', 'This is so 2009.'];
+  const full = answers[Math.floor(Math.random() * answers.length)];
+  const w = waves[wi];
+  const blip = { by: who, t: '', reply: true, typing: true, time: now(), isNew: true };
+  setTimeout(() => {
+    w.blips.push(blip);
+    let k = 0;
+    const iv = setInterval(() => {
+      blip.t = esc(full.slice(0, ++k));
+      if (k >= full.length) { clearInterval(iv); blip.typing = false; }
+      if (cur === wi && !playback) renderWave(); else { w.unread = true; renderList(); renderNav(); }
+    }, 70);
+  }, 1200);
+}
+
+function editBlip(j) {
+  const b = waves[cur].blips[j];
+  const t = prompt('Edit this blip (anyone in a wave can edit any blip):', b.t.replace(/<[^>]+>/g, ''));
+  if (t !== null) { b.t = esc(t) + ' <span class="live-label">(edited by Me)</span>'; renderWave(); }
+}
+function replyFocus() { $('composer').focus(); }
+function togglePlayback() { playback = !playback; renderWave(playback ? 0 : undefined); }
+function addPerson(k) { const w = waves[cur]; if (!w.who.includes(k)) { w.who.push(k); w.blips.push({ by: 'me', t: `<i>added ${people[k].n} to the wave</i>`, reply: false, time: now() }); renderWave(); renderList(); } }
+function addPersonPrompt() { const n = prompt('Add participant: ' + Object.keys(people).filter(k => k !== 'me').join(', ')); if (people[n]) addPerson(n); }
+function dropPerson(e) { e.preventDefault(); addPerson(e.dataTransfer.getData('text')); }
+function addRobot() { addPerson('bot'); }
+function newWave() {
+  const t = prompt('Wave title:', 'My new wave');
+  if (!t) return;
+  waves.unshift({ title: esc(t), who: ['me'], unread: false, blips: [{ by: 'me', t: 'Started a new wave. Drag contacts in to invite them!', reply: false, time: now() }] });
+  cur = 0; renderList(); renderNav(); renderWave();
+}
+
+// About blip
+waves[0].blips.push({ by: 'steph', t: '<b>About this exhibit:</b> Google Wave launched in 2009 with huge hype and invite-only access. It mixed email, chat, wikis and live collaboration, and you could watch others type each keystroke. Most people couldn\'t work out what it was for. Google stopped developing it in August 2010, about a year after launch. Its real-time technology lived on in Google Docs.', reply: false });
+
+renderNav(); renderList(); renderWave();
+</script>
+
+<!-- back-to-museum -->
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

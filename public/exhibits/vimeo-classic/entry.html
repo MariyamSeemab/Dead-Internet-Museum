@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Vimeo, Video Sharing For You</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{background:#e8eff5;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:#374550}
+.hdr{background:linear-gradient(#eaf4fb,#d7e8f4);border-bottom:1px solid #b9d0e5;padding:12px 22px;display:flex;align-items:center;gap:18px}
+.logo{font-size:44px;font-weight:700;color:#1ab7ea;letter-spacing:-2px;text-transform:lowercase}
+.nav a{color:#40545f;text-decoration:none;margin-right:14px;font-size:13px;font-weight:bold}.nav a:hover{color:#1ab7ea}
+.search{margin-left:auto}.search input{padding:7px 10px;border:1px solid #b9cddd;border-radius:3px;width:220px}
+.wrap{max-width:1160px;margin:20px auto;display:grid;grid-template-columns:1fr 320px;gap:18px;padding:0 12px}
+.main,.box{background:#fff;border:1px solid #cfdeea;border-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.player{aspect-ratio:16/9;background:#111;display:flex;align-items:center;justify-content:center;position:relative}
+.play{width:78px;height:78px;border-radius:10px;background:rgba(26,183,234,.92);color:#fff;display:flex;align-items:center;justify-content:center;font-size:34px;cursor:pointer}
+.badge{position:absolute;top:12px;right:12px;background:#1ab7ea;color:#fff;font-size:11px;padding:4px 8px;border-radius:3px;font-weight:bold}
+.info{padding:16px}.info h1{font-size:30px;color:#243742;font-weight:500;margin-bottom:6px}.by{font-size:13px;color:#6a7f8d;margin-bottom:12px}
+.by b{color:#1ab7ea}.desc{font-size:14px;line-height:1.6;color:#4f616d}
+.stats{display:flex;gap:14px;padding:12px 16px;border-top:1px solid #e6eef4;font-size:12px;color:#6a7f8d}
+.box h3{padding:12px 14px;border-bottom:1px solid #e6eef4;font-size:14px;color:#2f4652}
+.item{padding:10px 14px;border-bottom:1px solid #f0f5f9;font-size:13px}.item:last-child{border:0}
+.th{height:70px;background:linear-gradient(135deg,#cfe8f7,#edf7fd);border-radius:3px;margin-bottom:6px;display:flex;align-items:center;justify-content:center;color:#1ab7ea;font-weight:bold}
+</style></head>
+<body>
+<div class="hdr"><div class="logo">vimeo</div><div class="nav"><a href="#">Join</a><a href="#">Log In</a><a href="#">Explore</a><a href="#">Videos</a><a href="#">Channels</a></div><div class="search"><input placeholder="Search videos, people, and more"></div></div>
+<div class="wrap">
+  <main class="main"><div class="player" id="p"><div class="badge">Staff Pick</div><div class="play" onclick="this.parentNode.innerHTML='<div style=\'color:#fff;text-align:center\'><div style=\'font-size:52px\'>▶</div><div style=\'font-family:Georgia,serif;font-size:24px;margin-top:10px\'>City Lights — A Short Film</div><div style=\'color:#9adcf5;margin-top:6px;font-size:13px\'>Playing in the classic Vimeo player</div></div>'">▶</div></div>
+  <div class="info"><h1>City Lights — A Short Film</h1><div class="by">from <b>indie_filmmaker</b> • 4 years ago • more in <b>Short Films</b></div><div class="desc">A carefully composed short film captured during Vimeo's classic era, when the platform was known for high-quality creative work, staff picks, and a filmmaker-first community.</div></div>
+  <div class="stats"><span>▶ 842,112 plays</span><span>❤ 4,203 likes</span><span>💬 318 comments</span><span>↗ 1,022 shares</span></div></main>
+  <aside><div class="box"><h3>More from this user</h3><div class="item"><div class="th">HD</div>Rainy Window Study</div><div class="item"><div class="th">HD</div>Time-lapse: Skyline</div><div class="item"><div class="th">HD</div>Documentary Teaser</div></div></aside>
+</div>
+
+<!-- back-to-museum -->
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body></html>

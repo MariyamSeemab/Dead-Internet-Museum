@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Facebook | Home</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'lucida grande', tahoma, verdana, arial, sans-serif; font-size: 11px; background: #fff; color: #333; }
+  .bluebar { background: #3b5998; height: 40px; border-bottom: 1px solid #133783; }
+  .bluebar .in { width: 980px; margin: 0 auto; display: flex; align-items: center; height: 100%; gap: 14px; color: #fff; }
+  .fb-logo { font: bold 22px 'klavika', 'lucida grande', Arial; letter-spacing: -1px; }
+  .jewels { display: flex; gap: 4px; }
+  .jewel { position: relative; font-size: 15px; cursor: pointer; padding: 4px 6px; border-radius: 2px; }
+  .jewel:hover { background: #4b67a1; }
+  .jewel .count { position: absolute; top: -2px; right: -4px; background: #f03d25; color: #fff; font: bold 9px Arial; border-radius: 2px; padding: 1px 3px; border: 1px solid #c00; display: none; }
+  .jewel .count.on { display: block; }
+  .search { width: 300px; padding: 3px 5px; border: 1px solid #133783; font-size: 11px; }
+  .bluebar .right { margin-left: auto; display: flex; gap: 14px; font-weight: bold; }
+  .bluebar .right span { cursor: pointer; }
+  .page { width: 980px; margin: 0 auto; display: grid; grid-template-columns: 180px 1fr 250px; gap: 16px; padding-top: 14px; }
+  .left .me { display: flex; align-items: center; gap: 6px; font-weight: bold; color: #3b5998; margin-bottom: 10px; }
+  .pic { width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; font-size: 26px; background: #e9ebee; flex-shrink: 0; }
+  .pic.s { width: 32px; height: 32px; font-size: 18px; }
+  .left a { display: block; padding: 4px 0; color: #3b5998; cursor: pointer; }
+  .left a b { font-weight: bold; }
+  .composer { border: 1px solid #bdc7d8; padding: 8px; margin-bottom: 10px; }
+  .composer textarea { width: 100%; height: 40px; border: 1px solid #bdc7d8; padding: 4px; font: 11px 'lucida grande'; resize: none; }
+  .uibtn { background: #5b74a8; border: 1px solid #29447e; color: #fff; font-weight: bold; padding: 3px 8px; cursor: pointer; font-size: 11px; }
+  .uibtn.grey { background: #f2f2f2; border-color: #999; color: #333; }
+  .story { display: flex; gap: 8px; padding: 10px 0; border-bottom: 1px solid #e9e9e9; }
+  .story .name { font-weight: bold; color: #3b5998; cursor: pointer; }
+  .story .meta { color: #999; margin-top: 4px; }
+  .story .meta a { color: #3b5998; cursor: pointer; }
+  .pokes-box { border: 1px solid #bdc7d8; margin-bottom: 12px; }
+  .pokes-box h3 { background: #f2f2f2; border-bottom: 1px solid #bdc7d8; padding: 5px 8px; font-size: 11px; color: #333; display: flex; justify-content: space-between; }
+  .poke { display: flex; gap: 8px; align-items: center; padding: 6px 8px; border-bottom: 1px solid #eee; }
+  .poke:last-child { border-bottom: none; }
+  .poke .who { font-weight: bold; color: #3b5998; }
+  .poke .acts { margin-left: auto; display: flex; gap: 3px; }
+  .war { color: #f03d25; font-weight: bold; }
+  .friends-list .f { display: flex; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid #eee; }
+  .friends-list .f a { color: #3b5998; cursor: pointer; margin-left: auto; }
+  .dialog-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.35); display: none; align-items: center; justify-content: center; }
+  .dialog-bg.on { display: flex; }
+  .dialog { width: 420px; background: #fff; border: 10px solid rgba(82,82,82,0.7); }
+  .dialog h2 { background: #6d84b4; border: 1px solid #3b5998; color: #fff; font-size: 14px; padding: 5px 10px; }
+  .dialog .body { padding: 12px; line-height: 1.5; }
+  .dialog .foot { background: #f2f2f2; border-top: 1px solid #ccc; padding: 8px; text-align: right; }
+  .flash { animation: flash 0.6s; }
+  @keyframes flash { 30% { background: #fff9d7; } }
+  .info-box { border: 1px solid #e5d27a; background: #fff9d7; padding: 8px; line-height: 1.5; margin-bottom: 12px; }
+  .stats { color: #777; margin-top: 6px; }
+</style>
+</head>
+<body>
+<div class="bluebar"><div class="in">
+  <span class="fb-logo">facebook</span>
+  <div class="jewels">
+    <span class="jewel" title="Friend requests">👥<span class="count" id="jFriends"></span></span>
+    <span class="jewel" title="Messages">✉<span class="count" id="jMsg"></span></span>
+    <span class="jewel" title="Notifications" onclick="showNotifs()">🌐<span class="count" id="jNotif"></span></span>
+  </div>
+  <input class="search" placeholder="Search">
+  <div class="right"><span>You</span><span>Home</span><span>Account ▾</span></div>
+</div></div>
+
+<div class="page">
+  <div class="left">
+    <div class="me"><div class="pic s">🙂</div>You</div>
+    <a><b>News Feed</b></a><a>Messages</a><a>Events</a><a>Photos</a><a>Friends</a>
+    <a onclick="document.getElementById('pokesBox').scrollIntoView({behavior:'smooth'})">👉 <b>Pokes</b> <span id="pokeCountLeft"></span></a>
+    <a>FarmVille</a><a>Mafia Wars</a>
+  </div>
+
+  <div class="center">
+    <div class="composer"><b>What's on your mind?</b><textarea id="status"></textarea><div style="text-align:right;margin-top:4px"><button class="uibtn" onclick="share()">Share</button></div></div>
+    <div id="feed"></div>
+  </div>
+
+  <div class="right-col">
+    <div class="info-box"><b>The Poke (2004-2017)</b><br>Facebook launched with a button that did... nothing much. Poking someone just told them "<i>You were poked by X</i>". Nobody, including Mark Zuckerberg, would say what it meant. That ambiguity made it a flirt, a hello and an annoyance all at once, and it led to legendary <b>poke wars</b> in which friends poked each other back hundreds of times.<br>Facebook hid it in 2017 and replaced it with "Wave".</div>
+    <div class="pokes-box" id="pokesBox"><h3>Pokes <span id="pokeTotal"></span></h3><div id="pokes"></div></div>
+    <div class="pokes-box"><h3>Friends</h3><div class="friends-list" id="friends" style="padding:0 8px"></div></div>
+  </div>
+</div>
+
+<div class="dialog-bg" id="dialog"><div class="dialog"><h2 id="dTitle">Poke</h2><div class="body" id="dBody"></div><div class="foot" id="dFoot"></div></div></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const friends = [
+  { n: 'Jessica Miller', p: '👩', war: 0 }, { n: 'Chris Johnson', p: '🧔', war: 0 }, { n: 'Mom', p: '👵', war: 0 },
+  { n: 'Ashley Davis', p: '👱‍♀️', war: 0 }, { n: 'Mike Thompson', p: '🧑', war: 0 }, { n: 'Your Boss', p: '👔', war: 0 },
+];
+const pending = [{ f: 1, t: 'about an hour ago' }, { f: 0, t: '3 hours ago' }];
+let notifs = 2, myPokes = 0, theirPokes = 0;
+const feed = [
+  { who: 'Jessica Miller', p: '👩', t: 'is so bored in class right now', when: '20 minutes ago', likes: 3 },
+  { who: 'Mom', p: '👵', t: 'How do I poke someone? Is this how you poke? Hello?', when: '1 hour ago', likes: 7 },
+  { who: 'Chris Johnson', p: '🧔', t: 'sent you a Mafia Wars request: Help me take over Chicago!', when: '2 hours ago', likes: 0 },
+];
+
+function render() {
+  $('pokes').innerHTML = pending.length ? pending.map((x, i) => {
+    const f = friends[x.f];
+    return `<div class="poke" id="pk${i}"><div class="pic s">${f.p}</div><div><span class="who">${f.n}</span> poked you.<div style="color:#999">${x.t}${f.war > 2 ? ` · <span class="war">🔥 Poke war: ${f.war}</span>` : ''}</div></div>
+      <div class="acts"><button class="uibtn" onclick="pokeBack(${i})">Poke Back</button><button class="uibtn grey" onclick="removePoke(${i})">×</button></div></div>`;
+  }).join('') : '<div style="padding:8px;color:#999">No new pokes.</div>';
+  $('pokeTotal').textContent = pending.length ? pending.length + ' new' : '';
+  $('pokeCountLeft').textContent = pending.length ? `(${pending.length})` : '';
+  $('friends').innerHTML = friends.map((f, i) => `<div class="f"><div class="pic s">${f.p}</div>${f.n}<a onclick="poke(${i})">👉 Poke</a></div>`).join('');
+  $('feed').innerHTML = feed.map(s => `<div class="story"><div class="pic">${s.p}</div><div><span class="name">${s.who}</span> ${s.t}<div class="meta">${s.when} · <a onclick="this.textContent=this.textContent==='Like'?'Unlike':'Like'">Like</a> · <a>Comment</a>${s.likes ? ` · 👍 ${s.likes} people like this` : ''}</div></div></div>`).join('');
+  setCount('jNotif', notifs); setCount('jFriends', 1); setCount('jMsg', 0);
+}
+function setCount(id, n) { const el = $(id); el.textContent = n; el.classList.toggle('on', n > 0); }
+
+function dialog(title, body, buttons) {
+  $('dTitle').textContent = title; $('dBody').innerHTML = body;
+  $('dFoot').innerHTML = '';
+  buttons.forEach(([label, fn, grey]) => { const b = document.createElement('button'); b.className = 'uibtn' + (grey ? ' grey' : ''); b.textContent = label; b.style.marginLeft = '4px'; b.onclick = () => { $('dialog').classList.remove('on'); fn && fn(); }; $('dFoot').appendChild(b); });
+  $('dialog').classList.add('on');
+}
+
+function poke(i) {
+  const f = friends[i];
+  if (pending.some(p => p.f === i)) {
+    dialog('Poke', `${f.n} has already poked you. Poke back instead?`, [['Poke Back', () => pokeBack(pending.findIndex(p => p.f === i))], ['Cancel', null, true]]);
+    return;
+  }
+  dialog('Poke ' + f.n + '?', `<div style="display:flex;gap:10px;align-items:center"><div class="pic">${f.p}</div><div>You are about to poke <b>${f.n}</b>. ${f.n.split(' ')[0]} will be notified on their home page.</div></div>`, [['Poke', () => sendPoke(i)], ['Cancel', null, true]]);
+}
+function sendPoke(i) {
+  const f = friends[i];
+  myPokes++; f.war++;
+  feed.unshift({ who: 'You', p: '🙂', t: `poked ${f.n}.`, when: 'a few seconds ago', likes: 0 });
+  render();
+  dialog('Poke sent', `You have poked <b>${f.n}</b>.`, [['Okay', null]]);
+  const backChance = f.n === 'Your Boss' ? 0.15 : f.n === 'Mom' ? 0.95 : 0.75;
+  if (Math.random() < backChance) {
+    setTimeout(() => {
+      f.war++; theirPokes++;
+      pending.unshift({ f: i, t: 'a few seconds ago' });
+      notifs++; render();
+      $('pk0') && $('pk0').classList.add('flash');
+      if (f.n === 'Mom') feed.unshift({ who: 'Mom', p: '👵', t: 'Why did you poke me? Is everything ok? Call me.', when: 'a few seconds ago', likes: 0 }), render();
+    }, 2000 + Math.random() * 3000);
+  } else if (f.n === 'Your Boss') {
+    setTimeout(() => dialog('Message from Your Boss', '"Please see me in my office tomorrow."<br><br><i>(Some pokes are a bad idea.)</i>', [['Uh oh', null]]), 3000);
+  }
+}
+function pokeBack(i) {
+  if (i < 0) return;
+  const x = pending.splice(i, 1)[0];
+  sendPoke(x.f);
+}
+function removePoke(i) { pending.splice(i, 1); render(); }
+function showNotifs() {
+  notifs = 0; render();
+  dialog('Notifications', pending.map(p => `👉 <b>${friends[p.f].n}</b> poked you.`).join('<br>') + `<div class="stats">Lifetime: you sent ${myPokes} pokes, received ${theirPokes + 2}.</div>`, [['Close', null]]);
+}
+function share() {
+  const t = $('status').value.trim();
+  if (!t) return;
+  feed.unshift({ who: 'You', p: '🙂', t: t.replace(/[&<>]/g, ''), when: 'a few seconds ago', likes: 0 });
+  $('status').value = ''; render();
+  setTimeout(() => { feed[0].likes = 2; render(); }, 2500);
+}
+setInterval(() => {
+  if (Math.random() < 0.5) return;
+  const i = Math.floor(Math.random() * friends.length);
+  if (friends[i].n === 'Your Boss' || pending.some(p => p.f === i)) return;
+  pending.unshift({ f: i, t: 'a few seconds ago' }); friends[i].war++; theirPokes++; notifs++; render();
+}, 12000);
+render();
+</script>
+
+<!-- back-to-museum -->
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

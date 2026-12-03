@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Blip - The best in original web series</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{background:#efefef;font-family:Arial,Helvetica,sans-serif;color:#222}
+.hdr{background:#171717;color:#fff;padding:12px 20px;display:flex;align-items:center;gap:18px;border-bottom:4px solid #00c4ff}
+.logo{font-size:38px;font-weight:900;letter-spacing:-1px}.logo span{color:#00c4ff}
+.nav a{color:#ddd;text-decoration:none;margin-right:14px;font-size:13px;font-weight:bold}.nav a:hover{color:#00c4ff}
+.wrap{max-width:1180px;margin:18px auto;display:grid;grid-template-columns:1fr 320px;gap:16px;padding:0 12px}
+.main,.box{background:#fff;border:1px solid #ddd}
+.player{aspect-ratio:16/9;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;position:relative}
+.play{width:76px;height:76px;border-radius:50%;background:rgba(0,196,255,.9);display:flex;align-items:center;justify-content:center;font-size:32px;cursor:pointer}
+.ep{position:absolute;left:12px;top:12px;background:#00c4ff;color:#002533;font-weight:bold;font-size:11px;padding:4px 8px}
+.info{padding:16px}.show{color:#00a0cc;font-size:12px;font-weight:bold;text-transform:uppercase;margin-bottom:4px}
+.info h1{font-size:28px;margin-bottom:8px}.meta{font-size:12px;color:#777;margin-bottom:12px}
+.desc{font-size:14px;line-height:1.65;color:#444}
+.box h3{padding:12px 14px;border-bottom:1px solid #eee;font-size:14px;color:#008bb3}
+.item{padding:10px 14px;border-bottom:1px solid #f1f1f1;font-size:13px}.item:last-child{border:0}.item b{display:block;margin-bottom:2px;color:#333}.item span{color:#777;font-size:12px}
+</style></head>
+<body>
+<div class="hdr"><div class="logo">blip<span></span></div><div class="nav"><a href="#">Shows</a><a href="#">Browse</a><a href="#">Dashboard</a><a href="#">Advertise</a></div><div style="margin-left:auto;font-size:12px;color:#aaa">The best in original web series</div></div>
+<div class="wrap">
+  <main class="main"><div class="player" id="bp"><div class="ep">EPISODE 12</div><div class="play" onclick="document.getElementById('bp').innerHTML='<div style=\'text-align:center\'><div style=\'font-size:50px\'>▶</div><div style=\'font-weight:bold;margin-top:8px;font-size:20px\'>The Web Show — Season Finale</div><div style=\'color:#8fdfff;font-size:12px;margin-top:6px\'>Blip web series player</div></div>'">▶</div></div>
+  <div class="info"><div class="show">Indie Web Series</div><h1>The Web Show — Season Finale</h1><div class="meta">Uploaded May 2012 • 184,320 views • 12:44</div><div class="desc">Blip.tv was home to independent web series before creator platforms consolidated. It offered episode management, distribution, and monetization tools for web show producers.</div></div></main>
+  <aside class="side"><div class="box"><h3>More Episodes</h3>
+    <div class="item"><b>Episode 11 — The Reveal</b><span>11:02 • 140K views</span></div>
+    <div class="item"><b>Episode 10 — On the Road</b><span>10:45 • 132K views</span></div>
+    <div class="item"><b>Episode 9 — Pilot Part 2</b><span>9:58 • 121K views</span></div>
+  </div></aside>
+</div>
+
+<!-- back-to-museum -->
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body></html>

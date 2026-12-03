@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Yahoo! Messenger - Y! Online</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: linear-gradient(135deg, #720e9e, #540a71); display: flex; align-items: center; justify-content: center; min-height: 100vh; overflow: hidden; }
+        .ym-window { width: 300px; height: 550px; background: linear-gradient(to bottom, #f0f0f0, #e6e6e6); border-radius: 10px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.5); border: 2px solid #720e9e; }
+        .title-bar { background: linear-gradient(to bottom, #720e9e, #540a71); color: white; padding: 8px 12px; display: flex; justify-content: space-between; align-items: center; }
+        .title { font-weight: bold; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+        .ym-logo { font-size: 20px; }
+        .title-buttons { display: flex; gap: 5px; }
+        .title-btn { width: 16px; height: 16px; background: white; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #720e9e; }
+        .user-profile { background: linear-gradient(to right, #540a71, #720e9e); color: white; padding: 12px; display: flex; align-items: center; gap: 10px; }
+        .avatar { width: 48px; height: 48px; background: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; }
+        .user-info { flex: 1; }
+        .username { font-weight: bold; font-size: 14px; }
+        .status { font-size: 11px; opacity: 0.9; }
+        .status-selector { background: white; padding: 8px; border-bottom: 2px solid #720e9e; }
+        .status-dropdown { width: 100%; padding: 6px; border: 1px solid #ccc; border-radius: 3px; font-size: 12px; }
+        .tabs { background: #e6e6e6; display: flex; border-bottom: 2px solid #720e9e; }
+        .tab { flex: 1; padding: 10px; text-align: center; cursor: pointer; font-size: 11px; font-weight: bold; color: #666; border-right: 1px solid #ccc; }
+        .tab:last-child { border-right: none; }
+        .tab:hover { background: #f0f0f0; }
+        .tab.active { background: white; color: #720e9e; }
+        .contact-list { flex: 1; overflow-y: auto; padding: 5px; }
+        .contact-group { margin-bottom: 2px; }
+        .group-header { background: #d6d6d6; padding: 6px 10px; font-size: 11px; font-weight: bold; color: #333; cursor: pointer; }
+        .group-header:hover { background: #cccccc; }
+        .contact { padding: 8px 15px; display: flex; align-items: center; gap: 10px; cursor: pointer; border-left: 3px solid transparent; }
+        .contact:hover { background: #f9f9f9; border-left-color: #720e9e; }
+        .contact-avatar { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+        .contact-avatar.online { background: linear-gradient(135deg, #00cc00, #009900); }
+        .contact-avatar.offline { background: linear-gradient(135deg, #999, #666); }
+        .contact-avatar.away { background: linear-gradient(135deg, #ff9900, #cc7700); }
+        .contact-name { flex: 1; font-size: 12px; }
+        .status-icon { font-size: 10px; }
+        .footer { background: #e6e6e6; padding: 8px; border-top: 2px solid #720e9e; display: flex; gap: 5px; }
+        .footer-btn { flex: 1; padding: 8px; background: white; border: 1px solid #ccc; border-radius: 3px; cursor: pointer; font-size: 10px; text-align: center; font-weight: bold; }
+        .footer-btn:hover { background: #f0f0f0; }
+        .chat-window { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 400px; height: 400px; background: white; border-radius: 10px; box-shadow: 0 10px 40px rgba(0,0,0,0.5); border: 2px solid #720e9e; display: none; flex-direction: column; }
+        .chat-window.show { display: flex; }
+        .chat-header { background: linear-gradient(to bottom, #720e9e, #540a71); color: white; padding: 10px; display: flex; justify-content: space-between; align-items: center; }
+        .chat-messages { flex: 1; padding: 10px; overflow-y: auto; background: #f9f9f9; }
+        .message { margin-bottom: 10px; }
+        .message-sender { font-weight: bold; color: #720e9e; font-size: 11px; margin-bottom: 3px; }
+        .message-text { background: white; padding: 8px; border-radius: 10px; border: 1px solid #e6e6e6; font-size: 12px; }
+        .chat-input-area { padding: 10px; border-top: 1px solid #ccc; display: flex; gap: 5px; }
+        .chat-input { flex: 1; padding: 8px; border: 1px solid #ccc; border-radius: 15px; font-size: 12px; }
+        .send-btn { background: #720e9e; color: white; border: none; padding: 8px 20px; border-radius: 15px; cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="ym-window">
+        <div class="title-bar">
+            <div class="title">
+                <span class="ym-logo">Y!</span>
+                <span>Messenger</span>
+            </div>
+            <div class="title-buttons">
+                <div class="title-btn">_</div>
+                <div class="title-btn">×</div>
+            </div>
+        </div>
+
+        <div class="user-profile">
+            <div class="avatar">👤</div>
+            <div class="user-info">
+                <div class="username">your_yahoo_id</div>
+                <div class="status">🟢 Available</div>
+            </div>
+        </div>
+
+        <div class="status-selector">
+            <select class="status-dropdown" onchange="changeStatus(this)">
+                <option>🟢 Available</option>
+                <option>🔴 Busy</option>
+                <option>🟡 Be Right Back</option>
+                <option>⚫ Invisible</option>
+                <option>📞 On the Phone</option>
+                <option>🍔 Out to Lunch</option>
+                <option>⚫ Offline</option>
+            </select>
+        </div>
+
+        <div class="tabs">
+            <div class="tab active">Contacts</div>
+            <div class="tab">Conferences</div>
+            <div class="tab">Calls</div>
+        </div>
+
+        <div class="contact-list">
+            <div class="contact-group">
+                <div class="group-header">▼ Friends (12 online)</div>
+                <div class="contact" onclick="openChat('Sarah', 'online')">
+                    <div class="contact-avatar online">👩</div>
+                    <div class="contact-name">Sarah</div>
+                    <div class="status-icon">🟢</div>
+                </div>
+                <div class="contact" onclick="openChat('Mike', 'online')">
+                    <div class="contact-avatar online">👨</div>
+                    <div class="contact-name">Mike</div>
+                    <div class="status-icon">🟢</div>
+                </div>
+                <div class="contact" onclick="openChat('Jessica', 'away')">
+                    <div class="contact-avatar away">👧</div>
+                    <div class="contact-name">Jessica</div>
+                    <div class="status-icon">🟡</div>
+                </div>
+            </div>
+
+            <div class="contact-group">
+                <div class="group-header">▼ Family (3 online)</div>
+                <div class="contact" onclick="openChat('Mom', 'online')">
+                    <div class="contact-avatar online">👩</div>
+                    <div class="contact-name">Mom</div>
+                    <div class="status-icon">🟢</div>
+                </div>
+                <div class="contact" onclick="openChat('Dad', 'offline')">
+                    <div class="contact-avatar offline">👨</div>
+                    <div class="contact-name">Dad</div>
+                    <div class="status-icon">⚫</div>
+                </div>
+            </div>
+
+            <div class="contact-group">
+                <div class="group-header">▼ Co-workers (8 online)</div>
+                <div class="contact" onclick="openChat('Boss', 'online')">
+                    <div class="contact-avatar online">🧑</div>
+                    <div class="contact-name">Boss</div>
+                    <div class="status-icon">🟢</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="footer-btn" onclick="addContact()">➕ Add</div>
+            <div class="footer-btn" onclick="voiceCall()">📞 Call</div>
+            <div class="footer-btn" onclick="videoCall()">📹 Video</div>
+        </div>
+    </div>
+
+    <div class="chat-window" id="chatWindow">
+        <div class="chat-header">
+            <div>
+                <div style="font-weight: bold;" id="chatName">Sarah</div>
+                <div style="font-size: 10px; opacity: 0.9;">🟢 Available</div>
+            </div>
+            <div class="title-buttons">
+                <div class="title-btn" onclick="closeChat()">×</div>
+            </div>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="message">
+                <div class="message-sender">Sarah:</div>
+                <div class="message-text">Hey! You there?</div>
+            </div>
+            <div class="message">
+                <div class="message-sender">You:</div>
+                <div class="message-text">Yeah! What's up?</div>
+            </div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" class="chat-input" id="chatInput" placeholder="Type a message..." onkeypress="handleEnter(event)">
+            <button class="send-btn" onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+
+    <script>
+        function changeStatus(select) {
+            alert('Status changed to: ' + select.value + '\n\nYour Yahoo! Messenger contacts can now see your new status!');
+        }
+
+        function openChat(name, status) {
+            document.getElementById('chatName').textContent = name;
+            document.getElementById('chatWindow').classList.add('show');
+        }
+
+        function closeChat() {
+            document.getElementById('chatWindow').classList.remove('show');
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const messagesDiv = document.getElementById('chatMessages');
+            const msgDiv = document.createElement('div');
+            msgDiv.className = 'message';
+            msgDiv.innerHTML = `
+                <div class="message-sender">You:</div>
+                <div class="message-text">${text}</div>
+            `;
+            messagesDiv.appendChild(msgDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            input.value = '';
+        }
+
+        function handleEnter(e) {
+            if (e.key === 'Enter') sendMessage();
+        }
+
+        function addContact() {
+            alert('➕ Add Contact\n\nEnter Yahoo! ID:\n\nRemember when you had to know someone\'s exact Yahoo! ID?');
+        }
+
+        function voiceCall() {
+            alert('📞 Voice Call\n\nYahoo! Messenger Voice Call\n\nBefore Skype dominated voice calls!');
+        }
+
+        function videoCall() {
+            alert('📹 Video Call\n\nYahoo! Messenger Video\n\nWebcam chat in the 2000s!\nQuality: 320x240 at 10 FPS 😂');
+        }
+
+        setTimeout(() => {
+            if (confirm('💜 Yahoo! Messenger (1998-2018)\n\n• Peak: 100M+ users\n• Voice & video calls\n• Custom emoticons\n• Invisible status\n• Conference rooms\n• Shut down July 17, 2018\n\nDid you use Y! Messenger?\n\nClick OK for memories!')) {
+                alert('💜 Yahoo! Messenger Memories:\n\n• Purple Y! logo everywhere\n• Custom away messages\n• "Buzz" to annoy friends\n• Webcam chat with 240p quality\n• Conference rooms\n• IMVironments (virtual backgrounds)\n• Games built-in!\n\n"BRB" - Everyone in 2005\n\nY!M: The messenger time forgot! 💜');
+            }
+        }, 10000);
+    </script>
+
+<!-- back-to-museum -->
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

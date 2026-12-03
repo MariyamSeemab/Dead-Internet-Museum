@@ -1,0 +1,11 @@
+{
+  "id": "napster",
+  "title": "Napster File Sharing",
+  "wing": "websites",
+  "yearsActive": [1999, 2001],
+  "era": "2000s",
+  "summary": "The revolutionary peer-to-peer file sharing service that let 80 million users download free MP3s and changed music forever.",
+  "whyItDied": "Sued by record companies for copyright infringement. RIAA won a $26 million judgment in 2001.",
+  "whatReplacedIt": "LimeWire, Kazaa, then legal services like iTunes and Spotify",
+  "mode": "reconstructed"
+}

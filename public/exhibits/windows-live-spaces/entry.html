@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Windows Live Spaces</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Tahoma, Verdana, sans-serif; font-size: 12px; background: #dfe8f3; color: #333; }
+  .live-bar { background: linear-gradient(#fff, #e9eef5); border-bottom: 1px solid #b6c5d9; padding: 6px 16px; display: flex; align-items: center; gap: 18px; }
+  .live-logo { font-size: 15px; color: #1e5aa8; font-weight: bold; }
+  .live-logo span { color: #f2a10f; }
+  .live-bar a { color: #1e5aa8; text-decoration: none; cursor: pointer; }
+  .live-bar a:hover { text-decoration: underline; }
+  .live-bar .right { margin-left: auto; display: flex; gap: 12px; align-items: center; }
+  .space { max-width: 980px; margin: 0 auto; }
+  .banner { height: 150px; background: var(--banner); padding: 24px 26px; color: #fff; position: relative; transition: background 0.4s; }
+  .banner h1 { font-size: 30px; font-weight: normal; text-shadow: 1px 1px 3px rgba(0,0,0,0.5); }
+  .banner p { opacity: 0.9; margin-top: 4px; }
+  .banner .customize { position: absolute; right: 16px; top: 14px; background: rgba(255,255,255,0.85); color: #1e5aa8; border: 1px solid #fff; border-radius: 3px; padding: 4px 10px; cursor: pointer; font: 12px 'Segoe UI'; }
+  .tabs { background: var(--tabs); display: flex; padding: 0 20px; transition: background 0.4s; }
+  .tabs div { color: #fff; padding: 8px 14px; cursor: pointer; }
+  .tabs div.on { background: rgba(255,255,255,0.25); font-weight: bold; }
+  .cols { display: grid; grid-template-columns: 230px 1fr; gap: 14px; padding: 14px; background: var(--bg); transition: background 0.4s; min-height: calc(100vh - 230px); }
+  .module { background: #fff; border: 1px solid #c5d3e4; border-radius: 4px; margin-bottom: 12px; }
+  .module h3 { background: var(--mod); color: #fff; padding: 6px 10px; font-size: 12px; border-radius: 3px 3px 0 0; transition: background 0.4s; }
+  .module .c { padding: 10px; }
+  .profile-pic { width: 96px; height: 96px; border-radius: 4px; margin: 0 auto 6px; background: linear-gradient(135deg, #8fd3f4, #84fab0); display: flex; align-items: center; justify-content: center; font-size: 46px; }
+  .friend { display: inline-block; width: 60px; text-align: center; margin: 3px; cursor: pointer; font-size: 10px; }
+  .friend span { display: block; font-size: 26px; }
+  .post { background: #fff; border: 1px solid #c5d3e4; border-radius: 4px; padding: 14px 16px; margin-bottom: 12px; }
+  .post h2 { color: #1e5aa8; font-size: 17px; font-weight: normal; }
+  .post .meta { color: #888; font-size: 11px; margin: 3px 0 8px; }
+  .post .body { line-height: 1.6; }
+  .post .foot { margin-top: 10px; border-top: 1px dotted #c5d3e4; padding-top: 6px; display: flex; gap: 14px; }
+  .post .foot a { color: #1e5aa8; cursor: pointer; }
+  .comments { margin-top: 8px; background: #f4f7fb; border-radius: 3px; padding: 6px 8px; display: none; }
+  .comments.open { display: block; }
+  .comment { border-bottom: 1px solid #e1e8f0; padding: 4px 0; }
+  .comments input, .comments textarea, .editor input, .editor textarea { width: 100%; border: 1px solid #a9bad1; padding: 4px; font: 12px 'Segoe UI'; margin-top: 4px; }
+  .btn { background: linear-gradient(#fdfdfd, #dfe6ef); border: 1px solid #8fa5c2; border-radius: 3px; padding: 4px 12px; cursor: pointer; font: 12px 'Segoe UI'; margin-top: 4px; }
+  .btn.primary { background: linear-gradient(#5b9be0, #2d66b0); color: #fff; border-color: #2d66b0; }
+  .theme-picker { display: none; position: absolute; right: 16px; top: 44px; background: #fff; color: #333; border: 1px solid #8fa5c2; border-radius: 4px; padding: 8px; width: 240px; box-shadow: 0 4px 12px rgba(0,0,0,0.3); z-index: 5; }
+  .theme-picker.open { display: block; }
+  .swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 6px; }
+  .swatch { height: 40px; border-radius: 3px; cursor: pointer; border: 2px solid transparent; font-size: 9px; color: #fff; display: flex; align-items: flex-end; padding: 2px; }
+  .swatch:hover { border-color: #333; }
+  .photos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .photo { aspect-ratio: 1; border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 40px; cursor: pointer; }
+  .music-player { background: #111; color: #9cf; border-radius: 3px; padding: 6px; font-size: 11px; }
+  .music-player button { background: #333; color: #fff; border: none; padding: 2px 6px; cursor: pointer; border-radius: 2px; }
+  .guestbook-entry { border-bottom: 1px solid #e1e8f0; padding: 6px 0; }
+  .exhibit-note { background: #fffbe0; border: 1px solid #e5d27a; padding: 8px 10px; border-radius: 4px; margin-bottom: 12px; line-height: 1.5; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="live-bar">
+  <div class="live-logo">Windows Live<span>™</span></div>
+  <a onclick="note('Hotmail: 3 new messages')">Hotmail</a><a onclick="note('Messenger: 12 contacts online')">Messenger</a><a onclick="tab('blog')">Spaces</a><a onclick="note('Live Search')">Search</a>
+  <div class="right"><span>✉ 3</span><span>👤 Jenny's Space</span><a onclick="note('Signed out (not really)')">Sign out</a></div>
+</div>
+
+<div class="space">
+  <div class="banner">
+    <h1 id="spaceTitle">~*Jenny's Space*~</h1>
+    <p id="spaceTag">music, friends and random thoughts ♥</p>
+    <button class="customize" onclick="document.getElementById('picker').classList.toggle('open')">🎨 Customize</button>
+    <div class="theme-picker" id="picker">
+      <b>Choose a theme</b>
+      <div class="swatches" id="swatches"></div>
+      <div style="margin-top:8px"><b>Space title</b><input id="titleInput" style="width:100%;margin-top:3px" oninput="document.getElementById('spaceTitle').textContent=this.value"></div>
+    </div>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div class="cols">
+    <div>
+      <div class="module"><h3>Profile</h3><div class="c" style="text-align:center">
+        <div class="profile-pic">🌸</div><b>Jenny</b><br><span style="color:#888">Seattle, WA · 19</span>
+        <p style="margin-top:6px;font-style:italic" id="mood">Mood: 😊 happy</p>
+        <button class="btn" onclick="setMood()">Set mood</button>
+      </div></div>
+      <div class="module"><h3>Music</h3><div class="c">
+        <div class="music-player"><div id="song">♫ Fall Out Boy - Sugar, We're Goin Down</div><div style="margin-top:4px"><button onclick="prevSong()">⏮</button> <button id="playBtn" onclick="togglePlay()">▶</button> <button onclick="nextSong()">⏭</button> <span id="songTime">0:00</span></div></div>
+      </div></div>
+      <div class="module"><h3>Friends (<span id="friendCount">6</span>)</h3><div class="c" id="friends"></div></div>
+      <div class="module"><h3>Recent visitors</h3><div class="c" style="color:#666;line-height:1.6">Mike_88 · 5 min ago<br>xXKatieXx · 1 hr ago<br>DJ_Tom · yesterday</div></div>
+    </div>
+    <div id="main"></div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const themes = [
+  { n: 'Sky', banner: 'linear-gradient(135deg,#3a7bd5,#00d2ff)', tabs: '#2a5fa8', bg: '#dfe8f3', mod: '#3a7bd5' },
+  { n: 'Pink', banner: 'linear-gradient(135deg,#ff6a88,#ff99ac)', tabs: '#c2185b', bg: '#fde4ec', mod: '#e91e63' },
+  { n: 'Night', banner: 'linear-gradient(135deg,#141e30,#243b55)', tabs: '#0e1622', bg: '#2c3e50', mod: '#243b55' },
+  { n: 'Lime', banner: 'linear-gradient(135deg,#56ab2f,#a8e063)', tabs: '#3d7a20', bg: '#eaf6dd', mod: '#56ab2f' },
+  { n: 'Sunset', banner: 'linear-gradient(135deg,#f12711,#f5af19)', tabs: '#b71c1c', bg: '#fff1e0', mod: '#f57c00' },
+  { n: 'Purple', banner: 'linear-gradient(135deg,#654ea3,#eaafc8)', tabs: '#4a3780', bg: '#efe6f7', mod: '#654ea3' },
+  { n: 'Ocean', banner: 'linear-gradient(135deg,#1a2980,#26d0ce)', tabs: '#14206a', bg: '#dcf3f5', mod: '#1a2980' },
+  { n: 'Goth', banner: 'linear-gradient(135deg,#000,#434343)', tabs: '#000', bg: '#1a1a1a', mod: '#333' },
+];
+const posts = [
+  { t: 'OMG best concert EVER', d: 'Saturday, March 24, 2007 · 11:42 PM', b: 'Went to see Fall Out Boy tonight with Katie!!! Pete Wentz looked at me (I swear). My ears are still ringing lol. Pics coming soon on my photo album.', c: [['xXKatieXx', 'it was AMAZING!!! we need to go again'], ['Mike_88', 'jealous much']] },
+  { t: 'new layout!', d: 'Wednesday, March 21, 2007 · 4:15 PM', b: 'Changed my space theme again lol. Do u guys like the pink? Leave me a comment!', c: [['DJ_Tom', 'pink is so u']] },
+  { t: 'finals week ugh', d: 'Monday, March 12, 2007 · 9:03 PM', b: "Studying for bio. If I don't post for a week it's because I'm buried under textbooks. Wish me luck!!", c: [] },
+];
+const photos = ['🎸', '🌊', '🎂', '🐶', '🌅', '🎄', '🏖', '🎡'];
+const friends = [['Katie', '👧'], ['Mike', '🧢'], ['Tom', '🎧'], ['Sara', '🌻'], ['Ben', '🏀'], ['Lily', '🦋']];
+const guestbook = [['Mike_88', 'hey jen! cool space :)'], ['xXKatieXx', 'luv ya girl!! ♥♥♥']];
+const songs = [["Fall Out Boy - Sugar, We're Goin Down", 229], ['Panic! at the Disco - I Write Sins Not Tragedies', 186], ['Gwen Stefani - Hollaback Girl', 199]];
+let curTab = 'blog', songIdx = 0, playing = false, sec = 0;
+
+function applyTheme(t) {
+  const r = document.documentElement.style;
+  r.setProperty('--banner', t.banner); r.setProperty('--tabs', t.tabs); r.setProperty('--bg', t.bg); r.setProperty('--mod', t.mod);
+}
+$('swatches').innerHTML = themes.map((t, i) => `<div class="swatch" style="background:${t.banner}" onclick="applyTheme(themes[${i}])">${t.n}</div>`).join('');
+$('titleInput').value = $('spaceTitle').textContent;
+
+function tab(t) {
+  curTab = t;
+  $('tabs').innerHTML = [['blog', 'Blog'], ['photos', 'Photos'], ['lists', 'Lists'], ['guestbook', 'Guestbook'], ['about', 'About this exhibit']].map(([k, n]) => `<div class="${k === t ? 'on' : ''}" onclick="tab('${k}')">${n}</div>`).join('');
+  const m = $('main');
+  if (t === 'blog') {
+    m.innerHTML = `<div class="post editor"><b>✏ Add a blog entry</b><input id="newTitle" placeholder="Title"><textarea id="newBody" rows="3" placeholder="What's on your mind?"></textarea><button class="btn primary" onclick="publish()">Publish</button></div>` +
+      posts.map((p, i) => `<div class="post"><h2>${p.t}</h2><div class="meta">${p.d}</div><div class="body">${p.b}</div>
+        <div class="foot"><a onclick="toggleComments(${i})">💬 Comments (${p.c.length})</a><a onclick="note('Trackback URL copied')">Trackbacks (0)</a><a onclick="note('Permalink: jenny.spaces.live.com/blog/cns!${1000 + i}.entry')">Permalink</a></div>
+        <div class="comments" id="cm${i}">${p.c.map(c => `<div class="comment"><b>${c[0]}</b>: ${c[1]}</div>`).join('')}
+          <input id="cn${i}" placeholder="Your name"><textarea id="ct${i}" rows="2" placeholder="Add a comment"></textarea><button class="btn" onclick="addComment(${i})">Add comment</button></div></div>`).join('');
+  } else if (t === 'photos') {
+    m.innerHTML = `<div class="post"><h2>Photo album: Spring 2007</h2><div class="meta">${photos.length} photos</div><div class="photos">${photos.map((p, i) => `<div class="photo" style="background:hsl(${i * 45},70%,80%)" onclick="note('Photo ${i + 1} of ${photos.length}: ${p}')">${p}</div>`).join('')}</div>
+      <button class="btn" style="margin-top:10px" onclick="photos.push(['📷','🎉','🌈','🍕'][Math.floor(Math.random()*4)]);tab('photos')">⬆ Upload photo</button></div>`;
+  } else if (t === 'lists') {
+    m.innerHTML = `<div class="post"><h2>Favorite movies</h2><div class="body">1. Mean Girls<br>2. The Notebook<br>3. Pirates of the Caribbean</div></div>
+      <div class="post"><h2>Books I'm reading</h2><div class="body">• Harry Potter and the Half-Blood Prince<br>• Twilight</div></div>`;
+  } else if (t === 'guestbook') {
+    m.innerHTML = `<div class="post"><h2>Guestbook</h2>${guestbook.map(g => `<div class="guestbook-entry"><b>${g[0]}</b> wrote:<br>${g[1]}</div>`).join('')}
+      <div class="editor"><input id="gbName" placeholder="Your name"><textarea id="gbText" rows="2" placeholder="Sign my guestbook!"></textarea><button class="btn primary" onclick="signGb()">Sign</button></div></div>`;
+  } else {
+    m.innerHTML = `<div class="exhibit-note"><b>Windows Live Spaces (2004-2011)</b><br>Microsoft's blogging and social network started as MSN Spaces and was tied to MSN Messenger. A "gleam" showed your contacts when your Space had updated. At its peak it had around 120 million users. In 2010 Microsoft moved all blogs to WordPress.com and shut Spaces down in March 2011.<br><br><b>Try:</b> Customize the theme, publish a blog post, comment, upload photos, sign the guestbook and play the music module.</div>`;
+  }
+}
+
+function publish() {
+  const t = $('newTitle').value.trim(), b = $('newBody').value.trim();
+  if (!t || !b) return note('Please add a title and text.');
+  const d = new Date();
+  posts.unshift({ t, d: d.toDateString() + ' · ' + d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }), b, c: [] });
+  tab('blog'); note('Published! Your Messenger contacts will see a gleam ✨');
+  setTimeout(() => { posts[0].c.push(['xXKatieXx', 'first!!! lol']); if (curTab === 'blog') tab('blog'); }, 4000);
+}
+function toggleComments(i) { $('cm' + i).classList.toggle('open'); }
+function addComment(i) {
+  const n = $('cn' + i).value.trim() || 'Anonymous', c = $('ct' + i).value.trim();
+  if (!c) return;
+  posts[i].c.push([n, c]); tab('blog'); $('cm' + i).classList.add('open');
+}
+function signGb() { const n = $('gbName').value.trim() || 'Anonymous', t = $('gbText').value.trim(); if (t) { guestbook.unshift([n, t]); tab('guestbook'); } }
+function setMood() { const m = prompt('How are you feeling?', '😊 happy'); if (m) $('mood').textContent = 'Mood: ' + m; }
+
+$('friends').innerHTML = friends.map(f => `<div class="friend" onclick="note('Visiting ${f[0]}\\'s Space...')"><span>${f[1]}</span>${f[0]}</div>`).join('');
+
+function fmt(s) { return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+function showSong() { $('song').textContent = '♫ ' + songs[songIdx][0]; $('songTime').textContent = fmt(sec) + ' / ' + fmt(songs[songIdx][1]); }
+function togglePlay() { playing = !playing; $('playBtn').textContent = playing ? '⏸' : '▶'; }
+function nextSong() { songIdx = (songIdx + 1) % songs.length; sec = 0; showSong(); }
+function prevSong() { songIdx = (songIdx - 1 + songs.length) % songs.length; sec = 0; showSong(); }
+setInterval(() => { if (playing) { sec++; if (sec >= songs[songIdx][1]) nextSong(); showSong(); } }, 1000);
+
+function note(t) {
+  const n = document.createElement('div');
+  n.textContent = t;
+  n.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1e5aa8;color:#fff;padding:8px 16px;border-radius:4px;box-shadow:0 3px 10px rgba(0,0,0,0.3);z-index:99';
+  document.body.appendChild(n); setTimeout(() => n.remove(), 2200);
+}
+
+applyTheme(themes[1]); showSong(); tab('blog');
+</script>
+
+<!-- back-to-museum -->
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

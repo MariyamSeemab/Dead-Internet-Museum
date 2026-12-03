@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Metacafe - Best Videos & Funny Movies</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{background:#f1f1f1;font-family:Arial,Helvetica,sans-serif;color:#333}
+.hdr{background:#fff;border-bottom:1px solid #ddd;padding:10px 18px;display:flex;align-items:center;gap:16px}
+.logo{font:900 36px Georgia,serif;color:#333;letter-spacing:-1px}.logo span{color:#f7b500}
+.nav{background:#2e2e2e;padding:8px 18px}.nav a{color:#fff;text-decoration:none;margin-right:14px;font-size:13px;font-weight:bold}.nav a:hover{color:#f7b500}
+.search{margin-left:auto}.search input{padding:7px 10px;border:1px solid #ccc;width:240px}
+.wrap{max-width:1160px;margin:16px auto;display:grid;grid-template-columns:1fr 320px;gap:16px;padding:0 12px}
+.main,.box{background:#fff;border:1px solid #ddd}
+.player{aspect-ratio:16/9;background:#000;display:flex;align-items:center;justify-content:center;color:#fff;position:relative}
+.play{width:72px;height:72px;border-radius:50%;background:rgba(247,181,0,.92);color:#222;font-size:30px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.info{padding:14px}.info h1{font-size:26px;margin-bottom:6px}.meta{font-size:12px;color:#777;margin-bottom:10px}
+.desc{font-size:13px;line-height:1.6;color:#555}
+.tabs{display:flex;border-top:1px solid #eee}.tabs div{padding:10px 14px;font-size:13px;font-weight:bold;color:#666;border-right:1px solid #eee}.tabs .on{color:#222;background:#fafafa}
+.box h3{padding:10px 12px;background:#fafafa;border-bottom:1px solid #eee;font-size:14px}
+.item{display:flex;gap:10px;padding:10px 12px;border-bottom:1px solid #f2f2f2}.item:last-child{border:0}
+.th{width:110px;height:62px;background:#e6e6e6;display:flex;align-items:center;justify-content:center;color:#999;flex-shrink:0;position:relative}.dur{position:absolute;right:4px;bottom:4px;background:rgba(0,0,0,.75);color:#fff;font-size:10px;padding:1px 4px}
+.t{font-size:13px;font-weight:bold;margin-bottom:3px}.s{font-size:11px;color:#777}
+</style></head>
+<body>
+<div class="hdr"><div class="logo">meta<span>cafe</span></div><div class="search"><input placeholder="Search Metacafe"></div></div>
+<div class="nav"><a href="#">Home</a><a href="#">Movies</a><a href="#">Video Games</a><a href="#">Sports</a><a href="#">TV</a><a href="#">Music</a></div>
+<div class="wrap">
+  <main class="main"><div class="player" id="pl"><div class="play" onclick="document.getElementById('pl').innerHTML='<div style=\'color:#fff;text-align:center\'><div style=\'font-size:48px\'>▶</div><div style=\'margin-top:8px;font-weight:bold\'>Playing: Top 10 Movie Mistakes You Missed</div><div style=\'color:#f7b500;font-size:12px;margin-top:6px\'>Metacafe short-form player</div></div>'">▶</div></div>
+  <div class="info"><h1>Top 10 Movie Mistakes You Missed</h1><div class="meta">By ScreenFacts • 1,842,103 views • 03:24 • Entertainment</div><div class="desc">Short-form viral entertainment from Metacafe's Producer Rewards era, where creators uploaded quick clips, trailers, and top-ten style videos.</div></div>
+  <div class="tabs"><div class="on">Comments (84)</div><div>Related</div><div>Details</div></div></main>
+  <aside class="side"><div class="box"><h3>Popular Today</h3>
+    <div class="item"><div class="th">▶<div class="dur">2:14</div></div><div><div class="t">Insane Parkour Run</div><div class="s">2.4M views</div></div></div>
+    <div class="item"><div class="th">▶<div class="dur">1:58</div></div><div><div class="t">Magic Trick Revealed</div><div class="s">980K views</div></div></div>
+    <div class="item"><div class="th">▶<div class="dur">3:31</div></div><div><div class="t">Best Game Trailer Mashup</div><div class="s">1.1M views</div></div></div>
+  </div></aside>
+</div>
+
+<!-- back-to-museum -->
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body></html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Break.com - Funny Videos, Pictures & Games</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{background:#121212;color:#eee;font-family:Arial,Helvetica,sans-serif}
+.hdr{background:#000;border-bottom:4px solid #00a8ff;padding:10px 18px;display:flex;align-items:center;gap:16px}
+.logo{font-size:36px;font-weight:900}.logo span{color:#00a8ff}
+.nav{background:#1b1b1b;padding:8px 18px}.nav a{color:#ccc;text-decoration:none;margin-right:14px;font-size:13px;font-weight:bold}.nav a:hover{color:#00a8ff}
+.wrap{max-width:1200px;margin:16px auto;display:grid;grid-template-columns:1fr 320px;gap:16px;padding:0 12px}
+.main,.box{background:#181818;border:1px solid #2e2e2e}
+.player{aspect-ratio:16/9;background:#000;display:flex;align-items:center;justify-content:center;position:relative}
+.play{width:76px;height:76px;border-radius:50%;background:rgba(0,168,255,.9);display:flex;align-items:center;justify-content:center;font-size:32px;cursor:pointer}
+.info{padding:14px}.info h1{font-size:28px;margin-bottom:6px}.meta{font-size:12px;color:#aaa;margin-bottom:10px}.desc{font-size:13px;color:#ccc;line-height:1.6}
+.actions{display:flex;gap:8px;padding:0 14px 14px}.actions button{background:#252525;color:#eee;border:1px solid #333;padding:7px 12px;cursor:pointer;font-weight:bold}
+.box h3{padding:10px 12px;border-bottom:1px solid #2d2d2d;color:#00a8ff;font-size:14px}
+.item{display:flex;gap:10px;padding:10px 12px;border-bottom:1px solid #262626}.item:last-child{border:0}
+.th{width:112px;height:64px;background:#2b2b2b;display:flex;align-items:center;justify-content:center;color:#00a8ff;flex-shrink:0}.t{font-size:13px;font-weight:bold;margin-bottom:3px}.s{font-size:11px;color:#999}
+</style></head>
+<body>
+<div class="hdr"><div class="logo">Break<span>.com</span></div><div style="margin-left:auto;font-size:12px;color:#aaa">Funny Videos • Pics • Games</div></div>
+<div class="nav"><a href="#">Home</a><a href="#">Videos</a><a href="#">Pictures</a><a href="#">Games</a><a href="#">Channels</a></div>
+<div class="wrap">
+  <main class="main"><div class="player" id="bv"><div class="play" onclick="document.getElementById('bv').innerHTML='<div style=\'text-align:center\'><div style=\'font-size:52px\'>▶</div><div style=\'font-weight:bold;margin-top:8px\'>Epic Office Prank Goes Wrong</div><div style=\'color:#7fd6ff;font-size:12px;margin-top:6px\'>Break.com player</div></div>'">▶</div></div>
+  <div class="info"><h1>Epic Office Prank Goes Wrong</h1><div class="meta">2,431,992 views • prankmaster • Comedy</div><div class="desc">Break.com was a classic home for viral funny videos, pranks, and fails before short-form social video took over.</div></div>
+  <div class="actions"><button>👍 Like</button><button>Share</button><button>Favorite</button></div></main>
+  <aside class="side"><div class="box"><h3>More Break Videos</h3>
+    <div class="item"><div class="th">▶</div><div><div class="t">Skateboard Fail Compilation</div><div class="s">1.8M views</div></div></div>
+    <div class="item"><div class="th">▶</div><div><div class="t">Cat vs Printer</div><div class="s">934K views</div></div></div>
+    <div class="item"><div class="th">▶</div><div><div class="t">News Blooper Reel</div><div class="s">2.2M views</div></div></div>
+  </div></aside>
+</div>
+
+<!-- back-to-museum -->
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body></html>

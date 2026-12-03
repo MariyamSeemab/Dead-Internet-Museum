@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nokia N95 - Symbian S60</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    height: 100vh; display: flex; align-items: center; justify-content: center; gap: 50px;
+    font-family: Tahoma, 'Nokia Sans', Arial, sans-serif;
+  }
+  .phone {
+    width: 240px; height: 500px;
+    background: linear-gradient(160deg, #3a3a3a, #111);
+    border-radius: 26px;
+    padding: 30px 16px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.7), inset 0 1px 0 #666;
+  }
+  .brand { text-align: center; color: #aaa; font-size: 11px; letter-spacing: 3px; margin-bottom: 8px; }
+  .screen {
+    width: 208px; height: 260px;
+    background: #000; border: 2px solid #000;
+    position: relative; overflow: hidden;
+    font-size: 11px;
+  }
+  .sb {
+    height: 22px; background: linear-gradient(#1d4f91, #0b2d5c); color: #fff;
+    display: flex; justify-content: space-between; align-items: center; padding: 0 5px; font-size: 10px;
+  }
+  .title { background: linear-gradient(#5fa0e8, #2a6fc9); color: #fff; padding: 3px 6px; font-weight: bold; }
+  .content { height: 196px; background: linear-gradient(#e9f1fb, #c7d9ef); overflow: hidden; position: relative; }
+  .softkeys {
+    height: 22px; background: linear-gradient(#1d4f91, #0b2d5c); color: #fff;
+    display: flex; justify-content: space-between; align-items: center; padding: 0 6px; font-weight: bold;
+  }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 6px; }
+  .icon { text-align: center; padding: 6px 2px; border-radius: 4px; font-size: 10px; color: #123; }
+  .icon .e { font-size: 24px; display: block; }
+  .icon.sel { background: linear-gradient(#ffcc4d, #f29c1f); outline: 1px solid #b06b00; }
+  .list .item { padding: 5px 8px; border-bottom: 1px solid #b9cbe3; color: #123; }
+  .list .item.sel { background: linear-gradient(#ffcc4d, #f29c1f); }
+  .standby { padding: 10px; color: #123; }
+  .standby .time { font-size: 34px; font-weight: bold; color: #0b2d5c; }
+  .standby .op { font-size: 13px; margin-top: 4px; }
+  .standby .shortcuts { margin-top: 30px; display: flex; gap: 8px; font-size: 18px; }
+  .sms { width: 100%; height: 120px; border: 1px solid #7a9cc6; margin: 6px 0; padding: 4px; font: 11px Tahoma; resize: none; }
+  .snake-canvas { display: block; background: #9bbc0f; margin: 4px auto; }
+  .keys { margin-top: 16px; }
+  .navrow { display: flex; justify-content: space-between; align-items: center; }
+  .k {
+    background: linear-gradient(#555, #2a2a2a); color: #ddd; border: 1px solid #111;
+    border-radius: 8px; cursor: pointer; font-size: 11px; height: 28px;
+  }
+  .k:active { background: #777; }
+  .soft { width: 48px; }
+  .dpad { width: 96px; height: 96px; position: relative; border-radius: 50%; background: radial-gradient(#555, #222); border: 1px solid #111; }
+  .dpad button { position: absolute; background: none; border: none; color: #ddd; cursor: pointer; width: 30px; height: 30px; }
+  .dpad .u { top: 0; left: 33px; } .dpad .d { bottom: 0; left: 33px; } .dpad .l { left: 0; top: 33px; } .dpad .r { right: 0; top: 33px; }
+  .dpad .c { top: 30px; left: 30px; width: 36px; height: 36px; border-radius: 50%; background: #888; }
+  .callrow { display: flex; justify-content: space-between; margin-top: 8px; }
+  .call { width: 60px; } .green { color: #4caf50; } .red { color: #f44336; }
+  .info { max-width: 360px; color: #dfe9f3; line-height: 1.6; font-size: 14px; }
+  .info h1 { font-size: 32px; margin-bottom: 8px; }
+  .info kbd { background: #123; padding: 1px 6px; border-radius: 3px; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="brand">NOKIA</div>
+  <div class="screen">
+    <div class="sb"><span>📶 ▮▮▮▮</span><span id="sbTime">12:00</span><span>🔋 ▮▮▮</span></div>
+    <div class="title" id="title">Standby</div>
+    <div class="content" id="content"></div>
+    <div class="softkeys"><span id="lsk">Menu</span><span id="rsk">Contacts</span></div>
+  </div>
+  <div class="keys">
+    <div class="navrow">
+      <button class="k soft" onclick="key('lsk')">—</button>
+      <div class="dpad">
+        <button class="u" onclick="key('up')">▲</button>
+        <button class="d" onclick="key('down')">▼</button>
+        <button class="l" onclick="key('left')">◀</button>
+        <button class="r" onclick="key('right')">▶</button>
+        <button class="c" onclick="key('ok')"></button>
+      </div>
+      <button class="k soft" onclick="key('rsk')">—</button>
+    </div>
+    <div class="callrow">
+      <button class="k call green" onclick="key('call')">📞</button>
+      <button class="k call red" onclick="key('end')">⏻</button>
+    </div>
+  </div>
+</div>
+
+<div class="info">
+  <h1>Nokia Symbian S60</h1>
+  <p>Symbian ran on most smartphones in the world until 2010. The N95 (2007) had GPS, Wi-Fi, a 5MP camera and a slide-out media keypad. Symbian lost ground to iOS and Android, and Nokia dropped it for Windows Phone in 2011.</p>
+  <p style="margin-top:10px">Use the on-screen keys, or <kbd>Arrows</kbd> <kbd>Enter</kbd> = OK, <kbd>Q</kbd>/<kbd>P</kbd> = soft keys, <kbd>Esc</kbd> = End.</p>
+  <p style="margin-top:10px">Try: Messaging → write an SMS, or Games → Snake.</p>
+</div>
+
+<script>
+const apps = [
+  { n: 'Messaging', e: '✉' }, { n: 'Contacts', e: '👥' }, { n: 'Log', e: '📋' },
+  { n: 'Camera', e: '📷' }, { n: 'Gallery', e: '🖼' }, { n: 'Music', e: '🎵' },
+  { n: 'Web', e: '🌐' }, { n: 'Games', e: '🎮' }, { n: 'Settings', e: '⚙' },
+];
+const contacts = ['Mum', 'Dad', 'Anna', 'Ben', 'Office', 'Pizza Place'];
+let screen = 'standby', sel = 0, smsText = '', smsSent = [], snake = null;
+
+function $(id) { return document.getElementById(id); }
+function setChrome(title, l, r) { $('title').textContent = title; $('lsk').textContent = l; $('rsk').textContent = r; }
+
+function render() {
+  const c = $('content');
+  if (screen === 'standby') {
+    setChrome('Standby', 'Menu', 'Contacts');
+    const d = new Date();
+    c.innerHTML = `<div class="standby"><div class="time">${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}</div>
+      <div class="op">Vodafone UK</div><div>${d.toDateString()}</div>
+      <div class="shortcuts">✉ 🌐 📷 🎵</div>${smsSent.length ? `<div style="margin-top:10px">✉ ${smsSent.length} sent message(s)</div>` : ''}</div>`;
+  } else if (screen === 'menu') {
+    setChrome('Menu', 'Options', 'Exit');
+    c.innerHTML = '<div class="grid">' + apps.map((a, i) => `<div class="icon ${i === sel ? 'sel' : ''}"><span class="e">${a.e}</span>${a.n}</div>`).join('') + '</div>';
+  } else if (screen === 'contacts') {
+    setChrome('Contacts', 'Options', 'Back');
+    c.innerHTML = '<div class="list">' + contacts.map((n, i) => `<div class="item ${i === sel ? 'sel' : ''}">👤 ${n}</div>`).join('') + '</div>';
+  } else if (screen === 'calling') {
+    setChrome('Calling', '', 'End call');
+    c.innerHTML = `<div style="text-align:center;padding-top:50px;color:#123"><div style="font-size:36px">📞</div><b>${contacts[sel]}</b><br>calling...</div>`;
+  } else if (screen === 'sms') {
+    setChrome('New message', 'Send', 'Back');
+    c.innerHTML = `<div style="padding:6px;color:#123">To: ${contacts[2]}<textarea class="sms" id="smsBox" maxlength="160">${smsText}</textarea>
+      <div style="text-align:right" id="cnt">${160 - smsText.length} (1)</div></div>`;
+    const box = $('smsBox');
+    box.focus();
+    box.oninput = () => { smsText = box.value; $('cnt').textContent = (160 - smsText.length) + ' (1)'; };
+  } else if (screen === 'snake') {
+    setChrome('Snake EX', 'Pause', 'Back');
+    c.innerHTML = `<canvas class="snake-canvas" id="cv" width="192" height="168"></canvas><div style="text-align:center;color:#123" id="score">Score: 0</div>`;
+    startSnake();
+  } else if (screen === 'note') {
+    setChrome(apps[sel].n, '', 'Back');
+    c.innerHTML = `<div style="padding:14px;color:#123">${apps[sel].e} <b>${apps[sel].n}</b><br><br>Opening...<br><br>Memory full. Delete some data first.<br><br><small>(Classic Symbian error!)</small></div>`;
+  }
+}
+
+function key(k) {
+  if (k === 'end') { stopSnake(); screen = 'standby'; sel = 0; render(); return; }
+  if (screen === 'standby') {
+    if (k === 'lsk' || k === 'ok') { screen = 'menu'; sel = 0; }
+    else if (k === 'rsk') { screen = 'contacts'; sel = 0; }
+  } else if (screen === 'menu') {
+    if (k === 'right') sel = (sel + 1) % 9;
+    else if (k === 'left') sel = (sel + 8) % 9;
+    else if (k === 'down') sel = (sel + 3) % 9;
+    else if (k === 'up') sel = (sel + 6) % 9;
+    else if (k === 'rsk') screen = 'standby';
+    else if (k === 'ok' || k === 'lsk') {
+      const n = apps[sel].n;
+      if (n === 'Messaging') screen = 'sms';
+      else if (n === 'Contacts') { screen = 'contacts'; sel = 0; }
+      else if (n === 'Games') screen = 'snake';
+      else screen = 'note';
+    }
+  } else if (screen === 'contacts') {
+    if (k === 'down') sel = (sel + 1) % contacts.length;
+    else if (k === 'up') sel = (sel - 1 + contacts.length) % contacts.length;
+    else if (k === 'call' || k === 'ok') screen = 'calling';
+    else if (k === 'rsk') { screen = 'standby'; sel = 0; }
+  } else if (screen === 'calling') {
+    if (k === 'rsk') screen = 'contacts';
+  } else if (screen === 'sms') {
+    if (k === 'lsk') {
+      if (!smsText.trim()) return;
+      smsSent.push(smsText); smsText = '';
+      $('content').innerHTML = '<div style="padding:40px 10px;text-align:center;color:#123">✉<br>Sending message...</div>';
+      setTimeout(() => { $('content').innerHTML = '<div style="padding:40px 10px;text-align:center;color:#123">✓ Message sent to Anna</div>'; }, 800);
+      setTimeout(() => { screen = 'standby'; render(); }, 1800);
+      return;
+    }
+    if (k === 'rsk') { screen = 'menu'; sel = 0; }
+    else return;
+  } else if (screen === 'snake') {
+    if (k === 'rsk') { stopSnake(); screen = 'menu'; sel = 7; }
+    else if (k === 'lsk') { snake.paused = !snake.paused; return; }
+    else { steer(k); return; }
+  } else if (screen === 'note') {
+    if (k === 'rsk' || k === 'ok') screen = 'menu';
+  }
+  render();
+}
+
+function startSnake() {
+  stopSnake();
+  snake = { body: [[6, 5], [5, 5], [4, 5]], dir: [1, 0], food: [12, 8], score: 0, paused: false };
+  snake.timer = setInterval(stepSnake, 140);
+}
+function stopSnake() { if (snake) clearInterval(snake.timer); }
+function steer(k) {
+  const d = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[k];
+  if (d && (d[0] !== -snake.dir[0] || d[1] !== -snake.dir[1])) snake.dir = d;
+}
+function stepSnake() {
+  if (snake.paused) return;
+  const cv = $('cv'); if (!cv) return;
+  const W = 24, H = 21;
+  const head = [(snake.body[0][0] + snake.dir[0] + W) % W, (snake.body[0][1] + snake.dir[1] + H) % H];
+  if (snake.body.some(p => p[0] === head[0] && p[1] === head[1])) {
+    stopSnake();
+    $('score').textContent = 'Game over! Score: ' + snake.score;
+    return;
+  }
+  snake.body.unshift(head);
+  if (head[0] === snake.food[0] && head[1] === snake.food[1]) {
+    snake.score += 7;
+    snake.food = [Math.floor(Math.random() * W), Math.floor(Math.random() * H)];
+  } else snake.body.pop();
+  const g = cv.getContext('2d');
+  g.fillStyle = '#9bbc0f'; g.fillRect(0, 0, cv.width, cv.height);
+  g.fillStyle = '#0f380f';
+  snake.body.forEach(p => g.fillRect(p[0] * 8, p[1] * 8, 7, 7));
+  g.fillRect(snake.food[0] * 8 + 2, snake.food[1] * 8 + 2, 4, 4);
+  $('score').textContent = 'Score: ' + snake.score;
+}
+
+document.addEventListener('keydown', e => {
+  if (screen === 'sms' && e.target.id === 'smsBox' && !['Escape'].includes(e.key)) return;
+  const m = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', Enter: 'ok', q: 'lsk', p: 'rsk', Escape: 'end' };
+  if (m[e.key]) { e.preventDefault(); key(m[e.key]); }
+});
+setInterval(() => { const d = new Date(); $('sbTime').textContent = d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0'); }, 1000);
+render();
+</script>
+
+<!-- back-to-museum -->
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

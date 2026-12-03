@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Friendster - Dead Internet Museum</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+      padding: 20px;
+      min-height: 100vh;
+    }
+    .friendster-window {
+      max-width: 900px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    }
+    .header {
+      background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+      color: white;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo { font-size: 32px; font-weight: bold; }
+    .nav { display: flex; gap: 20px; }
+    .nav a { color: white; text-decoration: none; font-size: 14px; }
+    .profile-section {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 20px;
+      padding: 20px;
+    }
+    .sidebar {
+      background: #f8f8f8;
+      padding: 20px;
+      border-radius: 8px;
+    }
+    .profile-pic {
+      width: 100%;
+      aspect-ratio: 1;
+      background: linear-gradient(135deg, #ff6b35, #f7931e);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 80px;
+      margin-bottom: 15px;
+    }
+    .stat { margin: 10px 0; font-size: 13px; }
+    .stat strong { color: #ff6b35; }
+    .main-content { flex: 1; }
+    .section {
+      background: #f8f8f8;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+    .section h3 {
+      color: #ff6b35;
+      margin-bottom: 15px;
+      border-bottom: 2px solid #ff6b35;
+      padding-bottom: 10px;
+    }
+    .testimonial {
+      background: white;
+      padding: 15px;
+      border-left: 4px solid #f7931e;
+      margin: 10px 0;
+      border-radius: 4px;
+    }
+    .testimonial-author {
+      font-weight: bold;
+      color: #ff6b35;
+      margin-bottom: 5px;
+    }
+    .friends-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+    }
+    .friend-card {
+      text-align: center;
+      padding: 10px;
+      background: white;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+    .friend-card:hover { transform: scale(1.05); }
+    .friend-avatar {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #ff6b35, #f7931e);
+      border-radius: 50%;
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+    }
+    .friend-name { font-size: 12px; font-weight: bold; }
+    .btn {
+      background: #ff6b35;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      margin: 5px;
+    }
+    .btn:hover { background: #f7931e; }
+    .info-box {
+      background: #fff9e6;
+      border: 3px solid #ff6b35;
+      border-radius: 10px;
+      padding: 25px;
+      margin: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="friendster-window">
+    <div class="header">
+      <div class="logo">🤝 Friendster</div>
+      <div class="nav">
+        <a href="#">Home</a>
+        <a href="#">Profile</a>
+        <a href="#">Friends</a>
+        <a href="#">Messages</a>
+        <a href="#">Gallery</a>
+      </div>
+    </div>
+    
+    <div class="profile-section">
+      <div class="sidebar">
+        <div class="profile-pic">👤</div>
+        <h2 style="text-align: center; margin-bottom: 20px;">YourNameHere</h2>
+        
+        <div class="stat"><strong>Age:</strong> 16</div>
+        <div class="stat"><strong>Location:</strong> California, USA</div>
+        <div class="stat"><strong>Status:</strong> Single</div>
+        <div class="stat"><strong>Friends:</strong> 247</div>
+        <div class="stat"><strong>Views:</strong> 12,453</div>
+        
+        <button class="btn" style="width: 100%; margin-top: 20px;" onclick="addFriend()">
+          Add as Friend
+        </button>
+        <button class="btn" style="width: 100%; background: #666;" onclick="sendMessage()">
+          Send Message
+        </button>
+      </div>
+      
+      <div class="main-content">
+        <div class="section">
+          <h3>📝 About Me</h3>
+          <p>Hey! Welcome to my Friendster page! I love music, hanging with friends, and just living life. Add me if you're cool! 😎</p>
+          <p style="margin-top: 10px;"><strong>Interests:</strong> Music, Movies, Skateboarding, Photography</p>
+          <p><strong>Favorite Bands:</strong> Linkin Park, Good Charlotte, Sum 41</p>
+        </div>
+        
+        <div class="section">
+          <h3>💬 Testimonials (3)</h3>
+          <div class="testimonial">
+            <div class="testimonial-author">Sarah - 2 days ago</div>
+            <div>OMG best friend ever!! We have so much fun together! Love ya! 💕</div>
+          </div>
+          <div class="testimonial">
+            <div class="testimonial-author">Mike - 1 week ago</div>
+            <div>Cool dude, always down to hang. Great taste in music! 🎸</div>
+          </div>
+          <div class="testimonial">
+            <div class="testimonial-author">Jenny - 2 weeks ago</div>
+            <div>Met at the mall last week, super nice! Add me back! 😊</div>
+          </div>
+          <button class="btn" onclick="writeTestimonial()">Write Testimonial</button>
+        </div>
+        
+        <div class="section">
+          <h3>👥 Friends</h3>
+          <div class="friends-grid">
+            <div class="friend-card" onclick="viewFriend('Tom')">
+              <div class="friend-avatar">👨</div>
+              <div class="friend-name">Tom</div>
+            </div>
+            <div class="friend-card" onclick="viewFriend('Sarah')">
+              <div class="friend-avatar">👩</div>
+              <div class="friend-name">Sarah</div>
+            </div>
+            <div class="friend-card" onclick="viewFriend('Mike')">
+              <div class="friend-avatar">👦</div>
+              <div class="friend-name">Mike</div>
+            </div>
+            <div class="friend-card" onclick="viewFriend('Jenny')">
+              <div class="friend-avatar">👧</div>
+              <div class="friend-name">Jenny</div>
+            </div>
+          </div>
+          <button class="btn" style="margin-top: 15px;" onclick="viewAll()">
+            View All 247 Friends
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="info-box">
+      <h3 style="color: #ff6b35; margin-bottom: 15px;">🤝 Friendster (2002-2015)</h3>
+      <p><strong>Peak:</strong> 115 million users (2008)</p>
+      <p><strong>First major social network</strong> before MySpace & Facebook</p>
+      <p style="margin-top: 15px;"><strong>Key features:</strong></p>
+      <ul style="margin-left: 25px; line-height: 1.8;">
+        <li>Testimonials from friends (like recommendations)</li>
+        <li>Photo galleries with comments</li>
+        <li>Friend connections visualization</li>
+        <li>Profile customization</li>
+      </ul>
+      <p style="margin-top: 15px;"><strong>Why it died:</strong> MySpace offered better customization. Facebook was cleaner and faster. Technical problems and slow performance killed user growth.</p>
+      <p style="margin-top: 15px;"><strong>What replaced it:</strong> MySpace (2003), then Facebook (2004)</p>
+      <p style="margin-top: 15px; font-style: italic; color: #666;">💡 Friendster pioneered online social networking but couldn't scale. Its legacy lives on in every social network today!</p>
+    </div>
+  </div>
+  
+  <script>
+    function addFriend() {
+      alert('🤝 Friend Request Sent!\n\nWaiting for approval...\n\n(Remember when you had to WAIT for people to accept? No instant follows!)');
+    }
+    
+    function sendMessage() {
+      alert('📧 New Message\n\nTo: YourNameHere\n\nType your message...\n\n(Friendster messaging was basically email but slower)');
+    }
+    
+    function writeTestimonial() {
+      const testimonial = prompt('Write a testimonial:\n\n(This will appear on their profile for everyone to see!)');
+      if (testimonial) {
+        alert('✅ Testimonial Posted!\n\n"' + testimonial + '"\n\nWaiting for approval...\n\n(Yes, they had to APPROVE your testimonial first!)');
+      }
+    }
+    
+    function viewFriend(name) {
+      alert(`👤 ${name}'s Profile\n\nFriends: ${Math.floor(Math.random() * 500 + 50)}\nTestimonials: ${Math.floor(Math.random() * 20 + 1)}\n\nLoading... (Friendster was SLOW)`);
+    }
+    
+    function viewAll() {
+      alert('📋 All 247 Friends\n\nLoading all friends...\n\n⏳ This might take a while...\n\n(Friendster\'s slow performance was legendary!)');
+    }
+  </script>
+
+<!-- back-to-museum -->
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

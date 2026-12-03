@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>mIRC - Internet Relay Chat</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: #c0c0c0;
+            overflow: hidden;
+        }
+
+        .mirc-window {
+            width: 100%;
+            height: 100vh;
+            background: #c0c0c0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .title-bar {
+            background: linear-gradient(to bottom, #000080, #1084d0);
+            color: white;
+            padding: 3px 5px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-family: 'MS Sans Serif', Arial;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .title-bar-buttons {
+            display: flex;
+            gap: 2px;
+        }
+
+        .title-btn {
+            width: 16px;
+            height: 14px;
+            background: #c0c0c0;
+            border: 1px solid white;
+            font-size: 9px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .menu-bar {
+            background: #c0c0c0;
+            padding: 2px;
+            border-bottom: 1px solid #808080;
+            font-family: 'MS Sans Serif', Arial;
+            font-size: 11px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .menu-item {
+            padding: 2px 8px;
+            cursor: pointer;
+        }
+
+        .menu-item:hover {
+            background: #000080;
+            color: white;
+        }
+
+        .toolbar {
+            background: #c0c0c0;
+            padding: 3px;
+            border-bottom: 2px groove #808080;
+            display: flex;
+            gap: 2px;
+        }
+
+        .toolbar-btn {
+            padding: 3px 6px;
+            background: #c0c0c0;
+            border: 2px outset #ffffff;
+            font-size: 10px;
+            cursor: pointer;
+        }
+
+        .toolbar-btn:active {
+            border-style: inset;
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            overflow: hidden;
+        }
+
+        .sidebar {
+            width: 150px;
+            background: white;
+            border-right: 2px groove #808080;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .channel-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 5px;
+            font-size: 11px;
+        }
+
+        .channel-item {
+            padding: 2px 5px;
+            cursor: pointer;
+            margin-bottom: 1px;
+        }
+
+        .channel-item:hover {
+            background: #d4d0c8;
+        }
+
+        .channel-item.active {
+            background: #000080;
+            color: white;
+        }
+
+        .user-list {
+            width: 120px;
+            background: white;
+            border-left: 2px groove #808080;
+            padding: 5px;
+            overflow-y: auto;
+            font-size: 11px;
+        }
+
+        .user-item {
+            padding: 2px;
+            cursor: pointer;
+        }
+
+        .user-item:hover {
+            background: #d4d0c8;
+        }
+
+        .user-prefix {
+            color: #0000ff;
+            font-weight: bold;
+        }
+
+        .chat-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: white;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 5px;
+            overflow-y: auto;
+            font-size: 11px;
+            line-height: 1.4;
+            background: white;
+        }
+
+        .message {
+            margin-bottom: 2px;
+        }
+
+        .timestamp {
+            color: #808080;
+        }
+
+        .nick {
+            font-weight: bold;
+        }
+
+        .nick-join { color: #00aa00; }
+        .nick-quit { color: #aa0000; }
+        .nick-action { color: #aa00aa; }
+        .nick-notice { color: #0000aa; }
+        .nick-me { color: #ff0000; }
+
+        .system-message {
+            color: #008000;
+        }
+
+        .action-message {
+            color: #aa00aa;
+            font-style: italic;
+        }
+
+        .input-area {
+            border-top: 2px groove #808080;
+            padding: 5px;
+            display: flex;
+            gap: 5px;
+            background: #c0c0c0;
+        }
+
+        .message-input {
+            flex: 1;
+            padding: 2px 5px;
+            border: 2px inset #ffffff;
+            font-family: 'Courier New', monospace;
+            font-size: 11px;
+        }
+
+        .send-btn {
+            padding: 2px 15px;
+            background: #c0c0c0;
+            border: 2px outset #ffffff;
+            font-family: 'MS Sans Serif', Arial;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .send-btn:active {
+            border-style: inset;
+        }
+
+        .status-bar {
+            background: #c0c0c0;
+            border-top: 1px solid #ffffff;
+            padding: 2px 5px;
+            font-family: 'MS Sans Serif', Arial;
+            font-size: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .status-panel {
+            border: 1px inset #808080;
+            padding: 1px 5px;
+        }
+
+        .color-picker {
+            display: none;
+            position: absolute;
+            bottom: 60px;
+            left: 10px;
+            background: #c0c0c0;
+            border: 2px outset #ffffff;
+            padding: 5px;
+            gap: 3px;
+            flex-wrap: wrap;
+            width: 150px;
+        }
+
+        .color-btn {
+            width: 20px;
+            height: 20px;
+            border: 1px solid #000;
+            cursor: pointer;
+        }
+
+        .channel-topic {
+            padding: 5px;
+            background: #d4d0c8;
+            border-bottom: 2px groove #808080;
+            font-size: 10px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="mirc-window">
+        <div class="title-bar">
+            <span>mIRC - #internet-museum</span>
+            <div class="title-bar-buttons">
+                <div class="title-btn">_</div>
+                <div class="title-btn">□</div>
+                <div class="title-btn">×</div>
+            </div>
+        </div>
+
+        <div class="menu-bar">
+            <div class="menu-item">File</div>
+            <div class="menu-item">Edit</div>
+            <div class="menu-item">View</div>
+            <div class="menu-item">Favorites</div>
+            <div class="menu-item">Tools</div>
+            <div class="menu-item">Window</div>
+            <div class="menu-item">Help</div>
+        </div>
+
+        <div class="toolbar">
+            <button class="toolbar-btn" onclick="showServers()">Connect</button>
+            <button class="toolbar-btn">Setup</button>
+            <button class="toolbar-btn">Colors</button>
+            <button class="toolbar-btn">Sounds</button>
+            <button class="toolbar-btn">Scripts</button>
+        </div>
+
+        <div class="main-content">
+            <div class="sidebar">
+                <div class="channel-list">
+                    <div style="font-weight: bold; margin-bottom: 5px;">Channels</div>
+                    <div class="channel-item active">#internet-museum</div>
+                    <div class="channel-item">#90s-nostalgia</div>
+                    <div class="channel-item">#tech-talk</div>
+                    <div class="channel-item">#mp3-share</div>
+                    <div class="channel-item">#programming</div>
+                    <div class="channel-item">#gaming</div>
+                    <div class="channel-item">#music</div>
+                    <div style="font-weight: bold; margin: 10px 0 5px 0;">Queries</div>
+                    <div class="channel-item">@OpUser</div>
+                </div>
+            </div>
+
+            <div class="chat-area">
+                <div class="channel-topic">
+                    Topic: Welcome to #internet-museum - Preserving dead internet technologies | No spam | Be nice!
+                </div>
+
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message system-message">*** Now talking in #internet-museum</div>
+                    <div class="message system-message">*** Topic is 'Welcome to #internet-museum - Preserving dead internet technologies | No spam | Be nice!'</div>
+                    <div class="message system-message">*** Set by OpUser on Mon Jan 15 14:23:42</div>
+                    <div class="message">
+                        <span class="timestamp">[14:30]</span>
+                        <span class="nick" style="color: #0000ff;">@OpUser</span>
+                        <span>Hey everyone! Welcome to the museum!</span>
+                    </div>
+                    <div class="message">
+                        <span class="timestamp">[14:31]</span>
+                        <span class="nick" style="color: #00aa00;">+VoicedUser</span>
+                        <span>Can't believe Geocities is gone :(</span>
+                    </div>
+                    <div class="message">
+                        <span class="timestamp">[14:32]</span>
+                        <span class="nick" style="color: #aa0000;">RegularUser</span>
+                        <span>Remember when we all used AIM?</span>
+                    </div>
+                    <div class="message action-message">
+                        <span class="timestamp">[14:33]</span>
+                        * <span style="color: #aa00aa;">NostalgicGuy</span> misses the old internet
+                    </div>
+                    <div class="message">
+                        <span class="timestamp">[14:34]</span>
+                        <span class="nick" style="color: #ff8800;">OldSchool</span>
+                        <span>IRC is still alive! Best chat protocol ever!</span>
+                    </div>
+                    <div class="message system-message">*** NewUser has joined #internet-museum</div>
+                    <div class="message">
+                        <span class="timestamp">[14:35]</span>
+                        <span class="nick" style="color: #0000ff;">@OpUser</span>
+                        <span>Welcome NewUser!</span>
+                    </div>
+                    <div class="message">
+                        <span class="timestamp">[14:36]</span>
+                        <span class="nick" style="color: #8800aa;">TechNerd</span>
+                        <span>Anyone remember Napster? Those were the days...</span>
+                    </div>
+                    <div class="message">
+                        <span class="timestamp">[14:37]</span>
+                        <span class="nick" style="color: #aa0000;">RegularUser</span>
+                        <span>And Winamp! It really whips the llama's ass!</span>
+                    </div>
+                    <div class="message">
+                        <span class="timestamp">[14:38]</span>
+                        <span class="nick" style="color: #00aa00;">+VoicedUser</span>
+                        <span>LOL yes! And customizing your MySpace page with HTML</span>
+                    </div>
+                </div>
+
+                <div class="input-area">
+                    <input type="text" class="message-input" id="messageInput" placeholder="Type message here..." onkeypress="handleEnter(event)">
+                    <button class="send-btn" onclick="sendMessage()">Send</button>
+                </div>
+            </div>
+
+            <div class="user-list">
+                <div style="font-weight: bold; margin-bottom: 5px;">Users (12)</div>
+                <div class="user-item"><span class="user-prefix">@</span>OpUser</div>
+                <div class="user-item"><span class="user-prefix">+</span>VoicedUser</div>
+                <div class="user-item">RegularUser</div>
+                <div class="user-item">NostalgicGuy</div>
+                <div class="user-item">OldSchool</div>
+                <div class="user-item">TechNerd</div>
+                <div class="user-item">NewUser</div>
+                <div class="user-item">DigitalArchive</div>
+                <div class="user-item">RetroFan</div>
+                <div class="user-item">CodeMonkey</div>
+                <div class="user-item">WebMaster</div>
+                <div class="user-item" style="color: #ff0000; font-weight: bold;">You</div>
+            </div>
+        </div>
+
+        <div class="status-bar">
+            <div class="status-panel">Connected to irc.efnet.org</div>
+            <div class="status-panel">Lag: 0.5s</div>
+            <div class="status-panel">mIRC v6.35</div>
+        </div>
+    </div>
+
+    <script>
+        const myNick = 'You';
+        const nickColors = ['#0000ff', '#00aa00', '#aa0000', '#aa00aa', '#ff8800', '#8800aa', '#00aaaa'];
+
+        function getRandomNick() {
+            const nicks = ['OpUser', 'VoicedUser', 'RegularUser', 'NostalgicGuy', 'OldSchool', 'TechNerd'];
+            return nicks[Math.floor(Math.random() * nicks.length)];
+        }
+
+        function getRandomColor() {
+            return nickColors[Math.floor(Math.random() * nickColors.length)];
+        }
+
+        function getTimestamp() {
+            const now = new Date();
+            const hours = now.getHours().toString().padStart(2, '0');
+            const mins = now.getMinutes().toString().padStart(2, '0');
+            return `[${hours}:${mins}]`;
+        }
+
+        function addMessage(nick, text, type = 'normal') {
+            const chatMessages = document.getElementById('chatMessages');
+            const message = document.createElement('div');
+            message.className = 'message';
+
+            if (type === 'system') {
+                message.className = 'message system-message';
+                message.textContent = text;
+            } else if (type === 'action') {
+                message.className = 'message action-message';
+                message.innerHTML = `<span class="timestamp">${getTimestamp()}</span> * <span style="color: ${getRandomColor()};">${nick}</span> ${text}`;
+            } else {
+                const color = nick === myNick ? '#ff0000' : getRandomColor();
+                message.innerHTML = `
+                    <span class="timestamp">${getTimestamp()}</span>
+                    <span class="nick" style="color: ${color};">${nick}</span>
+                    <span>${text}</span>
+                `;
+            }
+
+            chatMessages.appendChild(message);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const text = input.value.trim();
+
+            if (!text) return;
+
+            // Handle commands
+            if (text.startsWith('/')) {
+                handleCommand(text);
+            } else {
+                addMessage(myNick, text);
+                // Simulate random response
+                setTimeout(() => {
+                    const responses = [
+                        'That\'s so true!',
+                        'I remember that!',
+                        'Good times...',
+                        'LOL',
+                        'Agreed!',
+                        'The internet was better back then'
+                    ];
+                    addMessage(getRandomNick(), responses[Math.floor(Math.random() * responses.length)]);
+                }, 1000 + Math.random() * 2000);
+            }
+
+            input.value = '';
+        }
+
+        function handleCommand(cmd) {
+            const parts = cmd.toLowerCase().split(' ');
+            const command = parts[0];
+
+            if (command === '/me') {
+                const action = cmd.substring(4);
+                addMessage(myNick, action, 'action');
+            } else if (command === '/quit') {
+                addMessage('', '*** You have quit IRC', 'system');
+            } else if (command === '/nick') {
+                addMessage('', `*** You are now known as ${parts[1]}`, 'system');
+            } else if (command === '/join') {
+                addMessage('', `*** You have joined ${parts[1]}`, 'system');
+            } else {
+                addMessage('', `*** Unknown command: ${command}`, 'system');
+            }
+        }
+
+        function handleEnter(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        function showServers() {
+            alert('mIRC Server List\n\nConnected to: irc.efnet.org\n\nOther servers:\n• irc.undernet.org\n• irc.dalnet.org\n• irc.freenode.net\n• irc.quakenet.org');
+        }
+
+        // Simulate random chat activity
+        setInterval(() => {
+            if (Math.random() < 0.3) {
+                const messages = [
+                    'Anyone have the latest Winamp skins?',
+                    'Check out my new Geocities page!',
+                    'BRB, phone call',
+                    'ASL?',
+                    'Download speed: 5 KB/s... patience...',
+                    'My ICQ number is 12345678',
+                    'Flash games were the best!',
+                    'Remember Real Player buffering forever?'
+                ];
+                addMessage(getRandomNick(), messages[Math.floor(Math.random() * messages.length)]);
+            }
+        }, 8000);
+    </script>
+
+<!-- back-to-museum -->
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

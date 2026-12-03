@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRT Monitor - Dead Internet Museum</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Courier New', monospace;
+      background: #000;
+      color: #0f0;
+      overflow: hidden;
+      cursor: default;
+    }
+    
+    .crt-container {
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: radial-gradient(circle, #001100 0%, #000 100%);
+    }
+    
+    .monitor {
+      width: 90%;
+      max-width: 800px;
+      aspect-ratio: 4/3;
+      background: #111;
+      border: 20px solid #2a2a2a;
+      border-radius: 20px;
+      position: relative;
+      box-shadow: 0 0 50px rgba(0, 255, 0, 0.3);
+    }
+    
+    .screen {
+      width: 100%;
+      height: 100%;
+      background: #001a00;
+      position: relative;
+      overflow-y: auto;
+      animation: flicker 0.15s infinite;
+      cursor: text;
+    }
+    
+    @keyframes flicker {
+      0% { opacity: 1; }
+      50% { opacity: 0.97; }
+      100% { opacity: 1; }
+    }
+    
+    .scanlines {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.1) 0px,
+        rgba(0, 0, 0, 0.3) 1px,
+        rgba(0, 0, 0, 0.1) 2px
+      );
+      pointer-events: none;
+      z-index: 10;
+    }
+    
+    .content {
+      padding: 30px;
+      font-size: 16px;
+      line-height: 1.8;
+      text-shadow: 0 0 5px currentColor;
+      min-height: 100%;
+    }
+    
+    .terminal-line {
+      margin: 8px 0;
+      white-space: pre-wrap;
+    }
+    
+    .cursor {
+      display: inline-block;
+      width: 10px;
+      height: 18px;
+      background: #0f0;
+      animation: blink 1s infinite;
+      margin-left: 2px;
+      vertical-align: text-bottom;
+    }
+    
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    
+    .input-line {
+      display: flex;
+      align-items: center;
+      margin-top: 10px;
+    }
+    
+    input {
+      background: transparent;
+      border: none;
+      color: #0f0;
+      font-family: 'Courier New', monospace;
+      font-size: 16px;
+      outline: none;
+      flex: 1;
+      text-shadow: 0 0 5px currentColor;
+    }
+    
+    .power-led {
+      position: absolute;
+      bottom: -30px;
+      right: 50px;
+      width: 12px;
+      height: 12px;
+      background: #0f0;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #0f0, 0 0 20px #0f0;
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    
+    .button-panel {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+      z-index: 20;
+    }
+    
+    .crt-btn {
+      padding: 10px 20px;
+      background: #333;
+      color: #0f0;
+      border: 2px solid #0f0;
+      border-radius: 5px;
+      cursor: pointer;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      transition: all 0.3s;
+      font-weight: bold;
+    }
+    
+    .crt-btn:hover {
+      background: #0f0;
+      color: #000;
+      box-shadow: 0 0 20px #0f0;
+    }
+    
+    .color-cyan { color: #0ff; }
+    .color-yellow { color: #ff0; }
+    .color-magenta { color: #f0f; }
+    .color-white { color: #fff; }
+    
+    .game-container {
+      display: none;
+      text-align: center;
+      padding: 20px;
+    }
+    
+    .snake-game {
+      border: 2px solid #0f0;
+      background: #002200;
+      margin: 20px auto;
+    }
+    
+    .score {
+      color: #ff0;
+      font-size: 20px;
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="crt-container">
+    <div class="monitor">
+      <div class="screen" id="screen">
+        <div class="scanlines"></div>
+        <div class="content" id="content">
+          <div class="terminal-line color-cyan">╔═══════════════════════════════════════════════╗</div>
+          <div class="terminal-line color-cyan">║     CRT MONITOR SIMULATOR v3.14 (1995)      ║</div>
+          <div class="terminal-line color-cyan">╚═══════════════════════════════════════════════╝</div>
+          <div class="terminal-line"></div>
+          <div class="terminal-line">Cathode Ray Tube Display initialized...</div>
+          <div class="terminal-line color-yellow">Screen Resolution: 1024x768 @ 85Hz</div>
+          <div class="terminal-line color-yellow">Phosphor Type: P22 (Green)</div>
+          <div class="terminal-line"></div>
+          <div class="terminal-line">═══════════════════════════════════════════════</div>
+          <div class="terminal-line color-magenta">📺 ABOUT CRT MONITORS:</div>
+          <div class="terminal-line"></div>
+          <div class="terminal-line">• Dominated 1970s-2000s</div>
+          <div class="terminal-line">• Used electron beams to excite phosphors</div>
+          <div class="terminal-line">• Perfect blacks, zero input lag</div>
+          <div class="terminal-line">• Weighed 20-50 lbs (9-23 kg)!</div>
+          <div class="terminal-line">• Generated LOTS of heat</div>
+          <div class="terminal-line"></div>
+          <div class="terminal-line color-cyan">💀 WHY IT DIED:</div>
+          <div class="terminal-line">LCD panels = thin, light, energy efficient</div>
+          <div class="terminal-line">CRT = bulky, heavy, power-hungry dinosaur</div>
+          <div class="terminal-line"></div>
+          <div class="terminal-line">═══════════════════════════════════════════════</div>
+          <div class="terminal-line"></div>
+          <div class="terminal-line color-yellow">🎮 AVAILABLE COMMANDS:</div>
+          <div class="terminal-line">  help      - Show all commands</div>
+          <div class="terminal-line">  snake     - Play Snake game (classic!)</div>
+          <div class="terminal-line">  bounce    - Bouncing ball demo</div>
+          <div class="terminal-line">  matrix    - Matrix rain effect</div>
+          <div class="terminal-line">  specs     - Show full specifications</div>
+          <div class="terminal-line">  clear     - Clear screen</div>
+          <div class="terminal-line">  degauss   - Degauss the monitor</div>
+          <div class="terminal-line"></div>
+          <div class="input-line">
+            <span>&gt; </span>
+            <input type="text" id="cmdInput" autocomplete="off" spellcheck="false" autofocus />
+            <span class="cursor"></span>
+          </div>
+        </div>
+        
+        <div class="game-container" id="gameContainer">
+          <div class="terminal-line color-cyan" style="font-size: 24px; margin-bottom: 10px;">🐍 SNAKE GAME 🐍</div>
+          <div class="score" id="score">Score: 0</div>
+          <canvas id="snakeCanvas" class="snake-game" width="400" height="400"></canvas>
+          <div class="terminal-line" style="margin-top: 15px;">Use ARROW KEYS to move</div>
+          <div class="terminal-line">Press ESC to exit</div>
+        </div>
+      </div>
+      <div class="power-led"></div>
+    </div>
+    
+    <div class="button-panel">
+      <button class="crt-btn" onclick="degauss()">⚡ DEGAUSS</button>
+      <button class="crt-btn" onclick="togglePower()">🔌 POWER</button>
+      <button class="crt-btn" onclick="changeColor()">🎨 COLOR</button>
+    </div>
+  </div>
+  
+  <script>
+    const content = document.getElementById('content');
+    const cmdInput = document.getElementById('cmdInput');
+    const screen = document.getElementById('screen');
+    const gameContainer = document.getElementById('gameContainer');
+    
+    let currentColor = '#0f0';
+    let isPoweredOn = true;
+    let gameRunning = false;
+    
+    const colors = ['#0f0', '#0ff', '#ff0', '#f0f', '#fff', '#f80'];
+    let colorIndex = 0;
+    
+    function print(text, color = currentColor) {
+      const line = document.createElement('div');
+      line.className = 'terminal-line';
+      line.style.color = color;
+      line.textContent = text;
+      content.appendChild(line);
+      scrollToBottom();
+    }
+    
+    function scrollToBottom() {
+      screen.scrollTop = screen.scrollHeight;
+    }
+    
+    function degauss() {
+      screen.style.animation = 'none';
+      screen.style.filter = 'blur(15px) brightness(1.8) hue-rotate(45deg)';
+      
+      setTimeout(() => screen.style.filter = 'blur(8px) brightness(1.4) hue-rotate(20deg)', 100);
+      setTimeout(() => screen.style.filter = 'blur(4px) brightness(1.2)', 200);
+      setTimeout(() => screen.style.filter = 'blur(1px)', 300);
+      setTimeout(() => {
+        screen.style.filter = 'none';
+        screen.style.animation = 'flicker 0.15s infinite';
+      }, 500);
+      
+      print('DEGAUSSING... VVVVVRRRRRRRRR!', '#ff0');
+    }
+    
+    function togglePower() {
+      isPoweredOn = !isPoweredOn;
+      if (!isPoweredOn) {
+        screen.style.background = '#000';
+        content.style.opacity = '0';
+      } else {
+        screen.style.background = '#001a00';
+        content.style.opacity = '1';
+        print('SYSTEM POWERED ON', '#0ff');
+      }
+    }
+    
+    function changeColor() {
+      colorIndex = (colorIndex + 1) % colors.length;
+      currentColor = colors[colorIndex];
+      document.body.style.color = currentColor;
+      const lines = document.querySelectorAll('.terminal-line');
+      lines.forEach(line => {
+        if (!line.className.includes('color-')) {
+          line.style.color = currentColor;
+        }
+      });
+      print(`Phosphor color changed to ${currentColor}`, currentColor);
+    }
+    
+    function runSnakeGame() {
+      content.style.display = 'none';
+      gameContainer.style.display = 'block';
+      gameRunning = true;
+      
+      const canvas = document.getElementById('snakeCanvas');
+      const ctx = canvas.getContext('2d');
+      const scoreEl = document.getElementById('score');
+      
+      const gridSize = 20;
+      const tileCount = canvas.width / gridSize;
+      
+      let snake = [{x: 10, y: 10}];
+      let food = {x: 15, y: 15};
+      let dx = 0, dy = 0;
+      let score = 0;
+      
+      document.addEventListener('keydown', handleKey);
+      
+      function handleKey(e) {
+        if (e.key === 'Escape') {
+          endGame();
+          return;
+        }
+        
+        if (e.key === 'ArrowUp' && dy === 0) { dx = 0; dy = -1; }
+        if (e.key === 'ArrowDown' && dy === 0) { dx = 0; dy = 1; }
+        if (e.key === 'ArrowLeft' && dx === 0) { dx = -1; dy = 0; }
+        if (e.key === 'ArrowRight' && dx === 0) { dx = 1; dy = 0; }
+      }
+      
+      function endGame() {
+        gameRunning = false;
+        document.removeEventListener('keydown', handleKey);
+        gameContainer.style.display = 'none';
+        content.style.display = 'block';
+        print(`Game Over! Final Score: ${score}`, '#ff0');
+        print('Type another command or play again!', '#0ff');
+        cmdInput.focus();
+      }
+      
+      function gameLoop() {
+        if (!gameRunning) return;
+        
+        // Move snake
+        const head = {x: snake[0].x + dx, y: snake[0].y + dy};
+        
+        // Check collision with walls
+        if (head.x < 0 || head.x >= tileCount || head.y < 0 || head.y >= tileCount) {
+          endGame();
+          return;
+        }
+        
+        // Check collision with self
+        if (snake.some(seg => seg.x === head.x && seg.y === head.y)) {
+          endGame();
+          return;
+        }
+        
+        snake.unshift(head);
+        
+        // Check if ate food
+        if (head.x === food.x && head.y === food.y) {
+          score++;
+          scoreEl.textContent = `Score: ${score}`;
+          food = {
+            x: Math.floor(Math.random() * tileCount),
+            y: Math.floor(Math.random() * tileCount)
+          };
+        } else {
+          snake.pop();
+        }
+        
+        // Draw
+        ctx.fillStyle = '#002200';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        
+        // Draw snake
+        ctx.fillStyle = currentColor;
+        snake.forEach((seg, i) => {
+          ctx.fillRect(seg.x * gridSize, seg.y * gridSize, gridSize - 2, gridSize - 2);
+          if (i === 0) {
+            ctx.fillStyle = '#ff0';
+            ctx.fillRect(seg.x * gridSize + 5, seg.y * gridSize + 5, 4, 4);
+            ctx.fillRect(seg.x * gridSize + 11, seg.y * gridSize + 5, 4, 4);
+            ctx.fillStyle = currentColor;
+          }
+        });
+        
+        // Draw food
+        ctx.fillStyle = '#f00';
+        ctx.fillRect(food.x * gridSize, food.y * gridSize, gridSize - 2, gridSize - 2);
+        
+        setTimeout(gameLoop, 150);
+      }
+      
+      gameLoop();
+    }
+    
+    function runMatrixEffect() {
+      print('Loading Matrix rain effect...', '#0f0');
+      setTimeout(() => {
+        const lines = 30;
+        for (let i = 0; i < lines; i++) {
+          setTimeout(() => {
+            const chars = 'アイウエオカキクケコサシスセソタチツテト01'.split('');
+            let line = '';
+            for (let j = 0; j < 60; j++) {
+              line += chars[Math.floor(Math.random() * chars.length)];
+            }
+            print(line, '#0f0');
+          }, i * 50);
+        }
+        setTimeout(() => print('Matrix effect complete.', '#0ff'), lines * 50 + 100);
+      }, 500);
+    }
+    
+    function runBounceDemo() {
+      print('Bouncing ball demo - watch the phosphor trails!', '#0ff');
+      for (let i = 0; i < 15; i++) {
+        setTimeout(() => {
+          const spaces = Math.abs(Math.sin(i / 2) * 40);
+          print(' '.repeat(Math.floor(spaces)) + '●', '#ff0');
+        }, i * 100);
+      }
+    }
+    
+    cmdInput.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') {
+        const cmd = this.value.trim().toLowerCase();
+        print('> ' + cmd, '#0ff');
+        
+        if (cmd === 'help') {
+          print('═══ AVAILABLE COMMANDS ═══', '#ff0');
+          print('  snake     - Play classic Snake game');
+          print('  bounce    - Bouncing ball animation');
+          print('  matrix    - Matrix digital rain effect');
+          print('  specs     - Show CRT specifications');
+          print('  clear     - Clear the screen');
+          print('  degauss   - Degauss the monitor');
+          print('  help      - Show this help');
+        } else if (cmd === 'snake') {
+          runSnakeGame();
+        } else if (cmd === 'matrix') {
+          runMatrixEffect();
+        } else if (cmd === 'bounce') {
+          runBounceDemo();
+        } else if (cmd === 'specs') {
+          print('═══ CRT MONITOR SPECIFICATIONS ═══', '#ff0');
+          print('Model: Generic VGA CRT (1995)');
+          print('Resolution: Up to 2048x1536');
+          print('Refresh Rate: 60-120 Hz');
+          print('Dot Pitch: 0.25-0.28mm');
+          print('Weight: 40 lbs (18 kg)');
+          print('Power: 100-150W');
+          print('Lifespan: ~30,000 hours');
+        } else if (cmd === 'clear') {
+          content.innerHTML = '<div class="input-line"><span>&gt; </span><input type="text" id="cmdInput" autocomplete="off" spellcheck="false" autofocus /><span class="cursor"></span></div>';
+          cmdInput = document.getElementById('cmdInput');
+          cmdInput.focus();
+        } else if (cmd === 'degauss') {
+          degauss();
+        } else if (cmd !== '') {
+          print(`Command not found: ${cmd}`, '#f00');
+          print('Type "help" for available commands', '#ff0');
+        }
+        
+        this.value = '';
+        scrollToBottom();
+      }
+    });
+    
+    // Keep input focused
+    screen.addEventListener('click', () => cmdInput.focus());
+  </script>
+
+<!-- back-to-museum -->
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

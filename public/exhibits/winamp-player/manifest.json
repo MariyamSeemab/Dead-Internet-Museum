@@ -1,0 +1,25 @@
+{
+  "id": "winamp-player",
+  "title": "Winamp Media Player",
+  "wing": "operating-systems",
+  "yearsActive": [1997, 2013],
+  "era": "2000s-broadband-early",
+  "summary": "The legendary MP3 player with customizable skins that really whipped the llama's ass. Defined music listening for a generation.",
+  "whyItDied": "Competition from iTunes, streaming services like Spotify, and mobile devices. AOL's acquisition and mismanagement didn't help.",
+  "whatReplacedIt": "Spotify, Apple Music, and YouTube became the dominant music platforms. VLC Player took over for local file playback.",
+  "mode": "reconstructed",
+  "entry": "entry.html",
+  "behaviorNotes": [
+    "Classic green LCD display",
+    "Equalizer with visualization",
+    "Playlist management",
+    "Customizable skins (we're using the classic one)",
+    "Volume control and time scrubbing"
+  ],
+  "interactions": ["click", "play"],
+  "provenance": {
+    "model": "Claude",
+    "promptVersion": "1.0",
+    "date": "2026-12-01"
+  }
+}

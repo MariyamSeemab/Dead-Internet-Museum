@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hotmail - Get Your Free Email</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Verdana, Arial, sans-serif; background: #fff; overflow: hidden; }
+        .hotmail-window { width: 100%; height: 100vh; display: flex; flex-direction: column; }
+        .header { background: linear-gradient(to bottom, #fff, #e6e6e6); padding: 10px 20px; border-bottom: 2px solid #0066cc; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 28px; font-weight: bold; color: #0066cc; }
+        .logo-hot { color: #ff6600; }
+        .nav { display: flex; gap: 20px; }
+        .nav-link { color: #0066cc; text-decoration: underline; cursor: pointer; font-size: 12px; }
+        .nav-link:hover { color: #0033aa; }
+        .toolbar { background: #f0f0f0; padding: 8px 20px; border-bottom: 1px solid #ccc; display: flex; gap: 10px; align-items: center; }
+        .btn { background: linear-gradient(to bottom, #fff, #e6e6e6); border: 1px solid #999; padding: 5px 15px; border-radius: 3px; cursor: pointer; font-size: 11px; }
+        .btn:hover { background: linear-gradient(to bottom, #f0f0f0, #d6d6d6); }
+        .btn-primary { background: linear-gradient(to bottom, #0066cc, #0055aa); color: white; border-color: #0033aa; }
+        .btn-primary:hover { background: linear-gradient(to bottom, #0077dd, #0066cc); }
+        .main-area { flex: 1; display: flex; }
+        .sidebar { width: 180px; background: #f9f9f9; border-right: 1px solid #ccc; padding: 10px; }
+        .folder { padding: 8px; margin-bottom: 2px; cursor: pointer; border-radius: 3px; font-size: 12px; display: flex; align-items: center; gap: 8px; }
+        .folder:hover { background: #e6e6e6; }
+        .folder.active { background: #0066cc; color: white; font-weight: bold; }
+        .folder-icon { font-size: 14px; }
+        .unread-count { background: #ff6600; color: white; padding: 1px 5px; border-radius: 10px; font-size: 10px; font-weight: bold; margin-left: auto; }
+        .inbox-area { flex: 1; display: flex; flex-direction: column; }
+        .inbox-header { background: #e6f2ff; padding: 10px 20px; border-bottom: 1px solid #0066cc; }
+        .inbox-title { font-size: 16px; font-weight: bold; color: #0066cc; }
+        .email-list { flex: 1; overflow-y: auto; }
+        .email-item { padding: 12px 20px; border-bottom: 1px solid #e6e6e6; cursor: pointer; display: flex; align-items: center; gap: 15px; }
+        .email-item:hover { background: #f9f9f9; }
+        .email-item.unread { background: #fffacd; font-weight: bold; }
+        .email-checkbox { width: 16px; height: 16px; }
+        .email-from { width: 180px; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .email-subject { flex: 1; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .email-date { width: 100px; font-size: 11px; color: #666; text-align: right; }
+        .attachment-icon { color: #666; font-size: 14px; }
+        .ad-banner { background: linear-gradient(to right, #fff, #ffe6e6); border: 2px solid #ff6600; padding: 15px; text-align: center; margin: 10px 20px; border-radius: 5px; }
+        .ad-title { color: #ff6600; font-weight: bold; margin-bottom: 5px; }
+        .ad-text { font-size: 11px; color: #666; }
+        .storage-bar { background: #f0f0f0; padding: 10px 20px; border-top: 1px solid #ccc; font-size: 11px; color: #666; }
+        .storage-meter { height: 8px; background: #e6e6e6; border-radius: 4px; margin-top: 5px; overflow: hidden; }
+        .storage-fill { height: 100%; background: linear-gradient(to right, #00aa00, #008800); width: 23%; }
+    </style>
+</head>
+<body>
+    <div class="hotmail-window">
+        <div class="header">
+            <div class="logo">
+                <span class="logo-hot">Hot</span><span>mail</span>
+            </div>
+            <div class="nav">
+                <div class="nav-link">Mail</div>
+                <div class="nav-link">Calendar</div>
+                <div class="nav-link">Contacts</div>
+                <div class="nav-link">Options</div>
+                <div class="nav-link" onclick="signOut()">Sign Out</div>
+            </div>
+        </div>
+
+        <div class="toolbar">
+            <button class="btn btn-primary" onclick="compose()">📝 New Message</button>
+            <button class="btn" onclick="deleteEmail()">🗑️ Delete</button>
+            <button class="btn">📂 Move to</button>
+            <button class="btn">🚫 Junk</button>
+            <button class="btn" onclick="markRead()">✓ Mark as Read</button>
+            <button class="btn" onclick="refresh()">↻ Refresh</button>
+        </div>
+
+        <div class="main-area">
+            <div class="sidebar">
+                <div class="folder active">
+                    <span class="folder-icon">📥</span>
+                    <span>Inbox</span>
+                    <span class="unread-count">24</span>
+                </div>
+                <div class="folder">
+                    <span class="folder-icon">📤</span>
+                    <span>Sent</span>
+                </div>
+                <div class="folder">
+                    <span class="folder-icon">📋</span>
+                    <span>Drafts</span>
+                    <span class="unread-count">3</span>
+                </div>
+                <div class="folder">
+                    <span class="folder-icon">🗑️</span>
+                    <span>Deleted</span>
+                </div>
+                <div class="folder">
+                    <span class="folder-icon">🚫</span>
+                    <span>Junk E-Mail</span>
+                    <span class="unread-count">156</span>
+                </div>
+                <div style="padding: 10px 0; margin-top: 10px; border-top: 1px solid #ccc;">
+                    <div style="font-size: 11px; color: #0066cc; cursor: pointer; padding: 5px 8px;">+ New Folder</div>
+                </div>
+            </div>
+
+            <div class="inbox-area">
+                <div class="inbox-header">
+                    <div class="inbox-title">Inbox (24 messages, 24 unread)</div>
+                </div>
+
+                <div class="ad-banner">
+                    <div class="ad-title">🎁 Get More Storage Space!</div>
+                    <div class="ad-text">Upgrade to Hotmail Plus for 2 GB of storage and no ads! Only $19.95/year</div>
+                </div>
+
+                <div class="email-list">
+                    <div class="email-item unread" onclick="openEmail(this)">
+                        <input type="checkbox" class="email-checkbox">
+                        <div class="email-from">sarah@email.com</div>
+                        <div class="email-subject">📎 Re: Meeting Tomorrow - See you at 3pm!</div>
+                        <div class="email-date">2:34 PM</div>
+                    </div>
+
+                    <div class="email-item unread" onclick="openEmail(this)">
+                        <input type="checkbox" class="email-checkbox">
+                        <div class="email-from">Amazon.com</div>
+                        <div class="email-subject">Your order has shipped!</div>
+                        <div class="email-date">1:15 PM</div>
+                    </div>
+
+                    <div class="email-item unread" onclick="openEmail(this)">
+                        <input type="checkbox" class="email-checkbox">
+                        <div class="email-from">mike.johnson@work.com</div>
+                        <div class="email-subject">📎 Budget Report Q4.xls</div>
+                        <div class="email-date">11:23 AM</div>
+                    </div>
+
+                    <div class="email-item unread" onclick="openEmail(this)">
+                        <input type="checkbox" class="email-checkbox">
+                        <div class="email-from">noreply@microsoft.com</div>
+                        <div class="email-subject">Your Hotmail account is expiring! [URGENT]</div>
+                        <div class="email-date">9:45 AM</div>
+                    </div>
+
+                    <div class="email-item unread" onclick="openEmail(this)">
+                        <input type="checkbox" class="email-checkbox">
+                        <div class="email-from">prince@nigeria.com</div>
+                        <div class="email-subject">💰 YOU WON $10,000,000!!!</div>
+                        <div class="email-date">Yesterday</div>
+                    </div>
+
+                    <div class="email-item unread" onclick="openEmail(this)">
+                        <input type="checkbox" class="email-checkbox">
+                        <div class="email-from">family_photos@photobucket.com</div>
+                        <div class="email-subject">📎 New photos uploaded (25 photos)</div>
+                        <div class="email-date">Yesterday</div>
+                    </div>
+
+                    <div class="email-item" onclick="openEmail(this)">
+                        <input type="checkbox" class="email-checkbox">
+                        <div class="email-from">newsletter@ebay.com</div>
+                        <div class="email-subject">Your watched items are ending soon!</div>
+                        <div class="email-date">Jan 10</div>
+                    </div>
+
+                    <div class="email-item unread" onclick="openEmail(this)">
+                        <input type="checkbox" class="email-checkbox">
+                        <div class="email-from">viagra_deals@pharmacy.ru</div>
+                        <div class="email-subject">🔥 V1AGRA 70% OFF - BUY NOW!!!</div>
+                        <div class="email-date">Jan 9</div>
+                    </div>
+
+                    <div class="email-item" onclick="openEmail(this)">
+                        <input type="checkbox" class="email-checkbox">
+                        <div class="email-from">support@paypal.com</div>
+                        <div class="email-subject">Please verify your account</div>
+                        <div class="email-date">Jan 8</div>
+                    </div>
+
+                    <div class="email-item unread" onclick="openEmail(this)">
+                        <input type="checkbox" class="email-checkbox">
+                        <div class="email-from">jessica@friendster.com</div>
+                        <div class="email-subject">Jessica added you as a friend on Friendster!</div>
+                        <div class="email-date">Jan 7</div>
+                    </div>
+                </div>
+
+                <div class="storage-bar">
+                    <div>Storage: 57 MB of 250 MB used</div>
+                    <div class="storage-meter">
+                        <div class="storage-fill"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function compose() {
+            alert('📝 New Message\n\nTo:\nSubject:\n\n───────────────────\n\nRemember when you had to click "Send" and hope it worked?\n\nHotmail: Where we learned about spam filters!');
+        }
+
+        function openEmail(item) {
+            item.classList.remove('unread');
+            const from = item.querySelector('.email-from').textContent;
+            const subject = item.querySelector('.email-subject').textContent;
+            
+            if (subject.includes('V1AGRA') || subject.includes('WON')) {
+                alert('⚠️ SPAM EMAIL!\n\nFrom: ' + from + '\nSubject: ' + subject + '\n\nThis is obvious spam/scam!\n\nHotmail\'s spam filter wasn\'t great in the early days.');
+            } else if (subject.includes('account is expiring')) {
+                alert('⚠️ PHISHING EMAIL!\n\n"Your Hotmail account is expiring!"\n\nThis is a phishing scam!\nMicrosoft never sent these emails.\n\nMany people fell for this in the 2000s.');
+            } else {
+                alert('📧 Email Opened\n\nFrom: ' + from + '\nSubject: ' + subject + '\n\nIn real Hotmail, this would open the full email with that classic Windows Live interface!');
+            }
+        }
+
+        function deleteEmail() {
+            alert('🗑️ Delete\n\nSelect emails to delete.\n\nDeleted items go to "Deleted Items" folder for 30 days.');
+        }
+
+        function markRead() {
+            document.querySelectorAll('.email-item.unread').forEach(item => {
+                item.classList.remove('unread');
+            });
+            alert('✓ All emails marked as read!');
+        }
+
+        function refresh() {
+            alert('↻ Checking for new mail...\n\n*dial-up modem sounds*\n\nYou have 3 new messages!\n\n(And 50 new spam emails)');
+        }
+
+        function signOut() {
+            if (confirm('Sign out of Hotmail?\n\nYou will be redirected to MSN.com')) {
+                alert('👋 Signed out!\n\nThanks for using Hotmail!\n\nGet your free email at Hotmail.com');
+            }
+        }
+
+        // Show Hotmail facts
+        setTimeout(() => {
+            if (confirm('📧 Hotmail (1996-2013)\n\n• First free web-based email\n• Founded by Sabeer Bhatia & Jack Smith\n• Sold to Microsoft for $400M (1997)\n• Peak: 350M+ users\n• Became Outlook.com (2013)\n• Original limit: 2 MB storage!\n\nRemember your @hotmail.com address?\n\nClick OK for more memories!')) {
+                alert('📧 Hotmail Memories:\n\n• "Get your free email at Hotmail"\n• Everyone had username@hotmail.com\n• 250 MB felt like unlimited space\n• Nigerian Prince scam emails\n• "Your account will expire" phishing\n• Hotmail → Windows Live Mail → Outlook\n• Checking email on school computers\n\n"From MSN Hotmail" signature on every email\n\nHotmail: Where we learned about spam! 📬');
+            }
+        }, 10000);
+    </script>
+
+<!-- back-to-museum -->
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Reader - Your RSS Feed Reader</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #f7f7f7; overflow: hidden; }
+        .reader-container { width: 100%; height: 100vh; display: flex; flex-direction: column; }
+        .header { background: linear-gradient(to bottom, #d84a38, #c03221); color: white; padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+        .logo { font-size: 24px; font-weight: bold; display: flex; align-items: center; gap: 10px; }
+        .search-bar { flex: 1; max-width: 500px; margin: 0 20px; }
+        .search-input { width: 100%; padding: 8px; border: none; border-radius: 3px; }
+        .nav { display: flex; gap: 15px; color: white; }
+        .nav-link { cursor: pointer; padding: 5px 10px; border-radius: 3px; }
+        .nav-link:hover { background: rgba(255,255,255,0.2); }
+        .main-content { flex: 1; display: flex; overflow: hidden; }
+        .sidebar { width: 250px; background: #f0f0f0; border-right: 1px solid #ddd; overflow-y: auto; }
+        .feed-list { padding: 10px; }
+        .feed-category { font-weight: bold; padding: 8px 10px; color: #333; cursor: pointer; }
+        .feed-item { padding: 8px 15px; cursor: pointer; font-size: 13px; display: flex; justify-content: space-between; align-items: center; }
+        .feed-item:hover { background: #e0e0e0; }
+        .feed-item.unread { font-weight: bold; }
+        .unread-count { background: #d84a38; color: white; padding: 2px 6px; border-radius: 10px; font-size: 11px; }
+        .article-list { width: 350px; background: white; border-right: 1px solid #ddd; overflow-y: auto; }
+        .article { padding: 15px; border-bottom: 1px solid #eee; cursor: pointer; }
+        .article:hover { background: #f9f9f9; }
+        .article.unread { background: #fffacd; }
+        .article-title { font-weight: bold; font-size: 14px; margin-bottom: 5px; }
+        .article-meta { font-size: 11px; color: #666; margin-bottom: 5px; }
+        .article-snippet { font-size: 12px; color: #333; }
+        .article-view { flex: 1; background: white; overflow-y: auto; padding: 30px; }
+        .article-full-title { font-size: 24px; font-weight: bold; margin-bottom: 10px; }
+        .article-full-meta { color: #666; font-size: 12px; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid #eee; }
+        .article-content { line-height: 1.6; }
+        .toolbar { background: #f9f9f9; padding: 10px 20px; border-bottom: 1px solid #ddd; display: flex; gap: 10px; }
+        .toolbar-btn { background: white; border: 1px solid #ddd; padding: 6px 12px; border-radius: 3px; cursor: pointer; font-size: 12px; }
+        .toolbar-btn:hover { background: #f0f0f0; }
+        .rip-banner { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(0,0,0,0.9); color: white; padding: 40px; border-radius: 10px; text-align: center; display: none; z-index: 1000; }
+        .rip-banner.show { display: block; }
+    </style>
+</head>
+<body>
+    <div class="reader-container">
+        <div class="header">
+            <div class="logo">📰 Google Reader</div>
+            <div class="search-bar"><input type="text" class="search-input" placeholder="Search feeds..."></div>
+            <div class="nav">
+                <div class="nav-link">Home</div>
+                <div class="nav-link">All items (247)</div>
+                <div class="nav-link">Starred</div>
+                <div class="nav-link" onclick="showRIP()">Settings</div>
+            </div>
+        </div>
+        <div class="toolbar">
+            <button class="toolbar-btn">↻ Refresh</button>
+            <button class="toolbar-btn" onclick="markAllRead()">✓ Mark all as read</button>
+            <button class="toolbar-btn">⭐ Star</button>
+            <button class="toolbar-btn">Share</button>
+            <button class="toolbar-btn">+ Subscribe</button>
+        </div>
+        <div class="main-content">
+            <div class="sidebar">
+                <div class="feed-list">
+                    <div class="feed-category">📂 Subscriptions (38)</div>
+                    <div class="feed-item unread" onclick="loadFeed('tech')">
+                        <span>🔧 TechCrunch</span><span class="unread-count">24</span>
+                    </div>
+                    <div class="feed-item unread" onclick="loadFeed('verge')">
+                        <span>📱 The Verge</span><span class="unread-count">18</span>
+                    </div>
+                    <div class="feed-item unread" onclick="loadFeed('ars')">
+                        <span>💻 Ars Technica</span><span class="unread-count">15</span>
+                    </div>
+                    <div class="feed-item" onclick="loadFeed('wired')"><span>🌐 Wired</span></div>
+                    <div class="feed-item unread" onclick="loadFeed('engadget')">
+                        <span>⚡ Engadget</span><span class="unread-count">12</span>
+                    </div>
+                    <div class="feed-category">📂 Blogs (12)</div>
+                    <div class="feed-item unread" onclick="loadFeed('blog1')">
+                        <span>✍️ Daring Fireball</span><span class="unread-count">3</span>
+                    </div>
+                    <div class="feed-item unread" onclick="loadFeed('blog2')">
+                        <span>📝 Kottke.org</span><span class="unread-count">5</span>
+                    </div>
+                    <div class="feed-category">📂 Comics (8)</div>
+                    <div class="feed-item unread" onclick="loadFeed('xkcd')">
+                        <span>🎨 xkcd</span><span class="unread-count">1</span>
+                    </div>
+                    <div class="feed-item" onclick="loadFeed('dino')"><span>🦖 Dinosaur Comics</span></div>
+                </div>
+            </div>
+            <div class="article-list" id="articleList">
+                <div class="article unread" onclick="showArticle(0)">
+                    <div class="article-title">Google Announces Revolutionary New Product</div>
+                    <div class="article-meta">TechCrunch • 2 hours ago</div>
+                    <div class="article-snippet">In a surprise announcement today, Google revealed...</div>
+                </div>
+                <div class="article unread" onclick="showArticle(1)">
+                    <div class="article-title">The Future of Mobile Computing</div>
+                    <div class="article-meta">The Verge • 4 hours ago</div>
+                    <div class="article-snippet">As smartphones continue to evolve, we're seeing...</div>
+                </div>
+                <div class="article unread" onclick="showArticle(2)">
+                    <div class="article-title">Why RSS Still Matters in 2013</div>
+                    <div class="article-meta">Ars Technica • 6 hours ago</div>
+                    <div class="article-snippet">Despite the rise of social media, RSS feeds remain...</div>
+                </div>
+                <div class="article unread" onclick="showArticle(3)">
+                    <div class="article-title">Breaking: Google Reader Shutting Down July 1st</div>
+                    <div class="article-meta">Multiple Sources • 1 day ago</div>
+                    <div class="article-snippet">Google has announced it will shut down Google Reader...</div>
+                </div>
+                <div class="article" onclick="showArticle(4)">
+                    <div class="article-title">Top 10 Gadgets of 2013</div>
+                    <div class="article-meta">Engadget • 2 days ago</div>
+                    <div class="article-snippet">We've rounded up the best tech products released...</div>
+                </div>
+            </div>
+            <div class="article-view" id="articleView">
+                <div class="article-full-title">Google Announces Revolutionary New Product</div>
+                <div class="article-full-meta">From TechCrunch • Posted 2 hours ago • By Sarah Tech</div>
+                <div class="article-content">
+                    <p>In a surprise announcement today, Google revealed a revolutionary new product that promises to change how we interact with technology.</p>
+                    <p style="margin-top: 15px;">The product, codenamed "Project Innovation," combines cutting-edge artificial intelligence with intuitive design to create an experience unlike anything we've seen before.</p>
+                    <p style="margin-top: 15px;">"We're incredibly excited about this launch," said a Google spokesperson. "This represents years of research and development, and we believe it will fundamentally transform the industry."</p>
+                    <p style="margin-top: 15px;">The announcement comes at a time when Google is facing increased competition from rivals in various markets. Industry analysts suggest this could be a game-changer for the company's future strategy.</p>
+                    <p style="margin-top: 15px;">More details are expected to be revealed at Google I/O next month. Stay tuned for updates as this story develops.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="rip-banner" id="ripBanner">
+        <h1 style="font-size: 48px; margin-bottom: 20px;">💔</h1>
+        <h2>Google Reader Discontinued</h2>
+        <p style="margin-top: 15px;">July 1, 2013 - A piece of internet history died</p>
+        <p style="margin-top: 10px; font-size: 14px;">Killed by Google as part of "spring cleaning"</p>
+        <button class="toolbar-btn" style="margin-top: 20px;" onclick="hideRIP()">Close</button>
+    </div>
+    <script>
+        function showArticle(index) {
+            const articles = [
+                { title: 'Google Announces Revolutionary New Product', source: 'TechCrunch', time: '2 hours ago', author: 'Sarah Tech', content: 'In a surprise announcement today, Google revealed a revolutionary new product that promises to change how we interact with technology...' },
+                { title: 'The Future of Mobile Computing', source: 'The Verge', time: '4 hours ago', author: 'John Mobile', content: 'As smartphones continue to evolve, we\'re seeing unprecedented innovation in mobile computing. The latest devices feature...' },
+                { title: 'Why RSS Still Matters in 2013', source: 'Ars Technica', time: '6 hours ago', author: 'RSS Advocate', content: 'Despite the rise of social media, RSS feeds remain the best way to curate your personal news experience. Here\'s why...' },
+                { title: 'Breaking: Google Reader Shutting Down July 1st', source: 'Multiple Sources', time: '1 day ago', author: 'Various', content: 'Google has announced it will shut down Google Reader on July 1, 2013. The news has shocked millions of users who rely on the service daily. "We know Reader has a devoted following," Google said, but usage has declined. Alternatives like Feedly and The Old Reader are seeing massive user migrations.' }
+            ];
+            const article = articles[index] || articles[0];
+            document.getElementById('articleView').innerHTML = `
+                <div class="article-full-title">${article.title}</div>
+                <div class="article-full-meta">From ${article.source} • Posted ${article.time} • By ${article.author}</div>
+                <div class="article-content"><p>${article.content}</p></div>
+            `;
+            document.querySelectorAll('.article')[index].classList.remove('unread');
+        }
+        function markAllRead() {
+            document.querySelectorAll('.article').forEach(a => a.classList.remove('unread'));
+            document.querySelectorAll('.unread-count').forEach(c => c.textContent = '0');
+            alert('All items marked as read!');
+        }
+        function loadFeed(feed) { alert('Loading ' + feed + ' feed...'); }
+        function showRIP() { document.getElementById('ripBanner').classList.add('show'); }
+        function hideRIP() { document.getElementById('ripBanner').classList.remove('show'); }
+    </script>
+
+<!-- back-to-museum -->
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

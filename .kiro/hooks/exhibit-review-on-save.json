@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Review exhibit on save",
+      "trigger": "PostFileSave",
+      "description": "When an exhibit page is saved, has Kiro check it against the exhibit rules in .kiro/steering.",
+      "matcher": "public[\\\\/]exhibits[\\\\/].*\\.html$",
+      "action": {
+        "type": "agent",
+        "prompt": "An exhibit page was just saved. Check it against .kiro/steering/development-guidelines.md: (1) self-contained, with inline CSS/JS and no external scripts; (2) reproduces the original platform's colours, fonts and window chrome; (3) implements at least one real interaction from the original; (4) works inside an iframe and at mobile widths; (5) no copyrighted audio. Also confirm the folder is mapped in customExhibitFolders or techExhibitMap in src/main.ts and that its manifest facts (years, why it died, what replaced it) are accurate. Report any violations and fix them."
+      }
+    }
+  ]
+}

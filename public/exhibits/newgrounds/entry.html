@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Newgrounds - Everything, By Everyone.</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: Verdana, Tahoma, Arial, sans-serif; font-size: 11px; background: #0c0c0c; color: #ccc; }
+  a { color: #fda238; cursor: pointer; text-decoration: none; } a:hover { text-decoration: underline; }
+  .site { width: 900px; margin: 0 auto; }
+  .head { background: linear-gradient(#3a3a3a, #161616); border: 1px solid #000; border-top: 0; padding: 8px 12px; display: flex; align-items: center; gap: 12px; }
+  .logo { font: bold 30px Impact, 'Arial Black', sans-serif; color: #fda238; letter-spacing: 1px; text-shadow: 2px 2px 0 #000, 0 0 8px #f60; }
+  .logo small { display: block; font: 10px Verdana; color: #999; letter-spacing: 0; text-shadow: none; }
+  .tank { font-size: 32px; }
+  .user { margin-left: auto; background: #111; border: 1px solid #444; padding: 5px 8px; text-align: right; line-height: 1.5; }
+  .nav { display: flex; background: #222; border: 1px solid #000; border-top: 2px solid #fda238; }
+  .nav a { padding: 6px 14px; font-weight: bold; color: #fff; border-right: 1px solid #000; }
+  .nav a.on { background: #fda238; color: #000; text-decoration: none; }
+  .pod { background: #1d1d1d; border: 1px solid #333; margin-top: 8px; }
+  .pod h2 { background: linear-gradient(#5a3a10, #2a1a05); color: #fda238; font: bold 13px Arial; padding: 5px 8px; border-bottom: 1px solid #000; display: flex; justify-content: space-between; }
+  .pod .in { padding: 8px; }
+  .cols { display: grid; grid-template-columns: 1fr 260px; gap: 8px; }
+  .sub { display: grid; grid-template-columns: 54px 1fr 150px; gap: 8px; align-items: center; padding: 6px; border-bottom: 1px solid #2a2a2a; }
+  .icon { width: 54px; height: 54px; background: #000; border: 1px solid #555; display: flex; align-items: center; justify-content: center; font-size: 28px; }
+  .sub b { color: #fff; font-size: 12px; } .sub .by { color: #888; }
+  .stars { color: #fda238; font-size: 13px; letter-spacing: 1px; } .stars .e { color: #444; }
+  .vote button { background: #333; color: #fda238; border: 1px solid #555; width: 22px; font: bold 10px Verdana; cursor: pointer; padding: 2px 0; }
+  .vote button:hover { background: #fda238; color: #000; }
+  .vote button.mine { background: #fda238; color: #000; }
+  .judge { padding: 7px; border-bottom: 1px solid #2a2a2a; }
+  .meter { height: 10px; background: #300; border: 1px solid #555; margin: 4px 0; position: relative; }
+  .meter div { height: 100%; background: linear-gradient(90deg, #c00, #fda238, #3c3); }
+  .bp { display: flex; gap: 4px; }
+  .bp button { flex: 1; font: bold 11px Verdana; padding: 3px; cursor: pointer; border: 1px solid #000; }
+  .blam { background: linear-gradient(#e33, #800); color: #fff; } .prot { background: linear-gradient(#5c5, #262); color: #fff; }
+  .bp button:disabled { opacity: 0.35; cursor: default; }
+  .dead { color: #f55; font-weight: bold; } .passed { color: #6d6; font-weight: bold; }
+  form input, form select { background: #111; border: 1px solid #555; color: #fff; padding: 3px; width: 100%; margin-bottom: 4px; }
+  .obtn { background: linear-gradient(#fdb755, #c96d00); border: 1px solid #000; color: #000; font: bold 11px Verdana; padding: 4px 10px; cursor: pointer; }
+  .stage { position: relative; }
+  canvas { display: block; background: #000; cursor: crosshair; margin: 0 auto; }
+  .medal { position: fixed; right: 16px; bottom: 16px; background: #222; border: 2px solid #fda238; color: #fff; padding: 8px 12px; display: none; z-index: 9; }
+  #log div { padding: 2px 0; border-bottom: 1px dotted #333; }
+  .about { width: 900px; margin: 10px auto 20px; background: #1d1d1d; border: 1px solid #fda238; padding: 10px 14px; line-height: 1.6; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="site">
+  <div class="head">
+    <span class="tank">🛡️</span>
+    <div class="logo">NEWGROUNDS<small>Everything, By Everyone.</small></div>
+    <div class="user">Logged in as <b style="color:#fff">LilFlashPup</b><br>Level <b id="lvl">1</b> <span id="rank">Civilian</span> · B/P: <b id="bpts" style="color:#fda238">0</b></div>
+  </div>
+  <div class="nav" id="nav">
+    <a class="on" onclick="go('front')">Front Page</a><a onclick="go('judge')">Under Judgment</a><a onclick="go('play')">Play: Pico Target Range</a><a onclick="go('submit')">Submit Flash</a>
+  </div>
+  <div id="v-front">
+    <div class="cols">
+      <div class="pod"><h2><span>★ Featured Portal Content</span><span style="color:#999;font-weight:normal">Vote 0-5!</span></h2><div class="in" id="front"></div></div>
+      <div>
+        <div class="pod"><h2>Daily Feature</h2><div class="in" id="daily"></div></div>
+        <div class="pod"><h2>Recent Activity</h2><div class="in" id="log" style="max-height:200px;overflow-y:auto"></div></div>
+      </div>
+    </div>
+  </div>
+  <div id="v-judge" style="display:none">
+    <div class="pod"><h2><span>⚖ Under Judgment</span><span style="color:#999;font-weight:normal">Blam the bad. Protect the good.</span></h2><div class="in"><div style="color:#999;margin-bottom:6px">New submissions need votes to survive. Below 30% after 25 votes, they're blammed and deleted. Above 50% after 25 votes, they pass into the Portal. Voting with the crowd earns Blam/Protect points.</div><div id="judge"></div></div></div>
+  </div>
+  <div id="v-play" style="display:none">
+    <div class="pod"><h2><span>🎯 Pico's Target Range</span><span id="ghud" style="color:#fff;font-weight:normal"></span></h2>
+      <div class="in stage"><canvas id="cv" width="640" height="360"></canvas>
+      <div style="text-align:center;margin-top:6px"><button class="obtn" onclick="startGame()">▶ Start / Restart</button> <span style="color:#999">Click the aliens. Don't shoot the friendly tanks! 30 seconds.</span></div></div>
+    </div>
+  </div>
+  <div id="v-submit" style="display:none">
+    <div class="pod"><h2>Submit to the Portal</h2><div class="in" style="width:360px">
+      <form onsubmit="submitFlash(event)">
+        Title:<input id="sTitle" maxlength="40" required placeholder="My First Stick Fight">
+        Type:<select id="sType"><option>Movie</option><option>Game</option></select>
+        Icon:<select id="sIcon"><option>🎬</option><option>🕹</option><option>🥷</option><option>👽</option><option>🤖</option><option>🦖</option></select>
+        <button class="obtn">Upload .swf</button>
+      </form>
+      <div id="subMsg" style="margin-top:6px;color:#fda238"></div></div></div>
+  </div>
+</div>
+<div class="about"><b>Newgrounds (founded 1995 by Tom Fulp; Flash Portal from 2000).</b> Newgrounds let anyone upload Flash animations and games. New entries went "Under Judgment", where users voted 0-5 and could Blam (vote to delete) or Protect them. Many web cartoonists and indie game developers got their start here. Newgrounds is still running today, but the Flash era ended with Flash Player's end-of-life on December 31, 2020. The site added the open-source Ruffle emulator so much of its old Flash archive still plays.<br><b>Try:</b> vote 0-5 on front-page items, Blam or Protect submissions Under Judgment and watch them get blammed or pass, earn B/P points to level up, upload your own "movie", and play Pico's Target Range (unlock medals).</div>
+<div class="medal" id="medal"></div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const front = [
+  { e: '🥷', t: 'Stickman Showdown 4', by: 'InkBlotStudio', type: 'Movie', sum: 4.4 * 2310, n: 2310 },
+  { e: '🎯', t: "Pico's Target Range", by: 'LilFlashPup', type: 'Game', sum: 4.1 * 980, n: 980, play: true },
+  { e: '🤖', t: 'Robot Rumble Arena', by: 'BoltCrafter', type: 'Game', sum: 3.9 * 1642, n: 1642 },
+  { e: '🦖', t: 'Dino Detective Ep. 2', by: 'PaleoToons', type: 'Movie', sum: 4.2 * 731, n: 731 },
+  { e: '🍌', t: 'Banana Dance Loop 3000', by: 'xXLoopKidXx', type: 'Movie', sum: 3.2 * 4102, n: 4102 },
+];
+let judging = [
+  { e: '📦', t: 'my first animation plz be nice', by: 'tinyspud', score: 0.42, votes: 6 },
+  { e: '👽', t: 'Alien Escape Demo', by: 'CometCat', score: 0.61, votes: 9 },
+  { e: '⬛', t: 'test test test', by: 'asdfgh123', score: 0.18, votes: 12 },
+  { e: '🐸', t: 'Frog Band Live', by: 'LilyPadPete', score: 0.55, votes: 4 },
+];
+const myVotes = {}, judged = {};
+const me = { bp: 0, lvl: 1 };
+const ranks = ['Civilian', 'Police Officer', 'Sergeant', 'Lieutenant', 'Captain', 'Major', 'Colonel', 'General'];
+function go(v) {
+  ['front', 'judge', 'play', 'submit'].forEach((k, i) => { $('v-' + k).style.display = k === v ? 'block' : 'none'; $('nav').children[i].classList.toggle('on', k === v); });
+}
+const starHtml = a => { const f = Math.round(a); return '★'.repeat(f) + `<span class="e">${'★'.repeat(5 - f)}</span>`; };
+function renderFront() {
+  $('front').innerHTML = front.map((s, i) => `<div class="sub"><div class="icon">${s.e}</div><div><b>${esc(s.t)}</b> <span class="by">${s.type} by <a>${esc(s.by)}</a></span><br><span class="stars">${starHtml(s.sum / s.n)}</span> ${(s.sum / s.n).toFixed(2)} / 5.00 · ${s.n.toLocaleString()} votes${s.play ? ' · <a onclick="go(\'play\')">▶ Play now</a>' : ''}</div>
+    <div class="vote">${[0, 1, 2, 3, 4, 5].map(v => `<button class="${myVotes[i] === v ? 'mine' : ''}" onclick="vote(${i},${v})">${v}</button>`).join('')}<div style="color:#888;margin-top:2px">${myVotes[i] !== undefined ? 'You voted ' + myVotes[i] : 'Your vote'}</div></div></div>`).join('');
+  const top = [...front].sort((a, b) => b.sum / b.n - a.sum / a.n)[0];
+  $('daily').innerHTML = `<div style="font-size:40px;text-align:center">${top.e}</div><div style="text-align:center"><b style="color:#fff">${esc(top.t)}</b><br>by ${esc(top.by)}<br><span class="stars">${starHtml(top.sum / top.n)}</span></div>`;
+}
+function vote(i, v) {
+  const s = front[i];
+  if (myVotes[i] !== undefined) s.sum -= myVotes[i]; else s.n++;
+  myVotes[i] = v; s.sum += v; log(`You voted <b>${v}</b> on "${esc(s.t)}"`); renderFront();
+}
+function log(h) { $('log').insertAdjacentHTML('afterbegin', `<div>${h}</div>`); }
+function renderJudge() {
+  $('judge').innerHTML = judging.map((s, i) => {
+    const st = judged[s.t + s.by];
+    return `<div class="judge"><div style="display:flex;gap:8px;align-items:center"><div class="icon" style="width:40px;height:40px;font-size:20px">${s.e}</div><div style="flex:1"><b style="color:#fff">${esc(s.t)}</b> by ${esc(s.by)}
+      <div class="meter"><div style="width:${s.score * 100}%"></div></div>Score: ${(s.score * 5).toFixed(2)} · ${s.votes} / 25 votes ${s.dead ? '<span class="dead">☠ BLAMMED! This submission has been deleted.</span>' : s.passed ? '<span class="passed">✔ PASSED! Moved to the Portal.</span>' : ''}</div>
+      <div class="bp" style="width:180px"><button class="blam" ${st || s.dead || s.passed ? 'disabled' : ''} onclick="judge(${i},0)">💥 BLAM</button><button class="prot" ${st || s.dead || s.passed ? 'disabled' : ''} onclick="judge(${i},1)">🛡 PROTECT</button></div></div></div>`;
+  }).join('') || '<div>Nothing under judgment right now.</div>';
+}
+function judge(i, good) {
+  const s = judging[i]; judged[s.t + s.by] = good ? 'p' : 'b';
+  s.score = (s.score * s.votes + (good ? 0.9 : 0.05)) / (s.votes + 1); s.votes++;
+  s.myVote = good; log(`You ${good ? 'protected' : 'blammed'} "${esc(s.t)}"`); checkFate(s); renderJudge();
+}
+function checkFate(s) {
+  if (s.dead || s.passed || s.votes < 25) return;
+  if (s.score < 0.3) { s.dead = true; log(`☠ "${esc(s.t)}" was blammed.`); award(s, 0); }
+  else if (s.score >= 0.5) { s.passed = true; front.push({ e: s.e, t: s.t, by: s.by, type: 'Movie', sum: s.score * 5 * 25, n: 25 }); renderFront(); log(`✔ "${esc(s.t)}" passed judgment!`); award(s, 1); }
+  else { s.votes = 18; return; }
+  setTimeout(() => { judging = judging.filter(x => x !== s); renderJudge(); }, 6000);
+}
+function award(s, outcome) {
+  if (s.myVote === undefined || s.myVote !== outcome) return;
+  me.bp += 1; me.lvl = 1 + Math.floor(me.bp / 2);
+  $('bpts').textContent = me.bp; $('lvl').textContent = me.lvl; $('rank').textContent = ranks[Math.min(ranks.length - 1, Math.floor((me.lvl - 1) / 2))];
+  medal(`+1 ${outcome ? 'Protect' : 'Blam'} point! You voted with the crowd.`);
+}
+const newbies = [['🐱', 'cat jumps (loop)', 'meowmix'], ['🚀', 'Space Ninjas Trailer', 'OrbitInk'], ['🗿', 'rock', 'r0ck_l0rd'], ['🎸', 'Garage Band Hero', 'RiffRaff7'], ['🧀', 'Cheese Quest RPG', 'Goudaman'], ['❓', 'untitled-1.swf', 'nobody999']];
+setInterval(() => {
+  judging.forEach(s => {
+    if (s.dead || s.passed) return;
+    const lean = s.quality === undefined ? (s.quality = s.score) : s.quality;
+    s.score = (s.score * s.votes + (Math.random() < lean ? 0.85 : 0.1)) / (s.votes + 1); s.votes++; checkFate(s);
+  });
+  if (judging.filter(s => !s.dead && !s.passed).length < 4) { const [e, t, by] = pick(newbies); judging.push({ e, t, by, score: Math.random() * 0.8 + 0.1, votes: 0 }); }
+  renderJudge();
+}, 1500);
+function submitFlash(ev) {
+  ev.preventDefault();
+  const t = $('sTitle').value.trim().slice(0, 40); if (!t) return;
+  judging.unshift({ e: $('sIcon').value, t, by: 'LilFlashPup', score: 0.5, votes: 0, quality: 0.7 });
+  $('subMsg').innerHTML = `"${esc(t)}" uploaded! It's now <a onclick="go('judge')">Under Judgment</a>. Good luck...`;
+  $('sTitle').value = ''; log(`You submitted "${esc(t)}"`); renderJudge();
+}
+let medalT;
+function medal(t) { $('medal').innerHTML = '🏅 ' + t; $('medal').style.display = 'block'; clearTimeout(medalT); medalT = setTimeout(() => $('medal').style.display = 'none', 2600); }
+
+/* Pico's Target Range */
+const cv = $('cv'), x = cv.getContext('2d');
+let targets = [], score = 0, hits = 0, shotsFired = 0, timeLeft = 0, running = false, flashes = [], lastSpawn = 0, got = {};
+function startGame() { targets = []; flashes = []; score = 0; hits = 0; shotsFired = 0; timeLeft = 30; running = true; lastSpawn = 0; }
+function spawn() {
+  const friendly = Math.random() < 0.2;
+  targets.push({ x: 40 + Math.random() * 560, y: 60 + Math.random() * 260, r: 0, max: friendly ? 22 : 16 + Math.random() * 10, life: 1.6 + Math.random(), friendly });
+}
+cv.addEventListener('mousedown', e => {
+  if (!running) { startGame(); return; }
+  const rc = cv.getBoundingClientRect(), mx = (e.clientX - rc.left) * 640 / rc.width, my = (e.clientY - rc.top) * 360 / rc.height;
+  shotsFired++; flashes.push({ x: mx, y: my, t: 0.2 });
+  for (let i = targets.length - 1; i >= 0; i--) {
+    const t = targets[i];
+    if (Math.hypot(mx - t.x, my - t.y) < t.r) {
+      targets.splice(i, 1);
+      if (t.friendly) { score = Math.max(0, score - 50); timeLeft = Math.max(0, timeLeft - 3); }
+      else { hits++; score += Math.round(100 - t.r * 2); }
+      break;
+    }
+  }
+  if (hits === 1 && !got.first) { got.first = 1; medal('Medal: First Blood (5 pts)'); }
+  if (hits === 25 && !got.sharp) { got.sharp = 1; medal('Medal: Sharpshooter (25 pts)'); }
+});
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (running) {
+    timeLeft -= dt; lastSpawn -= dt;
+    if (lastSpawn <= 0) { spawn(); lastSpawn = Math.max(0.35, 0.9 - (30 - timeLeft) * 0.015); }
+    targets.forEach(t => { t.life -= dt; t.r = t.life > 0.4 ? Math.min(t.max, t.r + dt * 80) : Math.max(0, t.r - dt * 60); });
+    targets = targets.filter(t => t.life > 0 || t.r > 0);
+    if (timeLeft <= 0) { running = false; timeLeft = 0; if (score >= 2000 && !got.pro) { got.pro = 1; medal('Medal: Pico Would Be Proud (50 pts)'); } log(`You scored ${score} in Pico's Target Range`); }
+  }
+  x.fillStyle = '#1a0f05'; x.fillRect(0, 0, 640, 360);
+  x.fillStyle = '#2b1a08'; for (let i = 0; i < 640; i += 40) x.fillRect(i, 330, 20, 30);
+  targets.forEach(t => {
+    x.save(); x.translate(t.x, t.y);
+    x.fillStyle = t.friendly ? '#3a7' : '#7c3'; x.beginPath(); x.arc(0, 0, t.r, 0, 7); x.fill();
+    if (t.r > 8) {
+      if (t.friendly) { x.fillStyle = '#254'; x.fillRect(-t.r * 0.6, -t.r * 0.2, t.r * 1.2, t.r * 0.5); x.fillRect(0, -t.r * 0.35, t.r * 0.9, t.r * 0.15); }
+      else { x.fillStyle = '#000'; x.beginPath(); x.ellipse(-t.r * 0.35, -t.r * 0.1, t.r * 0.22, t.r * 0.35, 0.4, 0, 7); x.ellipse(t.r * 0.35, -t.r * 0.1, t.r * 0.22, t.r * 0.35, -0.4, 0, 7); x.fill(); }
+    }
+    x.restore();
+  });
+  flashes.forEach(f => { f.t -= dt; x.fillStyle = `rgba(255,200,60,${Math.max(0, f.t * 4)})`; x.beginPath(); x.arc(f.x, f.y, 12, 0, 7); x.fill(); });
+  flashes = flashes.filter(f => f.t > 0);
+  x.fillStyle = '#fda238'; x.font = 'bold 14px Verdana'; x.textAlign = 'left';
+  x.fillText(`SCORE ${score}   TIME ${timeLeft.toFixed(1)}   ACC ${shotsFired ? Math.round(hits / shotsFired * 100) : 0}%`, 10, 22);
+  if (!running) { x.textAlign = 'center'; x.font = 'bold 26px Impact, Arial'; x.fillText(timeLeft === 0 && shotsFired ? `TIME UP! ${score} POINTS` : "PICO'S TARGET RANGE", 320, 160); x.font = '13px Verdana'; x.fillStyle = '#fff'; x.fillText('Click to start', 320, 190); }
+  $('ghud').textContent = `Medals: ${Object.keys(got).length}/3`;
+  requestAnimationFrame(frame);
+}
+renderFront(); renderJudge(); log('Welcome back, LilFlashPup!'); requestAnimationFrame(frame);
+</script>
+
+<!-- back-to-museum -->
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

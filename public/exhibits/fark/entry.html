@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FARK.com: It's not news, it's Fark</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #e8e8e8; font: 11px Verdana, Arial, sans-serif; color: #222; }
+  a { color: #1a3c8a; cursor: pointer; }
+  .wrap { width: 900px; margin: 0 auto; background: #fff; border: 1px solid #aaa; border-top: none; }
+  .top { background: linear-gradient(#2e5a9e, #1b3a6e); color: #fff; padding: 8px 12px 0; position: relative; }
+  .top.tf { background: linear-gradient(#7a5a10, #3e2c05); }
+  .logo { font: italic bold 38px Georgia, 'Times New Roman', serif; letter-spacing: -1px; color: #fff; text-shadow: 2px 2px 0 #0a1a3a; }
+  .logo span { color: #ffcc33; }
+  .tagline { font-size: 11px; color: #cdd9ee; margin: -4px 0 6px 4px; font-style: italic; }
+  .userbox { position: absolute; right: 12px; top: 10px; text-align: right; line-height: 1.7; }
+  .userbox button { font: bold 11px Verdana; padding: 2px 8px; cursor: pointer; border: 1px solid #a07a10; background: linear-gradient(#ffe27a, #e0b020); border-radius: 3px; }
+  .tfbadge { background: #ffcc33; color: #3e2c05; font-weight: bold; padding: 0 3px; border-radius: 2px; font-size: 9px; margin-left: 3px; }
+  .tabs { display: flex; gap: 2px; }
+  .tabs span { padding: 4px 12px; background: #4a74b8; color: #fff; cursor: pointer; border-radius: 4px 4px 0 0; font-weight: bold; }
+  .tabs span.on { background: #fff; color: #1b3a6e; }
+  .notice { background: #fffbcc; border-bottom: 1px solid #e0d080; padding: 5px 12px; display: none; }
+  .notice.on { display: block; }
+  .cols { display: grid; grid-template-columns: 1fr 250px; }
+  .main { padding: 10px 12px; border-right: 1px solid #ddd; min-height: 420px; }
+  .side { padding: 10px; background: #f4f6fa; }
+  .side h3 { font-size: 12px; background: #1b3a6e; color: #fff; padding: 3px 6px; margin: 0 0 6px; }
+  .side h3.gold { background: #7a5a10; }
+  .side label { display: block; margin-top: 5px; font-weight: bold; }
+  .side input, .side select, .side textarea { width: 100%; font: 11px Verdana; padding: 2px; border: 1px solid #999; }
+  .side .btn { margin-top: 6px; }
+  .btn { font: bold 11px Verdana; padding: 2px 10px; cursor: pointer; border: 1px solid #555; background: linear-gradient(#fff, #ddd); border-radius: 2px; }
+  .date { background: #dfe6f2; font-weight: bold; padding: 3px 6px; margin: 8px 0 4px; color: #1b3a6e; }
+  .date.gold { background: #f3e6bd; color: #5a4008; }
+  table.links { width: 100%; border-collapse: collapse; }
+  table.links td { padding: 3px 4px; border-bottom: 1px dotted #ccc; vertical-align: middle; }
+  table.links tr:hover td { background: #f5f8ff; }
+  td.src { color: #666; white-space: nowrap; font-size: 10px; width: 1%; }
+  td.tg { width: 1%; }
+  td.cm { width: 1%; white-space: nowrap; text-align: right; }
+  td.hl a { color: #000; text-decoration: none; font-size: 12px; }
+  td.hl a:hover { text-decoration: underline; color: #1a3c8a; }
+  tr.queue td { color: #888; } tr.queue td.hl a { color: #777; }
+  .tag { display: inline-block; min-width: 64px; text-align: center; color: #fff; font: bold 10px Arial; padding: 2px 4px; border: 1px solid rgba(0,0,0,.35); border-radius: 2px; cursor: pointer; text-shadow: 1px 1px 0 rgba(0,0,0,.3); }
+  .st { font-size: 9px; font-weight: bold; padding: 0 3px; border-radius: 2px; margin-left: 4px; }
+  .st.pending { background: #ffe27a; color: #5a4008; } .st.rejected { background: #ccc; color: #555; } .st.green { background: #3a9a3a; color: #fff; } .st.queue { background: #ddd; color: #666; }
+  .filter { background: #eef; border: 1px solid #ccd; padding: 4px 8px; margin-bottom: 6px; }
+  .sf { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+  .sf div { border: 2px solid #3a9a3a; background: #f0fff0; padding: 6px; min-height: 50px; }
+  .sf div.funny { border-color: #d0508a; background: #fff0f6; }
+  .sf b { display: block; margin-bottom: 3px; }
+  .cmt { border-bottom: 1px solid #e4e4e4; padding: 7px 2px; }
+  .cmt .who { font-weight: bold; color: #1b3a6e; }
+  .cmt .when { color: #999; font-size: 10px; margin-left: 6px; }
+  .cmt .txt { margin: 4px 0; font-size: 12px; line-height: 1.4; }
+  .vote { font: 10px Verdana; border: 1px solid #aaa; background: #f6f6f6; padding: 1px 6px; cursor: pointer; border-radius: 2px; margin-right: 4px; }
+  .vote.on.s { background: #3a9a3a; color: #fff; } .vote.on.f { background: #d0508a; color: #fff; }
+  textarea { resize: vertical; }
+  .cbox textarea { width: 100%; height: 60px; font: 12px Verdana; padding: 4px; border: 1px solid #999; margin: 6px 0; }
+  .mine li { margin: 3px 0 3px 14px; }
+  .about { padding: 10px 12px; border-top: 1px solid #ccc; background: #fafafa; line-height: 1.6; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top" id="top">
+    <div class="logo">FARK<span>.com</span></div>
+    <div class="tagline">It's not news, it's Fark.</div>
+    <div class="userbox" id="userbox"></div>
+    <div class="tabs" id="tabs"></div>
+  </div>
+  <div class="notice" id="notice"></div>
+  <div class="cols">
+    <div class="main" id="main"></div>
+    <div class="side">
+      <h3>Submit a link</h3>
+      <div>
+        <label>URL</label><input id="sUrl" placeholder="http://www.example.com/story">
+        <label>Tag</label><select id="sTag"></select>
+        <label>Tab</label><select id="sCat"><option>Main</option><option>Sports</option><option>Business</option><option>Geek</option><option>Showbiz</option></select>
+        <label>Headline <span id="hCount" style="font-weight:normal;color:#888">(0/120)</span></label>
+        <textarea id="sHead" rows="3" maxlength="120" oninput="$('hCount').textContent='('+this.value.length+'/120)'"></textarea>
+        <button type="button" class="btn" onclick="submitLink()">Submit</button> <button type="button" class="btn" onclick="inspire()">Need inspiration?</button>
+      </div>
+      <h3 style="margin-top:12px">Your submissions</h3>
+      <ul class="mine" id="mine"></ul>
+      <h3 style="margin-top:12px">Tags</h3>
+      <div id="legend" style="display:flex;flex-wrap:wrap;gap:3px"></div>
+      <h3 class="gold" style="margin-top:12px">TotalFark</h3>
+      <div id="tfInfo"></div>
+    </div>
+  </div>
+  <div class="about"><b>Fark (late 1990s–present).</b> Drew Curtis started Fark as a place to share odd news links. Readers submit a link with their own funny headline, and admins "greenlight" the best ones onto the front page. Each link gets a tag image such as [Florida], [Dumbass] or [Obvious], and the Florida tag helped spread the "Florida Man" meme. TotalFark, a paid subscription, showed members every submitted link, not just the greenlit ones. Fark is still online, but in the 2010s most news sharing moved to Reddit, Twitter and Facebook. All headlines, sources and users here are fictional.<br><b>Try:</b> click a tag to filter, open a comment thread and vote Smart or Funny, submit your own link and wait for an admin to greenlight it, then buy TotalFark with imaginary money to see the reject pile.</div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const TAGS = { Florida: '#e8731c', Dumbass: '#8b5a2b', Obvious: '#888888', Weird: '#7b3fa0', Amusing: '#3a9a3a', Cool: '#2a6fc0', Followup: '#1a8a8a', Interesting: '#20407a', Hero: '#c8960a', Silly: '#d0508a', Strange: '#5a2a6a', Sad: '#6a7a8a' };
+const USERS = ['GatorBait77', 'SubbyMcSubmitter', 'CaptainObvious_TF', 'ElBartoFan', 'MrSnarkpants', 'HeadlineHarold', 'TagPolice', 'LurkerSince99', 'WeirdNewsWendy', 'CouchPotato3000'];
+const QUIPS = ['Came for the Florida tag, was not disappointed.', 'Obvious tag is obvious.', 'This is why we can\'t have nice things.', 'Subby, that headline was art.', 'I see what you did there.', 'Dumbass tag doesn\'t cover it. We need a bigger tag.', 'Hero tag spotted. Faith in humanity restored for at least ten minutes.', 'Slow news day?', 'Five bucks says this was on TotalFark three hours ago.', 'Wait, this isn\'t Florida? Huh.', 'Read the article. Wish I hadn\'t, it was mostly ads.', 'Nobody tell my mom about this one.'];
+const REJECT = ['Fourteen other people submitted this story. One of them made a pun.', 'The admins were at lunch.', 'Headline needs more wordplay.', 'Not news. Not even Fark news.', 'Repeat. Greenlit yesterday.'];
+const IDEAS = ['Man tries to return a sandwich he already ate. Sandwich declines to comment', 'Area dog named goodest boy by unanimous city council vote', 'Florida man arrested for teaching pelicans to steal tourists\' hats. Pelicans released on own recognizance', 'Study finds Mondays are, in fact, the worst', 'Town builds world\'s largest rubber duck, immediately runs out of bathtubs'];
+let nextId = 1, tf = false, cat = 'Main', tagFilter = null, openId = null, spent = 0, noteTimer;
+const mk = (src, tag, h, c, status, comments) => ({ id: nextId++, src, tag, h, cat: c, status, mine: false, url: '', comments: (comments || []).map(([u, t, s, f]) => ({ u, t, s, f, vs: false, vf: false, when: Math.floor(Math.random() * 300) + ' minutes ago' })) });
+let links = [
+  mk('Gulf Coast Gazette', 'Florida', 'Florida man tries to pay a toll with a live alligator. Alligator released, toll still unpaid', 'Main', 'green', [['GatorBait77', 'Came for the Florida tag, was not disappointed.', 12, 3], ['MrSnarkpants', 'In his defense, nobody said it had to be cash.', 4, 31], ['TagPolice', 'The alligator is the only one in this story with a clean record.', 9, 22]]),
+  mk('KXYZ Channel 7', 'Dumbass', 'Man locks keys in running car. Phone in car. Car in a car wash', 'Main', 'green', [['CouchPotato3000', 'Cleanest getaway vehicle in the county.', 2, 18], ['HeadlineHarold', 'The trifecta. Respect.', 6, 9]]),
+  mk('Journal of Things', 'Obvious', 'Study finds people who sleep more are less tired', 'Geek', 'green', [['CaptainObvious_TF', 'Finally, my life\'s work is validated.', 3, 25], ['LurkerSince99', 'My grant proposal to study whether water is wet was rejected again.', 7, 14]]),
+  mk('Smalltown Herald', 'Weird', 'Town re-elects cat as honorary mayor for fourth term. Opponent, a golden retriever, concedes gracefully', 'Main', 'green', [['WeirdNewsWendy', 'Most honest campaign I\'ve seen in years.', 11, 8], ['ElBartoFan', 'The cat ran on a platform of naps. I can support that.', 5, 19]]),
+  mk('Library Monthly', 'Amusing', 'Library book returned 52 years late. Fine waived, librarian asks for the story instead', 'Main', 'green', [['SubbyMcSubmitter', 'Subby here. It was a book about time management.', 4, 40]]),
+  mk('Space Tribune', 'Cool', 'Mars rover sends back a gorgeous panorama. Subby still can\'t take a non-blurry picture of his backyard', 'Geek', 'green', [['HeadlineHarold', 'Mars has a better camera budget than my whole town.', 6, 12], ['LurkerSince99', 'Cool tag is well earned. Wallpaper updated.', 8, 2]]),
+  mk('Pond Science News', 'Interesting', 'New frog species discovered whose call sounds exactly like a squeaky toy', 'Geek', 'green', [['WeirdNewsWendy', 'My dog would like to know its location.', 3, 27]]),
+  mk('Metro Daily', 'Hero', 'Teen rescues kitten from storm drain using a pool noodle and pure determination', 'Main', 'green', [['GatorBait77', 'Hero tag spotted. Faith in humanity restored for at least ten minutes.', 15, 4], ['CouchPotato3000', 'Pool noodle: the most versatile tool known to science.', 7, 16]]),
+  mk('City Beat', 'Silly', 'City council spends three hours debating official town pie. Pecan wins in overtime', 'Business', 'green', [['ElBartoFan', 'Apple was robbed.', 2, 20]]),
+  mk('Sports Desk', 'Followup', 'Followup: toll-booth alligator now has its own fan club and a minor league mascot deal', 'Sports', 'green', [['TagPolice', 'Followup tag, best tag.', 5, 6]]),
+  mk('Showbiz Wire', 'Strange', 'Actor\'s cardboard cutout gets better reviews than the actual movie', 'Showbiz', 'green', [['MrSnarkpants', 'The cutout has range.', 3, 21]]),
+  mk('Some Blog', 'Obvious', 'Area man has opinion', 'Main', 'queue'),
+  mk('Gulf Coast Gazette', 'Florida', 'Alligator at toll booth (I couldn\'t think of a headline)', 'Main', 'queue'),
+  mk('Gulf Coast Gazette', 'Florida', 'Florida alligator story, version 37', 'Main', 'queue'),
+  mk('Weather Now', 'Obvious', 'Local weather: it is, in fact, weather', 'Main', 'queue')
+];
+
+function tagHtml(t) { return `<span class="tag" style="background:${TAGS[t]}" onclick="event.stopPropagation();setTag('${t}')">${t}</span>`; }
+function note(msg) { const n = $('notice'); n.innerHTML = msg; n.classList.add('on'); clearTimeout(noteTimer); noteTimer = setTimeout(() => n.classList.remove('on'), 7000); }
+function row(l) {
+  const stat = l.status === 'green' ? (l.mine ? '<span class="st green">GREENLIT</span>' : '') : `<span class="st ${l.status}">${l.status === 'queue' ? 'not greenlit' : l.status}</span>`;
+  return `<tr class="${l.status === 'green' ? '' : 'queue'}"><td class="src">(${esc(l.src)})</td><td class="tg">${tagHtml(l.tag)}</td><td class="hl"><a onclick="visit(${l.id})">${esc(l.h)}</a>${stat}</td><td class="cm"><a onclick="openComments(${l.id})">(${l.comments.length})</a></td></tr>`;
+}
+function render() {
+  $('top').className = 'top' + (tf ? ' tf' : '');
+  $('userbox').innerHTML = `Logged in as: <b>FarkerYou</b>${tf ? '<span class="tfbadge">TF</span>' : ''}<br><button onclick="toggleTF()">${tf ? 'Cancel TotalFark' : 'Get TotalFark!'}</button>`;
+  $('tabs').innerHTML = ['Main', 'Sports', 'Business', 'Geek', 'Showbiz'].map(c => `<span class="${c === cat && openId === null ? 'on' : ''}" onclick="setCat('${c}')">${c}</span>`).join('');
+  $('sTag').innerHTML = $('sTag').innerHTML || Object.keys(TAGS).map(t => `<option>${t}</option>`).join('');
+  $('legend').innerHTML = Object.keys(TAGS).map(tagHtml).join('');
+  const mine = links.filter(l => l.mine);
+  $('mine').innerHTML = mine.length ? mine.map(l => `<li><a onclick="openComments(${l.id})">${esc(l.h.slice(0, 40))}${l.h.length > 40 ? '…' : ''}</a> <span class="st ${l.status}">${l.status === 'green' ? 'greenlit' : l.status}</span></li>`).join('') : '<li style="list-style:none;margin-left:0;color:#888">Nothing yet. Write a headline!</li>';
+  $('tfInfo').innerHTML = tf ? `You are a TotalFark member. You can see all ${links.filter(l => l.status !== 'green').length} links the admins did not greenlight. Imaginary money spent: $${spent}.` : 'TotalFark members see every submitted link, not just the greenlit ones. Only $5/month (imaginary).';
+  if (openId !== null) return renderComments();
+  let list = links.filter(l => (cat === 'Main' || l.cat === cat) && (!tagFilter || l.tag === tagFilter));
+  const green = list.filter(l => l.status === 'green'), rest = list.filter(l => l.status !== 'green');
+  let html = tagFilter ? `<div class="filter">Showing only ${tagHtml(tagFilter)} links. <a onclick="setTag(null)">Show all</a></div>` : '';
+  html += `<div class="date">Tuesday, March 14, 2006</div><table class="links">${green.map(row).join('') || '<tr><td>No greenlit links here.</td></tr>'}</table>`;
+  if (tf) html += `<div class="date gold">TotalFark: submissions that were not greenlit</div><table class="links">${rest.map(row).join('') || '<tr><td>The queue is empty. Suspicious.</td></tr>'}</table>`;
+  else if (rest.some(l => l.mine)) html += `<div class="date">Your pending submissions</div><table class="links">${rest.filter(l => l.mine).map(row).join('')}</table>`;
+  $('main').innerHTML = html;
+}
+function renderComments() {
+  const l = links.find(x => x.id === openId);
+  const best = k => l.comments.reduce((b, c) => (c[k] > (b ? b[k] : 0) ? c : b), null);
+  const s = best('s'), f = best('f');
+  const draft = $('cText') ? $('cText').value : '';
+  const box = (c, k) => c ? `“${esc(c.t)}”<br><i>— ${esc(c.u)} (${c[k]} votes)</i>` : '<i>No votes yet.</i>';
+  $('main').innerHTML = `<a onclick="openComments(null)">« Back to ${cat}</a><table class="links" style="margin-top:6px">${row(l)}</table>
+    <div class="sf"><div><b>🧠 Smartest</b>${box(s, 's')}</div><div class="funny"><b>😂 Funniest</b>${box(f, 'f')}</div></div>
+    ${l.comments.map((c, i) => `<div class="cmt"><span class="who">${esc(c.u)}</span>${c.tf ? '<span class="tfbadge">TF</span>' : ''}<span class="when">${c.when}</span>
+      <div class="txt">${esc(c.t)}</div>
+      <button class="vote s ${c.vs ? 'on' : ''}" onclick="vote(${i},'s')">Smart (${c.s})</button><button class="vote f ${c.vf ? 'on' : ''}" onclick="vote(${i},'f')">Funny (${c.f})</button></div>`).join('') || '<p style="padding:8px;color:#888">No comments yet. Be the first to say "Obvious tag is obvious."</p>'}
+    <div class="cbox"><textarea id="cText" maxlength="600" placeholder="Add your comment (be funny, be nice)"></textarea><button class="btn" onclick="addComment()">Add comment</button></div>`;
+  $('cText').value = draft;
+}
+function setCat(c) { cat = c; openId = null; render(); }
+function setTag(t) { tagFilter = t; openId = null; render(); }
+function openComments(id) { openId = id; render(); window.scrollTo(0, 0); }
+function visit(id) {
+  const l = links.find(x => x.id === id);
+  note(`This link went to <b>${esc(l.url || 'http://www.' + l.src.toLowerCase().replace(/[^a-z0-9]/g, '') + '.example/story')}</b>. That page is long gone (404), but the comment thread survives.`);
+  openComments(id);
+}
+function vote(i, k) {
+  const c = links.find(x => x.id === openId).comments[i], flag = 'v' + k;
+  c[flag] = !c[flag]; c[k] += c[flag] ? 1 : -1; render();
+}
+function addComment() {
+  const t = $('cText').value.trim(), l = links.find(x => x.id === openId);
+  if (!t) return;
+  $('cText').value = '';
+  l.comments.push({ u: 'FarkerYou', t, s: 0, f: 0, vs: false, vf: false, tf, when: 'just now' });
+  render();
+  if (Math.random() < 0.7) setTimeout(() => {
+    l.comments.push({ u: pick(USERS), t: pick(QUIPS), s: 0, f: Math.floor(Math.random() * 3), vs: false, vf: false, when: 'just now' });
+    if (openId === l.id) render();
+  }, 2200);
+}
+function toggleTF() {
+  if (tf) { tf = false; note('TotalFark cancelled. The unapproved links fade back into the void.'); render(); return; }
+  note('Subscribe to TotalFark for $5/month of imaginary money? <button class="btn" onclick="buyTF()">Yes, take my imaginary money</button> <button class="btn" onclick="$(\'notice\').classList.remove(\'on\')">No thanks</button>');
+}
+function buyTF() {
+  tf = true; spent += 5;
+  note(`Welcome to TotalFark! You can now see every link people submitted, including 37 versions of the alligator story. Imaginary money spent: $${spent}.`);
+  render();
+}
+function srcFrom(url) {
+  const host = url.replace(/^https?:\/\//i, '').split(/[/?#]/)[0].replace(/^www\./i, '');
+  const name = host.split('.')[0] || 'Some Site';
+  return name.charAt(0).toUpperCase() + name.slice(1);
+}
+function inspire() { $('sHead').value = pick(IDEAS); $('sHead').oninput(); }
+function submitLink() {
+  const url = $('sUrl').value.trim(), h = $('sHead').value.trim().replace(/\s+/g, ' '), tag = $('sTag').value, c = $('sCat').value;
+  if (!/^https?:\/\/[^\s/.]+\.[^\s]+$/i.test(url)) { note('Please enter a real-looking URL, like http://www.example.com/story'); return; }
+  if (h.length < 10) { note('That headline is too short. Make the admins laugh!'); return; }
+  const dupe = links.some(x => x.url === url);
+  const l = { id: nextId++, src: srcFrom(url), url, tag, h, cat: c, status: 'pending', mine: true, comments: [] };
+  links.push(l);
+  $('sUrl').value = ''; $('sHead').value = ''; $('hCount').textContent = '(0/120)';
+  note('Submitted! Your link is in the queue. An admin is reading your headline...');
+  render();
+  setTimeout(() => {
+    const chance = 0.45 + (h.length > 45 ? 0.2 : 0) + (/[.!?]\s/.test(h) ? 0.1 : 0) + (tag === 'Florida' && /florida/i.test(h) ? 0.15 : 0);
+    if (dupe) { l.status = 'rejected'; note('Not greenlit: repeat. Someone already submitted that URL.'); }
+    else if (Math.random() < chance) {
+      l.status = 'green';
+      links = [l, ...links.filter(x => x !== l)];
+      l.comments.push({ u: pick(USERS), t: 'Nice headline, subby.', s: 1, f: 2, vs: false, vf: false, when: 'just now' });
+      note(`🎉 Your link was <b>GREENLIT</b> and is now on the ${esc(c)} page! <a onclick="openComments(${l.id})">See the comments</a>`);
+    } else { l.status = 'rejected'; note('Not greenlit. ' + pick(REJECT) + (tf ? ' (You can still see it in the TotalFark queue.)' : '')); }
+    render();
+  }, 3500);
+}
+setInterval(() => {
+  const g = links.filter(l => l.status === 'green' && l.comments.length);
+  const l = pick(g), c = pick(l.comments);
+  c[Math.random() < 0.5 ? 's' : 'f']++;
+  if (Math.random() < 0.3) l.comments.push({ u: pick(USERS), t: pick(QUIPS), s: 0, f: 0, vs: false, vf: false, when: 'just now' });
+  if (document.activeElement && document.activeElement.id === 'cText') return;
+  render();
+}, 9000);
+render();
+</script>
+
+<!-- back-to-museum -->
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

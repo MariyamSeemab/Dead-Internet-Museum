@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>LiveJournal - Dead Internet Museum</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Verdana, Arial, sans-serif;
+      background: #f0e8d8;
+      padding: 20px;
+    }
+    .lj-container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      border: 1px solid #c0c0c0;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    .lj-header {
+      background: linear-gradient(180deg, #6699cc 0%, #336699 100%);
+      color: white;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .lj-logo { font-size: 32px; font-weight: bold; }
+    .lj-nav { display: flex; gap: 15px; font-size: 12px; }
+    .lj-nav a { color: white; text-decoration: none; }
+    .post-editor {
+      padding: 30px;
+      background: #fafafa;
+    }
+    .form-row {
+      margin-bottom: 20px;
+    }
+    .form-row label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 5px;
+      color: #333;
+    }
+    input[type="text"], textarea, select {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 3px;
+      font-family: Verdana;
+    }
+    textarea {
+      min-height: 200px;
+      font-size: 13px;
+    }
+    .mood-selector {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .mood-btn {
+      padding: 10px;
+      border: 2px solid #ddd;
+      border-radius: 5px;
+      background: white;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.3s;
+    }
+    .mood-btn:hover, .mood-btn.selected {
+      border-color: #6699cc;
+      background: #e6f2ff;
+    }
+    .mood-icon { font-size: 24px; }
+    .mood-text { font-size: 11px; margin-top: 5px; }
+    .security-select {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 3px;
+    }
+    .post-btn {
+      background: #6699cc;
+      color: white;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 5px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-right: 10px;
+    }
+    .post-btn:hover { background: #336699; }
+    .preview-btn {
+      background: #999;
+      color: white;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .info-panel {
+      background: #fff9e6;
+      border: 3px solid #6699cc;
+      border-radius: 10px;
+      padding: 25px;
+      margin: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="lj-container">
+    <div class="lj-header">
+      <div class="lj-logo">📔 LiveJournal</div>
+      <div class="lj-nav">
+        <a href="#">Update</a>
+        <a href="#">Friends</a>
+        <a href="#">Communities</a>
+        <a href="#">Memories</a>
+      </div>
+    </div>
+    
+    <div class="post-editor">
+      <h2 style="color: #336699; margin-bottom: 20px;">Update Journal</h2>
+      
+      <div class="form-row">
+        <label>Subject:</label>
+        <input type="text" placeholder="A day in the life..." />
+      </div>
+      
+      <div class="form-row">
+        <label>Current Mood:</label>
+        <div class="mood-selector">
+          <div class="mood-btn" onclick="selectMood(this, 'angsty')">
+            <div class="mood-icon">😔</div>
+            <div class="mood-text">angsty</div>
+          </div>
+          <div class="mood-btn" onclick="selectMood(this, 'ecstatic')">
+            <div class="mood-icon">😄</div>
+            <div class="mood-text">ecstatic</div>
+          </div>
+          <div class="mood-btn" onclick="selectMood(this, 'contemplative')">
+            <div class="mood-icon">🤔</div>
+            <div class="mood-text">contemplative</div>
+          </div>
+          <div class="mood-btn" onclick="selectMood(this, 'bored')">
+            <div class="mood-icon">😑</div>
+            <div class="mood-text">bored</div>
+          </div>
+          <div class="mood-btn" onclick="selectMood(this, 'accomplished')">
+            <div class="mood-icon">😊</div>
+            <div class="mood-text">accomplished</div>
+          </div>
+          <div class="mood-btn" onclick="selectMood(this, 'lonely')">
+            <div class="mood-icon">😢</div>
+            <div class="mood-text">lonely</div>
+          </div>
+          <div class="mood-btn" onclick="selectMood(this, 'artistic')">
+            <div class="mood-icon">🎨</div>
+            <div class="mood-text">artistic</div>
+          </div>
+          <div class="mood-btn" onclick="selectMood(this, 'confused')">
+            <div class="mood-icon">😵</div>
+            <div class="mood-text">confused</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="form-row">
+        <label>Current Music:</label>
+        <input type="text" placeholder="Dashboard Confessional - Screaming Infidelities" />
+      </div>
+      
+      <div class="form-row">
+        <label>Entry:</label>
+        <textarea placeholder="Dear journal,
+
+Today was... interesting. I can't stop thinking about...
+
+*sighs*
+
+Why is life so complicated?
+
+- Posted from school library computer"></textarea>
+      </div>
+      
+      <div class="form-row">
+        <label>Security Level:</label>
+        <select class="security-select">
+          <option>Public</option>
+          <option>Friends Only</option>
+          <option>Private</option>
+          <option>Custom Friends Group</option>
+        </select>
+      </div>
+      
+      <div style="margin-top: 30px;">
+        <button class="post-btn" onclick="postEntry()">Post to LiveJournal</button>
+        <button class="preview-btn" onclick="preview()">Preview</button>
+      </div>
+    </div>
+    
+    <div class="info-panel">
+      <h3 style="color: #336699; margin-bottom: 15px;">📔 LiveJournal (1999-2017)</h3>
+      
+      <p><strong>Peak Users:</strong> 20+ million active bloggers</p>
+      <p><strong>Peak Era:</strong> 2005-2008 (before Facebook/Twitter)</p>
+      
+      <p style="margin-top: 15px;"><strong>What made it special:</strong></p>
+      <ul style="margin-left: 25px; line-height: 1.8;">
+        <li>Mood indicators and current music</li>
+        <li>Friends-only posts (actual privacy!)</li>
+        <li>Communities for every interest</li>
+        <li>Comments with threading</li>
+        <li>Customizable themes</li>
+      </ul>
+      
+      <p style="margin-top: 15px;"><strong>Why it died:</strong> Facebook and Twitter offered easier, faster sharing. The long-form personal blog died out.</p>
+      
+      <p style="margin-top: 15px;"><strong>What replaced it:</strong> Tumblr (briefly), then Twitter, Instagram, TikTok for quick updates.</p>
+      
+      <p style="margin-top: 15px;"><strong>Nostalgia:</strong> Remember those dramatic, oversharing posts? The emo lyrics as "current music"? The friends-locked drama? Good times. 😅</p>
+    </div>
+  </div>
+  
+  <script>
+    let selectedMood = '';
+    
+    function selectMood(btn, mood) {
+      document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      selectedMood = mood;
+    }
+    
+    function postEntry() {
+      alert('📔 Posted to LiveJournal!\n\n' +
+            `Current Mood: ${selectedMood || 'contemplative'}\n` +
+            'Current Music: Dashboard Confessional\n\n' +
+            'Your deeply personal thoughts are now on the internet forever!\n\n' +
+            '3 friends commented:\n' +
+            '• xXDarkAngelXx: "omg same!"\n' +
+            '• sk8erboi420: "deep"\n' +
+            '• your_mom_lol: "u ok?"');
+    }
+    
+    function preview() {
+      alert('📖 Preview:\n\nThis would show how your post looks with your chosen theme.\n\n' +
+            'Remember spending hours customizing CSS for your journal? 😊');
+    }
+  </script>
+
+<!-- back-to-museum -->
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

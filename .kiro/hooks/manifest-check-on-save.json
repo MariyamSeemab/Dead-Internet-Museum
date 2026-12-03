@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Check manifests on save",
+      "trigger": "PostFileSave",
+      "description": "When src/main.ts or public/metadata.json is saved, has Kiro check that every exhibit manifest matches its folder and has no placeholder text.",
+      "matcher": "(src[\\\\/]main\\.ts|public[\\\\/]metadata\\.json)$",
+      "action": {
+        "type": "agent",
+        "prompt": "src/main.ts or public/metadata.json was just saved. Verify Requirement 6 in .kiro/specs/dead-internet-museum/requirements.md: every painting in metadata.json resolves to a folder in customExhibitFolders; for every exhibitMap key also in customExhibitFolders, the manifest id equals the folder; yearsActive[0] <= yearsActive[1] <= 2026; no manifest contains placeholder text such as \"Coming soon\"; every referenced public/exhibits/<folder>/entry.html exists. Report each violation with its key."
+      }
+    }
+  ]
+}

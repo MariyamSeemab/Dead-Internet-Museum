@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dead Internet Exhibit</title>
+  <style>
+    :root { --bg:#0b0812; --panel:#171320; --panel2:#1f182a; --text:#efe7d7; --muted:#b9ab98; --accent:#ff6a1a; --accent2:#ffd27a; --danger:#ff3b3b; --line:rgba(255,255,255,.08); }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Inter,system-ui,Arial,sans-serif;background:radial-gradient(ellipse at top,#24132f 0%,#0b0812 55%,#050307 100%);color:var(--text);min-height:100vh;padding:24px}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 30%,transparent 35%,rgba(0,0,0,.55) 100%);z-index:0}
+    .wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto}
+    .hero{background:linear-gradient(135deg,rgba(70,18,18,.55),rgba(34,16,52,.55));border:1px solid rgba(255,106,26,.25);border-radius:20px;padding:28px;box-shadow:0 20px 60px rgba(0,0,0,.45);margin-bottom:20px}
+    .eyebrow{color:var(--accent2);font-size:12px;letter-spacing:.28em;text-transform:uppercase;margin-bottom:10px}
+    h1{font-size:clamp(30px,5vw,54px);line-height:1.05;color:#ff7a2f;text-shadow:0 0 24px rgba(255,80,0,.25);margin-bottom:8px}
+    .years{font-size:20px;color:var(--accent2);font-weight:700}
+    .status{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:8px 14px;border-radius:999px;background:rgba(255,59,59,.14);border:1px solid rgba(255,59,59,.35);color:#ffb0b0;font-weight:700;font-size:13px}
+    .status:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--danger);box-shadow:0 0 10px var(--danger)}
+    .grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
+    @media (max-width:900px){.grid{grid-template-columns:1fr}}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01));border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+    .card h2{font-size:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent2);margin-bottom:12px}
+    .card p,.card li{color:var(--muted);line-height:1.7;font-size:15px}
+    .card ul{padding-left:18px;display:grid;gap:6px}
+    .screenshot{margin-top:16px;border-radius:14px;border:1px dashed rgba(255,210,122,.35);background:linear-gradient(135deg,#1b1526,#0e0b14);min-height:220px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;padding:24px;text-align:center}
+    .icon{font-size:64px;filter:drop-shadow(0 0 18px rgba(255,106,26,.25))}
+    .shot-text{color:#cdbfae;max-width:560px}
+    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+    .tag{padding:6px 10px;border-radius:999px;background:rgba(255,210,122,.08);border:1px solid rgba(255,210,122,.22);color:var(--accent2);font-size:12px;font-weight:600}
+    .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+    .btn{appearance:none;border:1px solid rgba(255,255,255,.14);background:#22192d;color:var(--text);padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer;text-decoration:none;font-size:14px}
+    .btn:hover{border-color:rgba(255,106,26,.45)}
+    .btn.primary{background:linear-gradient(180deg,#ff7a1f,#cc4a00);color:#1a0900;border-color:rgba(255,150,80,.5)}
+    .memorial{margin-top:16px;padding:22px;border-radius:16px;border:1px solid rgba(255,59,59,.2);background:linear-gradient(180deg,rgba(60,10,10,.25),rgba(20,10,10,.1));text-align:center}
+    .memorial h3{color:#ff9b7a;margin-bottom:8px;font-size:22px}
+    .memorial p{color:var(--muted);line-height:1.7}
+    .note{margin-top:14px;padding:12px 14px;border-radius:12px;background:rgba(255,210,122,.08);border:1px solid rgba(255,210,122,.18);color:#ead9bf;font-size:13px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="eyebrow">Dead Internet Museum Exhibit</div>
+      <h1 id="title">Loading...</h1>
+      <div class="years" id="years">????–????</div>
+      <div class="status">DECEASED BUT NOT FORGOTTEN</div>
+      <div class="actions">
+        <a class="btn primary" href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';">← Back to Museum</a>
+        <button class="btn" id="copyLinkBtn" type="button">Copy Exhibit Link</button>
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <h2>What It Was</h2>
+        <p id="description">Loading description...</p>
+        <div class="screenshot">
+          <div class="icon" id="icon">🕸️</div>
+          <div class="shot-text" id="screenshot-text">A lost interface from the old web.</div>
+        </div>
+        <div class="tags" id="tags"></div>
+      </section>
+
+      <section class="card">
+        <h2>Key Features</h2>
+        <ul id="features"><li>Loading...</li></ul>
+      </section>
+
+      <section class="card">
+        <h2>Why It Died</h2>
+        <p id="death">Loading...</p>
+      </section>
+
+      <section class="card">
+        <h2>What Replaced It</h2>
+        <p id="replacement">Loading...</p>
+      </section>
+
+      <section class="card" style="grid-column:1/-1">
+        <h2>Cultural Impact</h2>
+        <p id="impact">Loading...</p>
+        <div class="note" id="interactive-note" style="display:none">This exhibit is a curated memorial page. Batch UI upgrades are being applied across exhibits to make them more interactive and workable.</div>
+      </section>
+    </div>
+
+    <section class="memorial">
+      <h3>🪦 The Internet Never Forgets</h3>
+      <p>Gone from the live web, preserved in the Dead Internet Museum.</p>
+    </section>
+  </div>
+
+  <script>
+    const exhibitDatabase = {
+      'Geocities Homepage': { icon:'🏠', description:'Free web hosting where millions built personal homepages with wild HTML, GIFs, and guestbooks.', features:['Free web hosting','Neighborhoods','GIF-heavy pages','Guestbooks','Visitor counters'], death:'Yahoo shut it down in 2009, erasing a huge chunk of early web culture.', replacement:'Social profiles and modern site builders.', impact:'Taught a generation to create on the web.', tags:['Web','1990s','Hosting'] },
+      'AOL Instant Messenger': { icon:'💬', description:'The messenger that defined online identity with buddy lists, away messages, and door sounds.', features:['Buddy lists','Away messages','Chat rooms','File transfers','Door open/close sounds'], death:'SMS and modern messengers replaced it; AIM shut down in 2017.', replacement:'WhatsApp, iMessage, Discord, Messenger.', impact:'Shaped real-time online social behavior.', tags:['Messaging','2000s'] },
+      'Winamp Media Player': { icon:'🎵', description:'The iconic MP3 player known for skins, visualizers, and "it really whips the llama\'s ass."', features:['Skins','Playlists','Milkdrop visualizer','Plugins','Local MP3 playback'], death:'Streaming and iTunes-era shifts reduced local player dominance.', replacement:'Spotify, Apple Music, VLC.', impact:'Defined desktop music culture.', tags:['Music','Desktop'] },
+      'MySpace Profile': { icon:'👤', description:'A social network where profiles were customizable with HTML/CSS and Top 8 drama was real.', features:['Profile customization','Top 8 friends','Profile music','Comments','Band pages'], death:'Facebook\'s cleaner experience and platform shifts took over.', replacement:'Facebook, Instagram, TikTok.', impact:'Made social identity and web customization mainstream.', tags:['Social','Music'] }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const techName = params.get('tech') || 'Unknown Technology';
+    const data = exhibitDatabase[techName] || {
+      icon: '🕸️',
+      description: params.get('desc') || 'A piece of internet history preserved in this museum.',
+      features: (params.get('features') || 'Iconic interface|Cultural impact|Remembered by users').split('|').filter(Boolean),
+      death: params.get('death') || 'Technology evolved and users moved on.',
+      replacement: params.get('replacement') || 'Modern platforms and tools.',
+      impact: params.get('impact') || 'It shaped how people experienced the early internet.',
+      tags: (params.get('tags') || 'Legacy,Internet,History').split(',').map(s=>s.trim()).filter(Boolean)
+    };
+    const years = params.get('years') || '????–????';
+
+    document.title = `${techName} - Dead Internet Museum`;
+    document.getElementById('title').textContent = techName;
+    document.getElementById('years').textContent = years;
+    document.getElementById('icon').textContent = data.icon || '🕸️';
+    document.getElementById('description').textContent = data.description;
+    document.getElementById('death').textContent = data.death;
+    document.getElementById('replacement').textContent = data.replacement;
+    document.getElementById('impact').textContent = data.impact;
+
+    const featuresList = document.getElementById('features');
+    featuresList.innerHTML = '';
+    (data.features || []).forEach(f => { const li=document.createElement('li'); li.textContent=f; featuresList.appendChild(li); });
+
+    const tags = document.getElementById('tags'); tags.innerHTML='';
+    (data.tags || []).forEach(t => { const s=document.createElement('span'); s.className='tag'; s.textContent=t; tags.appendChild(s); });
+
+    if (!exhibitDatabase[techName]) document.getElementById('interactive-note').style.display = 'block';
+    const shots = ['A lost interface from the old web.', 'Once familiar to millions, now a digital ghost.', 'Preserved here before it fades completely.'];
+    document.getElementById('screenshot-text').textContent = shots[Math.floor(Math.random()*shots.length)];
+
+    document.getElementById('copyLinkBtn').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(location.href); const b=document.getElementById('copyLinkBtn'); b.textContent='Copied!'; setTimeout(()=>b.textContent='Copy Exhibit Link',1200); }
+      catch { alert(location.href); }
+    });
+  </script>
+</body>
+</html>

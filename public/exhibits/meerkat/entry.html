@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meerkat - Tweet Live Video</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: linear-gradient(135deg, #f9d423, #ff4e50);
+    height: 100vh; display: flex; align-items: center; justify-content: center; gap: 50px;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+  }
+  .phone { width: 300px; height: 600px; background: #111; border-radius: 40px; padding: 14px; box-shadow: 0 25px 60px rgba(0,0,0,0.5); }
+  .screen { width: 100%; height: 100%; background: #fff; border-radius: 28px; overflow: hidden; position: relative; display: flex; flex-direction: column; }
+  .statusbar { height: 22px; display: flex; justify-content: space-between; padding: 4px 18px; font-size: 11px; font-weight: bold; }
+  .top { padding: 6px 14px; display: flex; align-items: center; gap: 8px; }
+  .logo { width: 30px; height: 30px; border-radius: 50%; background: #f9d423; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  .top b { font-size: 18px; }
+  .top .score { margin-left: auto; background: #f9d423; border-radius: 10px; padding: 2px 8px; font-size: 11px; font-weight: bold; }
+  .compose { margin: 6px 12px; background: #fff7d6; border: 2px solid #f9d423; border-radius: 12px; padding: 8px; }
+  .compose input { width: 100%; border: none; background: transparent; font-size: 14px; outline: none; }
+  .compose .row { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; font-size: 11px; color: #888; }
+  .stream-btn { background: #ff4e50; color: #fff; border: none; border-radius: 16px; padding: 6px 14px; font-weight: bold; cursor: pointer; }
+  .section { padding: 8px 14px 4px; font-size: 11px; font-weight: bold; color: #999; text-transform: uppercase; }
+  .feed { flex: 1; overflow-y: auto; }
+  .item { display: flex; gap: 10px; padding: 8px 14px; cursor: pointer; align-items: center; }
+  .item:hover { background: #fff7d6; }
+  .thumb { width: 58px; height: 58px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 26px; position: relative; flex-shrink: 0; }
+  .live-badge { position: absolute; top: 3px; left: 3px; background: #ff4e50; color: #fff; font-size: 8px; font-weight: bold; padding: 1px 4px; border-radius: 3px; }
+  .upcoming { background: #4a90e2; }
+  .item .t { font-weight: bold; font-size: 13px; } .item .s { font-size: 11px; color: #888; }
+  .watch { position: absolute; inset: 0; background: #000; color: #fff; display: none; flex-direction: column; }
+  .watch.show { display: flex; }
+  .video { flex: 1; display: flex; align-items: center; justify-content: center; font-size: 110px; position: relative; overflow: hidden; }
+  .video .bg { position: absolute; inset: 0; opacity: 0.8; }
+  .video .em { position: relative; animation: bob 3s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(-10px) rotate(3deg); } }
+  .overlay-top { position: absolute; top: 28px; left: 10px; right: 10px; display: flex; justify-content: space-between; align-items: center; z-index: 2; }
+  .overlay-top .who { display: flex; align-items: center; gap: 6px; background: rgba(0,0,0,0.4); padding: 4px 8px; border-radius: 14px; font-size: 12px; }
+  .live-pill { background: #ff4e50; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: bold; }
+  .close { background: rgba(0,0,0,0.5); border: none; color: #fff; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font-size: 14px; }
+  .chat { position: absolute; left: 10px; right: 60px; bottom: 60px; max-height: 50%; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; z-index: 2; }
+  .chat div { background: rgba(0,0,0,0.45); border-radius: 10px; padding: 4px 8px; font-size: 11px; animation: fadeIn 0.3s; }
+  .chat .rt { color: #9cf; } .chat .like { color: #f9d423; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } }
+  .side-actions { position: absolute; right: 10px; bottom: 70px; display: flex; flex-direction: column; gap: 10px; z-index: 2; }
+  .side-actions button { width: 40px; height: 40px; border-radius: 50%; border: none; background: rgba(255,255,255,0.2); color: #fff; font-size: 16px; cursor: pointer; }
+  .side-actions small { display: block; text-align: center; font-size: 9px; }
+  .watch-bottom { display: flex; gap: 6px; padding: 8px 10px; background: rgba(0,0,0,0.85); }
+  .watch-bottom input { flex: 1; border-radius: 16px; border: none; padding: 7px 12px; font-size: 12px; }
+  .watch-bottom button { background: #f9d423; border: none; border-radius: 16px; padding: 0 12px; font-weight: bold; cursor: pointer; }
+  .ended { position: absolute; inset: 0; background: rgba(0,0,0,0.85); display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px; z-index: 5; gap: 10px; }
+  .ended.show { display: flex; }
+  .tweet-preview { position: absolute; left: 12px; right: 12px; top: 80px; background: #fff; color: #222; border-radius: 10px; padding: 10px; font-size: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.3); display: none; z-index: 6; }
+  .tweet-preview.show { display: block; }
+  .tweet-preview .tw { color: #1da1f2; font-weight: bold; }
+  .info { max-width: 360px; color: #fff; line-height: 1.6; font-size: 14px; text-shadow: 0 1px 2px rgba(0,0,0,0.2); }
+  .info h1 { font-size: 40px; margin-bottom: 8px; }
+  .info .box { background: rgba(0,0,0,0.2); padding: 10px; border-radius: 8px; margin-top: 10px; }
+</style>
+</head>
+<body>
+<div class="phone"><div class="screen">
+  <div class="statusbar"><span>Carrier</span><span id="clock">9:41</span><span>🔋</span></div>
+  <div class="top"><div class="logo">🐾</div><b>meerkat</b><span class="score" title="Meerkat score">⭐ <span id="score">120</span></span></div>
+  <div class="compose">
+    <input id="title" placeholder="What's happening? (stream title)" maxlength="80">
+    <div class="row"><span><label><input type="checkbox" id="schedule"> Schedule for later</label></span><button class="stream-btn" onclick="goLive()">● Stream</button></div>
+  </div>
+  <div class="feed" id="feed"></div>
+
+  <div class="watch" id="watch">
+    <div class="video"><div class="bg" id="vbg"></div><div class="em" id="vem">🎸</div>
+      <div class="overlay-top"><div class="who"><span id="vwho">@user</span><span class="live-pill" id="vlive">LIVE</span>👁 <span id="viewers">0</span></div><button class="close" onclick="leave()">✕</button></div>
+      <div class="chat" id="chat"></div>
+      <div class="side-actions">
+        <button onclick="like()">♥<small id="likeN">0</small></button>
+        <button onclick="restream()">🔁<small id="rtN">0</small></button>
+      </div>
+      <div class="ended" id="ended"></div>
+    </div>
+    <div class="watch-bottom"><input id="cmt" placeholder="Comment (posts as a @reply on Twitter)" onkeydown="if(event.key==='Enter')comment()"><button onclick="comment()">Send</button></div>
+    <div class="tweet-preview" id="tweet"></div>
+  </div>
+</div></div>
+
+<div class="info">
+  <h1>Meerkat</h1>
+  <p>Meerkat was the hit app of SXSW in March 2015. You tapped one button and streamed live video from your phone, and the app tweeted a link to all your followers.</p>
+  <div class="box">⚠ <b>Streams vanished when they ended.</b> No replays, ever. Every comment and restream was posted to Twitter as a real tweet.</div>
+  <div class="box">💀 Within a week Twitter cut Meerkat off from its social graph and launched its own app, <b>Periscope</b> (the next exhibit). Meerkat shut down in October 2016.</div>
+  <p style="margin-top:10px"><b>Try:</b> watch a live stream, comment and restream, or start your own (scheduled streams go under Upcoming).</p>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const streams = [
+  { who: '@gary', t: 'Live from #SXSW 2015 🤠', em: '🎤', bg: 'linear-gradient(#ff9966,#ff5e62)', v: 342, live: true },
+  { who: '@jimmyfallon', t: 'Backstage before the show', em: '🎭', bg: 'linear-gradient(#4568dc,#b06ab3)', v: 12840, live: true },
+  { who: '@chef_amy', t: 'Making ramen from scratch', em: '🍜', bg: 'linear-gradient(#f7971e,#ffd200)', v: 88, live: true },
+  { who: '@surfdude', t: 'Dawn patrol at Malibu 🌊', em: '🏄', bg: 'linear-gradient(#2193b0,#6dd5ed)', v: 41, live: true },
+];
+const upcoming = [{ who: '@techcrunch', t: 'Interview with Ben Rubin (Meerkat CEO)', when: 'in 2 hours' }];
+const users = ['@sxswfan', '@mkbhd', '@dave', '@jen_k', '@startupguy', '@pixelgirl', '@tom_t', '@vc_bob'];
+const lines = ['WOW', 'this is so cool 😍', 'hello from London!', 'turn the camera around', 'meerkat > periscope', 'where is this?', 'first time on meerkat lol', '🔥🔥🔥', 'can you hear me?', 'is this live??'];
+let cur = null, timers = [], likes = 0, rts = 0, score = 120, mine = false;
+
+function renderFeed() {
+  $('feed').innerHTML = `<div class="section">● Live now</div>` + streams.filter(s => s.live).map(s => `<div class="item" onclick="watch(${streams.indexOf(s)})"><div class="thumb" style="background:${s.bg}">${s.em}<span class="live-badge">LIVE</span></div><div><div class="t">${s.t}</div><div class="s">${s.who} · 👁 ${s.v.toLocaleString()}</div></div></div>`).join('') +
+    `<div class="section">⏰ Upcoming</div>` + upcoming.map(u => `<div class="item" onclick="alert('You\\'ll be notified when ${u.who} goes live.')"><div class="thumb upcoming">⏰</div><div><div class="t">${u.t}</div><div class="s">${u.who} · ${u.when}</div></div></div>`).join('') +
+    `<div class="section">Ended</div><div class="item" style="cursor:default;opacity:0.5"><div class="thumb" style="background:#ccc">⬛</div><div><div class="t">Stream ended</div><div class="s">No replays on Meerkat. It's gone forever.</div></div></div>`;
+}
+
+function watch(i) {
+  cur = streams[i]; mine = false;
+  openWatch(cur.who, cur.em, cur.bg, cur.v);
+}
+function openWatch(who, em, bg, v) {
+  likes = 0; rts = 0;
+  $('likeN').textContent = 0; $('rtN').textContent = 0;
+  $('vwho').textContent = who; $('vem').textContent = em; $('vbg').style.background = bg;
+  $('viewers').textContent = v; $('chat').innerHTML = ''; $('ended').classList.remove('show');
+  $('vlive').textContent = 'LIVE';
+  $('watch').classList.add('show');
+  timers.push(setInterval(() => {
+    const n = +$('viewers').textContent + Math.floor(Math.random() * 7) - 2;
+    $('viewers').textContent = Math.max(1, n);
+  }, 1000));
+  timers.push(setInterval(() => {
+    const r = Math.random();
+    const u = users[Math.floor(Math.random() * users.length)];
+    if (r < 0.65) addChat(`<b>${u}</b> ${lines[Math.floor(Math.random() * lines.length)]}`);
+    else if (r < 0.85) addChat(`<b>${u}</b> ♥ liked`, 'like');
+    else addChat(`<b>${u}</b> 🔁 restreamed to their followers`, 'rt');
+  }, 1400));
+  if (!mine) timers.push(setTimeout(endStream, 25000 + Math.random() * 15000));
+}
+function addChat(html, cls = '') {
+  const c = $('chat'); const d = document.createElement('div');
+  d.className = cls; d.innerHTML = html; c.appendChild(d);
+  while (c.children.length > 9) c.firstChild.remove();
+}
+function esc(t) { return t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])); }
+function tweet(text) {
+  const t = $('tweet');
+  t.innerHTML = `<span class="tw">🐦 Posted to Twitter</span><br><br><b>@you</b>: ${text}`;
+  t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2200);
+}
+function comment() {
+  const v = $('cmt').value.trim();
+  if (!v) return;
+  addChat(`<b>@you</b> ${esc(v)}`); $('cmt').value = '';
+  tweet(`${$('vwho').textContent} ${esc(v)} #meerkat mrk.tv/x7Ka`);
+  bump(1);
+}
+function like() { likes++; $('likeN').textContent = likes; addChat('<b>@you</b> ♥ liked', 'like'); bump(1); }
+function restream() { rts++; $('rtN').textContent = rts; addChat('<b>@you</b> 🔁 restreamed', 'rt'); tweet(`🔁 RT ${$('vwho').textContent}: |LIVE NOW| ${cur ? cur.t : $('title').value} mrk.tv/x7Ka`); bump(3); }
+function bump(n) { score += n; $('score').textContent = score; }
+
+function endStream() {
+  timers.forEach(t => { clearInterval(t); clearTimeout(t); }); timers = [];
+  $('vlive').textContent = 'ENDED';
+  $('ended').innerHTML = `<div style="font-size:40px">👋</div><b>This stream has ended.</b><div style="font-size:12px;color:#ccc">Meerkat streams are not saved.<br>If you missed it, it's gone.</div><button class="stream-btn" onclick="leave()">Back to feed</button>`;
+  $('ended').classList.add('show');
+  if (cur) { cur.live = false; renderFeed(); }
+}
+function leave() { timers.forEach(t => { clearInterval(t); clearTimeout(t); }); timers = []; $('watch').classList.remove('show'); if (mine) { mine = false; } renderFeed(); }
+
+function goLive() {
+  const t = $('title').value.trim() || 'Untitled stream';
+  if ($('schedule').checked) {
+    upcoming.unshift({ who: '@you', t: esc(t), when: 'in 1 hour' });
+    renderFeed(); alert('Scheduled! A tweet was sent: "|UPCOMING| ' + t + ' mrk.tv/sch"');
+    return;
+  }
+  mine = true; cur = null;
+  openWatch('@you', '🤳', 'linear-gradient(#11998e,#38ef7d)', 1);
+  tweet(`|LIVE NOW| ${esc(t)} #meerkat mrk.tv/you`);
+  addChat('<b>Meerkat</b> 📢 Your followers were notified via Twitter', 'rt');
+  timers.push(setTimeout(() => addChat('<b>Meerkat</b> Tap ✕ to stop streaming. This video will not be saved.'), 4000));
+}
+
+setInterval(() => { const d = new Date(); $('clock').textContent = d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0'); }, 1000);
+renderFeed();
+</script>
+
+<!-- back-to-museum -->
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

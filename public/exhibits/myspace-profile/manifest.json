@@ -1,0 +1,12 @@
+{
+  "id": "myspace-profile",
+  "title": "MySpace Profile",
+  "wing": "communities",
+  "yearsActive": [2003, 2011],
+  "era": "2000s-social",
+  "summary": "Customize your profile with HTML/CSS, choose your Top 8 friends, and auto-play music for every visitor!",
+  "whyItDied": "Facebook's cleaner interface and better privacy won. Plus, everyone's parents joined MySpace.",
+  "whatReplacedIt": "Facebook became the dominant social network, followed by Instagram and Twitter.",
+  "mode": "reconstructed",
+  "entry": "entry.html"
+}

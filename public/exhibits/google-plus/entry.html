@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Google+</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: Arial, sans-serif; font-size: 13px; background: #f1f1f1; color: #222; }
+  .blackbar { background: #2d2d2d; color: #ccc; padding: 6px 12px; display: flex; gap: 14px; font-size: 12px; }
+  .blackbar b { color: #fff; border-top: 2px solid #dd4b39; padding-top: 2px; } .blackbar span { cursor: pointer; }
+  .blackbar .right { margin-left: auto; display: flex; gap: 10px; align-items: center; }
+  .notif { background: #dd4b39; color: #fff; padding: 1px 6px; border-radius: 2px; font-weight: bold; cursor: pointer; }
+  .topbar { background: #f5f5f5; border-bottom: 1px solid #e5e5e5; padding: 10px 16px; display: flex; align-items: center; gap: 20px; }
+  .gplus { font-size: 22px; font-weight: bold; color: #dd4b39; }
+  .topbar input { width: 340px; padding: 6px 8px; border: 1px solid #d9d9d9; }
+  .layout { display: grid; grid-template-columns: 180px 1fr 240px; gap: 16px; max-width: 1080px; margin: 14px auto; padding: 0 12px; }
+  .nav div { padding: 8px 12px; cursor: pointer; border-left: 3px solid transparent; display: flex; gap: 8px; }
+  .nav div.on { border-left-color: #dd4b39; font-weight: bold; background: #fff; }
+  .card { background: #fff; border: 1px solid #e5e5e5; border-radius: 2px; margin-bottom: 12px; box-shadow: 0 1px 1px rgba(0,0,0,0.05); }
+  .share-box { padding: 12px; }
+  .share-box textarea { width: 100%; height: 56px; border: 1px solid #d9d9d9; padding: 6px; font: 13px Arial; resize: none; }
+  .share-to { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+  .chip { background: #e4ecf8; color: #36c; padding: 2px 8px; border-radius: 2px; cursor: pointer; font-size: 12px; }
+  .chip.off { background: #eee; color: #999; text-decoration: line-through; }
+  .btn { background: #f5f5f5; border: 1px solid #d9d9d9; border-radius: 2px; padding: 5px 14px; cursor: pointer; font: bold 12px Arial; }
+  .btn.red { background: #dd4b39; color: #fff; border-color: #c23321; }
+  .post { padding: 12px 14px; }
+  .post .head { display: flex; gap: 10px; align-items: center; }
+  .av { width: 38px; height: 38px; border-radius: 2px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: bold; flex-shrink: 0; }
+  .post .name { font-weight: bold; color: #36c; } .post .sub { color: #999; font-size: 11px; }
+  .post .body { margin: 10px 0; line-height: 1.5; }
+  .post .bar { display: flex; gap: 12px; align-items: center; color: #777; font-size: 12px; border-top: 1px solid #eee; padding-top: 8px; }
+  .plus1 { border: 1px solid #d9d9d9; border-radius: 2px; padding: 1px 6px; cursor: pointer; font-weight: bold; color: #666; background: #fff; }
+  .plus1.on { background: #dd4b39; color: #fff; border-color: #c23321; }
+  .post .bar a { color: #36c; cursor: pointer; }
+  .comments { background: #f5f5f5; margin: 8px -14px -12px; padding: 6px 14px; }
+  .comment { padding: 4px 0; font-size: 12px; } .comment b { color: #36c; }
+  .comments input { width: 100%; padding: 5px; border: 1px solid #d9d9d9; margin-top: 4px; }
+  .circles-area { padding: 16px; }
+  .people { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; min-height: 70px; padding: 8px; background: #fafafa; border: 1px dashed #ccc; }
+  .person { width: 76px; text-align: center; cursor: grab; font-size: 11px; padding: 4px; border-radius: 2px; }
+  .person:hover { background: #e4ecf8; }
+  .person .av { margin: 0 auto 3px; }
+  .circle-row { display: flex; flex-wrap: wrap; gap: 22px; justify-content: center; }
+  .circle { width: 140px; height: 140px; border-radius: 50%; background: #e4ecf8; border: 2px solid #c6d5ef; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; transition: transform 0.2s, background 0.2s; cursor: pointer; }
+  .circle.over { transform: scale(1.12); background: #cfe0fb; }
+  .circle .cname { font-weight: bold; color: #36c; } .circle .count { font-size: 22px; color: #36c; }
+  .circle .members { position: absolute; inset: 0; pointer-events: none; }
+  .circle .members span { position: absolute; width: 22px; height: 22px; border-radius: 50%; color: #fff; font-size: 10px; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+  .circle.new { background: #fff; border-style: dashed; color: #999; }
+  .hangout { padding: 14px; text-align: center; }
+  .hangout .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 10px 0; }
+  .hangout .tile { aspect-ratio: 4/3; background: #222; border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 38px; color: #fff; position: relative; }
+  .hangout .tile small { position: absolute; bottom: 3px; left: 5px; font-size: 10px; }
+  .hangout .tile.speaking { outline: 3px solid #3c3; }
+  .side h4 { padding: 10px 12px 4px; color: #666; font-size: 12px; }
+  .side .p { padding: 5px 12px; display: flex; gap: 8px; align-items: center; }
+  .side .p .av { width: 28px; height: 28px; font-size: 11px; }
+  .about { padding: 14px; line-height: 1.6; }
+  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #333; color: #fff; padding: 8px 16px; border-radius: 3px; }
+</style>
+</head>
+<body>
+<div class="blackbar"><b>+You</b><span>Search</span><span>Images</span><span>Maps</span><span>YouTube</span><span>Gmail</span><span>Documents</span><span class="right">you@gmail.com <span class="notif" id="notif" onclick="openNotifs()">0</span><span>Share</span></span></div>
+<div class="topbar"><span class="gplus">Google+</span><input placeholder="Search Google+"></div>
+<div class="layout">
+  <div class="nav" id="nav"></div>
+  <div id="main"></div>
+  <div class="side">
+    <div class="card"><h4>Suggestions</h4><div id="suggest"></div></div>
+    <div class="card"><h4>Start a hangout</h4><div style="padding:6px 12px 12px"><button class="btn red" onclick="go('hangout')">📹 Hang out</button></div></div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const colors = ['#dd4b39', '#36c', '#3c9a3c', '#f2a600', '#8e44ad', '#00838f', '#d35400', '#c2185b'];
+const people = ['Larry', 'Sergey', 'Vic G.', 'Mom', 'Dave (work)', 'Priya', 'Tom', 'Emma', 'Robert Scoble', 'Lisa'];
+const circles = { Friends: ['Tom', 'Emma'], Family: ['Mom'], Acquaintances: [], Following: ['Robert Scoble'] };
+const posts = [
+  { by: 'Vic G.', t: 'Google+ is now open to everyone! No invites needed. 🎉', to: 'Public', plus: 1204, me: false, c: [['Priya', 'Finally!']] },
+  { by: 'Robert Scoble', t: "I've decided to post everything here instead of my blog. Circles are a game-changer.", to: 'Public', plus: 532, me: false, c: [] },
+  { by: 'Emma', t: 'Who wants to do a hangout tonight? Shared with: Friends', to: 'Friends', plus: 3, me: false, c: [['Tom', "I'm in"]] },
+];
+let view = 'stream', notifs = 0, dragName = null;
+const shareTo = new Set(['Public']);
+
+function color(n) { let h = 0; for (const c of n) h += c.charCodeAt(0); return colors[h % colors.length]; }
+function av(n, s = '') { return `<div class="av" style="background:${color(n)};${s}">${n[0]}</div>`; }
+function esc(t) { return t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])); }
+function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2000); }
+function inCircles() { return new Set(Object.values(circles).flat()); }
+
+function go(v) { view = v; render(); }
+
+function render() {
+  $('nav').innerHTML = [['stream', '🏠', 'Stream'], ['circles', '◎', 'Circles'], ['hangout', '📹', 'Hangouts'], ['profile', '👤', 'Profile'], ['about', 'ℹ', 'About']].map(([k, i, n]) => `<div class="${k === view ? 'on' : ''}" onclick="go('${k}')">${i} ${n}</div>`).join('') +
+    `<div style="color:#999;font-size:11px;cursor:default">Circles: ${Object.keys(circles).map(c => `<br>· <a style="color:#36c;cursor:pointer" onclick="filterCircle='${c}';go('stream')">${c}</a>`).join('')}</div>`;
+  const ic = inCircles();
+  $('suggest').innerHTML = people.filter(p => !ic.has(p)).slice(0, 4).map(p => `<div class="p">${av(p)}${p}<a style="margin-left:auto;color:#36c;cursor:pointer" onclick="quickAdd('${p}')">Add</a></div>`).join('') || '<div class="p" style="color:#999">Everyone is in your circles!</div>';
+  $('notif').textContent = notifs;
+  const m = $('main');
+  if (view === 'stream') {
+    m.innerHTML = `<div class="card share-box"><textarea id="txt" placeholder="Share what's new..."></textarea>
+      <div class="share-to">To: ${['Public', ...Object.keys(circles)].map(c => `<span class="chip ${shareTo.has(c) ? '' : 'off'}" onclick="toggleShare('${c}')">${c === 'Public' ? '🌐 ' : '◎ '}${c}</span>`).join('')}
+      <span style="margin-left:auto"><button class="btn red" onclick="share()">Share</button></span></div></div>` +
+      posts.map((p, i) => `<div class="card post"><div class="head">${av(p.by)}<div><div class="name">${p.by}</div><div class="sub">${p.time || 'Earlier today'} · ${p.to === 'Public' ? '🌐 Public' : '◎ Limited: ' + p.to}</div></div></div>
+        <div class="body">${p.t}</div>
+        <div class="bar"><span class="plus1 ${p.me ? 'on' : ''}" onclick="plusOne(${i})">+1</span><span>${p.plus + (p.me ? 1 : 0)}</span><a onclick="document.getElementById('ci${i}').focus()">Comment</a><a onclick="reshare(${i})">Share</a></div>
+        <div class="comments">${p.c.map(c => `<div class="comment"><b>${c[0]}</b> ${c[1]}</div>`).join('')}<input id="ci${i}" placeholder="Add a comment..." onkeydown="if(event.key==='Enter')comment(${i},this.value)"></div></div>`).join('');
+  } else if (view === 'circles') {
+    const ic2 = inCircles();
+    m.innerHTML = `<div class="card circles-area"><b>Drag people into your circles</b><span style="color:#999"> (or click a person, then click a circle)</span>
+      <div class="people" id="pool">${people.map(p => `<div class="person" draggable="true" ondragstart="dragName='${p}'" onclick="dragName='${p}';toast('Now click a circle for ${p}')">${av(p)}${p}${ic2.has(p) ? '<br><small style="color:#3c9a3c">✓ in circles</small>' : ''}</div>`).join('')}</div>
+      <div class="circle-row">${Object.keys(circles).map(c => `<div class="circle" ondragover="event.preventDefault();this.classList.add('over')" ondragleave="this.classList.remove('over')" ondrop="this.classList.remove('over');drop('${c}')" onclick="dragName?drop('${c}'):showCircle('${c}')">
+          <div class="members">${circles[c].slice(0, 8).map((n, k) => { const a = k / 8 * Math.PI * 2; return `<span style="background:${color(n)};left:${59 + Math.cos(a) * 58}px;top:${59 + Math.sin(a) * 58}px">${n[0]}</span>`; }).join('')}</div>
+          <div class="count">${circles[c].length}</div><div class="cname">${c}</div></div>`).join('')}
+        <div class="circle new" onclick="newCircle()">＋<br>Create circle</div></div></div>`;
+  } else if (view === 'hangout') {
+    const friends = circles.Friends.length ? circles.Friends : ['Tom'];
+    const tiles = ['You', ...friends.slice(0, 5)];
+    m.innerHTML = `<div class="card hangout"><b>📹 Hangout with ${friends.join(', ')}</b><div class="grid" id="tiles">${tiles.map((n, k) => `<div class="tile" id="tile${k}" style="background:${k ? color(n) : '#333'}">${k ? '🙂' : '📷'}<small>${n}</small></div>`).join('')}</div>
+      <button class="btn" onclick="toast('🎤 Muted')">🎤 Mute</button> <button class="btn" onclick="toast('Watching YouTube together...')">▶ YouTube</button> <button class="btn" onclick="effects()">🎩 Google Effects</button> <button class="btn red" onclick="go('stream')">Leave</button></div>`;
+    let k = 0;
+    clearInterval(window.hangTimer);
+    window.hangTimer = setInterval(() => {
+      if (view !== 'hangout') return clearInterval(window.hangTimer);
+      document.querySelectorAll('.tile').forEach(t => t.classList.remove('speaking'));
+      const t = $('tile' + (k++ % tiles.length)); if (t) t.classList.add('speaking');
+    }, 1300);
+  } else if (view === 'profile') {
+    m.innerHTML = `<div class="card about">${av('You', 'width:80px;height:80px;font-size:30px')}<h2 style="margin-top:8px">You</h2><p style="color:#777">In ${inCircles().size} people's circles · ${posts.filter(p => p.by === 'You').length} posts</p>
+      <p style="margin-top:8px">Your Google+ profile is now tied to your YouTube account, your Gmail and your Android phone. (In 2013 YouTube required a Google+ account to comment.)</p></div>`;
+  } else {
+    m.innerHTML = `<div class="card about"><h2>Google+ (2011-2019)</h2>
+      <p>Google+ was Google's big push against Facebook. It introduced <b>Circles</b>, which let you share a post with "Family" and keep it from "Coworkers". It also had <b>Hangouts</b> for group video chat and the <b>+1</b> button. It signed up 10 million users in its first two weeks.</p>
+      <p style="margin-top:8px">Google required a G+ account across its products, such as YouTube comments, which made users resent it. Most accounts sat unused, and people spent an average of about 5 seconds per visit. A data-exposure bug in 2018 sped up its end, and the consumer version shut down in April 2019.</p>
+      <p style="margin-top:8px"><b>Try:</b> drag people into circles, share a post with one circle only, give +1s, and start a Hangout.</p></div>`;
+  }
+}
+let filterCircle = null;
+
+function toggleShare(c) { shareTo.has(c) ? shareTo.delete(c) : shareTo.add(c); if (!shareTo.size) shareTo.add('Public'); render(); }
+function share() {
+  const t = $('txt').value.trim();
+  if (!t) return;
+  const to = shareTo.has('Public') ? 'Public' : [...shareTo].join(', ');
+  posts.unshift({ by: 'You', t: esc(t), to, plus: 0, me: false, c: [], time: 'Just now' });
+  const audience = to === 'Public' ? people : [...shareTo].flatMap(c => circles[c] || []);
+  toast(to === 'Public' ? 'Shared publicly' : `Shared with ${audience.length} people in ${to}`);
+  render();
+  if (audience.length) setTimeout(() => { posts[0].plus++; posts[0].c.push([audience[0], 'Nice! +1']); notifs++; render(); }, 2500);
+}
+function plusOne(i) { posts[i].me = !posts[i].me; render(); }
+function comment(i, t) { if (t.trim()) { posts[i].c.push(['You', esc(t)]); render(); } }
+function reshare(i) { posts.unshift({ by: 'You', t: `Reshared ${posts[i].by}'s post:<br><i>${posts[i].t}</i>`, to: 'Public', plus: 0, me: false, c: [], time: 'Just now' }); render(); }
+function drop(c) {
+  if (!dragName) return;
+  if (!circles[c].includes(dragName)) { circles[c].push(dragName); toast(`Added ${dragName} to ${c}`); if (Math.random() > 0.4) setTimeout(() => { notifs++; render(); toast(`${dragName} added you back`); }, 2000); }
+  dragName = null; render();
+}
+function quickAdd(p) { circles.Friends.push(p); toast(`Added ${p} to Friends`); render(); }
+function newCircle() { const n = prompt('New circle name:'); if (n && !circles[n]) { circles[n] = []; render(); } }
+function showCircle(c) { alert(`${c} (${circles[c].length})\n\n${circles[c].join('\n') || '(empty: drag people in!)'}`); }
+function effects() { document.querySelectorAll('.tile').forEach(t => { if (!t.textContent.includes('📷')) t.firstChild.textContent = ['🎩', '🕶', '🥸', '👑'][Math.floor(Math.random() * 4)]; }); }
+function openNotifs() { alert(notifs ? `You have ${notifs} notification(s): people +1'd your post and added you to circles.` : 'No new notifications.'); notifs = 0; render(); }
+
+render();
+</script>
+
+<!-- back-to-museum -->
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Skype - Making calls, connecting people</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: linear-gradient(135deg, #00aff0, #0087c8); display: flex; align-items: center; justify-content: center; min-height: 100vh; overflow: hidden; }
+        .skype-window { width: 350px; height: 600px; background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.5); border: 3px solid #00aff0; }
+        .title-bar { background: linear-gradient(to bottom, #00aff0, #0087c8); color: white; padding: 10px 15px; display: flex; justify-content: space-between; align-items: center; }
+        .title { display: flex; align-items: center; gap: 10px; font-weight: bold; }
+        .skype-logo { font-size: 24px; }
+        .title-buttons { display: flex; gap: 8px; }
+        .title-btn { width: 20px; height: 20px; background: rgba(255,255,255,0.3); border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 12px; }
+        .title-btn:hover { background: rgba(255,255,255,0.5); }
+        .user-panel { background: linear-gradient(to right, #0087c8, #00aff0); color: white; padding: 15px; display: flex; align-items: center; gap: 15px; }
+        .user-avatar { width: 60px; height: 60px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 36px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+        .user-info { flex: 1; }
+        .user-name { font-weight: bold; font-size: 16px; }
+        .user-status { font-size: 12px; opacity: 0.9; display: flex; align-items: center; gap: 5px; margin-top: 3px; }
+        .status-dot { width: 10px; height: 10px; background: #00ff00; border-radius: 50%; border: 2px solid white; }
+        .search-bar { padding: 15px; background: #f0f0f0; border-bottom: 1px solid #ddd; }
+        .search-input { width: 100%; padding: 10px 15px; border: 2px solid #00aff0; border-radius: 20px; font-size: 13px; }
+        .tabs { display: flex; background: white; border-bottom: 2px solid #00aff0; }
+        .tab { flex: 1; padding: 12px; text-align: center; cursor: pointer; font-size: 13px; font-weight: 600; color: #666; }
+        .tab:hover { background: #f9f9f9; }
+        .tab.active { color: #00aff0; border-bottom: 3px solid #00aff0; }
+        .contact-list { flex: 1; overflow-y: auto; }
+        .contact { padding: 12px 15px; display: flex; align-items: center; gap: 12px; cursor: pointer; border-bottom: 1px solid #f0f0f0; }
+        .contact:hover { background: #f9f9f9; }
+        .contact-avatar { width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; position: relative; }
+        .contact-avatar.online { background: linear-gradient(135deg, #00cc00, #009900); }
+        .contact-avatar.offline { background: linear-gradient(135deg, #999, #666); }
+        .contact-avatar.away { background: linear-gradient(135deg, #ffaa00, #ff8800); }
+        .status-indicator { position: absolute; bottom: 0; right: 0; width: 14px; height: 14px; border-radius: 50%; border: 2px solid white; }
+        .status-indicator.online { background: #00ff00; }
+        .status-indicator.offline { background: #999; }
+        .status-indicator.away { background: #ffaa00; }
+        .contact-info { flex: 1; }
+        .contact-name { font-weight: 600; font-size: 14px; color: #333; }
+        .contact-mood { font-size: 11px; color: #666; margin-top: 2px; }
+        .action-buttons { display: flex; gap: 5px; }
+        .action-btn { width: 32px; height: 32px; background: #00aff0; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; color: white; font-size: 14px; }
+        .action-btn:hover { background: #0087c8; }
+        .bottom-bar { background: white; padding: 15px; border-top: 2px solid #00aff0; display: flex; gap: 10px; }
+        .bottom-btn { flex: 1; padding: 10px; background: #00aff0; color: white; border: none; border-radius: 20px; cursor: pointer; font-weight: 600; font-size: 12px; }
+        .bottom-btn:hover { background: #0087c8; }
+        .call-window { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 400px; height: 500px; background: linear-gradient(135deg, #1a1a2e, #2d2d44); border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.8); border: 3px solid #00aff0; display: none; flex-direction: column; }
+        .call-window.show { display: flex; }
+        .call-header { background: rgba(0,0,0,0.3); padding: 15px; text-align: center; color: white; }
+        .call-status { font-size: 14px; color: #00aff0; margin-bottom: 5px; }
+        .call-name { font-size: 24px; font-weight: bold; }
+        .call-video { flex: 1; display: flex; align-items: center; justify-content: center; background: #000; position: relative; }
+        .video-avatar { font-size: 100px; }
+        .call-controls { background: rgba(0,0,0,0.5); padding: 20px; display: flex; justify-content: center; gap: 15px; }
+        .call-btn { width: 60px; height: 60px; border-radius: 50%; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 24px; }
+        .call-btn.red { background: #ff3333; color: white; }
+        .call-btn.green { background: #00cc00; color: white; }
+        .call-btn.blue { background: #00aff0; color: white; }
+    </style>
+</head>
+<body>
+    <div class="skype-window">
+        <div class="title-bar">
+            <div class="title">
+                <span class="skype-logo">S</span>
+                <span>Skype</span>
+            </div>
+            <div class="title-buttons">
+                <div class="title-btn">_</div>
+                <div class="title-btn">□</div>
+                <div class="title-btn">×</div>
+            </div>
+        </div>
+
+        <div class="user-panel">
+            <div class="user-avatar">👤</div>
+            <div class="user-info">
+                <div class="user-name">your_skype_name</div>
+                <div class="user-status">
+                    <div class="status-dot"></div>
+                    <span>Online</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="search-bar">
+            <input type="text" class="search-input" placeholder="🔍 Search contacts...">
+        </div>
+
+        <div class="tabs">
+            <div class="tab active">Contacts</div>
+            <div class="tab">Recent</div>
+            <div class="tab">Calls</div>
+        </div>
+
+        <div class="contact-list">
+            <div class="contact" onclick="selectContact(this, 'Sarah')">
+                <div class="contact-avatar online">
+                    👩
+                    <div class="status-indicator online"></div>
+                </div>
+                <div class="contact-info">
+                    <div class="contact-name">Sarah Johnson</div>
+                    <div class="contact-mood">Working from home 🏠</div>
+                </div>
+                <div class="action-buttons">
+                    <div class="action-btn" onclick="startCall(event, 'Sarah', 'video')">📹</div>
+                    <div class="action-btn" onclick="startCall(event, 'Sarah', 'voice')">📞</div>
+                </div>
+            </div>
+
+            <div class="contact" onclick="selectContact(this, 'Mike')">
+                <div class="contact-avatar online">
+                    👨
+                    <div class="status-indicator online"></div>
+                </div>
+                <div class="contact-info">
+                    <div class="contact-name">Mike Peters</div>
+                    <div class="contact-mood">In a meeting 💼</div>
+                </div>
+                <div class="action-buttons">
+                    <div class="action-btn" onclick="startCall(event, 'Mike', 'video')">📹</div>
+                    <div class="action-btn" onclick="startCall(event, 'Mike', 'voice')">📞</div>
+                </div>
+            </div>
+
+            <div class="contact" onclick="selectContact(this, 'Mom')">
+                <div class="contact-avatar online">
+                    👵
+                    <div class="status-indicator online"></div>
+                </div>
+                <div class="contact-info">
+                    <div class="contact-name">Mom</div>
+                    <div class="contact-mood">Available to chat</div>
+                </div>
+                <div class="action-buttons">
+                    <div class="action-btn" onclick="startCall(event, 'Mom', 'video')">📹</div>
+                    <div class="action-btn" onclick="startCall(event, 'Mom', 'voice')">📞</div>
+                </div>
+            </div>
+
+            <div class="contact" onclick="selectContact(this, 'Jessica')">
+                <div class="contact-avatar away">
+                    👧
+                    <div class="status-indicator away"></div>
+                </div>
+                <div class="contact-info">
+                    <div class="contact-name">Jessica Smith</div>
+                    <div class="contact-mood">Be right back ☕</div>
+                </div>
+                <div class="action-buttons">
+                    <div class="action-btn" onclick="startCall(event, 'Jessica', 'video')">📹</div>
+                    <div class="action-btn" onclick="startCall(event, 'Jessica', 'voice')">📞</div>
+                </div>
+            </div>
+
+            <div class="contact" onclick="selectContact(this, 'Dad')">
+                <div class="contact-avatar offline">
+                    👴
+                    <div class="status-indicator offline"></div>
+                </div>
+                <div class="contact-info">
+                    <div class="contact-name">Dad</div>
+                    <div class="contact-mood">Last seen 2 hours ago</div>
+                </div>
+                <div class="action-buttons">
+                    <div class="action-btn" style="background: #999;">📹</div>
+                    <div class="action-btn" style="background: #999;">📞</div>
+                </div>
+            </div>
+
+            <div class="contact" onclick="selectContact(this, 'Tom')">
+                <div class="contact-avatar online">
+                    🧑
+                    <div class="status-indicator online"></div>
+                </div>
+                <div class="contact-info">
+                    <div class="contact-name">Tom Wilson</div>
+                    <div class="contact-mood">Skype me! 📞</div>
+                </div>
+                <div class="action-buttons">
+                    <div class="action-btn" onclick="startCall(event, 'Tom', 'video')">📹</div>
+                    <div class="action-btn" onclick="startCall(event, 'Tom', 'voice')">📞</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom-bar">
+            <button class="bottom-btn" onclick="addCredit()">💳 Add Credit</button>
+            <button class="bottom-btn" onclick="callPhone()">📱 Call Phones</button>
+        </div>
+    </div>
+
+    <div class="call-window" id="callWindow">
+        <div class="call-header">
+            <div class="call-status" id="callStatus">Calling...</div>
+            <div class="call-name" id="callName">Sarah Johnson</div>
+        </div>
+        <div class="call-video">
+            <div class="video-avatar" id="videoAvatar">👩</div>
+        </div>
+        <div class="call-controls">
+            <button class="call-btn blue" onclick="toggleVideo()" title="Toggle Video">📹</button>
+            <button class="call-btn blue" onclick="toggleMute()" title="Mute">🎤</button>
+            <button class="call-btn red" onclick="endCall()" title="End Call">📞</button>
+        </div>
+    </div>
+
+    <script>
+        function selectContact(el, name) {
+            alert('💬 Chat with ' + name + '\n\nDouble-click to open chat window\nClick video/call buttons for voice or video call');
+        }
+
+        function startCall(e, name, type) {
+            e.stopPropagation();
+            
+            const typeText = type === 'video' ? 'Video Call' : 'Voice Call';
+            document.getElementById('callName').textContent = name;
+            document.getElementById('callStatus').textContent = 'Calling...';
+            document.getElementById('callWindow').classList.add('show');
+            
+            // Simulate ringing
+            setTimeout(() => {
+                document.getElementById('callStatus').textContent = 'Ringing...';
+            }, 1000);
+            
+            // Simulate answer
+            setTimeout(() => {
+                document.getElementById('callStatus').textContent = 'Connected - ' + typeText;
+            }, 3000);
+        }
+
+        function endCall() {
+            document.getElementById('callWindow').classList.remove('show');
+            alert('📞 Call Ended\n\nCall duration: 00:00:34\n\nRemember the iconic Skype ringtone? 🎵');
+        }
+
+        function toggleVideo() {
+            alert('📹 Video Toggled\n\nSkype video calls were revolutionary in 2003!\nQuality: 320x240 at 15 FPS 📺');
+        }
+
+        function toggleMute() {
+            alert('🎤 Microphone Muted\n\n"Can you hear me now?"\n- Everyone on Skype calls');
+        }
+
+        function addCredit() {
+            alert('💳 Skype Credit\n\nAdd credit to:\n• Call mobile phones\n• Call landlines\n• Send SMS\n\nSkype-to-Skype calls are FREE! ✨');
+        }
+
+        function callPhone() {
+            alert('📱 Call Phones\n\nCall any phone number worldwide!\n\nRates as low as 2¢/min\n\nSkype Out revolutionized international calling! 🌍');
+        }
+
+        // Show Skype facts
+        setTimeout(() => {
+            if (confirm('💙 Skype Classic (2003-2017)\n\n• Peak: 300M+ monthly users\n• First major VoIP service\n• Video calls for free!\n• Microsoft bought it for $8.5B (2011)\n• The iconic ringtone 🎵\n• "Skype me" became a verb\n\nDid you use Skype?\n\nClick OK for more memories!')) {
+                alert('💙 Skype Memories:\n\n• *Skype ringtone playing*\n• "Can you hear me? Hello?"\n• Video quality: potato 🥔\n• Echo, lag, frozen screens\n• Calling family overseas for FREE\n• Screen sharing for tech support\n• Group video calls (before Zoom)\n• The green S logo everywhere\n\n"You\'re breaking up!" - Every Skype call\n\nSkype: We connected the world! 🌍');
+            }
+        }, 12000);
+    </script>
+
+<!-- back-to-museum -->
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

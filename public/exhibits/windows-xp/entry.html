@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Windows XP - The Bliss</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: Tahoma, sans-serif; 
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200"><defs><linearGradient id="bliss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="%2358a8d8"/><stop offset="0.5" stop-color="%2384c0e0"/><stop offset="1" stop-color="%2398d4e8"/></linearGradient></defs><rect fill="url(%23bliss)" width="1600" height="900"/><ellipse cx="800" cy="1100" rx="600" ry="200" fill="%2340a040"/><ellipse cx="800" cy="1150" rx="550" ry="180" fill="%2348b048"/></svg>') center/cover fixed;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .desktop { width: 100%; height: 100%; position: relative; padding: 20px; }
+        .icon { 
+            width: 80px; 
+            text-align: center; 
+            margin-bottom: 20px; 
+            cursor: pointer;
+            user-select: none;
+        }
+        .icon:hover .icon-label { background: rgba(0,84,227,0.3); }
+        .icon-img { 
+            width: 48px; 
+            height: 48px; 
+            background: linear-gradient(135deg, #4a90e2, #357abd); 
+            border-radius: 5px; 
+            margin: 0 auto 5px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-size: 32px; 
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+        }
+        .icon-label { 
+            color: white; 
+            font-size: 11px; 
+            text-shadow: 1px 1px 2px #000; 
+            font-weight: bold;
+            padding: 2px 4px;
+            border-radius: 2px;
+        }
+        .taskbar { 
+            position: absolute; 
+            bottom: 0; 
+            left: 0; 
+            right: 0; 
+            height: 40px; 
+            background: linear-gradient(to bottom, #245edc, #1941a5); 
+            display: flex; 
+            align-items: center; 
+            padding: 0 5px; 
+            border-top: 2px solid #5897fb;
+        }
+        .start-btn { 
+            background: linear-gradient(to bottom, #3c9d3c, #2d7d2d); 
+            color: white; 
+            border: 1px outset #fff; 
+            padding: 4px 20px; 
+            border-radius: 8px 8px 0 0; 
+            cursor: pointer; 
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            box-shadow: inset 1px 1px 0 rgba(255,255,255,0.4);
+        }
+        .start-btn:hover { background: linear-gradient(to bottom, #4cad4c, #3d8d3d); }
+        .start-btn:active { border-style: inset; }
+        .taskbar-items { flex: 1; display: flex; gap: 5px; margin-left: 10px; }
+        .task-item { 
+            background: linear-gradient(to bottom, #3a7dd8, #2862c0); 
+            color: white; 
+            padding: 4px 15px; 
+            border: 1px outset #fff; 
+            border-radius: 3px; 
+            cursor: pointer;
+            font-size: 11px;
+        }
+        .task-item:hover { background: linear-gradient(to bottom, #4a8de8, #3872d0); }
+        .system-tray { 
+            display: flex; 
+            gap: 10px; 
+            align-items: center; 
+            color: white; 
+            font-size: 11px;
+            background: rgba(0,0,0,0.2);
+            padding: 4px 10px;
+            border-radius: 3px;
+        }
+        .window { 
+            position: absolute; 
+            background: #ece9d8; 
+            border: 3px solid #0054e3; 
+            border-radius: 8px 8px 0 0; 
+            box-shadow: 3px 3px 10px rgba(0,0,0,0.3); 
+            min-width: 400px; 
+            min-height: 300px;
+        }
+        .window-title { 
+            background: linear-gradient(to right, #0054e3, #1b77f1); 
+            color: white; 
+            padding: 4px 8px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            border-radius: 5px 5px 0 0;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .window-buttons { display: flex; gap: 2px; }
+        .win-btn { 
+            width: 21px; 
+            height: 21px; 
+            border: 1px outset #fff; 
+            cursor: pointer; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            font-size: 10px;
+            background: #ece9d8;
+        }
+        .win-btn:hover { background: #ddd; }
+        .win-btn:active { border-style: inset; }
+        .window-content { padding: 20px; }
+        .start-menu { 
+            position: absolute; 
+            bottom: 40px; 
+            left: 0; 
+            width: 350px; 
+            background: linear-gradient(to right, #245edc 60px, #f1f1f1 60px); 
+            border: 3px solid #0054e3; 
+            border-bottom: none; 
+            border-radius: 8px 8px 0 0;
+            box-shadow: 3px 0 10px rgba(0,0,0,0.3);
+            display: none;
+        }
+        .start-menu.show { display: block; }
+        .user-panel { 
+            background: linear-gradient(to bottom, #5491e7, #245edc); 
+            color: white; 
+            padding: 15px; 
+            display: flex; 
+            align-items: center; 
+            gap: 10px;
+            border-radius: 5px 0 0 0;
+        }
+        .user-icon { 
+            width: 48px; 
+            height: 48px; 
+            background: #fff; 
+            border-radius: 3px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            font-size: 32px;
+        }
+        .menu-items { padding: 10px 10px 10px 70px; }
+        .menu-item { 
+            padding: 8px; 
+            cursor: pointer; 
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12px;
+        }
+        .menu-item:hover { background: #3c73dd; color: white; }
+        .menu-icon { 
+            width: 32px; 
+            height: 32px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            font-size: 24px;
+        }
+        .xp-logo { 
+            position: absolute; 
+            bottom: 60px; 
+            right: 20px; 
+            font-size: 72px; 
+            opacity: 0.3;
+            user-select: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="desktop">
+        <div class="icon" ondblclick="openWindow('My Computer', '💻')">
+            <div class="icon-img">💻</div>
+            <div class="icon-label">My Computer</div>
+        </div>
+        <div class="icon" ondblclick="openWindow('My Documents', '📁')">
+            <div class="icon-img">📁</div>
+            <div class="icon-label">My Documents</div>
+        </div>
+        <div class="icon" ondblclick="openWindow('Recycle Bin', '🗑️')">
+            <div class="icon-img">🗑️</div>
+            <div class="icon-label">Recycle Bin</div>
+        </div>
+        <div class="icon" ondblclick="openWindow('Internet Explorer', '🌐')">
+            <div class="icon-img">🌐</div>
+            <div class="icon-label">Internet Explorer</div>
+        </div>
+        <div class="icon" ondblclick="openWindow('Windows Media Player', '🎵')">
+            <div class="icon-img">🎵</div>
+            <div class="icon-label">Windows Media Player</div>
+        </div>
+
+        <div class="xp-logo">🪟</div>
+        
+        <div id="windowContainer"></div>
+    </div>
+
+    <div class="taskbar">
+        <div class="start-btn" onclick="toggleStart()">
+            <span style="font-size: 18px;">🪟</span>
+            <span>start</span>
+        </div>
+        <div class="taskbar-items" id="taskbarItems"></div>
+        <div class="system-tray">
+            <span>🔊</span>
+            <span>🌐</span>
+            <span id="clock">2:43 PM</span>
+        </div>
+    </div>
+
+    <div class="start-menu" id="startMenu">
+        <div class="user-panel">
+            <div class="user-icon">👤</div>
+            <div>
+                <strong>User</strong><br>
+                <small>Administrator</small>
+            </div>
+        </div>
+        <div class="menu-items">
+            <div class="menu-item" onclick="alert('🌐 Opening Internet Explorer...')">
+                <div class="menu-icon">🌐</div>
+                Internet
+            </div>
+            <div class="menu-item" onclick="alert('📧 Opening Outlook Express...')">
+                <div class="menu-icon">📧</div>
+                E-mail
+            </div>
+            <div class="menu-item" onclick="openWindow('My Documents', '📁')">
+                <div class="menu-icon">📁</div>
+                My Documents
+            </div>
+            <div class="menu-item" onclick="openWindow('My Music', '🎵')">
+                <div class="menu-icon">🎵</div>
+                My Music
+            </div>
+            <div class="menu-item" onclick="openWindow('My Pictures', '🖼️')">
+                <div class="menu-icon">🖼️</div>
+                My Pictures
+            </div>
+            <div class="menu-item" onclick="openWindow('My Computer', '💻')">
+                <div class="menu-icon">💻</div>
+                My Computer
+            </div>
+            <div class="menu-item" onclick="alert('⚙️ Control Panel\n\nAppearance and Themes\nNetwork and Internet\nUser Accounts\nAdd/Remove Programs\nSounds and Audio')">
+                <div class="menu-icon">⚙️</div>
+                Control Panel
+            </div>
+            <div class="menu-item" onclick="alert('🔍 Search Results\n\nWhat do you want to search for?\n• Pictures, music, video\n• Documents\n• All files and folders\n• Computers or people')">
+                <div class="menu-icon">🔍</div>
+                Search
+            </div>
+            <div class="menu-item" onclick="alert('❓ Help and Support Center\n\n• Pick a task\n• Ask for assistance\n• Pick a Help topic')">
+                <div class="menu-icon">❓</div>
+                Help and Support
+            </div>
+            <div class="menu-item" onclick="alert('🏃 Run\n\nType the name of a program, folder, document, or Internet resource.')">
+                <div class="menu-icon">🏃</div>
+                Run...
+            </div>
+            <div class="menu-item" style="border-top: 1px solid #ccc; margin-top: 5px;" onclick="shutdown()">
+                <div class="menu-icon">⏻</div>
+                Turn Off Computer
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleStart() {
+            document.getElementById('startMenu').classList.toggle('show');
+        }
+
+        function openWindow(title, icon) {
+            toggleStart();
+            
+            const win = document.createElement('div');
+            win.className = 'window';
+            win.style.left = (Math.random() * 400 + 100) + 'px';
+            win.style.top = (Math.random() * 200 + 100) + 'px';
+            win.innerHTML = `
+                <div class="window-title">
+                    <span>${icon} ${title}</span>
+                    <div class="window-buttons">
+                        <div class="win-btn">_</div>
+                        <div class="win-btn">□</div>
+                        <div class="win-btn" onclick="this.closest('.window').remove()">×</div>
+                    </div>
+                </div>
+                <div class="window-content">
+                    <h2>${title}</h2>
+                    <p>Windows XP interface simulation</p>
+                    <p style="margin-top: 15px;">This is what Windows looked like from 2001-2014!</p>
+                </div>
+            `;
+            document.getElementById('windowContainer').appendChild(win);
+        }
+
+        function shutdown() {
+            if (confirm('💻 Turn off computer\n\nStand By\nTurn Off\nRestart\n\nRemember that Windows XP shutdown sound?')) {
+                alert('🎵 *Windows XP shutdown sound plays*\n\n"It is now safe to turn off your computer"\n\nWindows XP (2001-2014)\nMost popular OS of all time!');
+            }
+        }
+
+        // Update clock
+        function updateClock() {
+            const now = new Date();
+            const hours = now.getHours() % 12 || 12;
+            const mins = now.getMinutes().toString().padStart(2, '0');
+            const ampm = now.getHours() >= 12 ? 'PM' : 'AM';
+            document.getElementById('clock').textContent = `${hours}:${mins} ${ampm}`;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // Close start menu when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.start-btn') && !e.target.closest('.start-menu')) {
+                document.getElementById('startMenu').classList.remove('show');
+            }
+        });
+
+        // Show Windows XP facts
+        setTimeout(() => {
+            if (confirm('Windows XP launched October 25, 2001\n\n• "Bliss" wallpaper = most viewed photo ever\n• Luna theme revolutionized UI design\n• Supported until April 2014\n• Still running on 25M+ computers in 2019!\n\nRemember the startup sound?')) {
+                alert('🎵 Windows XP Startup Sound\n\n*six-second orchestral chord*\n\nComposed by Bill Brown\nRecorded in a recording studio\nOne of the most iconic sounds in computing!\n\n"The sound of a generation booting up"');
+            }
+        }, 12000);
+
+        // Play startup sound message
+        setTimeout(() => {
+            console.log('🎵 Windows XP Startup Sound playing...');
+        }, 1000);
+    </script>
+
+<!-- back-to-museum -->
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tinder - Swipe Era (2012-2015)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #fd267a 0%, #ff6036 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .device {
+            width: 375px;
+            height: 667px;
+            background: #fff;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            position: relative;
+        }
+        .header {
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .logo {
+            font-size: 32px;
+            background: linear-gradient(135deg, #fd267a 0%, #ff6036 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 900;
+        }
+        .header-icons {
+            display: flex;
+            gap: 15px;
+            font-size: 24px;
+            color: #999;
+        }
+        .card-container {
+            height: 500px;
+            position: relative;
+            padding: 20px;
+        }
+        .card {
+            position: absolute;
+            width: calc(100% - 40px);
+            height: 100%;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+            cursor: grab;
+            user-select: none;
+            transition: transform 0.1s;
+        }
+        .card:active {
+            cursor: grabbing;
+        }
+        .card.swiping {
+            transition: none;
+        }
+        .card.swipe-left {
+            animation: swipeLeft 0.3s ease-out forwards;
+        }
+        .card.swipe-right {
+            animation: swipeRight 0.3s ease-out forwards;
+        }
+        @keyframes swipeLeft {
+            to {
+                transform: translateX(-500px) rotate(-30deg);
+                opacity: 0;
+            }
+        }
+        @keyframes swipeRight {
+            to {
+                transform: translateX(500px) rotate(30deg);
+                opacity: 0;
+            }
+        }
+        .card-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 128px;
+            position: relative;
+        }
+        .card-info {
+            padding: 20px;
+        }
+        .card-name {
+            font-size: 28px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .card-age {
+            font-size: 28px;
+            font-weight: 400;
+            color: #666;
+        }
+        .card-details {
+            font-size: 14px;
+            color: #999;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .swipe-indicator {
+            position: absolute;
+            top: 50px;
+            font-size: 72px;
+            font-weight: 900;
+            padding: 20px 30px;
+            border-radius: 12px;
+            border: 4px solid;
+            opacity: 0;
+            transform: rotate(-20deg);
+            pointer-events: none;
+            transition: opacity 0.2s;
+        }
+        .nope-indicator {
+            left: 30px;
+            color: #fd267a;
+            border-color: #fd267a;
+        }
+        .like-indicator {
+            right: 30px;
+            color: #00d48a;
+            border-color: #00d48a;
+            transform: rotate(20deg);
+        }
+        .card.show-nope .nope-indicator {
+            opacity: 1;
+        }
+        .card.show-like .like-indicator {
+            opacity: 1;
+        }
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+        }
+        .action-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .action-btn:hover {
+            transform: scale(1.1);
+        }
+        .action-btn:active {
+            transform: scale(0.95);
+        }
+        .btn-pass {
+            background: white;
+            color: #fd267a;
+        }
+        .btn-super {
+            width: 50px;
+            height: 50px;
+            background: white;
+            color: #00a7e2;
+        }
+        .btn-like {
+            background: white;
+            color: #00d48a;
+        }
+        .match-modal {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #fd267a 0%, #ff6036 100%);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            z-index: 100;
+            animation: fadeIn 0.3s;
+        }
+        .match-modal.active {
+            display: flex;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .match-title {
+            font-size: 72px;
+            font-weight: 900;
+            color: white;
+            margin-bottom: 20px;
+            animation: bounce 0.6s;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        .match-subtitle {
+            font-size: 18px;
+            color: white;
+            opacity: 0.9;
+            margin-bottom: 40px;
+        }
+        .match-profiles {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        .match-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 5px solid white;
+            background: white;
+            font-size: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .match-actions {
+            display: flex;
+            gap: 15px;
+        }
+        .match-btn {
+            padding: 15px 30px;
+            border-radius: 25px;
+            border: 2px solid white;
+            background: transparent;
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .match-btn.primary {
+            background: white;
+            color: #fd267a;
+        }
+        .match-btn:hover {
+            transform: scale(1.05);
+        }
+        .empty-state {
+            display: none;
+            text-align: center;
+            padding: 60px 40px;
+        }
+        .empty-state.active {
+            display: block;
+        }
+        .empty-icon {
+            font-size: 72px;
+            margin-bottom: 20px;
+        }
+        .empty-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .empty-text {
+            font-size: 14px;
+            color: #999;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="device">
+        <div class="header">
+            <div class="logo">tinder</div>
+            <div class="header-icons">
+                <span>🔥</span>
+                <span>⭐</span>
+                <span>💬</span>
+            </div>
+        </div>
+
+        <div class="card-container" id="cardContainer">
+            <!-- Cards will be generated here -->
+        </div>
+
+        <div class="empty-state" id="emptyState">
+            <div class="empty-icon">🎉</div>
+            <div class="empty-title">That's everyone!</div>
+            <div class="empty-text">Check back later for new people in your area</div>
+        </div>
+
+        <div class="actions">
+            <button class="action-btn btn-pass" onclick="swipe('left')">✕</button>
+            <button class="action-btn btn-super" onclick="superLike()">⭐</button>
+            <button class="action-btn btn-like" onclick="swipe('right')">💚</button>
+        </div>
+
+        <div class="match-modal" id="matchModal">
+            <div class="match-title">It's a Match!</div>
+            <div class="match-subtitle">You and <span id="matchName">Sarah</span> liked each other</div>
+            <div class="match-profiles">
+                <div class="match-avatar">🙋</div>
+                <div class="match-avatar" id="matchAvatar">👩</div>
+            </div>
+            <div class="match-actions">
+                <button class="match-btn" onclick="closeMatch()">Keep Swiping</button>
+                <button class="match-btn primary" onclick="closeMatch()">Send Message</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const profiles = [
+            { name: 'Sarah', age: 24, distance: '2 miles away', emoji: '👩', color: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' },
+            { name: 'Mike', age: 26, distance: '5 miles away', emoji: '👨', color: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)' },
+            { name: 'Emily', age: 23, distance: '3 miles away', emoji: '👱‍♀️', color: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)' },
+            { name: 'David', age: 27, distance: '1 mile away', emoji: '🧑', color: 'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)' },
+            { name: 'Lisa', age: 25, distance: '4 miles away', emoji: '👩‍🦰', color: 'linear-gradient(135deg, #fa709a 0%, #fee140 100%)' },
+            { name: 'James', age: 28, distance: '6 miles away', emoji: '👨‍🦱', color: 'linear-gradient(135deg, #30cfd0 0%, #330867 100%)' }
+        ];
+
+        let currentIndex = 0;
+        let startX = 0;
+        let currentX = 0;
+        let isDragging = false;
+        let currentCard = null;
+
+        function createCard(profile) {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `
+                <div class="card-image" style="background: ${profile.color}">
+                    <span>${profile.emoji}</span>
+                </div>
+                <div class="swipe-indicator nope-indicator">NOPE</div>
+                <div class="swipe-indicator like-indicator">LIKE</div>
+                <div class="card-info">
+                    <div>
+                        <span class="card-name">${profile.name}</span>
+                        <span class="card-age">${profile.age}</span>
+                    </div>
+                    <div class="card-details">
+                        <span>📍 ${profile.distance}</span>
+                    </div>
+                </div>
+            `;
+
+            // Touch events
+            card.addEventListener('mousedown', handleStart);
+            card.addEventListener('touchstart', handleStart);
+
+            return card;
+        }
+
+        function handleStart(e) {
+            isDragging = true;
+            currentCard = e.currentTarget;
+            currentCard.classList.add('swiping');
+            startX = e.type === 'touchstart' ? e.touches[0].clientX : e.clientX;
+
+            document.addEventListener('mousemove', handleMove);
+            document.addEventListener('touchmove', handleMove);
+            document.addEventListener('mouseup', handleEnd);
+            document.addEventListener('touchend', handleEnd);
+        }
+
+        function handleMove(e) {
+            if (!isDragging) return;
+
+            currentX = e.type === 'touchmove' ? e.touches[0].clientX : e.clientX;
+            const deltaX = currentX - startX;
+            const rotation = deltaX * 0.1;
+
+            currentCard.style.transform = `translateX(${deltaX}px) rotate(${rotation}deg)`;
+
+            if (deltaX < -50) {
+                currentCard.classList.add('show-nope');
+                currentCard.classList.remove('show-like');
+            } else if (deltaX > 50) {
+                currentCard.classList.add('show-like');
+                currentCard.classList.remove('show-nope');
+            } else {
+                currentCard.classList.remove('show-nope', 'show-like');
+            }
+        }
+
+        function handleEnd(e) {
+            if (!isDragging) return;
+
+            isDragging = false;
+            const deltaX = currentX - startX;
+
+            document.removeEventListener('mousemove', handleMove);
+            document.removeEventListener('touchmove', handleMove);
+            document.removeEventListener('mouseup', handleEnd);
+            document.removeEventListener('touchend', handleEnd);
+
+            if (Math.abs(deltaX) > 100) {
+                const direction = deltaX > 0 ? 'right' : 'left';
+                finishSwipe(direction);
+            } else {
+                currentCard.classList.remove('swiping', 'show-nope', 'show-like');
+                currentCard.style.transform = '';
+            }
+        }
+
+        function finishSwipe(direction) {
+            currentCard.classList.remove('swiping');
+            currentCard.classList.add(`swipe-${direction}`);
+
+            if (direction === 'right' && Math.random() > 0.5) {
+                setTimeout(() => showMatch(), 300);
+            }
+
+            setTimeout(() => {
+                currentCard.remove();
+                currentIndex++;
+                renderCards();
+            }, 300);
+        }
+
+        window.swipe = function(direction) {
+            const topCard = document.querySelector('.card');
+            if (!topCard) return;
+
+            topCard.classList.add(`swipe-${direction}`);
+
+            if (direction === 'right' && Math.random() > 0.5) {
+                setTimeout(() => showMatch(), 300);
+            }
+
+            setTimeout(() => {
+                topCard.remove();
+                currentIndex++;
+                renderCards();
+            }, 300);
+        };
+
+        window.superLike = function() {
+            const topCard = document.querySelector('.card');
+            if (!topCard) return;
+
+            topCard.style.animation = 'superLike 0.5s ease-out forwards';
+            
+            setTimeout(() => {
+                topCard.remove();
+                currentIndex++;
+                renderCards();
+                showNotification('⭐ Super Like sent!');
+            }, 500);
+        };
+
+        function showMatch() {
+            const profile = profiles[currentIndex - 1];
+            document.getElementById('matchName').textContent = profile.name;
+            document.getElementById('matchAvatar').textContent = profile.emoji;
+            document.getElementById('matchModal').classList.add('active');
+        }
+
+        window.closeMatch = function() {
+            document.getElementById('matchModal').classList.remove('active');
+        };
+
+        function renderCards() {
+            const container = document.getElementById('cardContainer');
+            const existingCards = container.querySelectorAll('.card').length;
+
+            if (currentIndex >= profiles.length) {
+                document.getElementById('emptyState').classList.add('active');
+                return;
+            }
+
+            // Keep 2 cards in stack
+            while (existingCards < 2 && currentIndex + existingCards < profiles.length) {
+                const card = createCard(profiles[currentIndex + existingCards]);
+                card.style.zIndex = 100 - existingCards;
+                card.style.transform = `scale(${1 - existingCards * 0.05}) translateY(${existingCards * 10}px)`;
+                container.appendChild(card);
+            }
+        }
+
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: rgba(0,0,0,0.9);
+                color: white;
+                padding: 12px 24px;
+                border-radius: 25px;
+                font-weight: 600;
+                font-size: 14px;
+                z-index: 10000;
+                animation: fadeInOut 2s ease-out;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => notification.remove(), 2000);
+        }
+
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeInOut {
+                0% { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+                20% { opacity: 1; transform: translateX(-50%) translateY(0); }
+                80% { opacity: 1; transform: translateX(-50%) translateY(0); }
+                100% { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+            }
+            @keyframes superLike {
+                0% { transform: translateY(0) scale(1); opacity: 1; }
+                50% { transform: translateY(-100px) scale(1.2); }
+                100% { transform: translateY(-500px) scale(0.5); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        renderCards();
+    </script>
+</body>
+</html>

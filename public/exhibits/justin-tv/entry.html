@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Justin.tv - Live Video Streaming</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{background:#181818;font-family:Arial,Helvetica,sans-serif;color:#eee}
+.hdr{background:#262626;border-bottom:3px solid #67c52a;padding:10px 18px;display:flex;align-items:center;gap:14px}
+.logo{font-size:34px;font-weight:900;color:#67c52a;letter-spacing:-1px}.logo span{color:#fff}
+.nav a{color:#ccc;text-decoration:none;margin-right:14px;font-size:13px;font-weight:bold}.nav a:hover{color:#67c52a}
+.wrap{max-width:1240px;margin:16px auto;display:grid;grid-template-columns:1fr 340px;gap:14px;padding:0 12px}
+.main,.chat{background:#222;border:1px solid #333}
+.player{aspect-ratio:16/9;background:#000;display:flex;align-items:center;justify-content:center;position:relative}
+.live{position:absolute;left:12px;top:12px;background:#cc0000;color:#fff;font-size:11px;font-weight:bold;padding:3px 7px;border-radius:2px}
+.play{font-size:56px;cursor:pointer;opacity:.9}
+.info{padding:12px 14px;border-top:1px solid #333}.info h1{font-size:22px;margin-bottom:4px}.meta{font-size:12px;color:#aaa;display:flex;gap:14px}
+.tags{padding:0 14px 14px;display:flex;gap:8px}.tag{background:#333;color:#67c52a;font-size:11px;padding:4px 8px;border-radius:3px}
+.chat h3{padding:10px 12px;border-bottom:1px solid #333;color:#67c52a;font-size:14px}
+.msgs{height:390px;overflow:auto;padding:10px 12px;font-size:13px}.msgs p{margin-bottom:7px;line-height:1.35}.u{color:#67c52a;font-weight:bold}
+.send{display:flex;border-top:1px solid #333}.send input{flex:1;background:#111;color:#fff;border:0;padding:10px;font-size:13px}.send button{background:#67c52a;color:#111;border:0;padding:0 14px;font-weight:bold;cursor:pointer}
+</style></head>
+<body>
+<div class="hdr"><div class="logo">Justin<span>.tv</span></div><div class="nav"><a href="#">Browse</a><a href="#">Gaming</a><a href="#">Entertainment</a><a href="#">Social</a><a href="#">Sports</a></div></div>
+<div class="wrap">
+  <main class="main"><div class="player" id="jp"><div class="live">LIVE</div><div class="play" onclick="document.getElementById('jp').innerHTML='<div style=\'text-align:center\'><div style=\'font-size:54px\'>📹</div><div style=\'font-weight:bold;margin-top:8px\'>Lifecasting Live</div><div style=\'color:#9adf6b;font-size:12px;margin-top:6px\'>Justin.tv stream player</div></div>'">▶</div></div>
+  <div class="info"><h1>justin_live: Lifecasting stream</h1><div class="meta"><span>1,284 viewers</span><span>Category: IRL</span><span>Streaming since 2007 vibe</span></div></div>
+  <div class="tags"><span class="tag">live</span><span class="tag">lifecasting</span><span class="tag">chat</span></div></main>
+  <aside class="chat"><h3>Stream Chat</h3><div class="msgs" id="msgs"><p><span class="u">mod:</span> Welcome to Justin.tv!</p><p><span class="u">viewer1:</span> this is so old school</p><p><span class="u">gamer42:</span> Twitch literally grew out of this</p><p><span class="u">streamfan:</span> webcam + chat = magic</p></div>
+  <div class="send"><input id="ci" placeholder="Send a message"><button onclick="send()">Chat</button></div></aside>
+</div>
+<script>function send(){const i=document.getElementById('ci'); if(!i.value.trim())return; const m=document.getElementById('msgs'); const p=document.createElement('p'); p.innerHTML='<span class="u">you:</span> '+i.value.replace(/</g,'&lt;'); m.appendChild(p); i.value=''; m.scrollTop=m.scrollHeight;}</script>
+
+<!-- back-to-museum -->
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body></html>

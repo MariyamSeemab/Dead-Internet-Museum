@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Funny or Die - You Decide</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #f0efe9; font-family: Arial, Helvetica, sans-serif; font-size: 12px; color: #222; }
+  .wrap { width: 980px; margin: 0 auto; background: #fff; min-height: 100vh; }
+  .top { background: #111; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; }
+  .logo { font-family: 'Arial Black', Impact; font-size: 30px; color: #fff; letter-spacing: -1px; }
+  .logo .f { color: #9bd72f; } .logo .o { font-size: 16px; color: #aaa; font-family: Georgia; font-style: italic; margin: 0 4px; } .logo .d { color: #e8331f; }
+  .tag { color: #888; font-size: 11px; }
+  .nav { background: #2b2b2b; display: flex; border-bottom: 3px solid #9bd72f; }
+  .nav a { color: #ddd; padding: 8px 14px; font-weight: bold; cursor: pointer; font-size: 12px; }
+  .nav a.on, .nav a:hover { background: #9bd72f; color: #111; }
+  .nav a .n { background: #e8331f; color: #fff; border-radius: 8px; padding: 0 5px; font-size: 10px; margin-left: 3px; }
+  .stage { display: flex; gap: 14px; padding: 14px 16px; }
+  .player { width: 560px; background: #000; flex-shrink: 0; }
+  canvas { display: block; width: 100%; cursor: pointer; }
+  .ctrl { display: flex; align-items: center; gap: 8px; background: #222; padding: 6px 8px; color: #fff; }
+  .ctrl button { background: #444; color: #fff; border: none; width: 30px; height: 24px; cursor: pointer; border-radius: 3px; }
+  .ctrl button:hover { background: #9bd72f; color: #000; }
+  .bar { flex: 1; height: 8px; background: #555; cursor: pointer; position: relative; }
+  .bar .fill { position: absolute; left: 0; top: 0; bottom: 0; background: #9bd72f; }
+  .bar .knob { position: absolute; top: -4px; width: 4px; height: 16px; background: #fff; margin-left: -2px; }
+  .time { font-family: monospace; min-width: 78px; text-align: right; }
+  .voteBox { flex: 1; border: 1px solid #ccc; padding: 12px; text-align: center; background: #fafafa; }
+  .voteBox h1 { font-size: 17px; text-align: left; margin-bottom: 4px; }
+  .by { color: #777; text-align: left; margin-bottom: 10px; }
+  .vbtns { display: flex; gap: 10px; margin: 10px 0; }
+  .vbtns button { flex: 1; border: none; padding: 14px 0; font-family: 'Arial Black'; font-size: 22px; cursor: pointer; border-radius: 6px; color: #fff; box-shadow: inset 0 -4px 0 rgba(0,0,0,0.25); }
+  .vbtns .fun { background: #8cc63f; } .vbtns .die { background: #333; }
+  .vbtns button.mine { outline: 4px solid #ffd400; }
+  .vbtns button:active { transform: translateY(2px); }
+  .meter { height: 26px; background: #333; border-radius: 13px; overflow: hidden; position: relative; }
+  .meter .fun { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(#a6e04a, #6fa82a); transition: width 0.4s; }
+  .meter .mark { position: absolute; top: 0; bottom: 0; width: 2px; background: #ffd400; }
+  .meter .lab { position: absolute; inset: 0; color: #fff; font-weight: bold; line-height: 26px; font-size: 13px; text-shadow: 0 1px 2px #000; }
+  .scale { display: flex; justify-content: space-between; font-size: 10px; color: #777; margin-top: 3px; }
+  .status { margin-top: 10px; padding: 8px; font-weight: bold; font-size: 14px; border-radius: 4px; }
+  .s-imm { background: #fff6c2; color: #8a6d00; border: 1px solid #e0c200; } .s-crypt { background: #333; color: #e8331f; } .s-new { background: #eef7e0; color: #4c7a12; }
+  .cols { display: flex; gap: 14px; padding: 0 16px 16px; }
+  .main { flex: 1; } .side { width: 300px; }
+  h2 { font-family: 'Arial Black'; font-size: 14px; border-bottom: 2px solid #111; margin-bottom: 8px; padding-bottom: 2px; text-transform: uppercase; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .card { border: 1px solid #ccc; cursor: pointer; background: #fff; }
+  .card:hover { box-shadow: 0 0 0 2px #9bd72f; } .card.cur { box-shadow: 0 0 0 2px #ffd400; }
+  .card .th { height: 80px; display: flex; align-items: center; justify-content: center; font-size: 30px; position: relative; }
+  .card .th .b { position: absolute; top: 3px; left: 3px; font-size: 9px; font-weight: bold; padding: 1px 4px; border-radius: 2px; }
+  .b.imm { background: #ffd400; color: #000; } .b.crypt { background: #000; color: #e8331f; }
+  .card .inf { padding: 5px; } .card .inf b { display: block; min-height: 28px; }
+  .mini { height: 5px; background: #333; margin-top: 4px; } .mini div { height: 100%; background: #8cc63f; }
+  .box { border: 1px solid #ccc; margin-bottom: 12px; } .box h4 { background: #111; color: #9bd72f; padding: 6px 8px; font-size: 12px; } .box .in { padding: 8px; line-height: 1.5; }
+  .feed div { padding: 3px 0; border-bottom: 1px dotted #ccc; }
+  input[type=text], textarea, select { width: 100%; border: 1px solid #aaa; padding: 5px; font: inherit; margin-bottom: 6px; }
+  .btn { background: #8cc63f; border: none; padding: 7px 16px; font-weight: bold; cursor: pointer; border-radius: 3px; }
+  .emo span { font-size: 22px; cursor: pointer; padding: 2px; border: 2px solid transparent; display: inline-block; }
+  .emo span.on { border-color: #8cc63f; background: #eef7e0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="logo"><span class="f">FUNNY</span><span class="o">or</span><span class="d">DIE</span></div><div class="tag">Funny videos, voted by you. Funny or Die. You decide.</div></div>
+  <div class="nav"><a id="n-all" class="on" onclick="nav('all')">Newest</a><a id="n-imm" onclick="nav('imm')">👑 Immortal<span class="n" id="cImm">0</span></a><a id="n-crypt" onclick="nav('crypt')">💀 The Crypt<span class="n" id="cCrypt">0</span></a><a id="n-submit" onclick="nav('submit')">+ Submit Video</a></div>
+  <div class="stage">
+    <div class="player"><canvas id="cv" width="560" height="315" onclick="toggle()"></canvas>
+      <div class="ctrl"><button id="pp" onclick="toggle()">▶</button><button onclick="seek(t-5)" title="Back 5s">⏪</button><button onclick="seek(t+5)" title="Forward 5s">⏩</button><div class="bar" id="bar"><div class="fill" id="fill"></div><div class="knob" id="knob"></div></div><span class="time" id="time"></span></div></div>
+    <div class="voteBox"><h1 id="vt"></h1><div class="by" id="vby"></div>
+      <div class="meter"><div class="fun" id="mFun"></div><div class="mark" style="left:20%"></div><div class="mark" style="left:80%"></div><div class="lab" id="mLab"></div></div>
+      <div class="scale"><span>💀 Crypt &lt;20%</span><span>Immortal ≥80% 👑</span></div>
+      <div class="vbtns"><button class="fun" id="bF" onclick="vote(1)">😂 FUNNY</button><button class="die" id="bD" onclick="vote(0)">💀 DIE</button></div>
+      <div id="vcount" style="color:#555"></div><div class="status" id="status"></div>
+    </div>
+  </div>
+  <div class="cols">
+    <div class="main" id="main"></div>
+    <div class="side">
+      <div class="box"><h4>📢 Live Vote Feed</h4><div class="in feed" id="feed"></div></div>
+      <div class="box"><h4>About this exhibit</h4><div class="in">
+        <p><b>Funny or Die</b> launched in April 2007, founded by Will Ferrell, Adam McKay and Chris Henchy. Its first hit was "The Landlord", where Ferrell is yelled at by a toddler landlady.</p><br>
+        <p>Every video had two buttons. If enough voters picked <b>Funny</b> and the score stayed at 80% or higher, the video became <b>Immortal</b>. Below 20% it was sent to <b>the Crypt</b>.</p><br>
+        <p>Later hits included "Between Two Ferns". As viewers moved to YouTube and social feeds, the company cut staff in several rounds of layoffs from 2016 on and mostly became a production company.</p>
+      </div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+const fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+const MIN_VOTES = 40;
+const vids = [
+  { t: 'The Tiny Landlord', by: 'Big Name Actor (fictional)', cast: ['👶', '🧔'], bg: ['#ffe0b2', '#ffab91'], f: 1900, d: 120, q: 0.93, dur: 22,
+    caps: [[0, 'A grown man owes rent.'], [4, 'His landlord is two years old.'], [8, '"I want my money."'], [12, '"Can I pay next week?"'], [16, '"NO. Pay me now."'], [19, 'He pays in juice boxes.']] },
+  { t: 'Between Two Houseplants', by: 'Awkward Host (fictional)', cast: ['🪴', '🤵', '🪴'], bg: ['#a1887f', '#5d4037'], f: 1400, d: 260, q: 0.86, dur: 20,
+    caps: [[0, 'Welcome to the world\'s worst talk show.'], [5, '"So... you\'re famous?"'], [9, '"Do you want to be here?"'], [13, '(Very long silence)'], [17, '"We\'re out of time. Thank goodness."']] },
+  { t: 'Presidential Debate: Cats vs Dogs', by: 'FoD Staff', cast: ['🐱', '🎤', '🐶'], bg: ['#bbdefb', '#1976d2'], f: 300, d: 220, q: 0.55, dur: 18,
+    caps: [[0, 'Tonight\'s debate: Cats vs Dogs.'], [4, 'Cat: "I will nap on your keyboard."'], [8, 'Dog: "I will love everyone always!"'], [12, 'The cat knocks the mic over.'], [15, 'The polls are inconclusive.']] },
+  { t: 'Guy Explains a Meme to His Grandma', by: 'user: memelord22', cast: ['🧑', '👵'], bg: ['#e1bee7', '#ab47bc'], f: 60, d: 290, q: 0.17, dur: 16,
+    caps: [[0, '"So the cat is asking for a cheeseburger."'], [5, '"Why can\'t the cat spell?"'], [9, '"That is the joke, Grandma."'], [12, '"Where is the joke?"']] },
+  { t: 'Office Chair Racing Championship', by: 'user: deskjockey', cast: ['🧑‍💼', '🪑', '👩‍💼'], bg: ['#c8e6c9', '#388e3c'], f: 70, d: 40, q: 0.7, dur: 18,
+    caps: [[0, 'Lunch break. Hallway B.'], [4, 'The chairs are lined up.'], [8, 'GO! (squeaky wheels)'], [12, 'Turn at the water cooler!'], [15, 'The boss walks in. Everyone freezes.']] },
+  { t: 'My Roommate Is a Ghost (Pilot)', by: 'user: spooky_sam', cast: ['👻', '🧑'], bg: ['#37474f', '#000'], f: 10, d: 14, q: 0.35, dur: 16,
+    caps: [[0, 'Day one with my new roommate.'], [4, '"Boo." "Dude, it\'s 3 AM."'], [8, 'He won\'t stop rattling chains.'], [12, 'He also never does the dishes.']] }
+];
+let cur = 0, t = 0, playing = false, last = 0, filter = 'all', myVotes = {};
+const ctx = $('cv').getContext('2d');
+
+function pct(x) { const n = x.f + x.d; return n ? x.f / n * 100 : 50; }
+function state(x) { const p = pct(x), n = x.f + x.d; if (n < MIN_VOTES) return 'new'; if (p >= 80) return 'imm'; if (p < 20) return 'crypt'; return 'mid'; }
+function nav(k) {
+  filter = k; ['all', 'imm', 'crypt', 'submit'].forEach(x => $('n-' + x).classList.toggle('on', x === k));
+  renderMain();
+}
+function renderMain() {
+  const imm = vids.filter(x => state(x) === 'imm').length, cr = vids.filter(x => state(x) === 'crypt').length;
+  $('cImm').textContent = imm; $('cCrypt').textContent = cr;
+  if (filter === 'submit') return renderSubmit();
+  const list = vids.map((x, i) => ({ x, i })).filter(o => filter === 'all' || state(o.x) === filter);
+  const title = { all: 'Newest Videos', imm: '👑 Immortal: 80%+ Funny', crypt: '💀 The Crypt: under 20% Funny' }[filter];
+  $('main').innerHTML = `<h2>${title}</h2>` + (list.length ? '<div class="grid">' + list.map(({ x, i }) => {
+    const s = state(x), p = pct(x);
+    return `<div class="card ${i === cur ? 'cur' : ''}" onclick="load(${i},true)"><div class="th" style="background:linear-gradient(${x.bg[0]},${x.bg[1]})">${x.cast.join('')}${s === 'imm' ? '<span class="b imm">IMMORTAL</span>' : s === 'crypt' ? '<span class="b crypt">CRYPT</span>' : ''}</div><div class="inf"><b>${esc(x.t)}</b><span style="color:#777">${Math.round(p)}% funny · ${(x.f + x.d).toLocaleString()} votes</span><div class="mini"><div style="width:${p}%"></div></div></div></div>`;
+  }).join('') + '</div>' : '<p style="color:#777">Nothing here yet. Keep voting.</p>');
+}
+function renderSubmit() {
+  $('main').innerHTML = `<h2>Submit Your Video</h2><p style="margin-bottom:8px">Write a sketch. Each line of the script becomes one beat of the video. Then the crowd decides: Funny or Die.</p>
+    <input type="text" id="sT" maxlength="50" placeholder="Video title">
+    <div class="emo" id="sCast">${['🧔', '👩', '👶', '👵', '🐱', '🐶', '🤖', '👻', '🦖', '🤵'].map((e, k) => `<span class="${k < 2 ? 'on' : ''}" onclick="this.classList.toggle('on')">${e}</span>`).join('')}</div>
+    <select id="sBg"><option value="0">Living room</option><option value="1">Office</option><option value="2">Outer space</option><option value="3">Beach</option></select>
+    <textarea id="sScript" rows="5" maxlength="500" placeholder="One line per beat, e.g.&#10;A man finds a sandwich.&#10;The sandwich talks back.&#10;They become best friends."></textarea>
+    <button class="btn" onclick="submitVid()">Submit to Funny or Die</button> <span id="sMsg" style="color:#c00"></span>`;
+}
+function submitVid() {
+  const title = $('sT').value.trim(), lines = $('sScript').value.split('\n').map(s => s.trim()).filter(Boolean).slice(0, 8);
+  const cast = [...document.querySelectorAll('#sCast .on')].map(s => s.textContent).slice(0, 3);
+  if (!title || lines.length < 2 || !cast.length) { $('sMsg').textContent = 'Need a title, at least 2 script lines and 1 cast member.'; return; }
+  const bgs = [['#ffe0b2', '#8d6e63'], ['#cfd8dc', '#607d8b'], ['#1a237e', '#000'], ['#b3e5fc', '#ffe082']];
+  vids.push({ t: title, by: 'you', cast, bg: bgs[+$('sBg').value], f: 0, d: 0, q: 0.1 + Math.random() * 0.85, dur: lines.length * 4, caps: lines.map((l, k) => [k * 4, l]), mine: true });
+  feed(`📼 <b>${esc(title)}</b> was submitted. Voting is open!`);
+  nav('all'); load(vids.length - 1, true);
+}
+function load(i, play) { cur = i; t = 0; playing = play; renderVote(); renderMain(); draw(); }
+function renderVote() {
+  const x = vids[cur], p = pct(x), s = state(x), n = x.f + x.d;
+  $('vt').textContent = x.t; $('vby').textContent = 'by ' + x.by + (x.mine ? ' (your video)' : '');
+  $('mFun').style.width = p + '%'; $('mLab').textContent = n ? Math.round(p) + '% FUNNY' : 'NO VOTES YET';
+  $('vcount').textContent = `😂 ${x.f.toLocaleString()} funny · 💀 ${x.d.toLocaleString()} die`;
+  $('bF').classList.toggle('mine', myVotes[cur] === 1); $('bD').classList.toggle('mine', myVotes[cur] === 0);
+  const st = $('status');
+  if (s === 'imm') { st.className = 'status s-imm'; st.textContent = '👑 IMMORTAL. The people have spoken.'; }
+  else if (s === 'crypt') { st.className = 'status s-crypt'; st.textContent = '💀 Sent to THE CRYPT. It died.'; }
+  else if (s === 'new') { st.className = 'status s-new'; st.textContent = `🗳 Needs ${MIN_VOTES - n} more votes before it can be judged.`; }
+  else { st.className = 'status s-new'; st.textContent = '⚖ Still alive. Vote to decide its fate.'; }
+}
+function vote(up) {
+  const x = vids[cur], before = state(x);
+  if (myVotes[cur] !== undefined) { myVotes[cur] ? x.f-- : x.d--; }
+  if (myVotes[cur] === up) delete myVotes[cur]; else { up ? x.f++ : x.d++; myVotes[cur] = up; }
+  checkChange(x, before); renderVote(); renderMain();
+}
+function checkChange(x, before) {
+  const s = state(x); if (s === before) return;
+  if (s === 'imm') feed(`👑 <b>${esc(x.t)}</b> is now IMMORTAL!`);
+  else if (s === 'crypt') feed(`💀 <b>${esc(x.t)}</b> was sent to the Crypt.`);
+  else if (before === 'imm') feed(`📉 <b>${esc(x.t)}</b> lost Immortal status.`);
+  else if (before === 'crypt') feed(`🧟 <b>${esc(x.t)}</b> rose from the Crypt!`);
+}
+function feed(h) { const f = $('feed'), d = document.createElement('div'); d.innerHTML = h; f.prepend(d); while (f.children.length > 8) f.lastChild.remove(); }
+setInterval(() => {
+  const x = vids[Math.floor(Math.random() * vids.length)], before = state(x), k = 1 + Math.floor(Math.random() * 4);
+  for (let j = 0; j < k; j++) Math.random() < x.q ? x.f++ : x.d++;
+  if (Math.random() < 0.3) feed(`${Math.random() < x.q ? '😂' : '💀'} someone voted on <b>${esc(x.t)}</b>`);
+  checkChange(x, before);
+  if (vids[cur] === x) renderVote();
+  if (filter !== 'submit') renderMain(); else { $('cImm').textContent = vids.filter(v => state(v) === 'imm').length; $('cCrypt').textContent = vids.filter(v => state(v) === 'crypt').length; }
+}, 1200);
+
+function toggle() { if (t >= vids[cur].dur) t = 0; playing = !playing; draw(); }
+function seek(s) { t = Math.max(0, Math.min(vids[cur].dur, s)); draw(); }
+(() => {
+  const bar = $('bar'); let drag = false;
+  const at = e => { const r = bar.getBoundingClientRect(); seek((e.clientX - r.left) / r.width * vids[cur].dur); };
+  bar.onmousedown = e => { drag = true; at(e); };
+  addEventListener('mousemove', e => { if (drag) at(e); }); addEventListener('mouseup', () => drag = false);
+})();
+function draw() {
+  const x = vids[cur], W = 560, H = 315, g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, x.bg[0]); g.addColorStop(1, x.bg[1]); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = 'rgba(0,0,0,0.2)'; ctx.fillRect(0, H * 0.7, W, H);
+  let ci = 0; x.caps.forEach((c, i) => { if (t >= c[0]) ci = i; });
+  const n = x.cast.length, sp = ci % n;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  x.cast.forEach((c, i) => {
+    const cx = W * (n > 1 ? 0.25 + 0.5 * i / (n - 1) : 0.5) + Math.sin(t * 1.1 + i) * 14;
+    const talking = playing && i === sp, cy = 185 - (talking ? Math.abs(Math.sin(t * 8)) * 12 : 0);
+    ctx.save(); ctx.translate(cx, cy); if (talking) ctx.rotate(Math.sin(t * 6) * 0.08);
+    ctx.font = '74px serif'; ctx.fillText(c, 0, 0); ctx.restore();
+  });
+  // FoD bug
+  ctx.font = 'bold 12px Arial'; ctx.textAlign = 'right'; ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.fillText('FUNNY or DIE', W - 10, 16); ctx.textAlign = 'center';
+  const s = x.caps[ci][1]; ctx.font = '17px Arial'; const w = Math.min(W - 20, ctx.measureText(s).width + 20);
+  ctx.fillStyle = 'rgba(0,0,0,0.75)'; ctx.fillRect((W - w) / 2, H - 46, w, 28); ctx.fillStyle = '#fff'; ctx.fillText(s, W / 2, H - 32, W - 30);
+  if (!playing) { ctx.fillStyle = 'rgba(0,0,0,0.5)'; ctx.fillRect(W / 2 - 40, H / 2 - 50, 80, 56); ctx.fillStyle = '#9bd72f'; ctx.font = '34px Arial'; ctx.fillText(t >= x.dur ? '↻' : '▶', W / 2, H / 2 - 22); }
+  if (t >= x.dur) { ctx.fillStyle = '#fff'; ctx.font = 'bold 18px Arial'; ctx.fillText('Was it FUNNY... or should it DIE? Vote →', W / 2, 40); }
+  const p = t / x.dur * 100; $('fill').style.width = p + '%'; $('knob').style.left = p + '%';
+  $('time').textContent = fmt(t) + ' / ' + fmt(x.dur); $('pp').textContent = playing ? '❚❚' : '▶';
+}
+function loop(now) {
+  const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  if (playing) { t += dt; if (t >= vids[cur].dur) { t = vids[cur].dur; playing = false; } draw(); }
+  requestAnimationFrame(loop);
+}
+feed('Welcome! Votes are coming in live.');
+load(0, false); requestAnimationFrame(loop);
+</script>
+
+<!-- back-to-museum -->
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

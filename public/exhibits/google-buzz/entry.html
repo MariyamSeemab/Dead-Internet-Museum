@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gmail - Buzz</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: Arial, sans-serif; font-size: 13px; color: #222; background: #fff; }
+  .gbar { background: #fff; border-bottom: 1px solid #ccc; padding: 4px 10px; font-size: 12px; display: flex; gap: 12px; }
+  .gbar a { color: #00c; cursor: pointer; text-decoration: underline; } .gbar b { color: #000; }
+  .gbar .right { margin-left: auto; }
+  .header { display: flex; align-items: center; gap: 20px; padding: 10px 14px; }
+  .gmail-logo { font-size: 26px; font-weight: bold; letter-spacing: -1px; }
+  .gmail-logo span:nth-child(1) { color: #1a5fd4; } .gmail-logo span:nth-child(2) { color: #d43a2a; } .gmail-logo span:nth-child(3) { color: #f2b400; } .gmail-logo span:nth-child(4) { color: #1a5fd4; } .gmail-logo span:nth-child(5) { color: #2a9b3a; }
+  .header input { width: 380px; padding: 5px; border: 1px solid #999; font-size: 13px; }
+  .header button { padding: 4px 10px; }
+  .layout { display: grid; grid-template-columns: 170px 1fr; }
+  .left { padding: 4px 0; }
+  .compose { margin: 4px 10px 10px; display: block; color: #00c; font-weight: bold; text-decoration: underline; cursor: pointer; }
+  .left div { padding: 3px 14px; cursor: pointer; }
+  .left div.on { background: #c3d9ff; font-weight: bold; border-radius: 0 10px 10px 0; }
+  .left .buzz-link { display: flex; align-items: center; gap: 4px; }
+  .buzz-icon { display: inline-block; width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle, #fff 20%, #f2b400 22%, #f2b400 40%, #2a9b3a 42%); }
+  .main { border-left: 1px solid #c3d9ff; padding: 0 16px 30px; max-width: 760px; }
+  .tabs { display: flex; gap: 16px; border-bottom: 1px solid #c3d9ff; padding: 8px 0; }
+  .tabs span { cursor: pointer; color: #00c; } .tabs span.on { color: #000; font-weight: bold; }
+  .share { background: #e8eef7; padding: 10px; margin: 10px 0; border-radius: 4px; }
+  .share textarea { width: 100%; height: 50px; padding: 6px; border: 1px solid #a8bfe0; font: 13px Arial; resize: vertical; }
+  .share .row { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
+  .share select { font-size: 12px; }
+  .btn { background: linear-gradient(#fff, #e8e8e8); border: 1px solid #aaa; border-radius: 3px; padding: 4px 14px; cursor: pointer; font: bold 12px Arial; }
+  .btn.post { background: linear-gradient(#5b9be0, #2d66b0); color: #fff; border-color: #2d66b0; }
+  .warn { background: #fff8c4; border: 1px solid #e5d27a; padding: 8px 10px; margin: 10px 0; border-radius: 3px; line-height: 1.5; }
+  .warn b { color: #a00; }
+  .post-item { display: flex; gap: 10px; padding: 12px 0; border-bottom: 1px solid #e5e5e5; }
+  .avatar { width: 40px; height: 40px; border-radius: 3px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: bold; flex-shrink: 0; }
+  .post-body { flex: 1; }
+  .who { font-weight: bold; color: #1a5fd4; cursor: pointer; }
+  .meta { color: #777; font-size: 11px; margin-left: 6px; font-weight: normal; }
+  .text { margin: 4px 0; line-height: 1.45; }
+  .actions { font-size: 12px; color: #777; }
+  .actions a { color: #1a5fd4; cursor: pointer; margin-right: 10px; }
+  .likes { font-size: 12px; color: #555; margin-top: 4px; }
+  .comments { background: #f3f6fb; margin-top: 6px; border-radius: 3px; }
+  .comment { padding: 5px 8px; border-bottom: 1px solid #e3e9f3; font-size: 12px; }
+  .comment b { color: #1a5fd4; }
+  .comment-box { padding: 6px 8px; display: none; }
+  .comment-box.open { display: block; }
+  .comment-box input { width: 80%; padding: 4px; border: 1px solid #a8bfe0; }
+  .follow-list { margin-top: 10px; }
+  .follow-list .person { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid #eee; }
+  .follow-list .person .avatar { width: 30px; height: 30px; }
+  .follow-list .person .why { color: #a00; font-size: 11px; }
+  .follow-list .person button { margin-left: auto; }
+  .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.4); display: flex; align-items: center; justify-content: center; }
+  .modal { background: #fff; width: 480px; border-radius: 4px; padding: 18px; box-shadow: 0 6px 30px rgba(0,0,0,0.4); line-height: 1.5; }
+  .modal h2 { color: #222; margin-bottom: 8px; font-size: 18px; }
+</style>
+</head>
+<body>
+<div class="gbar"><b>Mail</b><a>Calendar</a><a>Documents</a><a>Photos</a><a>Reader</a><a>Web</a><a>more ▾</a><span class="right"><b>you@gmail.com</b> | <a>Settings</a> | <a>Sign out</a></span></div>
+<div class="header">
+  <div class="gmail-logo"><span>G</span><span>m</span><span>a</span><span>i</span><span>l</span></div>
+  <input placeholder="Search Buzz"><button class="btn">Search Mail</button>
+</div>
+<div class="layout">
+  <div class="left">
+    <span class="compose">Compose mail</span>
+    <div onclick="alert('Inbox (3)')">Inbox (3)</div>
+    <div class="on buzz-link"><span class="buzz-icon"></span>Buzz <span id="buzzCount">(4)</span></div>
+    <div>Starred ☆</div><div>Sent Mail</div><div>Drafts</div>
+  </div>
+  <div class="main">
+    <div class="tabs" id="tabs"></div>
+    <div id="view"></div>
+  </div>
+</div>
+
+<div class="modal-bg" id="intro">
+  <div class="modal">
+    <h2><span class="buzz-icon"></span> Introducing Google Buzz</h2>
+    <p>Share updates, photos, videos and more, right inside Gmail. Start conversations about the things you find interesting.</p>
+    <p style="margin-top:8px">To get you started, <b>you're automatically following the people you email and chat with most.</b></p>
+    <p style="margin-top:8px;color:#a00;font-size:12px">This default made your most frequent contacts visible on your public profile. That caused a privacy uproar, an FTC settlement and an $8.5M class action.</p>
+    <div style="margin-top:12px;display:flex;gap:8px"><button class="btn post" onclick="startBuzz()">Sweet! Check out Buzz</button><button class="btn" onclick="startBuzz()">Nah, go to my inbox</button></div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const colors = ['#d43a2a', '#1a5fd4', '#2a9b3a', '#f2b400', '#9b30b0', '#00838f'];
+const following = [
+  { n: 'Mom', why: 'emailed 214 times' }, { n: 'Boss (Karen)', why: 'emailed 189 times' },
+  { n: 'Ex-girlfriend', why: 'chatted 97 times' }, { n: 'Divorce lawyer', why: 'emailed 41 times' },
+  { n: 'Dr. Patel (therapist)', why: 'emailed 23 times' }, { n: 'Best friend Sam', why: 'chatted 310 times' },
+];
+following.forEach(f => f.on = true);
+const posts = [
+  { by: 'Sam', t: 'Is anyone else seeing this Buzz thing in their Gmail?? 🐝', time: '10 minutes ago', via: 'Buzz', likes: ['Mom'], comments: [['Mom', 'What is a buzz?']] },
+  { by: 'Karen', t: 'Shared a link: "10 productivity tips for 2010"', time: '1 hour ago', via: 'Google Reader', likes: [], comments: [] },
+  { by: 'Robert Scoble', t: 'Buzz is going to kill Twitter. Mark my words. Already 9 million posts in two days.', time: '2 hours ago', via: 'Buzz', likes: ['Sam', 'Karen', 'TechCrunch'], comments: [['Sam', 'lol'], ['TechCrunch', 'Writing a post on this now']] },
+  { by: 'Mom', t: 'Shared 12 photos from Picasa: "Aunt Linda\'s 60th birthday"', time: 'Yesterday', via: 'Picasa', likes: ['Sam'], comments: [] },
+];
+let tab = 'following', privacy = 'Public on the Internet';
+
+function color(n) { let h = 0; for (const c of n) h += c.charCodeAt(0); return colors[h % colors.length]; }
+function esc(t) { return t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])); }
+function startBuzz() { $('intro').remove(); render(); }
+
+function render() {
+  $('tabs').innerHTML = [['following', 'Following'], ['profile', 'My profile'], ['people', `Following ${following.filter(f => f.on).length} people`], ['about', 'About']].map(([k, n]) => `<span class="${k === tab ? 'on' : ''}" onclick="tab='${k}';render()">${n}</span>`).join('');
+  const v = $('view');
+  if (tab === 'following') {
+    v.innerHTML = `<div class="share"><textarea id="newPost" placeholder="Share an update, photo, link or video..."></textarea>
+      <div class="row"><span>🔗 Link · 📷 Photo</span><span><select id="priv" onchange="privacy=this.value"><option>Public on the Internet</option><option>Private: My contacts</option></select> <button class="btn post" onclick="post()">Post</button></span></div></div>` +
+      posts.map((p, i) => postHtml(p, i)).join('');
+  } else if (tab === 'people') {
+    v.innerHTML = `<div class="warn"><b>Heads up:</b> Buzz automatically followed these people for you, based on who you email and chat with most. <b>By default, this list is shown on your public Google profile.</b></div>
+      <label><input type="checkbox" id="showList" checked onchange="render()"> Display the list of people I'm following and people following me on my public profile</label>
+      <div class="follow-list">${following.map((f, i) => `<div class="person"><div class="avatar" style="background:${color(f.n)}">${f.n[0]}</div><div><b>${f.n}</b><div class="why">Auto-followed: ${f.why}</div></div><button class="btn" onclick="following[${i}].on=!following[${i}].on;render()">${f.on ? 'Unfollow' : 'Follow'}</button></div>`).join('')}</div>`;
+  } else if (tab === 'profile') {
+    const show = $('showList') ? $('showList').checked : true;
+    const visible = following.filter(f => f.on);
+    v.innerHTML = `<div style="padding:12px 0"><h2>Your public Google profile</h2><p style="color:#777">google.com/profiles/you · Anyone on the internet can see this page.</p>
+      <h3 style="margin-top:14px">Following (${visible.length})</h3>
+      ${visible.length ? visible.map(f => `<div class="person" style="display:flex;gap:8px;align-items:center;padding:4px 0"><div class="avatar" style="background:${color(f.n)};width:26px;height:26px">${f.n[0]}</div>${f.n}</div>`).join('') : '<p>(nobody)</p>'}
+      <div class="warn" style="margin-top:12px">${visible.some(f => /lawyer|therapist|Ex/.test(f.n)) ? '😱 Strangers can now see that you often email your <b>ex</b>, a <b>divorce lawyer</b> and a <b>therapist</b>. This really happened to Buzz users in February 2010.' : '✓ Your follow list no longer reveals sensitive contacts. Google added these controls within days, after the backlash.'}</div>
+      <h3 style="margin-top:14px">Your posts</h3>${posts.filter(p => p.by === 'Me').map((p) => postHtml(p, posts.indexOf(p))).join('') || '<p style="color:#777">No posts yet.</p>'}</div>`;
+  } else {
+    v.innerHTML = `<div style="padding:14px 0;line-height:1.6;max-width:600px"><h2>Google Buzz (Feb 2010 - Dec 2011)</h2>
+      <p>Buzz was Google's attempt at a social network built into Gmail. It pulled in posts from Picasa, Google Reader, Flickr and Twitter, and gave every post a threaded comment section.</p>
+      <p style="margin-top:8px">The launch went badly. Turning it on for every Gmail user, and auto-following people's most-emailed contacts in public, exposed private relationships. In 2011 Google settled with the FTC and agreed to 20 years of privacy audits.</p>
+      <p style="margin-top:8px">Google shut Buzz down in December 2011 to focus on Google+.</p>
+      <p style="margin-top:8px"><b>Try:</b> post an update, like and comment on posts, check "Following N people", then view your public profile.</p></div>`;
+  }
+  $('buzzCount').textContent = `(${posts.length})`;
+}
+
+function postHtml(p, i) {
+  return `<div class="post-item"><div class="avatar" style="background:${color(p.by)}">${p.by[0]}</div><div class="post-body">
+    <span class="who">${p.by}</span><span class="meta">${p.time} · via ${p.via}${p.priv ? ' · ' + p.priv : ''}</span>
+    <div class="text">${p.t}</div>
+    <div class="actions"><a onclick="comment(${i})">Comment</a><a onclick="like(${i})">${p.likes.includes('Me') ? 'Unlike' : 'Like'}</a><a onclick="alert('Shared via email')">Email</a>${p.by === 'Me' ? `<a onclick="del(${i})">Delete</a>` : ''}</div>
+    ${p.likes.length ? `<div class="likes">👍 ${p.likes.join(', ')} liked this</div>` : ''}
+    <div class="comments">${p.comments.map(c => `<div class="comment"><b>${c[0]}</b> - ${c[1]}</div>`).join('')}
+      <div class="comment-box" id="cb${i}"><input id="ci${i}" placeholder="Add a comment..." onkeydown="if(event.key==='Enter')addComment(${i})"> <button class="btn" onclick="addComment(${i})">Post</button></div></div>
+  </div></div>`;
+}
+function post() {
+  const t = $('newPost').value.trim();
+  if (!t) return;
+  posts.unshift({ by: 'Me', t: esc(t), time: 'Just now', via: 'Buzz', priv: privacy, likes: [], comments: [] });
+  render();
+  const p = posts[0];
+  setTimeout(() => { p.likes.push('Sam'); render(); }, 1500);
+  setTimeout(() => { p.comments.push(['Mom', 'Is this on the internet? Can everyone see this??']); render(); }, 3500);
+}
+function like(i) { const l = posts[i].likes; const k = l.indexOf('Me'); k >= 0 ? l.splice(k, 1) : l.push('Me'); render(); }
+function comment(i) { $('cb' + i).classList.add('open'); $('ci' + i).focus(); }
+function addComment(i) { const t = $('ci' + i).value.trim(); if (t) { posts[i].comments.push(['Me', esc(t)]); render(); } }
+function del(i) { if (confirm('Delete this post?')) { posts.splice(i, 1); render(); } }
+</script>
+
+<!-- back-to-museum -->
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

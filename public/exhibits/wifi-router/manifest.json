@@ -1,0 +1,11 @@
+{
+  "id": "wifi-router",
+  "title": "WiFi Router",
+  "wing": "hardware",
+  "yearsActive": [1997, 2020],
+  "era": "1990s-2020s",
+  "summary": "The blinking box with antennas that brought wireless internet to your home. Connect devices, run speed tests, and manage your network!",
+  "whyItDied": "Still exists but modern mesh WiFi systems and WiFi 6/7 routers replaced single-unit routers.",
+  "whatReplacedIt": "Mesh WiFi systems, WiFi 6/7 routers with better coverage",
+  "mode": "reconstructed"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "crt-monitor",
+  "title": "CRT Monitor",
+  "wing": "hardware",
+  "yearsActive": [1970, 2010],
+  "era": "1970s-2000s",
+  "summary": "Cathode Ray Tube monitors dominated displays for 50+ years with their bulky glass tubes and electron beams.",
+  "whyItDied": "Too heavy, deep, and power-hungry. LCD panels were thin, light, and cheaper to manufacture.",
+  "whatReplacedIt": "LCD, LED, and OLED displays",
+  "mode": "reconstructed"
+}

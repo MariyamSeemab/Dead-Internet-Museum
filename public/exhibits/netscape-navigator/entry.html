@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netscape Navigator 4.0</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #c0c0c0;
+            overflow: hidden;
+        }
+
+        .browser-window {
+            width: 100%;
+            height: 100vh;
+            background: #c0c0c0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .title-bar {
+            background: linear-gradient(to bottom, #000080, #1084d0);
+            color: white;
+            padding: 3px 5px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .title-bar-buttons {
+            display: flex;
+            gap: 2px;
+        }
+
+        .title-btn {
+            width: 16px;
+            height: 14px;
+            background: #c0c0c0;
+            border: 1px solid white;
+            font-size: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .menu-bar {
+            background: #c0c0c0;
+            border-bottom: 1px solid #808080;
+            padding: 2px;
+            display: flex;
+            gap: 10px;
+            font-size: 11px;
+        }
+
+        .menu-item {
+            padding: 2px 8px;
+            cursor: pointer;
+        }
+
+        .menu-item:hover {
+            background: #000080;
+            color: white;
+        }
+
+        .toolbar {
+            background: #c0c0c0;
+            padding: 5px;
+            border-bottom: 2px groove #808080;
+            display: flex;
+            gap: 3px;
+            align-items: center;
+        }
+
+        .toolbar-btn {
+            background: #c0c0c0;
+            border: 2px outset #ffffff;
+            padding: 3px 8px;
+            font-size: 10px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .toolbar-btn:active {
+            border-style: inset;
+        }
+
+        .toolbar-icon {
+            width: 24px;
+            height: 24px;
+            background: #808080;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .address-bar {
+            background: #c0c0c0;
+            padding: 5px;
+            border-bottom: 2px groove #808080;
+            display: flex;
+            gap: 5px;
+            align-items: center;
+            font-size: 11px;
+        }
+
+        .address-input {
+            flex: 1;
+            border: 2px inset #ffffff;
+            padding: 3px;
+            background: white;
+            font-family: monospace;
+        }
+
+        .content-area {
+            flex: 1;
+            background: white;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .netscape-page {
+            padding: 20px;
+            font-family: 'Times New Roman', serif;
+        }
+
+        .netscape-logo {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #000080, #0000ff);
+        }
+
+        .netscape-logo h1 {
+            color: white;
+            font-size: 48px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            letter-spacing: 3px;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 15px;
+            background: #d4d4d4;
+            border: 2px outset #ffffff;
+        }
+
+        .nav-links a {
+            color: #0000ff;
+            text-decoration: underline;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            color: #ff0000;
+        }
+
+        .news-section {
+            padding: 20px;
+        }
+
+        .news-item {
+            margin-bottom: 20px;
+            padding: 10px;
+            border-left: 3px solid #000080;
+        }
+
+        .blink {
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        .marquee-container {
+            background: #ffff00;
+            padding: 5px;
+            border: 2px solid #000;
+            margin: 20px 0;
+        }
+
+        .status-bar {
+            background: #c0c0c0;
+            border-top: 1px solid #ffffff;
+            padding: 2px 5px;
+            font-size: 10px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .status-panel {
+            border: 1px inset #808080;
+            padding: 1px 5px;
+        }
+
+        .loading-bar {
+            width: 200px;
+            height: 12px;
+            border: 1px inset #808080;
+            background: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .loading-progress {
+            height: 100%;
+            background: #000080;
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        table {
+            border: 2px outset #c0c0c0;
+            margin: 10px 0;
+        }
+
+        td {
+            border: 1px solid #808080;
+            padding: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="browser-window">
+        <div class="title-bar">
+            <span>🌐 Netscape: Welcome to Netscape</span>
+            <div class="title-bar-buttons">
+                <div class="title-btn">_</div>
+                <div class="title-btn">□</div>
+                <div class="title-btn">×</div>
+            </div>
+        </div>
+
+        <div class="menu-bar">
+            <div class="menu-item">File</div>
+            <div class="menu-item">Edit</div>
+            <div class="menu-item">View</div>
+            <div class="menu-item">Go</div>
+            <div class="menu-item">Communicator</div>
+            <div class="menu-item">Help</div>
+        </div>
+
+        <div class="toolbar">
+            <div class="toolbar-btn" onclick="goBack()">
+                <div class="toolbar-icon">←</div>
+                <span>Back</span>
+            </div>
+            <div class="toolbar-btn" onclick="goForward()">
+                <div class="toolbar-icon">→</div>
+                <span>Forward</span>
+            </div>
+            <div class="toolbar-btn" onclick="reload()">
+                <div class="toolbar-icon">⟳</div>
+                <span>Reload</span>
+            </div>
+            <div class="toolbar-btn" onclick="goHome()">
+                <div class="toolbar-icon">🏠</div>
+                <span>Home</span>
+            </div>
+            <div class="toolbar-btn">
+                <div class="toolbar-icon">🔍</div>
+                <span>Search</span>
+            </div>
+            <div class="toolbar-btn">
+                <div class="toolbar-icon">📄</div>
+                <span>Print</span>
+            </div>
+            <div class="toolbar-btn">
+                <div class="toolbar-icon">✉</div>
+                <span>Mail</span>
+            </div>
+        </div>
+
+        <div class="address-bar">
+            <span>Location:</span>
+            <input type="text" class="address-input" id="addressBar" value="http://home.netscape.com/">
+            <button class="toolbar-btn" onclick="navigate()">Go</button>
+        </div>
+
+        <div class="content-area" id="contentArea">
+            <div class="netscape-page">
+                <div class="netscape-logo">
+                    <h1>NETSCAPE</h1>
+                    <p style="color: white; margin-top: 10px;">Welcome to Netscape Navigator 4.0</p>
+                </div>
+
+                <div class="nav-links">
+                    <a onclick="showPage('news')">What's New</a>
+                    <a onclick="showPage('cool')">What's Cool</a>
+                    <a onclick="showPage('destinations')">Destinations</a>
+                    <a onclick="showPage('people')">People</a>
+                    <a onclick="showPage('software')">Software</a>
+                </div>
+
+                <div class="marquee-container">
+                    <marquee behavior="scroll" direction="left" scrollamount="3">
+                        ⭐ Download Netscape Communicator 4.0 - Now with Email, Newsgroups, and HTML Composer! ⭐
+                    </marquee>
+                </div>
+
+                <div class="news-section">
+                    <h2><span class="blink">★</span> What's New on the Net <span class="blink">★</span></h2>
+                    
+                    <div class="news-item">
+                        <h3><a>🔥 Netscape Wins Browser Wars!</a></h3>
+                        <p>Netscape Navigator continues to dominate with 80% market share. 
+                        The best way to experience the World Wide Web!</p>
+                    </div>
+
+                    <div class="news-item">
+                        <h3><a>💻 JavaScript Revolution</a></h3>
+                        <p>Dynamic web pages are here! JavaScript brings interactivity to websites like never before.</p>
+                    </div>
+
+                    <div class="news-item">
+                        <h3><a>🌟 Cool Site of the Day</a></h3>
+                        <p>Check out amazing websites hand-picked by our editors. Today's featured site: Space Jam!</p>
+                    </div>
+
+                    <table width="100%">
+                        <tr bgcolor="#d4d4d4">
+                            <td><b>Category</b></td>
+                            <td><b>Popular Sites</b></td>
+                        </tr>
+                        <tr>
+                            <td>Search</td>
+                            <td><a>Yahoo!</a>, <a>AltaVista</a>, <a>Excite</a></td>
+                        </tr>
+                        <tr>
+                            <td>News</td>
+                            <td><a>CNN</a>, <a>MSNBC</a>, <a>BBC Online</a></td>
+                        </tr>
+                        <tr>
+                            <td>Entertainment</td>
+                            <td><a>RealAudio</a>, <a>Shockwave</a>, <a>IUMA</a></td>
+                        </tr>
+                    </table>
+
+                    <center>
+                        <p style="margin-top: 30px;">
+                            <img src="data:image/svg+xml,%3Csvg width='88' height='31' xmlns='http://www.w3.org/2000/svg'%3E%3Crect fill='%23000080' width='88' height='31'/%3E%3Ctext x='44' y='20' font-family='Arial' font-size='10' fill='white' text-anchor='middle'%3ENetscape Now!%3C/text%3E%3C/svg%3E" alt="Netscape Now!">
+                        </p>
+                        <p style="color: #808080; font-size: 10px; margin-top: 20px;">
+                            Best viewed with Netscape Navigator 4.0 or higher<br>
+                            © 1997 Netscape Communications Corporation
+                        </p>
+                    </center>
+                </div>
+            </div>
+        </div>
+
+        <div class="status-bar">
+            <div class="status-panel" id="status">Document: Done</div>
+            <div class="loading-bar">
+                <div class="loading-progress" id="loadingBar"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function goBack() {
+            document.getElementById('status').textContent = 'No previous page';
+        }
+
+        function goForward() {
+            document.getElementById('status').textContent = 'No next page';
+        }
+
+        function reload() {
+            const bar = document.getElementById('loadingBar');
+            document.getElementById('status').textContent = 'Reloading...';
+            bar.style.width = '0%';
+            
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += 10;
+                bar.style.width = progress + '%';
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    document.getElementById('status').textContent = 'Document: Done';
+                    setTimeout(() => bar.style.width = '0%', 500);
+                }
+            }, 100);
+        }
+
+        function goHome() {
+            document.getElementById('addressBar').value = 'http://home.netscape.com/';
+            reload();
+        }
+
+        function navigate() {
+            reload();
+        }
+
+        function showPage(page) {
+            const messages = {
+                news: "Loading What's New...",
+                cool: "Loading What's Cool...",
+                destinations: "Loading Destinations...",
+                people: "Loading People...",
+                software: "Loading Software Downloads..."
+            };
+            document.getElementById('status').textContent = messages[page] || 'Loading...';
+            reload();
+        }
+
+        // Auto-reload animation on load
+        window.addEventListener('load', () => {
+            setTimeout(reload, 500);
+        });
+    </script>
+
+<!-- back-to-museum -->
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

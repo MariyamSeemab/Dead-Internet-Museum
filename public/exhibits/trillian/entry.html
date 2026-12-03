@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trillian - Multi-Network Chat</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: radial-gradient(circle at 30% 30%, #2a3b55, #0c1220);
+    height: 100vh; display: flex; align-items: center; justify-content: center; gap: 24px;
+    font-family: Verdana, Tahoma, sans-serif; font-size: 11px; color: #dde6f3;
+  }
+  .skin {
+    background: linear-gradient(160deg, #4d5d78, #222c3d);
+    border: 1px solid #0a0f18;
+    border-radius: 14px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.25);
+    overflow: hidden;
+  }
+  .contactlist { width: 230px; height: 520px; display: flex; flex-direction: column; }
+  .cl-head { padding: 10px; display: flex; align-items: center; gap: 8px; background: linear-gradient(#6c7e9c, #3a4862); }
+  .orb { width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #9ff, #08a 60%, #024); box-shadow: 0 0 10px #0cf; }
+  .cl-head b { font-size: 14px; letter-spacing: 1px; }
+  .nets { display: flex; gap: 4px; padding: 6px 8px; background: #1b2333; }
+  .net { flex: 1; text-align: center; padding: 3px 0; border-radius: 4px; cursor: pointer; font-size: 10px; border: 1px solid #3a4862; opacity: 0.45; transition: opacity 0.2s; }
+  .net.on { opacity: 1; }
+  .net.aim { background: #f7c600; color: #000; } .net.msn { background: #1d8de0; } .net.yahoo { background: #7b0099; }
+  .net.icq { background: #3a3; } .net.irc { background: #555; }
+  .cl-body { flex: 1; overflow-y: auto; background: rgba(0,0,0,0.25); padding: 4px 0; }
+  .grp { padding: 4px 10px; color: #9fb4d4; font-weight: bold; cursor: pointer; }
+  .buddy { padding: 3px 10px 3px 22px; display: flex; gap: 6px; align-items: center; cursor: pointer; }
+  .buddy:hover { background: rgba(120,170,255,0.2); }
+  .badge { font-size: 8px; padding: 1px 3px; border-radius: 3px; font-weight: bold; }
+  .badge.aim { background: #f7c600; color: #000; } .badge.msn { background: #1d8de0; } .badge.yahoo { background: #7b0099; } .badge.icq { background: #3a3; } .badge.irc { background: #555; }
+  .buddy.away { opacity: 0.55; font-style: italic; }
+  .buddy .new { margin-left: auto; color: #ff0; animation: pulse 1s infinite; }
+  @keyframes pulse { 50% { opacity: 0.2; } }
+  .cl-foot { padding: 6px 8px; background: #1b2333; display: flex; gap: 4px; }
+  .cl-foot select, .cl-foot button { flex: 1; background: #2e3a52; color: #dde6f3; border: 1px solid #4d5d78; border-radius: 4px; padding: 3px; font: 10px Verdana; cursor: pointer; }
+  .chatwin { width: 420px; height: 520px; display: flex; flex-direction: column; }
+  .tabs { display: flex; gap: 2px; padding: 6px 6px 0; background: #1b2333; overflow-x: auto; }
+  .tab { padding: 5px 10px; background: #2e3a52; border-radius: 6px 6px 0 0; cursor: pointer; white-space: nowrap; display: flex; gap: 6px; align-items: center; }
+  .tab.active { background: #4d5d78; }
+  .tab .x { opacity: 0.6; } .tab .x:hover { opacity: 1; color: #f66; }
+  .chat-head { padding: 8px 10px; background: #4d5d78; display: flex; justify-content: space-between; }
+  .log { flex: 1; overflow-y: auto; padding: 8px 10px; background: #0f1522; line-height: 1.5; }
+  .log .t { color: #6f819e; } .log .me { color: #7fd1ff; font-weight: bold; } .log .them { color: #ffb36b; font-weight: bold; }
+  .log .sys { color: #8f8; font-style: italic; }
+  .compose { display: flex; gap: 4px; padding: 6px; background: #1b2333; }
+  .compose input { flex: 1; background: #0f1522; color: #fff; border: 1px solid #4d5d78; border-radius: 4px; padding: 6px; font: 11px Verdana; }
+  .compose button { background: linear-gradient(#5b9be0, #2d66b0); color: #fff; border: none; border-radius: 4px; padding: 0 14px; cursor: pointer; font-weight: bold; }
+  .empty { margin: auto; text-align: center; color: #6f819e; padding: 40px; line-height: 1.6; }
+  .info { width: 300px; line-height: 1.6; font-size: 13px; }
+  .info h1 { font-size: 26px; margin-bottom: 8px; color: #9ff; }
+</style>
+</head>
+<body>
+<div class="skin contactlist">
+  <div class="cl-head"><div class="orb"></div><b>trillian</b></div>
+  <div class="nets" id="nets"></div>
+  <div class="cl-body" id="buddies"></div>
+  <div class="cl-foot">
+    <select id="status" onchange="setStatus(this.value)"><option value="online">● Online</option><option value="away">◐ Away</option><option value="invisible">○ Invisible</option></select>
+    <button onclick="connectAll()">Connect all</button>
+  </div>
+</div>
+
+<div class="skin chatwin">
+  <div class="tabs" id="tabs"></div>
+  <div id="chatArea" style="flex:1;display:flex;flex-direction:column;min-height:0"></div>
+</div>
+
+<div class="info">
+  <h1>Trillian (2000)</h1>
+  <p>Before group chats lived in one app, your friends were split across AIM, MSN, Yahoo!, ICQ and IRC. Trillian, from Cerulean Studios, let you log into all of them in one skinnable window, with tabbed chats and a "metacontact" for each friend.</p>
+  <p style="margin-top:8px"><b>Try:</b> turn networks on and off at the top of the list. Each friend's badge shows which network they're on. Click a friend to open a tab, and use <code>/me waves</code> for an action message.</p>
+  <p style="margin-top:8px">Most of the networks it connected to have since shut down. Trillian itself is still around as a niche business messenger.</p>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const nets = { aim: true, msn: true, yahoo: true, icq: false, irc: false };
+const buddies = [
+  { n: 'sk8erboi2001', net: 'aim', s: 'online', g: 'Buddies' },
+  { n: 'xoxo_britt', net: 'aim', s: 'away', g: 'Buddies', away: 'at the mall!! ttyl' },
+  { n: 'mike@hotmail.com', net: 'msn', s: 'online', g: 'School' },
+  { n: 'sara_k', net: 'msn', s: 'online', g: 'School' },
+  { n: 'yahoo_dude77', net: 'yahoo', s: 'online', g: 'Buddies' },
+  { n: '#trillian-help', net: 'irc', s: 'online', g: 'Channels' },
+  { n: 'UIN 2814402', net: 'icq', s: 'online', g: 'Buddies' },
+];
+const replies = {
+  aim: ['lol', 'brb', 'did u get my away msg?', 'omg same'],
+  msn: ['hey :)', 'nudge!! jk', 'r u coming 2nite?', 'cool beans'],
+  yahoo: ['BUZZ!', 'wanna play pool on yahoo games?', 'haha', 'sup'],
+  icq: ['uh-oh!', 'hi from icq', 'whats ur uin again?', ':-P'],
+  irc: ['<helper> try reconnecting', '<bot> welcome to #trillian-help', '<helper> which version?', '<op> no spam pls'],
+};
+const sessions = []; let active = -1, myStatus = 'online';
+const unread = {};
+
+function renderNets() {
+  $('nets').innerHTML = Object.keys(nets).map(k => `<div class="net ${k} ${nets[k] ? 'on' : ''}" onclick="toggleNet('${k}')" title="${nets[k] ? 'Disconnect' : 'Connect'} ${k.toUpperCase()}">${k.toUpperCase()}</div>`).join('');
+}
+function renderBuddies() {
+  const groups = {};
+  buddies.forEach((b, i) => { if (nets[b.net]) (groups[b.g] = groups[b.g] || []).push(i); });
+  const keys = Object.keys(groups);
+  $('buddies').innerHTML = keys.length ? keys.map(g => `<div class="grp">▾ ${g}</div>` + groups[g].map(i => {
+    const b = buddies[i];
+    return `<div class="buddy ${b.s}" onclick="openChat(${i})" title="${b.away || ''}"><span class="badge ${b.net}">${b.net.toUpperCase()}</span>${b.n}${unread[i] ? '<span class="new">✉</span>' : ''}</div>`;
+  }).join('')).join('') : '<div class="empty">No networks connected.<br>Click a network above.</div>';
+}
+function toggleNet(k) {
+  nets[k] = !nets[k];
+  renderNets(); renderBuddies();
+  sysAll(`${k.toUpperCase()} ${nets[k] ? 'connected' : 'disconnected'}.`);
+}
+function connectAll() {
+  Object.keys(nets).forEach((k, i) => setTimeout(() => { nets[k] = true; renderNets(); renderBuddies(); }, i * 300));
+}
+function setStatus(s) { myStatus = s; sysAll('Your status is now ' + s + ' on all networks.'); }
+
+function openChat(i) {
+  let idx = sessions.findIndex(s => s.b === i);
+  if (idx < 0) { sessions.push({ b: i, log: [{ sys: true, t: `Session started with ${buddies[i].n} via ${buddies[i].net.toUpperCase()}` }] }); idx = sessions.length - 1; }
+  if (buddies[i].s === 'away') sessions[idx].log.push({ sys: true, t: `Away message: "${buddies[i].away}"` });
+  unread[i] = false; active = idx;
+  renderBuddies(); renderTabs(); renderChat();
+}
+function closeTab(idx, e) {
+  e.stopPropagation();
+  sessions.splice(idx, 1);
+  active = Math.min(active, sessions.length - 1);
+  renderTabs(); renderChat();
+}
+function renderTabs() {
+  $('tabs').innerHTML = sessions.map((s, i) => `<div class="tab ${i === active ? 'active' : ''}" onclick="active=${i};renderTabs();renderChat()"><span class="badge ${buddies[s.b].net}">${buddies[s.b].net[0].toUpperCase()}</span>${buddies[s.b].n}<span class="x" onclick="closeTab(${i},event)">✕</span></div>`).join('');
+}
+function renderChat() {
+  const a = $('chatArea');
+  if (active < 0) { a.innerHTML = '<div class="empty">🗨<br>Click a contact to start a tabbed chat.<br>All your networks, one window.</div>'; return; }
+  const s = sessions[active], b = buddies[s.b];
+  a.innerHTML = `<div class="chat-head"><span><b>${b.n}</b> (${b.net.toUpperCase()})</span><span>${b.s === 'away' ? '◐ Away' : '● Online'}</span></div>
+    <div class="log" id="log">${s.log.map(m => m.sys ? `<div class="sys">* ${m.t}</div>` : m.action ? `<div class="sys">* ${m.me ? 'You' : b.n} ${m.t}</div>` : `<div><span class="t">[${m.time}]</span> <span class="${m.me ? 'me' : 'them'}">${m.me ? 'Me' : b.n}:</span> ${m.t}</div>`).join('')}</div>
+    <div class="compose"><input id="msg" placeholder="Type a message... (/me for actions)" onkeydown="if(event.key==='Enter')send()"><button onclick="send()">Send</button></div>`;
+  $('log').scrollTop = 1e6;
+  $('msg').focus();
+}
+function now() { const d = new Date(); return d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0'); }
+function esc(t) { return t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])); }
+
+function send() {
+  const box = $('msg'); const text = box.value.trim();
+  if (!text) return;
+  const s = sessions[active], b = buddies[s.b];
+  if (!nets[b.net]) { s.log.push({ sys: true, t: `Cannot send: ${b.net.toUpperCase()} is disconnected.` }); renderChat(); return; }
+  if (text.startsWith('/me ')) s.log.push({ me: true, action: true, t: esc(text.slice(4)) });
+  else s.log.push({ me: true, t: esc(text), time: now() });
+  box.value = ''; renderChat();
+  const sess = s;
+  setTimeout(() => {
+    const r = replies[b.net][Math.floor(Math.random() * replies[b.net].length)];
+    sess.log.push({ t: esc(r), time: now() });
+    if (sessions[active] === sess) renderChat(); else { unread[sess.b] = true; renderBuddies(); }
+  }, 1000 + Math.random() * 2000);
+}
+function sysAll(t) { sessions.forEach(s => s.log.push({ sys: true, t })); if (active >= 0) renderChat(); }
+
+setInterval(() => {
+  if (myStatus === 'invisible') return;
+  const pool = buddies.map((b, i) => i).filter(i => nets[buddies[i].net] && buddies[i].s === 'online');
+  if (!pool.length) return;
+  const i = pool[Math.floor(Math.random() * pool.length)];
+  let idx = sessions.findIndex(s => s.b === i);
+  if (idx < 0) { sessions.push({ b: i, log: [] }); idx = sessions.length - 1; renderTabs(); }
+  sessions[idx].log.push({ t: esc(replies[buddies[i].net][0]), time: now() });
+  if (idx === active) renderChat(); else { unread[i] = true; renderBuddies(); }
+}, 15000);
+
+renderNets(); renderBuddies(); renderTabs(); renderChat();
+</script>
+
+<!-- back-to-museum -->
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

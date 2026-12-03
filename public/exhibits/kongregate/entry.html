@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kongregate - Gem Drop</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #1d1d1d; color: #ddd; font: 12px Verdana, Arial, sans-serif; height: 100vh; overflow: hidden; display: flex; flex-direction: column; }
+  header { background: linear-gradient(#3b3b3b, #222); border-bottom: 3px solid #990000; padding: 6px 14px; display: flex; align-items: center; gap: 18px; }
+  .logo { font: bold 26px Georgia, serif; color: #fff; letter-spacing: -1px; }
+  .logo span { color: #e33; }
+  nav a { color: #ccc; text-decoration: none; margin-right: 12px; font-weight: bold; cursor: pointer; }
+  nav a:hover { color: #fff; text-decoration: underline; }
+  .me { margin-left: auto; display: flex; align-items: center; gap: 8px; background: #111; padding: 4px 10px; border-radius: 4px; border: 1px solid #444; }
+  .lvl { background: #990000; color: #fff; font-weight: bold; padding: 1px 6px; border-radius: 3px; font-size: 11px; }
+  .bar { width: 110px; height: 7px; background: #333; border-radius: 4px; overflow: hidden; }
+  .bar div { height: 100%; background: linear-gradient(90deg, #e33, #f90); width: 0; transition: width .4s; }
+  main { flex: 1; display: flex; gap: 10px; padding: 10px; min-height: 0; }
+  .gamecol { flex: 1; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .gametitle { background: #2a2a2a; border: 1px solid #444; padding: 6px 10px; display: flex; align-items: center; gap: 10px; }
+  .gametitle h1 { font: bold 18px Georgia, serif; color: #fff; }
+  .gametitle small { color: #999; }
+  .rate { margin-left: auto; color: #555; cursor: pointer; font-size: 16px; }
+  .rate span.on { color: #fc0; }
+  .stage { background: #000; border: 1px solid #555; display: flex; justify-content: center; align-items: center; padding: 6px; position: relative; }
+  canvas { background: #0b0b24; display: block; outline: none; cursor: none; }
+  .info { background: #2a2a2a; border: 1px solid #444; padding: 8px 10px; line-height: 1.5; color: #bbb; overflow-y: auto; }
+  .info h2 { color: #e33; font: bold 13px Verdana; margin-bottom: 3px; }
+  .side { width: 300px; display: flex; flex-direction: column; background: #2a2a2a; border: 1px solid #444; }
+  .tabs { display: flex; }
+  .tabs div { flex: 1; text-align: center; padding: 6px; background: #1a1a1a; cursor: pointer; font-weight: bold; color: #999; border-bottom: 1px solid #444; }
+  .tabs div.on { background: #2a2a2a; color: #fff; border-bottom-color: #2a2a2a; }
+  .pane { flex: 1; display: none; flex-direction: column; min-height: 0; }
+  .pane.on { display: flex; }
+  .room { background: #990000; color: #fff; padding: 4px 8px; font-weight: bold; display: flex; justify-content: space-between; }
+  .users { max-height: 92px; overflow-y: auto; border-bottom: 1px solid #444; padding: 3px 6px; background: #222; }
+  .users div { display: flex; gap: 5px; align-items: center; padding: 1px 0; }
+  .ul { font-size: 9px; background: #555; color: #fff; padding: 0 3px; border-radius: 2px; min-width: 18px; text-align: center; }
+  .chat { flex: 1; overflow-y: auto; padding: 6px; background: #fff; color: #222; }
+  .chat p { margin-bottom: 4px; line-height: 1.35; }
+  .chat b { color: #900; cursor: pointer; }
+  .chat .sys { color: #888; font-style: italic; }
+  .chat .ach { color: #070; font-weight: bold; }
+  .chatin { display: flex; border-top: 1px solid #444; }
+  .chatin input { flex: 1; padding: 6px; border: 0; font: 12px Verdana; }
+  .chatin button, .btn { background: #990000; color: #fff; border: 0; padding: 4px 10px; cursor: pointer; font-weight: bold; }
+  .badge { display: flex; gap: 8px; padding: 6px 8px; border-bottom: 1px solid #3a3a3a; align-items: center; }
+  .badge .ic { width: 40px; height: 40px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 22px; background: #444; filter: grayscale(1); opacity: .5; }
+  .badge.got .ic { filter: none; opacity: 1; background: radial-gradient(#fd6, #c80); }
+  .badge .d { flex: 1; }
+  .badge .d b { color: #fff; }
+  .badge .d small { color: #999; display: block; }
+  .diff { font-size: 10px; padding: 0 4px; border-radius: 2px; color: #fff; }
+  .scores { padding: 8px; overflow-y: auto; }
+  .scores table { width: 100%; border-collapse: collapse; }
+  .scores td { padding: 3px 4px; border-bottom: 1px solid #3a3a3a; }
+  .scores tr.mine td { color: #fc0; font-weight: bold; }
+  .toast { position: absolute; top: 14px; left: 50%; transform: translate(-50%, -120px); background: linear-gradient(#333, #111); border: 2px solid #fc0; padding: 8px 14px; border-radius: 6px; display: flex; gap: 10px; align-items: center; transition: transform .4s; z-index: 5; color: #fff; }
+  .toast.show { transform: translate(-50%, 0); }
+  .toast .ic { font-size: 28px; }
+  .about { position: absolute; right: 320px; bottom: 16px; width: 300px; background: #fffbe6; color: #222; border: 2px solid #990000; padding: 10px; line-height: 1.45; font-size: 11px; z-index: 6; box-shadow: 0 4px 16px #000a; }
+  .about h3 { color: #900; margin-bottom: 4px; }
+  .about .x { position: absolute; top: 4px; right: 8px; cursor: pointer; font-weight: bold; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">kong<span>regate</span></div>
+  <nav><a onclick="tab('chat')">Games</a><a onclick="tab('ach')">Achievements</a><a onclick="tab('scores')">High Scores</a><a onclick="document.getElementById('about').style.display='block'">About</a></nav>
+  <div class="me"><span>👾 <b>You_The_Gamer</b></span><span class="lvl" id="lvl">Lvl 1</span><div class="bar" title="Progress to next level"><div id="xp"></div></div><span id="pts" style="color:#fc0">0 pts</span></div>
+</header>
+<main>
+  <div class="gamecol">
+    <div class="gametitle"><h1>Gem Drop</h1><small>by <u>pixelsmith_dev</u> · Action · 1,204,553 plays</small>
+      <div class="rate" id="rate" title="Rate this game"></div></div>
+    <div class="stage"><canvas id="cv" width="560" height="340" tabindex="0"></canvas>
+      <div class="toast" id="toast"><span class="ic" id="tIc">🏅</span><div><div style="color:#fc0;font-weight:bold">Badge Earned!</div><div id="tTxt"></div></div></div></div>
+    <div class="info"><h2>How to play</h2>Move with the mouse or ←/→ arrows. Catch 💎 gems (+10) and ⭐ stars (+50). Dodge 💣 bombs: each one costs a life. Missing a gem resets your combo. Click the game to start.
+      <div style="margin-top:4px">Your best: <b id="best">0</b> · Games played: <b id="played">0</b></div></div>
+  </div>
+  <div class="side">
+    <div class="tabs"><div id="t-chat" class="on" onclick="tab('chat')">Chat</div><div id="t-ach" onclick="tab('ach')">Achievements</div><div id="t-scores" onclick="tab('scores')">Scores</div></div>
+    <div class="pane on" id="p-chat">
+      <div class="room"><span>Gem Drop - Room #1</span><span id="ucount"></span></div>
+      <div class="users" id="users"></div>
+      <div class="chat" id="chat"></div>
+      <div class="chatin"><input id="msg" maxlength="200" placeholder="Type here and press Enter..." onkeydown="if(event.key==='Enter')say()"><button onclick="say()">Send</button></div>
+    </div>
+    <div class="pane" id="p-ach" style="overflow-y:auto"><div id="badges"></div></div>
+    <div class="pane scores" id="p-scores"></div>
+  </div>
+</main>
+<div class="about" id="about"><span class="x" onclick="this.parentNode.style.display='none'">×</span>
+  <h3>About this exhibit: Kongregate (2006–)</h3>
+  <p>Kongregate was a portal for free browser games, mostly made in Flash by independent developers. It stood out for its meta-game: <b>badges</b> for in-game feats, account <b>points and levels</b>, and a <b>chat room</b> next to every game. GameStop bought it in 2010.</p>
+  <p style="margin-top:5px">When browsers dropped Flash at the end of 2020, most of its catalogue stopped working and the community dwindled. The site still exists in a much smaller form.</p>
+  <p style="margin-top:5px"><b>Try:</b> play Gem Drop to unlock badges and level up, rate the game, and chat with the room.</p>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const rnd = a => a[Math.floor(Math.random() * a.length)];
+
+// ---------- Profile, points, levels ----------
+const LEVELS = [0, 10, 25, 45, 70, 100, 140, 190, 250, 320];
+let points = 0, best = 0, played = 0, myRating = 0;
+function level() { let l = 1; LEVELS.forEach((t, i) => { if (points >= t) l = i + 1; }); return l; }
+function renderMe() {
+  const l = level(), lo = LEVELS[l - 1], hi = LEVELS[l] ?? lo + 100;
+  $('lvl').textContent = 'Lvl ' + l; $('pts').textContent = points + ' pts';
+  $('xp').style.width = Math.min(100, (points - lo) / (hi - lo) * 100) + '%';
+  $('best').textContent = best; $('played').textContent = played;
+}
+function addPoints(n) {
+  const before = level(); points += n; renderMe();
+  if (level() > before) { sys(`🎉 You reached level ${level()}!`, 'ach'); setTimeout(() => botSay(rnd(bots).n, rnd(['grats on the level!', 'gz', 'nice lvl up'])), 1500); }
+}
+
+// ---------- Badges ----------
+const badges = [
+  { id: 'novice', n: 'Gem Novice', ic: '💎', d: 'Score 100 points in one game', diff: 'Easy', p: 5 },
+  { id: 'dedicated', n: 'Dedicated', ic: '🔁', d: 'Play 3 games', diff: 'Easy', p: 5 },
+  { id: 'combo', n: 'Combo Kid', ic: '🔥', d: 'Catch 15 gems in a row without missing', diff: 'Medium', p: 15 },
+  { id: 'star', n: 'Star Struck', ic: '⭐', d: 'Catch 3 stars in one game', diff: 'Medium', p: 15 },
+  { id: 'pacifist', n: 'Bomb Dodger', ic: '🛡️', d: 'Reach 300 points without losing a life', diff: 'Hard', p: 30 },
+  { id: 'master', n: 'Gem Master', ic: '👑', d: 'Score 1,000 points in one game', diff: 'Impossible', p: 60 },
+];
+const got = {};
+const diffColor = { Easy: '#3a3', Medium: '#c80', Hard: '#c33', Impossible: '#808' };
+function renderBadges() {
+  $('badges').innerHTML = `<div style="padding:6px 8px;color:#999">${Object.keys(got).length} of ${badges.length} badges earned</div>` + badges.map(b =>
+    `<div class="badge ${got[b.id] ? 'got' : ''}"><div class="ic">${b.ic}</div><div class="d"><b>${b.n}</b> <span class="diff" style="background:${diffColor[b.diff]}">${b.diff}</span><small>${b.d}</small></div><span style="color:#fc0">${b.p}pts</span></div>`).join('');
+}
+let toastQ = [], toastBusy = false;
+function award(id) {
+  if (got[id]) return;
+  const b = badges.find(x => x.id === id); got[id] = true;
+  toastQ.push(b); showToast(); renderBadges(); addPoints(b.p);
+  sys(`🏅 You earned the ${b.n} badge! (+${b.p} points)`, 'ach'); chime();
+}
+function showToast() {
+  if (toastBusy || !toastQ.length) return;
+  const b = toastQ.shift(); toastBusy = true;
+  $('tIc').textContent = b.ic; $('tTxt').textContent = `${b.n} (+${b.p} pts)`; $('toast').classList.add('show');
+  setTimeout(() => { $('toast').classList.remove('show'); setTimeout(() => { toastBusy = false; showToast(); }, 450); }, 2400);
+}
+function chime() {
+  try { const a = new (window.AudioContext || window.webkitAudioContext)();
+    [523, 659, 784, 1046].forEach((f, i) => { const o = a.createOscillator(), g = a.createGain(); o.type = 'square'; o.frequency.value = f; o.connect(g); g.connect(a.destination);
+      const t = a.currentTime + i * .09; g.gain.setValueAtTime(.06, t); g.gain.exponentialRampToValueAtTime(.001, t + .12); o.start(t); o.stop(t + .13); });
+  } catch (e) {}
+}
+
+// ---------- Rating ----------
+function renderRate() { $('rate').innerHTML = [1, 2, 3, 4, 5].map(i => `<span class="${i <= myRating ? 'on' : ''}" onclick="rate(${i})">★</span>`).join('') + `<small style="font-size:10px;color:#999"> ${myRating ? 'You rated ' + myRating + '/5' : 'avg 3.9'}</small>`; }
+function rate(i) { const first = !myRating; myRating = i; renderRate(); if (first) { sys('Thanks for rating! (+1 point)'); addPoints(1); } }
+
+// ---------- Game ----------
+const cv = $('cv'), ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+let G = null, keys = {}, mouseX = null;
+function newGame() { G = { x: W / 2, items: [], score: 0, lives: 3, combo: 0, stars: 0, hit: false, t: 0, spawn: 0, over: false }; played++; renderMe(); if (played >= 3) award('dedicated'); }
+cv.addEventListener('mousemove', e => { const r = cv.getBoundingClientRect(); mouseX = (e.clientX - r.left) * W / r.width; });
+cv.addEventListener('click', () => { cv.focus(); if (!G || G.over) newGame(); });
+cv.addEventListener('keydown', e => { keys[e.key] = true; if (e.key.startsWith('Arrow')) { e.preventDefault(); mouseX = null; } if (e.key === ' ' && (!G || G.over)) newGame(); });
+cv.addEventListener('keyup', e => keys[e.key] = false);
+function spawn() {
+  const r = Math.random(), kind = r < .14 + Math.min(.15, G.t / 4000) ? 'bomb' : r > .95 ? 'star' : 'gem';
+  G.items.push({ x: 20 + Math.random() * (W - 40), y: -20, kind, v: 1.6 + Math.random() + G.t / 1500 });
+}
+function step() {
+  if (G && !G.over) {
+    G.t++;
+    if (mouseX !== null) G.x += (mouseX - G.x) * .3;
+    if (keys.ArrowLeft) G.x -= 7; if (keys.ArrowRight) G.x += 7;
+    G.x = Math.max(35, Math.min(W - 35, G.x));
+    if (--G.spawn <= 0) { spawn(); G.spawn = Math.max(14, 45 - G.t / 120); }
+    G.items.forEach(it => {
+      it.y += it.v;
+      if (it.y > H - 34 && it.y < H - 14 && Math.abs(it.x - G.x) < 42) {
+        it.dead = true;
+        if (it.kind === 'bomb') { G.lives--; G.hit = true; G.combo = 0; G.flash = 10; if (G.lives <= 0) endGame(); }
+        else { G.combo++; G.score += it.kind === 'star' ? 50 : 10 + Math.min(G.combo, 10); if (it.kind === 'star') G.stars++; }
+      } else if (it.y > H + 10) { it.dead = true; if (it.kind === 'gem') G.combo = 0; }
+    });
+    G.items = G.items.filter(i => !i.dead);
+    if (G.score >= 100) award('novice'); if (G.combo >= 15) award('combo'); if (G.stars >= 3) award('star');
+    if (G.score >= 300 && !G.hit) award('pacifist'); if (G.score >= 1000) award('master');
+  }
+  draw(); requestAnimationFrame(step);
+}
+function endGame() {
+  G.over = true; const earned = Math.floor(G.score / 100);
+  if (G.score > best) { best = G.score; scores.push({ n: 'You_The_Gamer', s: best, me: true }); renderScores(); }
+  if (earned) addPoints(earned);
+  sys(`Game over: ${G.score} points${earned ? ` (+${earned} account points)` : ''}.`); renderMe();
+  if (G.score > 200) setTimeout(() => botSay(rnd(bots).n, rnd([`${G.score}? not bad`, 'u should go for the combo badge', 'nice run'])), 1800);
+}
+function draw() {
+  ctx.fillStyle = G && G.flash > 0 ? '#401020' : '#0b0b24'; ctx.fillRect(0, 0, W, H); if (G && G.flash) G.flash--;
+  for (let i = 0; i < 40; i++) { ctx.fillStyle = '#ffffff' + (i % 3 ? '33' : '88'); ctx.fillRect((i * 97) % W, (i * 53 + Date.now() / 40 * (1 + i % 3)) % H, 2, 2); }
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  if (!G) { ctx.fillStyle = '#e33'; ctx.font = 'bold 36px Georgia'; ctx.fillText('GEM DROP', W / 2, H / 2 - 20); ctx.fillStyle = '#fff'; ctx.font = '14px Verdana'; ctx.fillText('Click to play', W / 2, H / 2 + 20); return; }
+  ctx.font = '24px serif'; G.items.forEach(it => ctx.fillText(it.kind === 'gem' ? '💎' : it.kind === 'star' ? '⭐' : '💣', it.x, it.y));
+  ctx.fillStyle = '#c33'; ctx.fillRect(G.x - 38, H - 24, 76, 10); ctx.fillStyle = '#f99'; ctx.fillRect(G.x - 38, H - 24, 76, 3);
+  ctx.textAlign = 'left'; ctx.font = 'bold 14px Verdana'; ctx.fillStyle = '#fff';
+  ctx.fillText('Score: ' + G.score, 10, 16); ctx.fillText('❤'.repeat(Math.max(0, G.lives)), 10, 36);
+  ctx.textAlign = 'right'; ctx.fillStyle = G.combo >= 5 ? '#fc0' : '#aaa'; ctx.fillText('Combo x' + G.combo, W - 10, 16);
+  if (G.over) { ctx.fillStyle = '#000b'; ctx.fillRect(0, 0, W, H); ctx.textAlign = 'center'; ctx.fillStyle = '#e33'; ctx.font = 'bold 30px Georgia'; ctx.fillText('GAME OVER', W / 2, H / 2 - 20);
+    ctx.fillStyle = '#fff'; ctx.font = '14px Verdana'; ctx.fillText(`Score ${G.score} · click to play again`, W / 2, H / 2 + 16); }
+}
+
+// ---------- High scores ----------
+const scores = [{ n: 'gemlord', s: 1840 }, { n: 'xXSniperXx', s: 1210 }, { n: 'BadgeHunter42', s: 960 }, { n: 'kat_on_keys', s: 720 }, { n: 'noobsauce', s: 310 }, { n: 'flashfan06', s: 150 }];
+function renderScores() {
+  const list = scores.filter(s => !s.me || s.s === best).sort((a, b) => b.s - a.s).slice(0, 10);
+  $('p-scores').innerHTML = '<h3 style="color:#e33;margin-bottom:6px">Gem Drop · All-time</h3><table>' + list.map((s, i) => `<tr class="${s.me ? 'mine' : ''}"><td>#${i + 1}</td><td>${esc(s.n)}</td><td style="text-align:right">${s.s.toLocaleString()}</td></tr>`).join('') + '</table>';
+}
+
+// ---------- Chat ----------
+const bots = [{ n: 'gemlord', l: 34, m: true }, { n: 'BadgeHunter42', l: 22 }, { n: 'kat_on_keys', l: 15 }, { n: 'noobsauce', l: 3 }, { n: 'flashfan06', l: 9 }, { n: 'Mod_Greg', l: 41, m: true }];
+const chatter = ['anyone got the combo badge yet?', 'this game is way harder than the last badge of the day', 'stars are worth 50 btw', 'impossible badge is actually impossible lol', 'lag?', 'just hit lvl 23 woo', 'who else is here from the front page', 'bombs speed up after a while, watch out', 'gg', 'rate 5 pls the dev deserves it', 'is there a sequel?'];
+const replies = { badge: 'try the Easy ones first, they come fast', hi: 'hey!', hello: 'hello there', help: 'move with the mouse, dodge bombs', lag: 'no lag here', lol: 'lol' };
+function renderUsers() {
+  const me = { n: 'You_The_Gamer', l: level() };
+  $('users').innerHTML = [me, ...bots].map(u => `<div><span class="ul" style="${u.m ? 'background:#c80' : ''}">${u.l}</span>${u.m ? '🛡️' : ''}${esc(u.n)}</div>`).join('');
+  $('ucount').textContent = (bots.length + 1) + ' users';
+}
+function line(html) { const p = document.createElement('p'); p.innerHTML = html; $('chat').appendChild(p); $('chat').scrollTop = 1e9; while ($('chat').children.length > 80) $('chat').firstChild.remove(); }
+function sys(t, cls = 'sys') { line(`<span class="${cls}">${esc(t)}</span>`); }
+function botSay(n, t) { line(`<b onclick="whisper('${esc(n)}')">${esc(n)}:</b> ${esc(t)}`); }
+function whisper(n) { $('msg').value = '/w ' + n + ' '; $('msg').focus(); }
+function say() {
+  const v = $('msg').value.trim(); if (!v) return; $('msg').value = '';
+  if (v === '/help') return sys('Commands: /me <action>, /w <user> <msg>, /clear');
+  if (v === '/clear') { $('chat').innerHTML = ''; return; }
+  if (v.startsWith('/me ')) line(`<i>* You_The_Gamer ${esc(v.slice(4))}</i>`);
+  else if (v.startsWith('/w ')) { const [, to, ...rest] = v.split(' '); const u = bots.find(b => b.n.toLowerCase() === (to || '').toLowerCase());
+    if (!u) return sys('User not found in this room.'); line(`<i style="color:#06c">To ${esc(u.n)}: ${esc(rest.join(' '))}</i>`);
+    setTimeout(() => line(`<i style="color:#06c">From ${esc(u.n)}: ${esc(rnd(['sup', 'hey :)', 'busy grinding badges sorry', 'yo']))}</i>`), 1500); return; }
+  else line(`<b>You_The_Gamer:</b> ${esc(v)}`);
+  const key = Object.keys(replies).find(k => v.toLowerCase().includes(k));
+  setTimeout(() => botSay(rnd(bots).n, key ? replies[key] : rnd(['lol', 'true', 'ya', 'what level are you?', 'k'])), 1200 + Math.random() * 1800);
+}
+function tab(t) { ['chat', 'ach', 'scores'].forEach(x => { $('t-' + x).classList.toggle('on', x === t); $('p-' + x).classList.toggle('on', x === t); }); }
+
+setInterval(() => { const b = rnd(bots); botSay(b.n, rnd(chatter)); if (Math.random() < .2) { b.l++; renderUsers(); } }, 7000);
+setInterval(renderUsers, 5000);
+sys('Welcome to Gem Drop - Room #1. Type /help for commands.');
+sys('Badge of the Day: Combo Kid. Earn it today for double points!');
+badges.find(b => b.id === 'combo').p = 30;
+setTimeout(() => botSay('gemlord', 'welcome new person'), 1500);
+renderMe(); renderBadges(); renderRate(); renderScores(); renderUsers(); step();
+</script>
+
+<!-- back-to-museum -->
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>
