@@ -10,7 +10,7 @@
 [![Vite](https://img.shields.io/badge/Vite-7-646CFF)](https://vite.dev/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 
-**Live demo:** https://dinukaek.github.io/dead-internet-museum/
+**Live demo:** https://mariyamseemab.github.io/Dead-Internet-Museum/
 
 ---
 
@@ -293,7 +293,7 @@ dead-internet-museum/
 ### Install and Run
 
 ```bash
-git clone https://github.com/DinukaEk/dead-internet-museum.git
+git clone https://github.com/MariyamSeemab/Dead-Internet-Museum.git
 cd dead-internet-museum
 npm install
 npm run dev
