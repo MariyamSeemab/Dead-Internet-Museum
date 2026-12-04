@@ -1,6 +1,6 @@
 import {
   Group, Mesh, MeshBasicMaterial, MeshStandardMaterial,
-  PlaneGeometry, BoxGeometry, TextureLoader, SRGBColorSpace, Texture, CanvasTexture
+  PlaneGeometry, BoxGeometry, TextureLoader, SRGBColorSpace, Texture, CanvasTexture, LinearFilter
 } from 'three';
 import type { ArtworkMeta } from './types';
 
@@ -8,18 +8,20 @@ const loader = new TextureLoader();
 
 function captionTexture(text: string): CanvasTexture {
   const c = document.createElement('canvas');
-  c.width = 1024; c.height = 200;
+  c.width = 512; c.height = 96;
   const g = c.getContext('2d')!;
   g.clearRect(0,0,c.width,c.height);
-  g.font = '600 60px system-ui, Arial, Helvetica, sans-serif';
+  g.font = '600 30px system-ui, Arial, Helvetica, sans-serif';
   g.textAlign = 'center';
   g.textBaseline = 'middle';
   g.shadowColor = 'rgba(0,0,0,0.85)';
-  g.shadowBlur = 8;
+  g.shadowBlur = 6;
   g.fillStyle = '#ffffff';
   g.fillText(text, c.width/2, c.height/2);
   const tex = new CanvasTexture(c);
   tex.colorSpace = SRGBColorSpace;
+  tex.generateMipmaps = false;
+  tex.minFilter = LinearFilter;
   return tex;
 }
 
@@ -77,18 +79,18 @@ export class Frame extends Group {
 
   private createPlaceholderTexture(title: string): CanvasTexture {
     const c = document.createElement('canvas');
-    c.width = 512;
-    c.height = 384;
+    c.width = 256;
+    c.height = 192;
     const g = c.getContext('2d')!;
 
-    const gradient = g.createLinearGradient(0, 0, 512, 384);
-    gradient.addColorStop(0, '#667eea');
-    gradient.addColorStop(1, '#764ba2');
+    const gradient = g.createLinearGradient(0, 0, 256, 192);
+    gradient.addColorStop(0, '#4b3a6b');
+    gradient.addColorStop(1, '#2a1f3a');
     g.fillStyle = gradient;
-    g.fillRect(0, 0, 512, 384);
+    g.fillRect(0, 0, 256, 192);
 
-    g.fillStyle = 'rgba(255, 255, 255, 0.95)';
-    g.font = 'bold 28px Arial';
+    g.fillStyle = 'rgba(255, 255, 255, 0.92)';
+    g.font = 'bold 16px Arial';
     g.textAlign = 'center';
     g.textBaseline = 'middle';
     const words = title.split(/\s+/);
@@ -96,7 +98,7 @@ export class Frame extends Group {
     let line = '';
     for (const word of words) {
       const test = line ? `${line} ${word}` : word;
-      if (g.measureText(test).width > 440 && line) {
+      if (g.measureText(test).width > 220 && line) {
         lines.push(line);
         line = word;
       } else {
@@ -104,11 +106,13 @@ export class Frame extends Group {
       }
     }
     if (line) lines.push(line);
-    const startY = 192 - ((lines.length - 1) * 18);
-    lines.slice(0, 4).forEach((l, i) => g.fillText(l, 256, startY + i * 36));
+    const startY = 96 - ((lines.length - 1) * 11);
+    lines.slice(0, 4).forEach((l, i) => g.fillText(l, 128, startY + i * 22));
 
     const tex = new CanvasTexture(c);
     tex.colorSpace = SRGBColorSpace;
+    tex.generateMipmaps = false;
+    tex.minFilter = LinearFilter;
     return tex;
   }
 

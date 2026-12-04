@@ -7,10 +7,24 @@
   <style>
     html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#0b0612;}
     #scene{width:100%;height:100%;display:block;cursor:crosshair;}
+    #loading-screen{position:fixed;inset:0;z-index:100000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(ellipse at 50% 40%,#1a0d1f 0%,#0b0612 70%);color:#f3e8d8;font-family:Inter,system-ui,Arial;transition:opacity .35s ease}
+    #loading-screen.hidden{opacity:0;pointer-events:none}
+    #loading-screen .title{font-size:28px;font-weight:800;letter-spacing:.04em;color:#ff5a2a;text-shadow:0 0 24px rgba(255,60,0,.35)}
+    #loading-screen .sub{font-size:13px;color:#d8c7b6;letter-spacing:.12em;text-transform:uppercase}
+    #loading-screen .bar{width:min(320px,70vw);height:6px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden}
+    #loading-screen .bar > span{display:block;height:100%;width:35%;background:linear-gradient(90deg,#ff7a18,#ff3a1a);border-radius:999px;animation:loadbar 1.1s ease-in-out infinite}
+    #loading-status{font-size:12px;color:#bbaea1;min-height:1.2em}
+    @keyframes loadbar{0%{transform:translateX(-120%)}100%{transform:translateX(320%)}}
   </style>
 </head>
 <body>
   <canvas id="scene"></canvas>
+  <div id="loading-screen">
+    <div class="title">Dead Internet Museum</div>
+    <div class="sub">Resurrecting the old web...</div>
+    <div class="bar"><span></span></div>
+    <div id="loading-status">Loading museum...</div>
+  </div>
   <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

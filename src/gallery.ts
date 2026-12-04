@@ -306,6 +306,24 @@ type WallSeg =
   | { kind: 'X';  z: number; x0: number; x1: number; nZ:  1 | -1 } // long along X, normal along Z
   | { kind: 'Z';  x: number; z0: number; z1: number; nX:  1 | -1 }; // long along Z, normal along X
 
+let sharedPumpkinFaceTex: THREE.CanvasTexture | null = null;
+function getPumpkinFaceTexture() {
+  if (sharedPumpkinFaceTex) return sharedPumpkinFaceTex;
+  const c = document.createElement('canvas'); c.width = 128; c.height = 128;
+  const ctx = c.getContext('2d')!;
+  ctx.clearRect(0,0,128,128);
+  ctx.fillStyle = '#ffb000';
+  ctx.shadowColor = '#ff6600'; ctx.shadowBlur = 18;
+  const tri = (x:number,y:number,s:number,flip=false)=>{ctx.beginPath();ctx.moveTo(x,y+(flip?s:-s));ctx.lineTo(x-s,y+(flip?-s:s));ctx.lineTo(x+s,y+(flip?-s:s));ctx.closePath();ctx.fill();};
+  tri(44,48,12); tri(84,48,12);
+  ctx.beginPath(); ctx.moveTo(34,78); ctx.lineTo(50,90); ctx.lineTo(64,78); ctx.lineTo(78,90); ctx.lineTo(94,78); ctx.lineTo(88,100); ctx.lineTo(40,100); ctx.closePath(); ctx.fill();
+  sharedPumpkinFaceTex = new THREE.CanvasTexture(c);
+  sharedPumpkinFaceTex.colorSpace = SRGBColorSpace;
+  sharedPumpkinFaceTex.generateMipmaps = false;
+  sharedPumpkinFaceTex.minFilter = THREE.LinearFilter;
+  return sharedPumpkinFaceTex;
+}
+
 function makePumpkin(): Group {
   const g = new Group();
   const bodyMat = new MeshStandardMaterial({ color: 0xff6a00, roughness: 0.75, metalness: 0.05, emissive: 0x331100, emissiveIntensity: 0.25 });
@@ -318,16 +336,7 @@ function makePumpkin(): Group {
   stem.position.y = 0.48;
   g.add(stem);
   // face
-  const c = document.createElement('canvas'); c.width = 128; c.height = 128;
-  const ctx = c.getContext('2d')!;
-  ctx.clearRect(0,0,128,128);
-  ctx.fillStyle = '#ffb000';
-  ctx.shadowColor = '#ff6600'; ctx.shadowBlur = 18;
-  const tri = (x:number,y:number,s:number,flip=false)=>{ctx.beginPath();ctx.moveTo(x,y+(flip?s:-s));ctx.lineTo(x-s,y+(flip?-s:s));ctx.lineTo(x+s,y+(flip?-s:s));ctx.closePath();ctx.fill();};
-  tri(44,48,12); tri(84,48,12);
-  ctx.beginPath(); ctx.moveTo(34,78); ctx.lineTo(50,90); ctx.lineTo(64,78); ctx.lineTo(78,90); ctx.lineTo(94,78); ctx.lineTo(88,100); ctx.lineTo(40,100); ctx.closePath(); ctx.fill();
-  const tex = new THREE.CanvasTexture(c); tex.colorSpace = SRGBColorSpace;
-  const face = new Mesh(new THREE.PlaneGeometry(0.28,0.28), new THREE.MeshBasicMaterial({ map: tex, transparent: true }));
+  const face = new Mesh(new THREE.PlaneGeometry(0.28,0.28), new THREE.MeshBasicMaterial({ map: getPumpkinFaceTexture(), transparent: true }));
   face.position.set(0,0.24,0.24);
   g.add(face);
   const glow = new THREE.PointLight(0xff7a00, 0.7, 3.5, 2);
@@ -462,7 +471,7 @@ function addHalloweenDecor(scene: Scene, bounds: {minX:number;maxX:number;minZ:n
     for(let k=1;k<=5;k++){ctx.beginPath(); for(let i=0;i<7;i++){const a=(Math.PI/1.7)*(i/6); const rr=r*(k/5.5); const x=cx+Math.cos(a)*rr, y=cy+Math.sin(a)*rr; i?ctx.lineTo(x,y):ctx.moveTo(x,y);} ctx.stroke();}
     const t=new THREE.CanvasTexture(c); t.colorSpace=SRGBColorSpace; return t;
   };
-  const webMat = () => new THREE.MeshBasicMaterial({ map:webTex(), transparent:true, opacity:0.95, depthWrite:false, side:THREE.DoubleSide });
+  const sharedWebMat = new THREE.MeshBasicMaterial({ map:webTex(), transparent:true, opacity:0.95, depthWrite:false, side:THREE.DoubleSide });
   const webPlacements = [
     // Atrium upper corners (rooftop corners only)
     {x:-15.75,y:3.2,z:-9.65,ry:0, s:1.7},{x:-15.65,y:3.2,z:-9.75,ry:Math.PI/2, s:1.7},
@@ -485,14 +494,20 @@ function addHalloweenDecor(scene: Scene, bounds: {minX:number;maxX:number;minZ:n
     {x:-29.75,y:3.2,z: 7.65,ry:Math.PI, s:1.5},{x:-29.65,y:3.2,z: 7.75,ry:Math.PI/2, s:1.5},
     {x:-16.25,y:3.2,z: 7.65,ry:Math.PI, s:1.5},{x:-16.35,y:3.2,z: 7.75,ry:-Math.PI/2, s:1.5},
   ];
-  webPlacements.forEach(w => { const m=new Mesh(new THREE.PlaneGeometry(1.2*w.s,1.2*w.s), webMat()); m.position.set(w.x,w.y,w.z); m.rotation.y=w.ry; scene.add(m); });
+  webPlacements.forEach(w => { const m=new Mesh(new THREE.PlaneGeometry(1.2*w.s,1.2*w.s), sharedWebMat); m.position.set(w.x,w.y,w.z); m.rotation.y=w.ry; scene.add(m); });
 
   // extra hanging ghost/bat decals on walls
+  const decalTexCache = new Map<string, THREE.CanvasTexture>();
   const decalTex = (emoji: string, tint: string) => {
+    const key = `${emoji}|${tint}`;
+    const cached = decalTexCache.get(key);
+    if (cached) return cached;
     const c=document.createElement('canvas'); c.width=256; c.height=256; const ctx=c.getContext('2d')!;
     ctx.clearRect(0,0,256,256); ctx.font='160px serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
     ctx.shadowColor=tint; ctx.shadowBlur=24; ctx.fillText(emoji,128,140);
-    const t=new THREE.CanvasTexture(c); t.colorSpace=SRGBColorSpace; return t;
+    const t=new THREE.CanvasTexture(c); t.colorSpace=SRGBColorSpace; t.generateMipmaps=false; t.minFilter=THREE.LinearFilter;
+    decalTexCache.set(key, t);
+    return t;
   };
   const decals = [
     { e:'👻', x:-15.8, y:2.1, z: 4, ry: Math.PI/2 },
@@ -651,13 +666,13 @@ export async function buildGallery(scene: Scene, opts: BuildOpts) {
     base.addColorStop(0,'#8f8475'); base.addColorStop(0.7,'#7f7466'); base.addColorStop(1,'#6b6156');
     ctx.fillStyle = base; ctx.fillRect(0,0,1024,1024);
 
-    // noisy plaster grain
-    for (let i=0;i<9000;i++) {
+    // noisy plaster grain (reduced for faster startup)
+    for (let i=0;i<2500;i++) {
       const x=Math.random()*1024, y=Math.random()*1024;
       const v = 90 + Math.floor(Math.random()*50);
       const a = 0.03 + Math.random()*0.05;
       ctx.fillStyle = `rgba(${v},${v-10},${v-20},${a})`;
-      ctx.fillRect(x,y,1,1);
+      ctx.fillRect(x,y,1 + (i%2),1 + ((i>>1)%2));
     }
 
     // water damage / stains

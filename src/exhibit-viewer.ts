@@ -249,9 +249,38 @@ export class ExhibitViewer {
       background: '#fff',
     });
     
-    // Strict sandbox: allow scripts but no same-origin, forms, or external navigation
-    this.state.iframe.setAttribute('sandbox', 'allow-scripts');
+    // Trusted local exhibits: allow scripts/same-origin so interactive exhibits work
+    // and we can intercept "Back to Museum" links to close the modal instead of reloading.
+    this.state.iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-popups');
     this.state.iframe.setAttribute('src', entryPath);
+
+    this.state.iframe.addEventListener('load', () => {
+      const iframe = this.state.iframe;
+      if (!iframe) return;
+      try {
+        const href = iframe.contentWindow?.location?.href || '';
+        // If the exhibit navigated back to the museum page, just close the modal.
+        if (href.includes('index.html') || href.endsWith('/Dead-Internet-Museum/') || href.endsWith('/Dead-Internet-Museum')) {
+          this.close();
+          return;
+        }
+        const doc = iframe.contentDocument;
+        if (!doc) return;
+        const backLinks = Array.from(doc.querySelectorAll('a[href]')) as HTMLAnchorElement[];
+        backLinks.forEach((a) => {
+          const hrefAttr = a.getAttribute('href') || '';
+          if (hrefAttr.includes('index.html') || a.textContent?.toLowerCase().includes('back to museum')) {
+            a.addEventListener('click', (ev) => {
+              ev.preventDefault();
+              ev.stopPropagation();
+              this.close();
+            });
+          }
+        });
+      } catch {
+        // Ignore cross-origin/access issues; exhibit will still display.
+      }
+    });
     
     this.frame.appendChild(this.state.iframe);
 

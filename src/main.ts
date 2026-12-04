@@ -522,10 +522,22 @@ function createInstructions() {
   }, 10000);
 }
 
+function setLoadingStatus(text: string) {
+  const el = document.getElementById('loading-status');
+  if (el) el.textContent = text;
+}
+
+function hideLoadingScreen() {
+  const el = document.getElementById('loading-screen');
+  if (!el) return;
+  el.classList.add('hidden');
+  setTimeout(() => el.remove(), 400);
+}
+
 async function start() {
   const canvas = document.getElementById('scene') as HTMLCanvasElement;
   const renderer = new WebGLRenderer({ canvas, antialias: true });
-  renderer.setPixelRatio(window.devicePixelRatio);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.toneMapping = ACESFilmicToneMapping;
@@ -536,12 +548,16 @@ async function start() {
   const scene = new Scene();
   const camera = new PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 400);
 
+  setLoadingStatus('Loading exhibit metadata...');
+  await new Promise<void>((r) => requestAnimationFrame(() => r()));
   const artworks = await fetchMetadata();
   
   // Ensure all 100 paintings have exhibits mapped
   ensureAllExhibitsMapped(artworks);
   
   const imagesBase = `${import.meta.env.BASE_URL}images`;
+  setLoadingStatus('Building haunted museum...');
+  await new Promise<void>((r) => requestAnimationFrame(() => r()));
   const { suggestedSpawn, bounds, colliders, proximityPoints, rooms, lightingRefs, frames, techObjects, ghosts, tickables } =
     await buildGallery(scene, { imagesBase, artworks, renderer });
   camera.position.copy(suggestedSpawn);
@@ -632,7 +648,7 @@ async function start() {
     const exhibit = pendingExplore;
     const entry = exhibit.entry || `${import.meta.env.BASE_URL}exhibits/auto-exhibit.html?tech=${encodeURIComponent(exhibit.title)}`;
     hideExplorePrompt();
-    window.open(entry, '_blank', 'noopener,noreferrer');
+    exhibitViewer.open(exhibit, entry);
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && pendingExplore && !exhibitViewer.isOpen()) {
@@ -966,6 +982,8 @@ async function start() {
     requestAnimationFrame(loop);
   };
 
+  setLoadingStatus('Opening the doors...');
+  hideLoadingScreen();
   requestAnimationFrame(loop);
 }
 
