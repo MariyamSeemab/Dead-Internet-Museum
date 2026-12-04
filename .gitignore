@@ -28,7 +28,6 @@ __pycache__/
 docs/video/raw/
 docs/video/dry/
 docs/video/_probe/
-docs/video/*.mp4
 docs/video/*.webm
 docs/video/marks.json
 docs/video/scene-times.json

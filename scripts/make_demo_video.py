@@ -230,11 +230,10 @@ def record(dry=False):
                 look(-470, 0, 3.0)        # face the open room with the router
                 snap("walk2")
             elif sid == "mood":
-                look(0, -170, 1.5)        # look up at the ceiling and cobwebs
-                # DOM click() keeps the pointer lock (a real click would land on the locked canvas)
+                # DOM click() keeps the pointer lock (a real click would land on the locked canvas).
+                # No pitch moves here: lost mouse events left the view tilted in one take.
                 page.get_by_role("button", name="Haunt Mode").evaluate("b => b.click()")
                 time.sleep(3.0)
-                look(0, 170, 1.5)
                 snap("mood_dusk")
                 look(120, 0, 1.5)
                 look(-120, 0, 1.5)
@@ -245,7 +244,9 @@ def record(dry=False):
                 # walking distance and the floating ghosts vary run to run: sweep the crosshair, click when it
                 # turns to a pointer, keep the prompt only if it is the Adobe Flash painting
                 opened = False
-                sweep = [(0, 0)] + [(dx, dy) for dy in (0, -35, 35) for dx in (-50, 25, 25, 25, 25)]
+                sweep = [(0, 0)]
+                for dy in (0, -35, 70):
+                    sweep += [(-120, dy)] + [(30, 0)] * 8 + [(-120, 0)]
                 for dx, dy in sweep:
                     look(dx, dy, 0.3, 8)
                     look(1, 0, 0.2, 2)
