@@ -1,248 +1,158 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vine - Watch 6-second videos</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; background: #00b488; overflow: hidden; }
-        .vine-container { width: 100%; height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-        .phone-frame { width: 375px; height: 667px; background: #000; border-radius: 30px; box-shadow: 0 20px 60px rgba(0,0,0,0.5); overflow: hidden; position: relative; border: 8px solid #1a1a1a; }
-        .status-bar { background: rgba(0,0,0,0.3); padding: 5px 15px; display: flex; justify-content: space-between; font-size: 12px; color: white; }
-        .video-feed { flex: 1; position: relative; overflow-y: scroll; scroll-snap-type: y mandatory; }
-        .vine-video { width: 100%; height: 100%; scroll-snap-align: start; position: relative; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%); }
-        .video-overlay { position: absolute; bottom: 0; left: 0; right: 0; padding: 20px; background: linear-gradient(to top, rgba(0,0,0,0.7), transparent); color: white; }
-        .vine-username { font-weight: bold; font-size: 14px; margin-bottom: 5px; }
-        .vine-caption { font-size: 13px; margin-bottom: 10px; }
-        .vine-stats { display: flex; gap: 15px; font-size: 12px; }
-        .play-indicator { font-size: 80px; opacity: 0.9; animation: pulse 2s infinite; }
-        @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 0.9; } 50% { transform: scale(1.1); opacity: 0.7; } }
-        .sidebar-actions { position: absolute; right: 15px; bottom: 80px; display: flex; flex-direction: column; gap: 20px; align-items: center; }
-        .action-btn { width: 50px; height: 50px; border-radius: 50%; background: rgba(255,255,255,0.2); backdrop-filter: blur(10px); border: 2px solid white; display: flex; align-items: center; justify-content: center; font-size: 24px; cursor: pointer; transition: all 0.2s; }
-        .action-btn:hover { transform: scale(1.1); background: rgba(255,255,255,0.3); }
-        .action-count { font-size: 11px; color: white; font-weight: bold; text-shadow: 0 1px 3px rgba(0,0,0,0.5); }
-        .bottom-nav { background: #000; display: flex; justify-content: space-around; padding: 10px; border-top: 1px solid #333; }
-        .nav-btn { color: #00b488; font-size: 24px; cursor: pointer; padding: 5px; }
-        .nav-btn.active { color: white; }
-        .loop-count { position: absolute; top: 15px; right: 15px; background: rgba(0,0,0,0.6); color: white; padding: 5px 12px; border-radius: 15px; font-size: 12px; font-weight: bold; backdrop-filter: blur(10px); }
-        .rip-banner { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(0,0,0,0.95); color: white; padding: 30px; border-radius: 15px; text-align: center; z-index: 100; }
-        .vine-logo { font-size: 48px; font-weight: bold; color: white; margin-bottom: 30px; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vine - Watch 6-second videos</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:#00b488;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
+.app{width:100%;max-width:420px}
+.vine-logo{font-size:46px;font-weight:900;color:#fff;margin:0 0 14px;text-align:center;text-shadow:2px 2px 10px rgba(0,0,0,.25);letter-spacing:-1px}
+.phone{background:#000;border-radius:30px;box-shadow:0 20px 60px rgba(0,0,0,.45);overflow:hidden;border:8px solid #1a1a1a;position:relative}
+.status-bar{background:rgba(0,0,0,.35);padding:6px 14px;display:flex;justify-content:space-between;font-size:12px;color:#fff}
+.top-tabs{display:flex;background:#111;border-bottom:1px solid #222}.top-tabs button{flex:1;background:none;border:0;color:#7fdcbc;padding:10px;font-weight:700;font-size:13px;cursor:pointer}.top-tabs button.active{color:#fff;border-bottom:2px solid #00b488}
+.screen{height:560px;position:relative;background:#000}
+.feed{height:100%;overflow-y:auto;scroll-snap-type:y mandatory}
+.vine{height:100%;min-height:560px;scroll-snap-align:start;position:relative;display:flex;align-items:center;justify-content:center;color:#fff}
+.scene{font-size:88px;filter:drop-shadow(0 8px 24px rgba(0,0,0,.35));transition:transform .2s}.vine.playing .scene{animation:pulse 1.2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.loop-count{position:absolute;top:14px;right:14px;background:rgba(0,0,0,.55);padding:5px 12px;border-radius:15px;font-size:12px;font-weight:700;backdrop-filter:blur(10px)}
+.progress{position:absolute;top:0;left:0;right:0;height:3px;background:rgba(255,255,255,.2)}.progress i{display:block;height:100%;width:0;background:#fff}
+.overlay{position:absolute;left:0;right:72px;bottom:0;padding:18px;background:linear-gradient(to top,rgba(0,0,0,.72),transparent)}
+.user{font-weight:700;font-size:14px;margin-bottom:4px}.caption{font-size:13px;line-height:1.35;margin-bottom:8px}.stats{display:flex;gap:12px;font-size:12px;opacity:.95}
+.actions{position:absolute;right:12px;bottom:72px;display:flex;flex-direction:column;gap:14px;align-items:center}
+.action{display:flex;flex-direction:column;align-items:center;gap:4px}
+.action button{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.18);backdrop-filter:blur(10px);border:2px solid #fff;color:#fff;font-size:22px;cursor:pointer}
+.action button.on{background:rgba(0,180,136,.9)}
+.action span{font-size:11px;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.bottom-nav{background:#000;display:flex;justify-content:space-around;padding:10px;border-top:1px solid #333}
+.bottom-nav button{background:none;border:0;color:#00b488;font-size:24px;cursor:pointer;padding:4px 8px}.bottom-nav button.active{color:#fff}
+.panel{position:absolute;inset:0;background:#0f0f10;color:#fff;display:none;flex-direction:column;z-index:20}
+.panel.show{display:flex}
+.panel-head{padding:12px 14px;border-bottom:1px solid #222;display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.panel-head button{background:none;border:0;color:#00b488;font-size:14px;font-weight:700;cursor:pointer}
+.panel-body{padding:14px;overflow:auto;flex:1}
+.comment{padding:10px 0;border-bottom:1px solid #222;font-size:13px;line-height:1.4}.comment b{color:#7ff0d0}
+.comment-form{display:flex;gap:8px;padding:12px;border-top:1px solid #222}.comment-form input,.field input,.field textarea,.field select{width:100%;padding:10px;border-radius:8px;border:1px solid #333;background:#171717;color:#fff;font:inherit}
+.comment-form button,.primary{background:#00b488;color:#fff;border:0;border-radius:8px;padding:10px 14px;font-weight:700;cursor:pointer}
+.field{margin-bottom:12px}.field label{display:block;font-size:12px;color:#bbb;margin-bottom:5px}.field textarea{min-height:72px;resize:vertical}
+.preview{height:180px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:72px;margin-bottom:12px}
+.list-item{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #222}.avatar{width:38px;height:38px;border-radius:50%;background:#00b488;display:flex;align-items:center;justify-content:center;font-weight:700}
+.muted{color:#aaa;font-size:12px}
+.toast{position:absolute;left:50%;bottom:72px;transform:translateX(-50%);background:rgba(0,0,0,.82);color:#fff;padding:8px 12px;border-radius:999px;font-size:12px;opacity:0;transition:.2s;z-index:30;pointer-events:none}.toast.show{opacity:1}
+@media (max-width:480px){body{padding:0;background:#000;align-items:stretch}.app{max-width:none}.vine-logo{display:none}.phone{border:0;border-radius:0;min-height:100vh}.screen{height:calc(100vh - 118px)}.vine{min-height:calc(100vh - 118px)}}
+</style>
 </head>
 <body>
-    <div class="vine-container">
-        <div class="vine-logo">vine.</div>
-        <div class="phone-frame">
-            <div class="status-bar">
-                <span>9:41 AM</span>
-                <span>📶 ●●●●● 🔋</span>
-            </div>
-            <div class="video-feed" id="videoFeed">
-                <div class="vine-video" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);">
-                    <div class="loop-count">🔁 Loop 1 of ∞</div>
-                    <div class="play-indicator">▶️</div>
-                    <div class="sidebar-actions">
-                        <div>
-                            <div class="action-btn" onclick="like(this)">❤️</div>
-                            <div class="action-count" id="likes1">24.5K</div>
-                        </div>
-                        <div>
-                            <div class="action-btn" onclick="comment()">💬</div>
-                            <div class="action-count">3.2K</div>
-                        </div>
-                        <div>
-                            <div class="action-btn" onclick="revine(this)">🔁</div>
-                            <div class="action-count" id="revines1">8.9K</div>
-                        </div>
-                        <div>
-                            <div class="action-btn" onclick="share()">📤</div>
-                        </div>
-                    </div>
-                    <div class="video-overlay">
-                        <div class="vine-username">@kingbach</div>
-                        <div class="vine-caption">"When you accidentally open the front camera" 😂</div>
-                        <div class="vine-stats">
-                            <span>👁️ 2.4M views</span>
-                            <span>⏱️ 6s</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="vine-video" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 50%, #fa709a 100%);">
-                    <div class="loop-count">🔁 Loop 1 of ∞</div>
-                    <div class="play-indicator">▶️</div>
-                    <div class="sidebar-actions">
-                        <div>
-                            <div class="action-btn" onclick="like(this)">❤️</div>
-                            <div class="action-count">18.7K</div>
-                        </div>
-                        <div>
-                            <div class="action-btn" onclick="comment()">💬</div>
-                            <div class="action-count">2.1K</div>
-                        </div>
-                        <div>
-                            <div class="action-btn" onclick="revine(this)">🔁</div>
-                            <div class="action-count">5.6K</div>
-                        </div>
-                        <div>
-                            <div class="action-btn" onclick="share()">📤</div>
-                        </div>
-                    </div>
-                    <div class="video-overlay">
-                        <div class="vine-username">@brittany_furlan</div>
-                        <div class="vine-caption">Morning routine vs. Reality 💀</div>
-                        <div class="vine-stats">
-                            <span>👁️ 1.8M views</span>
-                            <span>⏱️ 6s</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="vine-video" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 50%, #43e97b 100%);">
-                    <div class="loop-count">🔁 Loop 1 of ∞</div>
-                    <div class="play-indicator">▶️</div>
-                    <div class="sidebar-actions">
-                        <div>
-                            <div class="action-btn" onclick="like(this)">❤️</div>
-                            <div class="action-count">32.1K</div>
-                        </div>
-                        <div>
-                            <div class="action-btn" onclick="comment()">💬</div>
-                            <div class="action-count">4.5K</div>
-                        </div>
-                        <div>
-                            <div class="action-btn" onclick="revine(this)">🔁</div>
-                            <div class="action-count">12.3K</div>
-                        </div>
-                        <div>
-                            <div class="action-btn" onclick="share()">📤</div>
-                        </div>
-                    </div>
-                    <div class="video-overlay">
-                        <div class="vine-username">@nasdaily</div>
-                        <div class="vine-caption">That's one minute, see you tomorrow! ✌️</div>
-                        <div class="vine-stats">
-                            <span>👁️ 3.1M views</span>
-                            <span>⏱️ 6s</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="vine-video" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 50%, #30cfd0 100%);">
-                    <div class="loop-count">🔁 Loop 1 of ∞</div>
-                    <div class="play-indicator">▶️</div>
-                    <div class="sidebar-actions">
-                        <div>
-                            <div class="action-btn" onclick="like(this)">❤️</div>
-                            <div class="action-count">41.2K</div>
-                        </div>
-                        <div>
-                            <div class="action-btn" onclick="comment()">💬</div>
-                            <div class="action-count">6.8K</div>
-                        </div>
-                        <div>
-                            <div class="action-btn" onclick="revine(this)">🔁</div>
-                            <div class="action-count">15.9K</div>
-                        </div>
-                        <div>
-                            <div class="action-btn" onclick="share()">📤</div>
-                        </div>
-                    </div>
-                    <div class="video-overlay">
-                        <div class="vine-username">@thomas_sanders</div>
-                        <div class="vine-caption">*dramatically falls to floor* "I CAN'T EVEN!"</div>
-                        <div class="vine-stats">
-                            <span>👁️ 4.2M views</span>
-                            <span>⏱️ 6s</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="bottom-nav">
-                <div class="nav-btn active">🏠</div>
-                <div class="nav-btn">🔍</div>
-                <div class="nav-btn">📹</div>
-                <div class="nav-btn">🔔</div>
-                <div class="nav-btn">👤</div>
-            </div>
-        </div>
+<div class="app">
+  <div class="vine-logo">vine</div>
+  <div class="phone">
+    <div class="status-bar"><span>9:41 AM</span><span>📶 ●●●●● 🔋</span></div>
+    <div class="top-tabs">
+      <button class="active" data-tab="feed">For You</button>
+      <button data-tab="discover">Discover</button>
+      <button data-tab="activity">Activity</button>
     </div>
+    <div class="screen">
+      <div class="feed" id="feed"></div>
+      <div class="panel" id="commentsPanel">
+        <div class="panel-head"><span id="commentsTitle">Comments</span><button onclick="closePanel('commentsPanel')">Close</button></div>
+        <div class="panel-body" id="commentsBody"></div>
+        <div class="comment-form"><input id="commentInput" placeholder="Add a comment..." maxlength="120"><button onclick="postComment()">Post</button></div>
+      </div>
+      <div class="panel" id="createPanel">
+        <div class="panel-head"><span>Create a Vine</span><button onclick="closePanel('createPanel')">Close</button></div>
+        <div class="panel-body">
+          <div class="preview" id="createPreview">🎬</div>
+          <div class="field"><label>Scene</label><select id="createEmoji"><option>🎬</option><option>😂</option><option>🐶</option><option>🕺</option><option>🍕</option><option>😱</option><option>🛹</option><option>🎤</option></select></div>
+          <div class="field"><label>Background vibe</label><select id="createBg"><option value="linear-gradient(135deg,#667eea 0%,#764ba2 50%,#f093fb 100%)">Purple Pop</option><option value="linear-gradient(135deg,#f093fb 0%,#f5576c 50%,#fa709a 100%)">Sunset Pink</option><option value="linear-gradient(135deg,#4facfe 0%,#00f2fe 50%,#43e97b 100%)">Aqua Fresh</option><option value="linear-gradient(135deg,#fa709a 0%,#fee140 50%,#30cfd0 100%)">Candy Mix</option></select></div>
+          <div class="field"><label>Caption</label><textarea id="createCaption" maxlength="100" placeholder="What's happening in 6 seconds?"></textarea></div>
+          <button class="primary" style="width:100%" onclick="publishVine()">Post Vine</button>
+          <p class="muted" style="margin-top:10px">Your Vine appears at the top of For You. It's 6 seconds. Make it loop-worthy.</p>
+        </div>
+      </div>
+      <div class="panel" id="profilePanel">
+        <div class="panel-head"><span>Your Profile</span><button onclick="closePanel('profilePanel')">Close</button></div>
+        <div class="panel-body" id="profileBody"></div>
+      </div>
+      <div class="toast" id="toast"></div>
+    </div>
+    <div class="bottom-nav">
+      <button class="active" data-nav="feed">🏠</button>
+      <button data-nav="discover">🔍</button>
+      <button data-nav="create">➕</button>
+      <button data-nav="activity">🔔</button>
+      <button data-nav="profile">👤</button>
+    </div>
+  </div>
+</div>
 
-    <script>
-        let loopCounts = [0, 0, 0, 0];
-        
-        function like(btn) {
-            btn.textContent = '💚';
-            btn.style.transform = 'scale(1.3)';
-            setTimeout(() => {
-                btn.style.transform = 'scale(1)';
-            }, 200);
-            
-            const countEl = btn.parentElement.querySelector('.action-count');
-            let count = parseFloat(countEl.textContent);
-            count += 0.1;
-            countEl.textContent = count.toFixed(1) + 'K';
-        }
+<script>
+const vines=[
+  {id:1,user:'kingbach',caption:'"When you accidentally open the front camera" 😂',emoji:'😳',bg:'linear-gradient(135deg,#667eea 0%,#764ba2 50%,#f093fb 100%)',views:2.4,likes:24.5,revines:8.9,comments:[['vinefan','I felt this'],['lolqueen','DEAD 💀']],liked:false,revined:false,loops:0},
+  {id:2,user:'brittany_furlan',caption:'Morning routine vs. Reality 💀',emoji:'☕',bg:'linear-gradient(135deg,#f093fb 0%,#f5576c 50%,#fa709a 100%)',views:1.8,likes:18.7,revines:5.6,comments:[['sleepy','too real']],liked:false,revined:false,loops:0},
+  {id:3,user:'nasdaily',caption:"That's one minute, see you tomorrow! ✌️",emoji:'✌️',bg:'linear-gradient(135deg,#4facfe 0%,#00f2fe 50%,#43e97b 100%)',views:3.1,likes:32.1,revines:12.3,comments:[['fan1','iconic']],liked:false,revined:false,loops:0},
+  {id:4,user:'thomas_sanders',caption:'*dramatically falls to floor* "I CAN\'T EVEN!"',emoji:'🎭',bg:'linear-gradient(135deg,#fa709a 0%,#fee140 50%,#30cfd0 100%)',views:4.2,likes:41.2,revines:15.9,comments:[['theaterkid','same']],liked:false,revined:false,loops:0}
+];
+let activeCommentVine=null, activeTab='feed';
+const feedEl=document.getElementById('feed');
+const $=id=>document.getElementById(id);
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1800);}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));}
 
-        function revine(btn) {
-            btn.style.transform = 'rotate(360deg) scale(1.3)';
-            setTimeout(() => {
-                btn.style.transform = 'rotate(0deg) scale(1)';
-            }, 300);
-            
-            const countEl = btn.parentElement.querySelector('.action-count');
-            let count = parseFloat(countEl.textContent);
-            count += 0.1;
-            countEl.textContent = count.toFixed(1) + 'K';
-            
-            alert('Revined! ✅\n\nShared to your followers!');
-        }
+function renderFeed(list=vines){
+  feedEl.innerHTML=list.map(v=>`
+    <section class="vine playing" data-id="${v.id}" style="background:${v.bg}">
+      <div class="progress"><i id="prog-${v.id}"></i></div>
+      <div class="loop-count" id="loop-${v.id}">🔁 Loop ${v.loops} of ∞</div>
+      <div class="scene">${v.emoji}</div>
+      <div class="actions">
+        <div class="action"><button class="${v.liked?'on':''}" onclick="likeVine(${v.id},this)">❤️</button><span id="likes-${v.id}">${v.likes.toFixed(1)}K</span></div>
+        <div class="action"><button onclick="openComments(${v.id})">💬</button><span id="com-${v.id}">${v.comments.length}</span></div>
+        <div class="action"><button class="${v.revined?'on':''}" onclick="revine(${v.id},this)">🔁</button><span id="rev-${v.id}">${v.revines.toFixed(1)}K</span></div>
+        <div class="action"><button onclick="shareVine(${v.id})">📤</button><span>Share</span></div>
+      </div>
+      <div class="overlay">
+        <div class="user">@${esc(v.user)}</div>
+        <div class="caption">${esc(v.caption)}</div>
+        <div class="stats"><span>👁️ ${v.views.toFixed(1)}M views</span><span>⏱️ 6s</span></div>
+      </div>
+    </section>`).join('') || `<div class="vine" style="background:#111"><div class="overlay" style="right:0"><div class="user">No vines found</div><div class="caption">Try another search or create your own.</div></div></div>`;
+}
 
-        function comment() {
-            const comments = [
-                '"YOOO THIS IS HILARIOUS 😂😂😂"',
-                '"Dead 💀💀💀"',
-                '"I can\'t stop watching this"',
-                '"Revine if you agree!"',
-                '"When will your favs? 👀"',
-                '"This is everything"',
-                '"I\'M SCREAMING"'
-            ];
-            alert('💬 Comments:\n\n' + comments[Math.floor(Math.random() * comments.length)]);
-        }
+function findVine(id){return vines.find(v=>v.id===id);} 
+window.likeVine=function(id,btn){const v=findVine(id); v.liked=!v.liked; v.likes += v.liked?0.1:-0.1; btn.classList.toggle('on',v.liked); $('likes-'+id).textContent=v.likes.toFixed(1)+'K'; toast(v.liked?'Liked':'Like removed');}
+window.revine=function(id,btn){const v=findVine(id); v.revined=!v.revined; v.revines += v.revined?0.1:-0.1; btn.classList.toggle('on',v.revined); $('rev-'+id).textContent=v.revines.toFixed(1)+'K'; toast(v.revined?'Revined to your followers':'Revine removed');}
+window.shareVine=async function(id){const url=location.href.split('#')[0]+'#vine-'+id; try{await navigator.clipboard.writeText(url); toast('Link copied');}catch{prompt('Share link:',url);} }
+window.openComments=function(id){activeCommentVine=id; const v=findVine(id); $('commentsTitle').textContent=`Comments · @${v.user}`; renderComments(); $('commentsPanel').classList.add('show');}
+function renderComments(){const v=findVine(activeCommentVine); $('commentsBody').innerHTML=v.comments.map(c=>`<div class="comment"><b>@${esc(c[0])}</b> ${esc(c[1])}</div>`).join('')||'<div class="muted">No comments yet. Start the conversation.</div>'; }
+window.postComment=function(){const input=$('commentInput'); const text=input.value.trim(); if(!text||!activeCommentVine) return; const v=findVine(activeCommentVine); v.comments.push(['you',text]); input.value=''; renderComments(); const c=$('com-'+v.id); if(c) c.textContent=v.comments.length; toast('Comment posted');}
+window.closePanel=function(id){$(id).classList.remove('show');}
 
-        function share() {
-            alert('📤 Share Vine\n\n• Twitter\n• Facebook\n• Copy Link\n• Download Video\n\n6 seconds of pure comedy!');
-        }
+function showTab(tab){activeTab=tab; document.querySelectorAll('.top-tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab)); document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.toggle('active',b.dataset.nav===tab || (tab==='feed'&&b.dataset.nav==='feed'))); closePanel('commentsPanel'); closePanel('createPanel'); closePanel('profilePanel'); if(tab==='discover'){ renderDiscover(); } else if(tab==='activity'){ renderActivity(); } else if(tab==='profile'){ renderProfile(); $('profilePanel').classList.add('show'); } else { renderFeed(vines); } }
+function renderDiscover(){feedEl.innerHTML=`<div style="padding:14px;color:#fff;background:#111;min-height:100%"><div style="font-weight:700;margin-bottom:10px">Discover</div><input id="discoverSearch" placeholder="Search vines or creators" style="width:100%;padding:10px;border-radius:8px;border:1px solid #333;background:#181818;color:#fff;margin-bottom:12px"><div id="discoverResults"></div></div>`; const input=$('discoverSearch'); const draw=(q='')=>{const ql=q.toLowerCase(); const res=vines.filter(v=>v.user.toLowerCase().includes(ql)||v.caption.toLowerCase().includes(ql)); $('discoverResults').innerHTML=res.map(v=>`<div class="list-item" onclick="jumpTo(${v.id})" style="cursor:pointer"><div class="avatar">${v.emoji}</div><div><div style="font-weight:700">@${esc(v.user)}</div><div class="muted">${esc(v.caption)}</div></div></div>`).join('')||'<div class="muted">No results.</div>';}; input.addEventListener('input',e=>draw(e.target.value)); draw(); }
+function renderActivity(){const items=[]; vines.forEach(v=>{ if(v.liked) items.push(`You liked @${v.user}'s vine`); if(v.revined) items.push(`You revined @${v.user}`); }); if(!items.length) items.push('No activity yet. Like, revine, or comment on a vine.'); feedEl.innerHTML=`<div style="padding:14px;color:#fff;background:#111;min-height:100%"><div style="font-weight:700;margin-bottom:10px">Activity</div>${items.map(i=>`<div class="list-item"><div class="avatar">🔔</div><div>${esc(i)}</div></div>`).join('')}</div>`; }
+function renderProfile(){const mine=vines.filter(v=>v.user==='you'); const likes=vines.filter(v=>v.liked).length; $('profileBody').innerHTML=`<div class="list-item"><div class="avatar">Y</div><div><div style="font-weight:700">@you</div><div class="muted">${mine.length} vines · ${likes} likes given</div></div></div><div style="margin:12px 0;font-weight:700">Your vines</div>${mine.map(v=>`<div class="list-item"><div class="avatar">${v.emoji}</div><div><div>${esc(v.caption||'Untitled vine')}</div><div class="muted">${v.likes.toFixed(1)}K likes · ${v.revines.toFixed(1)}K revines</div></div></div>`).join('')||'<div class="muted">You haven\'t posted yet. Tap + to create one.</div>'}`; }
+window.jumpTo=function(id){ showTab('feed'); setTimeout(()=>{ const el=feedEl.querySelector(`[data-id="${id}"]`); if(el) el.scrollIntoView({behavior:'smooth'}); },50); }
 
-        // Simulate auto-loop
-        setInterval(() => {
-            document.querySelectorAll('.loop-count').forEach((el, index) => {
-                loopCounts[index]++;
-                el.textContent = `🔁 Loop ${loopCounts[index]} of ∞`;
-            });
-        }, 6000);
+document.querySelectorAll('.top-tabs button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+document.querySelectorAll('.bottom-nav button').forEach(b=>b.addEventListener('click',()=>{
+  const nav=b.dataset.nav;
+  document.querySelectorAll('.bottom-nav button').forEach(x=>x.classList.remove('active')); b.classList.add('active');
+  if(nav==='create'){ $('createPanel').classList.add('show'); }
+  else if(nav==='profile'){ renderProfile(); $('profilePanel').classList.add('show'); }
+  else showTab(nav);
+}));
 
-        // Add scroll snap behavior
-        const feed = document.getElementById('videoFeed');
-        feed.addEventListener('scroll', () => {
-            const videos = feed.querySelectorAll('.vine-video');
-            videos.forEach((video, index) => {
-                const rect = video.getBoundingClientRect();
-                if (rect.top >= 0 && rect.top < window.innerHeight / 2) {
-                    loopCounts[index] = 0;
-                }
-            });
-        });
+$('createEmoji').addEventListener('change',e=>$('createPreview').textContent=e.target.value);
+$('createBg').addEventListener('change',e=>$('createPreview').style.background=e.target.value);
+$('createPreview').style.background=$('createBg').value;
+window.publishVine=function(){ const caption=$('createCaption').value.trim()||'My 6-second masterpiece'; const v={id:Date.now(),user:'you',caption,emoji:$('createEmoji').value,bg:$('createBg').value,views:0,likes:0,revines:0,comments:[],liked:false,revined:false,loops:0}; vines.unshift(v); $('createCaption').value=''; closePanel('createPanel'); showTab('feed'); toast('Vine posted!'); feedEl.scrollTop=0; };
 
-        // Show RIP message after 10 seconds
-        setTimeout(() => {
-            if (confirm('💔 Vine shut down on January 17, 2017.\n\n"Nothing lasts forever" - Twitter\n\nClick OK to remember the golden age of 6-second comedy.')) {
-                console.log('RIP Vine 2013-2017 🌿');
-            }
-        }, 10000);
-    </script>
+function tickLoops(){ feedEl.querySelectorAll('.vine[data-id]').forEach(sec=>{ const id=+sec.dataset.id; const v=findVine(id); if(!v) return; const rect=sec.getBoundingClientRect(); const visible=rect.top < window.innerHeight*0.6 && rect.bottom > window.innerHeight*0.4; const prog=$('prog-'+id); if(visible){ v._p=(v._p||0)+0.2; if(v._p>=6){ v._p=0; v.loops++; const lc=$('loop-'+id); if(lc) lc.textContent=`🔁 Loop ${v.loops} of ∞`; } if(prog) prog.style.width=(v._p/6*100)+'%'; sec.classList.add('playing'); } else { sec.classList.remove('playing'); } }); }
+renderFeed(); setInterval(tickLoops,200);
+</script>
 
 <!-- back-to-museum -->
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>

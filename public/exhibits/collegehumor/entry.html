@@ -5,209 +5,143 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CollegeHumor - Funny Videos, Funny Pictures, Funny Links!</title>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { background: #e9e9e9; font-family: Verdana, Arial, sans-serif; font-size: 12px; color: #222; }
-  .wrap { width: 980px; margin: 0 auto; background: #fff; min-height: 100vh; }
-  .top { background: linear-gradient(#3a3a3a, #1c1c1c); padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; }
-  .logo { font-family: 'Arial Black', Arial; font-size: 28px; color: #fff; letter-spacing: -1px; }
-  .logo span { color: #4ab3f4; }
-  .logo small { display: block; font-family: Verdana; font-size: 9px; color: #aaa; letter-spacing: 0; }
-  .user { color: #ccc; font-size: 11px; } .user b { color: #4ab3f4; }
-  .tabs { background: #1b75bb; display: flex; padding: 0 10px; }
-  .tabs a { color: #fff; padding: 9px 16px; font-weight: bold; cursor: pointer; font-size: 13px; }
-  .tabs a.on { background: #fff; color: #1b75bb; border-radius: 5px 5px 0 0; margin-top: 4px; padding-top: 5px; }
-  .tabs a:not(.on):hover { background: #145d96; }
-  .cols { display: flex; gap: 14px; padding: 12px 14px; }
-  .main { flex: 1; min-width: 0; } .side { width: 280px; }
-  h2 { font-size: 15px; color: #1b75bb; border-bottom: 2px solid #1b75bb; margin-bottom: 8px; padding-bottom: 2px; }
-  .player { background: #000; border: 1px solid #333; }
-  canvas { display: block; width: 100%; height: auto; cursor: pointer; }
-  .ctrl { display: flex; align-items: center; gap: 8px; background: linear-gradient(#444, #222); padding: 5px 8px; color: #fff; }
-  .ctrl button { background: #1b75bb; color: #fff; border: none; width: 30px; height: 24px; cursor: pointer; border-radius: 3px; font-size: 12px; }
-  .bar { flex: 1; height: 10px; background: #555; border-radius: 5px; cursor: pointer; position: relative; }
-  .bar .fill { position: absolute; left: 0; top: 0; bottom: 0; background: #4ab3f4; border-radius: 5px; }
-  .bar .knob { position: absolute; top: -3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; margin-left: -8px; box-shadow: 0 0 3px #000; }
-  .time { font-family: monospace; font-size: 11px; min-width: 80px; text-align: right; }
-  .vinfo { padding: 8px 0; }
-  .vinfo h1 { font-size: 18px; }
-  .stars span { font-size: 20px; cursor: pointer; color: #ccc; } .stars span.on { color: #f5a623; }
-  .list .it { display: flex; gap: 8px; padding: 6px; border-bottom: 1px solid #eee; cursor: pointer; }
-  .list .it:hover, .list .it.cur { background: #e8f3fb; }
-  .th { width: 90px; height: 56px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 26px; border: 1px solid #bbb; position: relative; }
-  .th .d { position: absolute; right: 2px; bottom: 2px; background: rgba(0,0,0,0.7); color: #fff; font-size: 9px; padding: 0 3px; }
-  .it b { color: #1b75bb; } .it .s { color: #777; font-size: 10px; margin-top: 2px; }
-  .box { border: 1px solid #ccc; margin-bottom: 12px; }
-  .box h4 { background: linear-gradient(#5aa9e6, #1b75bb); color: #fff; padding: 5px 8px; font-size: 12px; }
-  .box .in { padding: 8px; }
-  .hw { background: #1c1c1c; color: #fff; }
-  .hw h4 { background: linear-gradient(#ff7b2e, #d4520a); }
-  .hw .it:hover, .hw .it.cur { background: #333; } .hw .it { border-color: #333; } .hw .it b { color: #ffb380; }
-  .pics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .pic { border: 1px solid #ccc; padding: 5px; text-align: center; background: #fafafa; }
-  .pic .img { height: 120px; display: flex; align-items: center; justify-content: center; font-size: 54px; }
-  .pic .c { font-weight: bold; margin: 4px 0; min-height: 28px; }
-  .pic button, .btn { background: #1b75bb; color: #fff; border: none; padding: 4px 10px; cursor: pointer; border-radius: 3px; font-weight: bold; font-size: 11px; }
-  .pic button.dn { background: #888; }
-  .comment { padding: 6px 0; border-top: 1px solid #eee; } .comment b { color: #1b75bb; }
-  textarea, input[type=text], select { width: 100%; border: 1px solid #aaa; padding: 5px; font: inherit; margin-bottom: 5px; }
-  .article { border-bottom: 1px dotted #aaa; padding: 8px 0; }
-  .article .ttl { font-size: 15px; font-weight: bold; color: #1b75bb; cursor: pointer; }
-  .article .body { display: none; line-height: 1.6; margin-top: 6px; }
-  .article.open .body { display: block; }
-  .about p { line-height: 1.5; margin-bottom: 6px; font-size: 11px; }
-  .emo { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
-  .emo span { font-size: 22px; cursor: pointer; padding: 2px; border: 2px solid transparent; }
-  .emo span.on { border-color: #1b75bb; background: #e8f3fb; }
-  .foot { background: #1c1c1c; color: #777; text-align: center; padding: 10px; font-size: 10px; }
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#e9e9e9;font-family:Verdana,Arial,sans-serif;font-size:12px;color:#222}
+.wrap{max-width:980px;margin:0 auto;background:#fff;min-height:100vh}
+.top{background:linear-gradient(#3a3a3a,#1c1c1c);padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.logo{font-family:'Arial Black',Arial;font-size:28px;color:#fff;letter-spacing:-1px;cursor:pointer}.logo span{color:#4ab3f4}.logo small{display:block;font-family:Verdana;font-size:9px;color:#aaa;letter-spacing:0}
+.user{color:#ccc;font-size:11px}.user b{color:#4ab3f4}
+.tabs{background:#1b75bb;display:flex;padding:0 10px;flex-wrap:wrap}
+.tabs a{color:#fff;padding:9px 14px;font-weight:bold;cursor:pointer;font-size:13px;text-decoration:none}
+.tabs a.on{background:#fff;color:#1b75bb;border-radius:5px 5px 0 0;margin-top:4px;padding-top:5px}
+.tabs a:not(.on):hover{background:#145d96}
+.tools{padding:10px 14px;background:#f5f5f5;border-bottom:1px solid #ddd;display:flex;gap:8px;flex-wrap:wrap}
+.tools input,.tools select{padding:6px;border:1px solid #aaa;font:inherit}
+.cols{display:flex;gap:14px;padding:12px 14px}
+.main{flex:1;min-width:0}.side{width:280px}
+h2{font-size:15px;color:#1b75bb;border-bottom:2px solid #1b75bb;margin-bottom:8px;padding-bottom:2px}
+.player{background:#000;border:1px solid #333}
+canvas{display:block;width:100%;height:auto;cursor:pointer}
+.ctrl{display:flex;align-items:center;gap:8px;background:linear-gradient(#444,#222);padding:5px 8px;color:#fff}
+.ctrl button{background:#1b75bb;color:#fff;border:none;width:30px;height:24px;cursor:pointer;border-radius:3px;font-size:12px}
+.bar{flex:1;height:10px;background:#555;border-radius:5px;cursor:pointer;position:relative}
+.bar .fill{position:absolute;left:0;top:0;bottom:0;background:#4ab3f4;border-radius:5px}
+.bar .knob{position:absolute;top:-3px;width:16px;height:16px;border-radius:50%;background:#fff;margin-left:-8px;box-shadow:0 0 3px #000}
+.time{font-family:monospace;font-size:11px;min-width:80px;text-align:right}
+.vinfo{padding:8px 0}.vinfo h1{font-size:18px}
+.stars span{font-size:20px;cursor:pointer;color:#ccc}.stars span.on{color:#f5a623}
+.list .it{display:flex;gap:8px;padding:6px;border-bottom:1px solid #eee;cursor:pointer}
+.list .it:hover,.list .it.cur{background:#e8f3fb}
+.th{width:90px;height:56px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:26px;border:1px solid #bbb;position:relative}
+.th .d{position:absolute;right:2px;bottom:2px;background:rgba(0,0,0,.7);color:#fff;font-size:9px;padding:0 3px}
+.it b{color:#1b75bb}.it .s{color:#777;font-size:10px;margin-top:2px}
+.box{border:1px solid #ccc;margin-bottom:12px}.box h4{background:linear-gradient(#5aa9e6,#1b75bb);color:#fff;padding:5px 8px;font-size:12px}.box .in{padding:8px}
+.hw{background:#1c1c1c;color:#fff}.hw h4{background:linear-gradient(#ff7b2e,#d4520a)}
+.hw .it:hover,.hw .it.cur{background:#333}.hw .it{border-color:#333}.hw .it b{color:#ffb380}
+.pics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pic{border:1px solid #ccc;padding:5px;text-align:center;background:#fafafa}
+.pic .img{height:120px;display:flex;align-items:center;justify-content:center;font-size:54px}
+.pic .c{font-weight:bold;margin:4px 0;min-height:28px}
+.pic button,.btn{background:#1b75bb;color:#fff;border:none;padding:4px 10px;cursor:pointer;border-radius:3px;font-weight:bold;font-size:11px}
+.pic button.dn{background:#888}.btn.sec{background:#666}
+.comment{padding:6px 0;border-top:1px solid #eee}.comment b{color:#1b75bb}
+textarea,input[type=text],select{width:100%;border:1px solid #aaa;padding:5px;font:inherit;margin-bottom:5px}
+.article{border-bottom:1px dotted #aaa;padding:8px 0}.article .ttl{font-size:15px;font-weight:bold;color:#1b75bb;cursor:pointer}.article .body{display:none;line-height:1.6;margin-top:6px}.article.open .body{display:block}
+.about p{line-height:1.5;margin-bottom:6px;font-size:11px}
+.emo{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}.emo span{font-size:22px;cursor:pointer;padding:2px;border:2px solid transparent}.emo span.on{border-color:#1b75bb;background:#e8f3fb}
+.foot{background:#1c1c1c;color:#777;text-align:center;padding:10px;font-size:10px}
+.pill{display:inline-block;background:#e8f3fb;color:#1b75bb;padding:2px 8px;border-radius:999px;font-size:10px;margin-left:6px}
+@media (max-width:860px){.cols{flex-direction:column}.side{width:100%}.pics{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.pics{grid-template-columns:1fr}.ctrl{flex-wrap:wrap}.time{width:100%;text-align:left}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><div class="logo">College<span>Humor</span><small>Funny Videos, Funny Pictures, Funny Links!</small></div><div class="user">Logged in as <b>dormroom_dave</b> · <span id="karma">0</span> CH points</div></div>
-  <div class="tabs"><a id="t-videos" class="on" onclick="tab('videos')">Videos</a><a id="t-pictures" onclick="tab('pictures')">Pictures</a><a id="t-articles" onclick="tab('articles')">Articles</a><a id="t-upload" onclick="tab('upload')">+ Upload Pic</a></div>
+  <div class="top"><div class="logo" onclick="tab('videos')">College<span>Humor</span><small>Funny Videos, Funny Pictures, Funny Links!</small></div><div class="user">Logged in as <b>dormroom_dave</b> · <span id="karma">0</span> CH points <span class="pill" id="favCount">0 favorites</span></div></div>
+  <div class="tabs"><a id="t-videos" class="on" onclick="tab('videos')">Videos</a><a id="t-pictures" onclick="tab('pictures')">Pictures</a><a id="t-articles" onclick="tab('articles')">Articles</a><a id="t-favorites" onclick="tab('favorites')">Favorites</a><a id="t-upload" onclick="tab('upload')">+ Upload Pic</a></div>
+  <div class="tools" id="tools"></div>
   <div class="cols">
     <div class="main" id="main"></div>
     <div class="side">
       <div class="box hw"><h4>💼 Hardly Working (Original Series)</h4><div class="list" id="hwList"></div></div>
       <div class="box about"><h4>About this exhibit</h4><div class="in">
-        <p><b>CollegeHumor</b> was started in 1999 by two high-school friends, Ricky Van Veen and Josh Abramson. At first it was a site for links and user photos. IAC bought a majority stake in 2006.</p>
-        <p>The staff sketch series <b>Hardly Working</b> (from around 2007) helped make it one of the web's biggest comedy studios. Later shows included Jake and Amir and Adam Ruins Everything.</p>
-        <p>In January 2020 IAC stopped funding it. Chief creative officer Sam Reich bought the company, and most of the staff of about 100 were laid off. What was left became <b>Dropout</b>, a subscription service.</p>
+        <p><b>CollegeHumor</b> started in 1999. By the late 2000s it was a major comedy studio with sketches like <b>Hardly Working</b>.</p>
+        <p>This museum recreation keeps the vibe: watch sketches, rate and comment, vote on pictures, post your own captioned emoji pic, and save favorites.</p>
+        <p>All content here is fictional/simulated for the exhibit.</p>
       </div></div>
     </div>
   </div>
   <div class="foot">© 2008 CollegeHumor (museum recreation, all content fictional) · Videos simulated, no real footage</div>
 </div>
-
 <script>
-const $ = id => document.getElementById(id);
-function esc(t) { return String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
-const fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
-const videos = [
-  { t: 'Hardly Working: The Stapler Standoff', hw: 1, dur: 24, bg: ['#cfd8dc', '#90a4ae'], cast: ['🧔', '👨‍💼'], props: ['🖥️', '📎'], views: 1203344, stars: [210, 40, 60, 300, 900],
-    caps: [[0, 'Two coworkers. One stapler.'], [4, '"That is MY stapler, Amir."'], [8, '"It was on the shared desk!"'], [12, '(Dramatic western whistling)'], [16, 'Both reach for it at once...'], [20, 'The stapler is empty. Nobody wins.']] },
-  { t: 'Hardly Working: Reply All', hw: 1, dur: 20, bg: ['#fff3e0', '#ffcc80'], cast: ['👩', '🧑‍💻', '👴'], props: ['📧', '☕'], views: 884120, stars: [80, 30, 90, 260, 610],
-    caps: [[0, 'Someone hit Reply All.'], [5, '"Please remove me from this list."'], [9, '"PLEASE STOP REPLYING ALL"'], [13, 'The CEO replies all: "who is this"'], [17, 'The office server catches fire.']] },
-  { t: 'Hardly Working: The Fire Drill', hw: 1, dur: 22, bg: ['#ffebee', '#ef9a9a'], cast: ['🧔', '👩‍💼'], props: ['🚨', '🧯'], views: 702110, stars: [60, 20, 80, 220, 400],
-    caps: [[0, 'The alarm goes off.'], [4, '"Is this a drill?"'], [8, '"Grab the important stuff!"'], [12, 'He saves... a single bagel.'], [17, '"Priorities, man."']] },
-  { t: 'Dorm Room Microwave Disaster', hw: 0, dur: 18, bg: ['#e1f5fe', '#81d4fa'], cast: ['🧑‍🎓', '🧑'], props: ['🍜', '♨️'], views: 2400133, stars: [100, 50, 120, 500, 1400],
-    caps: [[0, 'Day 1 of college.'], [3, '"How long do you microwave ramen?"'], [7, '"Like 40 minutes I think."'], [11, '(Smoke alarm sings)'], [14, 'The whole floor is outside now.']] },
-  { t: 'If Video Game Characters Had Roommates', hw: 0, dur: 26, bg: ['#e8f5e9', '#a5d6a7'], cast: ['🧙', '🥷', '🤖'], props: ['🍄', '🗡️'], views: 3101920, stars: [90, 40, 100, 600, 2100],
-    caps: [[0, 'The roommate meeting begins.'], [4, '"Who keeps breaking all the pots?"'], [8, '"I needed the rupees."'], [12, '"And stop respawning in my bed."'], [17, '"Fine. Let\'s split the rent in gold."'], [21, 'The robot only accepts tokens.']] }
+const $=id=>document.getElementById(id);
+function esc(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const videos=[
+  {id:'v1',t:'Hardly Working: The Stapler Standoff',hw:1,dur:24,bg:['#cfd8dc','#90a4ae'],cast:['🧔','👨‍💼'],props:['🖥️','📎'],views:1203344,stars:[210,40,60,300,900],caps:[[0,'Two coworkers. One stapler.'],[4,'"That is MY stapler, Amir."'],[8,'"It was on the shared desk!"'],[12,'(Dramatic western whistling)'],[16,'Both reach for it at once...'],[20,'The stapler is empty. Nobody wins.']]},
+  {id:'v2',t:'Hardly Working: Reply All',hw:1,dur:20,bg:['#fff3e0','#ffcc80'],cast:['👩','🧑‍💻','👴'],props:['📧','☕'],views:884120,stars:[80,30,90,260,610],caps:[[0,'Someone hit Reply All.'],[5,'"Please remove me from this list."'],[9,'"PLEASE STOP REPLYING ALL"'],[13,'The CEO replies all: "who is this"'],[17,'The office server catches fire.']]},
+  {id:'v3',t:'Hardly Working: The Fire Drill',hw:1,dur:22,bg:['#ffebee','#ef9a9a'],cast:['🧔','👩‍💼'],props:['🚨','🧯'],views:702110,stars:[60,20,80,220,400],caps:[[0,'The alarm goes off.'],[4,'"Is this a drill?"'],[8,'"Grab the important stuff!"'],[12,'He saves... a single bagel.'],[17,'"Priorities, man."']]},
+  {id:'v4',t:'Dorm Room Microwave Disaster',hw:0,dur:18,bg:['#e1f5fe','#81d4fa'],cast:['🧑‍🎓','🧑'],props:['🍜','♨️'],views:2400133,stars:[100,50,120,500,1400],caps:[[0,'Day 1 of college.'],[3,'"How long do you microwave ramen?"'],[7,'"Like 40 minutes I think."'],[11,'(Smoke alarm sings)'],[14,'The whole floor is outside now.']]},
+  {id:'v5',t:'If Video Game Characters Had Roommates',hw:0,dur:26,bg:['#e8f5e9','#a5d6a7'],cast:['🧙','🥷','🤖'],props:['🍄','🗡️'],views:3101920,stars:[90,40,100,600,2100],caps:[[0,'The roommate meeting begins.'],[4,'"Who keeps breaking all the pots?"'],[8,'"I needed the rupees."'],[12,'"And stop respawning in my bed."'],[17,'"Fine. Let\'s split the rent in gold."'],[21,'The robot only accepts tokens.']] }
 ];
-const pics = [
-  { em: '🐈📦', c: 'If it fits, I sits (exam week edition)', up: 902, dn: 41 }, { em: '🍕🛏️', c: 'Dorm room breakfast of champions', up: 640, dn: 33 },
-  { em: '🦆🎓', c: 'Graduated. Still a duck.', up: 455, dn: 20 }, { em: '📚😴', c: 'Studying: a documentary', up: 512, dn: 18 },
-  { em: '🚗🛒', c: 'Parked like a pro', up: 388, dn: 66 }, { em: '🐶🎧', c: 'DJ Fluffy dropping the beat', up: 701, dn: 29 }
+let pics=[
+  {id:'p1',em:'🐈📦',c:'If it fits, I sits (exam week edition)',up:902,dn:41},{id:'p2',em:'🍕🛏️',c:'Dorm room breakfast of champions',up:640,dn:33},
+  {id:'p3',em:'🦆🎓',c:'Graduated. Still a duck.',up:455,dn:20},{id:'p4',em:'📚😴',c:'Studying: a documentary',up:512,dn:18},
+  {id:'p5',em:'🚗🛒',c:'Parked like a pro',up:388,dn:66},{id:'p6',em:'🐶🎧',c:'DJ Fluffy dropping the beat',up:701,dn:29}
 ];
-const articlesData = [
-  { t: 'The 8 Types of People in Every Group Project', by: 'CH Staff', b: '1. The Leader, who makes a spreadsheet nobody opens. 2. The Ghost, last seen in week one. 3. The Overachiever, who rewrote your part at 3 AM. 4. The Snack Person. 5. The Guy Who Says "Just Google It." 6. The Formatting Expert. 7. The Apologizer. 8. You, reading this instead of working.' },
-  { t: 'Senior Year Survival Guide', by: 'Kevin (fictional intern)', b: 'Step one: find out where your classes are. Step two: don\'t go to them on Fridays. Step three: realize graduation is in six weeks and panic gracefully.' },
-  { t: 'Every Text Your Mom Sends, Translated', by: 'CH Staff', b: '"Call me" = Nothing is wrong, I just want to talk for an hour. "K." = Something is very wrong. "LOL" = She thinks it means Lots of Love. Your condolences are appreciated.' }
+let articlesData=[
+  {id:'a1',t:'The 8 Types of People in Every Group Project',by:'CH Staff',b:'1. The Leader, who makes a spreadsheet nobody opens. 2. The Ghost. 3. The Overachiever. 4. The Snack Person. 5. The "Just Google It" Guy. 6. The Formatting Expert. 7. The Apologizer. 8. You, reading this instead of working.'},
+  {id:'a2',t:'Senior Year Survival Guide',by:'Kevin (fictional intern)',b:'Step one: find out where your classes are. Step two: don\'t go on Fridays. Step three: realize graduation is in six weeks and panic gracefully.'},
+  {id:'a3',t:'Every Text Your Mom Sends, Translated',by:'CH Staff',b:'"Call me" = Nothing is wrong, I want to talk for an hour. "K." = Something is very wrong. "LOL" = She thinks it means Lots of Love.'}
 ];
-const comments = {};
-let v = 0, t = 0, playing = false, last = 0, karma = 0, view = 'videos', myRating = {}, picVotes = {}, selEm = '🐈', ctx = null;
-
-function tab(k) {
-  view = k; ['videos', 'pictures', 'articles', 'upload'].forEach(x => $('t-' + x).classList.toggle('on', x === k));
-  const m = $('main');
-  if (k === 'videos') {
-    m.innerHTML = `<div class="player"><canvas id="cv" width="640" height="360" onclick="toggle()"></canvas><div class="ctrl"><button id="pp" onclick="toggle()">▶</button><button onclick="seek(0)" title="Restart">⏮</button><div class="bar" id="bar"><div class="fill" id="fill"></div><div class="knob" id="knob"></div></div><span class="time" id="time">0:00 / 0:00</span><button id="ccb" onclick="cc=!cc;this.style.opacity=cc?1:.4" title="Captions">CC</button></div></div>
-      <div class="vinfo"><h1 id="vt"></h1><div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px"><span id="vv" style="color:#777"></span><span>Rate: <span class="stars" id="stars"></span> <span id="avg" style="color:#777"></span></span></div></div>
-      <h2>More Videos</h2><div class="list" id="vList"></div>
-      <h2 style="margin-top:10px">Comments</h2><textarea id="cIn" rows="2" maxlength="300" placeholder="Add a comment..."></textarea><button class="btn" onclick="postComment()">Post</button><div id="cList"></div>`;
-    ctx = $('cv').getContext('2d'); bindBar(); load(v, false);
-  } else if (k === 'pictures') { ctx = null; playing = false; renderPics(); }
-  else if (k === 'articles') {
-    ctx = null; playing = false;
-    m.innerHTML = '<h2>Articles</h2>' + articlesData.map((a, i) => `<div class="article" id="ar${i}"><div class="ttl" onclick="this.parentNode.classList.toggle('open')">${esc(a.t)} ▾</div><div style="color:#777;font-size:10px">by ${esc(a.by)}</div><div class="body">${esc(a.b)}</div></div>`).join('');
-  } else {
-    ctx = null; playing = false;
-    m.innerHTML = `<h2>Upload a Funny Pic</h2><p style="margin-bottom:8px">Our "camera" only takes emoji. Pick a subject, a prop and write a caption. It goes straight to the Pictures page.</p>
-      <label>Subject</label><div class="emo" id="emA">${['🐈', '🐶', '🦆', '🧑‍🎓', '🐻', '👵', '🦖', '🤖'].map(e => `<span onclick="pickEm('emA',this)">${e}</span>`).join('')}</div>
-      <label>Prop</label><div class="emo" id="emB">${['📦', '🍕', '🎓', '🛒', '🎸', '🍺', '🧦', '🚽'].map(e => `<span onclick="pickEm('emB',this)">${e}</span>`).join('')}</div>
-      <label>Caption</label><input type="text" id="upC" maxlength="60" placeholder="Make it funny">
-      <label>Category</label><select id="upCat"><option>College Life</option><option>Animals</option><option>Fails</option><option>WTF</option></select>
-      <button class="btn" onclick="upload()">Upload</button> <span id="upMsg" style="color:#c00"></span>`;
-    document.querySelectorAll('.emo span:first-child').forEach(s => s.classList.add('on'));
-  }
-}
-function pickEm(id, el) { document.querySelectorAll('#' + id + ' span').forEach(s => s.classList.remove('on')); el.classList.add('on'); }
-function upload() {
-  const a = document.querySelector('#emA .on'), b = document.querySelector('#emB .on'), c = $('upC').value.trim();
-  if (!c) { $('upMsg').textContent = 'Caption required. "lol" is not a caption.'; return; }
-  pics.unshift({ em: a.textContent + b.textContent, c: c + ' [' + $('upCat').value + ']', up: 0, dn: 0, mine: true });
-  addKarma(10); tab('pictures');
-}
-function renderPics() {
-  $('main').innerHTML = '<h2>Funny Pictures</h2><div class="pics">' + pics.map((p, i) => {
-    const total = p.up + p.dn, pct = total ? Math.round(p.up / total * 100) : 0;
-    return `<div class="pic"><div class="img" style="background:hsl(${i * 53 % 360},70%,88%)">${p.em}</div><div class="c">${esc(p.c)}</div><div style="color:#777;margin-bottom:4px">${pct}% funny · ${total} votes ${p.mine ? '· <b>yours</b>' : ''}</div><button onclick="picVote(${i},1)" ${picVotes[i] ? 'disabled' : ''}>👍 Funny</button> <button class="dn" onclick="picVote(${i},0)" ${picVotes[i] ? 'disabled' : ''}>👎 Lame</button></div>`;
-  }).join('') + '</div>';
-}
-function picVote(i, up) { if (picVotes[i]) return; picVotes[i] = 1; up ? pics[i].up++ : pics[i].dn++; addKarma(1); renderPics(); }
-function addKarma(n) { karma += n; $('karma').textContent = karma; }
-
-let cc = true;
-function load(i, autoplay) {
-  v = i; t = 0; playing = !!autoplay; videos[v].views++;
-  $('vt').textContent = videos[v].t; renderMeta(); renderList(); renderComments(); draw();
-}
-function renderMeta() {
-  const x = videos[v], n = x.stars.reduce((a, b) => a + b, 0), avg = x.stars.reduce((a, b, k) => a + b * (k + 1), 0) / n;
-  $('vv').textContent = x.views.toLocaleString() + ' views';
-  $('stars').innerHTML = [1, 2, 3, 4, 5].map(s => `<span class="${s <= (myRating[v] || Math.round(avg)) ? 'on' : ''}" onclick="rate(${s})">★</span>`).join('');
-  $('avg').textContent = `${avg.toFixed(1)} (${n.toLocaleString()} ratings)${myRating[v] ? ' · you: ' + myRating[v] : ''}`;
-}
-function rate(s) { const x = videos[v]; if (myRating[v]) x.stars[myRating[v] - 1]--; else addKarma(2); x.stars[s - 1]++; myRating[v] = s; renderMeta(); }
-function item(x, i) { return `<div class="it ${i === v && ctx ? 'cur' : ''}" onclick="playVid(${i})"><div class="th" style="background:linear-gradient(${x.bg[0]},${x.bg[1]})">${x.cast.join('')}<span class="d">${fmt(x.dur)}</span></div><div><b>${esc(x.t)}</b><div class="s">${x.views.toLocaleString()} views</div></div></div>`; }
-function playVid(i) { if (view !== 'videos') { v = i; tab('videos'); } load(i, true); scrollTo(0, 0); }
-function renderList() {
-  if ($('vList')) $('vList').innerHTML = videos.map((x, i) => i === v ? '' : item(x, i)).join('');
-  $('hwList').innerHTML = videos.map((x, i) => x.hw ? item(x, i) : '').join('');
-}
-function renderComments() {
-  const c = comments[v] || (comments[v] = [{ u: 'jakefan07', t: 'the ending got me haha' }, { u: 'xX_frat_Xx', t: 'sending this to my whole floor' }]);
-  $('cList').innerHTML = c.map(x => `<div class="comment"><b>${esc(x.u)}</b>: ${esc(x.t)}</div>`).join('');
-}
-function postComment() { const s = $('cIn').value.trim(); if (!s) return; comments[v].unshift({ u: 'dormroom_dave', t: s }); $('cIn').value = ''; addKarma(1); renderComments(); }
-function toggle() { if (!ctx) return; if (t >= videos[v].dur) t = 0; playing = !playing; draw(); }
-function seek(s) { t = Math.max(0, Math.min(videos[v].dur, s)); draw(); }
-function bindBar() {
-  const bar = $('bar'); let drag = false;
-  const at = e => { const r = bar.getBoundingClientRect(); seek((e.clientX - r.left) / r.width * videos[v].dur); };
-  bar.onmousedown = e => { drag = true; at(e); };
-  window.onmousemove = e => { if (drag) at(e); };
-  window.onmouseup = () => drag = false;
-}
-function caption(x, time) { let c = 0; x.caps.forEach((k, i) => { if (time >= k[0]) c = i; }); return c; }
-function draw() {
-  if (!ctx) return;
-  const x = videos[v], W = 640, H = 360, g = ctx.createLinearGradient(0, 0, 0, H);
-  g.addColorStop(0, x.bg[0]); g.addColorStop(1, x.bg[1]); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = 'rgba(0,0,0,0.15)'; ctx.fillRect(0, H * 0.72, W, H);
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.font = '40px serif'; x.props.forEach((p, i) => ctx.fillText(p, 80 + i * 480, 230 + Math.sin(t * 2 + i) * 3));
-  const ci = caption(x, t), speaker = ci % x.cast.length;
-  x.cast.forEach((c, i) => {
-    const n = x.cast.length, cx = W * (0.3 + 0.4 * (n > 1 ? i / (n - 1) : 0.5)) + Math.sin(t * 1.3 + i * 2) * 18;
-    const talk = i === speaker && playing, cy = 210 - (talk ? Math.abs(Math.sin(t * 9)) * 14 : Math.abs(Math.sin(t * 2 + i)) * 4);
-    ctx.font = '80px serif'; ctx.fillText(c, cx, cy);
-    if (i === speaker) { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(cx, cy - 75, 26, 16, 0, 0, 7); ctx.fill(); ctx.fillStyle = '#333'; ctx.font = '16px serif'; ctx.fillText(playing ? '💬' : '…', cx, cy - 75); }
-  });
-  ctx.fillStyle = 'rgba(255,255,255,0.8)'; ctx.font = 'bold 13px Verdana'; ctx.textAlign = 'left'; ctx.fillText('CH', 14, 20);
-  ctx.textAlign = 'center';
-  if (cc) { const s = x.caps[ci][1]; ctx.font = '18px Verdana'; const w = ctx.measureText(s).width + 20; ctx.fillStyle = 'rgba(0,0,0,0.75)'; ctx.fillRect((W - w) / 2, H - 50, w, 30); ctx.fillStyle = '#ff0'; ctx.fillText(s, W / 2, H - 35); }
-  if (!playing) { ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.beginPath(); ctx.arc(W / 2, H / 2 - 20, 40, 0, 7); ctx.fill(); ctx.fillStyle = '#fff'; ctx.font = '36px Verdana'; ctx.fillText(t >= x.dur ? '↻' : '▶', W / 2 + 3, H / 2 - 18); }
-  const p = t / x.dur * 100; $('fill').style.width = p + '%'; $('knob').style.left = p + '%';
-  $('time').textContent = fmt(t) + ' / ' + fmt(x.dur); $('pp').textContent = playing ? '❚❚' : '▶';
-}
-function loop(now) {
-  const dt = Math.min(0.1, (now - last) / 1000); last = now;
-  if (ctx && playing) { t += dt; if (t >= videos[v].dur) { t = videos[v].dur; playing = false; } draw(); }
-  requestAnimationFrame(loop);
-}
-tab('videos'); renderList(); requestAnimationFrame(loop);
+const comments={}; videos.forEach(v=>comments[v.id]=[{u:'jakefan07',t:'the ending got me haha'},{u:'xX_frat_Xx',t:'sending this to my whole floor'}]);
+let vIndex=0,t=0,playing=false,last=0,karma=0,view='videos',myRating={},picVotes={},favV={},favP={},q='',sort='featured',cc=true,ctx=null;
+function addKarma(n){karma+=n;$('karma').textContent=karma;updateFavCount();}
+function updateFavCount(){const n=Object.keys(favV).filter(k=>favV[k]).length+Object.keys(favP).filter(k=>favP[k]).length;$('favCount').textContent=n+' favorites';}
+function cur(){return videos[vIndex];}
+function tab(k){view=k;['videos','pictures','articles','favorites','upload'].forEach(x=>$('t-'+x).classList.toggle('on',x===k));renderTools();renderMain();renderSide();}
+function renderTools(){const t=$('tools'); if(view==='videos') t.innerHTML=`<input placeholder="Search videos..." value="${escAttr(q)}" oninput="q=this.value;renderMain();renderSide()"><select onchange="sort=this.value;renderMain()"><option value="featured" ${sort==='featured'?'selected':''}>Featured</option><option value="views" ${sort==='views'?'selected':''}>Most Views</option><option value="rating" ${sort==='rating'?'selected':''}>Top Rated</option></select><button class="btn sec" onclick="playRandom()">Random Video</button>`;
+ else if(view==='pictures') t.innerHTML=`<input placeholder="Search pictures..." value="${escAttr(q)}" oninput="q=this.value;renderMain()"><button class="btn sec" onclick="tab('upload')">Make a Pic</button>`;
+ else if(view==='articles') t.innerHTML=`<input placeholder="Search articles..." value="${escAttr(q)}" oninput="q=this.value;renderMain()">`;
+ else if(view==='favorites') t.innerHTML=`<span style="color:#555">Your saved videos and pictures live here.</span>`;
+ else t.innerHTML=`<span style="color:#555">Create a captioned emoji pic and post it to Pictures.</span>`;}
+function renderMain(){const m=$('main'); if(view==='videos') return renderVideos(m); if(view==='pictures') return renderPics(m); if(view==='articles') return renderArticles(m); if(view==='favorites') return renderFavs(m); return renderUpload(m);}
+function videoList(){let list=videos.filter(x=>!q||x.t.toLowerCase().includes(q.toLowerCase())); if(sort==='views') list=list.slice().sort((a,b)=>b.views-a.views); if(sort==='rating') list=list.slice().sort((a,b)=>avg(b)-avg(a)); return list;}
+function avg(x){const n=x.stars.reduce((a,b)=>a+b,0); return n?x.stars.reduce((a,b,i)=>a+b*(i+1),0)/n:0;}
+function renderVideos(m){m.innerHTML=`<div class="player"><canvas id="cv" width="640" height="360" onclick="toggle()"></canvas><div class="ctrl"><button id="pp" onclick="toggle()">▶</button><button onclick="seek(0)" title="Restart">⏮</button><div class="bar" id="bar"><div class="fill" id="fill"></div><div class="knob" id="knob"></div></div><span class="time" id="time">0:00 / 0:00</span><button id="ccb" onclick="cc=!cc;draw()" title="Captions">CC</button></div></div>
+<div class="vinfo"><h1 id="vt"></h1><div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;gap:8px;flex-wrap:wrap"><span id="vv" style="color:#777"></span><span>Rate: <span class="stars" id="stars"></span> <span id="avg" style="color:#777"></span> <button class="btn sec" id="favBtn" onclick="toggleFavVideo()"></button></span></div></div>
+<h2>More Videos</h2><div class="list" id="vList"></div>
+<h2 style="margin-top:10px">Comments</h2><textarea id="cIn" rows="2" maxlength="300" placeholder="Add a comment..."></textarea><button class="btn" onclick="postComment()">Post</button><div id="cList"></div>`;
+ctx=$('cv').getContext('2d'); bindBar(); load(vIndex,false,true);}
+function load(i,autoplay,keep){vIndex=i;t=0;playing=!!autoplay;cur().views++;renderMeta();renderList();renderComments();draw();}
+function renderMeta(){const x=cur();const a=avg(x),n=x.stars.reduce((s,v)=>s+v,0);$('vt').textContent=x.t;$('vv').textContent=x.views.toLocaleString()+' views';$('stars').innerHTML=[1,2,3,4,5].map(s=>`<span class="${s<=(myRating[x.id]||Math.round(a))?'on':''}" onclick="rate(${s})">★</span>`).join('');$('avg').textContent=`${a.toFixed(1)} (${n.toLocaleString()} ratings)${myRating[x.id]?' · you: '+myRating[x.id]:''}`;$('favBtn').textContent=favV[x.id]?'★ Favorited':'☆ Favorite';}
+function rate(s){const x=cur(); if(myRating[x.id])x.stars[myRating[x.id]-1]--; else addKarma(2); x.stars[s-1]++; myRating[x.id]=s; renderMeta();}
+function toggleFavVideo(){const x=cur();favV[x.id]=!favV[x.id];updateFavCount();renderMeta();renderFavsIf();}
+function renderFavsIf(){if(view==='favorites')renderMain();}
+function renderList(){const list=videoList(); $('vList').innerHTML=list.map(x=>item(x,videos.indexOf(x))).join('')||'<div style="color:#777;padding:8px">No videos match.</div>';}
+function item(x,i){return `<div class="it ${i===vIndex&&view==='videos'?'cur':''}" onclick="playVid(${i})"><div class="th" style="background:linear-gradient(${x.bg[0]},${x.bg[1]})">${x.cast.join('')}<span class="d">${fmt(x.dur)}</span></div><div><b>${esc(x.t)}</b><div class="s">${x.views.toLocaleString()} views · ${avg(x).toFixed(1)}★ ${favV[x.id]?'· ★':''}</div></div></div>`;}
+function playVid(i){vIndex=i; if(view!=='videos'){tab('videos');} else {load(i,true); scrollTo({top:0,behavior:'smooth'});} }
+function playRandom(){playVid(Math.floor(Math.random()*videos.length));}
+function renderComments(){const x=cur(); $('cList').innerHTML=(comments[x.id]||[]).map(c=>`<div class="comment"><b>${esc(c.u)}</b>: ${esc(c.t)}</div>`).join('');}
+function postComment(){const s=$('cIn').value.trim(); if(!s)return; comments[cur().id].unshift({u:'dormroom_dave',t:s}); $('cIn').value=''; addKarma(1); renderComments();}
+function bindBar(){const bar=$('bar'); let drag=false; const at=e=>{const r=bar.getBoundingClientRect(); seek((e.clientX-r.left)/r.width*cur().dur);}; bar.onmousedown=e=>{drag=true;at(e);}; window.onmousemove=e=>{if(drag)at(e);}; window.onmouseup=()=>drag=false;}
+function seek(s){t=Math.max(0,Math.min(cur().dur,s)); draw();}
+function toggle(){if(t>=cur().dur)t=0; playing=!playing; draw();}
+function caption(x,time){let c=0; x.caps.forEach((k,i)=>{if(time>=k[0])c=i;}); return c;}
+function draw(){if(view!=='videos'||!ctx)return; const x=cur(),W=640,H=360,g=ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,x.bg[0]); g.addColorStop(1,x.bg[1]); ctx.fillStyle=g; ctx.fillRect(0,0,W,H); ctx.fillStyle='rgba(0,0,0,0.15)'; ctx.fillRect(0,H*0.72,W,H); ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.font='40px serif'; x.props.forEach((p,i)=>ctx.fillText(p,80+i*480,230+Math.sin(t*2+i)*3)); const ci=caption(x,t), speaker=ci%x.cast.length; x.cast.forEach((c,i)=>{const n=x.cast.length,cx=W*(0.3+0.4*(n>1?i/(n-1):0.5))+Math.sin(t*1.3+i*2)*18; const talk=i===speaker&&playing, cy=210-(talk?Math.abs(Math.sin(t*9))*14:Math.abs(Math.sin(t*2+i))*4); ctx.font='80px serif'; ctx.fillText(c,cx,cy); if(i===speaker){ctx.fillStyle='#fff'; ctx.beginPath(); ctx.ellipse(cx,cy-75,26,16,0,0,7); ctx.fill(); ctx.fillStyle='#333'; ctx.font='16px serif'; ctx.fillText(playing?'💬':'…',cx,cy-75);} }); ctx.fillStyle='rgba(255,255,255,0.8)'; ctx.font='bold 13px Verdana'; ctx.textAlign='left'; ctx.fillText('CH',14,20); ctx.textAlign='center'; if(cc){const s=x.caps[ci][1]; ctx.font='18px Verdana'; const w=ctx.measureText(s).width+20; ctx.fillStyle='rgba(0,0,0,0.75)'; ctx.fillRect((W-w)/2,H-50,w,30); ctx.fillStyle='#ff0'; ctx.fillText(s,W/2,H-35);} if(!playing){ctx.fillStyle='rgba(0,0,0,0.45)'; ctx.beginPath(); ctx.arc(W/2,H/2-20,40,0,7); ctx.fill(); ctx.fillStyle='#fff'; ctx.font='36px Verdana'; ctx.fillText(t>=x.dur?'↻':'▶',W/2+3,H/2-18);} const p=t/x.dur*100; $('fill').style.width=p+'%'; $('knob').style.left=p+'%'; $('time').textContent=fmt(t)+' / '+fmt(x.dur); $('pp').textContent=playing?'❚❚':'▶'; $('ccb').style.opacity=cc?1:.4; }
+function renderPics(m){const list=pics.filter(p=>!q||p.c.toLowerCase().includes(q.toLowerCase())); m.innerHTML='<h2>Funny Pictures</h2><div class="pics">'+list.map((p)=>picCard(p)).join('')+'</div>'||'<p>No pictures found.</p>'; }
+function picCard(p){const total=p.up+p.dn,pct=total?Math.round(p.up/total*100):0; const idx=pics.indexOf(p); return `<div class="pic"><div class="img" style="background:hsl(${idx*53%360},70%,88%)">${p.em}</div><div class="c">${esc(p.c)}</div><div style="color:#777;margin-bottom:4px">${pct}% funny · ${total} votes ${p.mine?'· <b>yours</b>':''}</div><button onclick="picVote('${p.id}',1)" ${picVotes[p.id]?'disabled':''}>👍 Funny</button> <button class="dn" onclick="picVote('${p.id}',0)" ${picVotes[p.id]?'disabled':''}>👎 Lame</button> <button class="btn sec" onclick="toggleFavPic('${p.id}')">${favP[p.id]?'★':'☆'}</button></div>`;}
+function picVote(id,up){if(picVotes[id])return; picVotes[id]=1; const p=pics.find(x=>x.id===id); if(up)p.up++; else p.dn++; addKarma(1); renderMain(); renderFavsIf();}
+function toggleFavPic(id){favP[id]=!favP[id]; updateFavCount(); renderMain();}
+function renderArticles(m){const list=articlesData.filter(a=>!q|| (a.t+a.b).toLowerCase().includes(q.toLowerCase())); m.innerHTML='<h2>Articles</h2>'+list.map((a,i)=>`<div class="article" id="ar${i}"><div class="ttl" onclick="this.parentNode.classList.toggle('open')">${esc(a.t)} ▾</div><div style="color:#777;font-size:10px">by ${esc(a.by)}</div><div class="body">${esc(a.b)}</div></div>`).join('')||'<p>No articles found.</p>'; }
+function renderFavs(m){const fv=videos.filter(v=>favV[v.id]); const fp=pics.filter(p=>favP[p.id]); m.innerHTML=`<h2>Favorite Videos</h2><div class="list">${fv.map(x=>item(x,videos.indexOf(x))).join('')||'<div style="color:#777;padding:8px">No favorite videos yet.</div>'}</div><h2 style="margin-top:12px">Favorite Pictures</h2><div class="pics">${fp.map(p=>picCard(p)).join('')||'<div style="color:#777;padding:8px">No favorite pictures yet.</div>'}</div>`;}
+function renderUpload(m){m.innerHTML=`<h2>Upload a Funny Pic</h2><p style="margin-bottom:8px">Pick a subject and prop, write a caption, and post it to Pictures.</p><label>Subject</label><div class="emo" id="emA">${['🐈','🐶','🦆','🧑‍🎓','🐻','👵','🦖','🤖'].map(e=>`<span onclick="pickEm('emA',this)">${e}</span>`).join('')}</div><label>Prop</label><div class="emo" id="emB">${['📦','🍕','🎓','🛒','🎸','🍺','🧦','🚽'].map(e=>`<span onclick="pickEm('emB',this)">${e}</span>`).join('')}</div><label>Caption</label><input type="text" id="upC" maxlength="60" placeholder="Make it funny"><label>Category</label><select id="upCat"><option>College Life</option><option>Animals</option><option>Fails</option><option>WTF</option></select><button class="btn" onclick="upload()">Upload</button> <span id="upMsg" style="color:#c00"></span>`; document.querySelectorAll('.emo').forEach(g=>g.querySelector('span').classList.add('on')); }
+function pickEm(id,el){document.querySelectorAll('#'+id+' span').forEach(s=>s.classList.remove('on')); el.classList.add('on');}
+function upload(){const a=document.querySelector('#emA .on'),b=document.querySelector('#emB .on'),c=$('upC').value.trim(); if(!c){$('upMsg').textContent='Caption required.';return;} pics.unshift({id:'p'+Date.now(),em:a.textContent+b.textContent,c:c+' ['+$('upCat').value+']',up:0,dn:0,mine:true}); addKarma(10); q=''; tab('pictures');}
+function renderSide(){$('hwList').innerHTML=videos.filter(x=>x.hw).map(x=>item(x,videos.indexOf(x))).join('');}
+function escAttr(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function loop(now){const dt=Math.min(0.1,(now-last)/1000); last=now; if(view==='videos' && playing){t+=dt; if(t>=cur().dur){t=cur().dur; playing=false;} draw();} requestAnimationFrame(loop);}
+tab('videos'); requestAnimationFrame(loop);
 </script>
 
 <!-- back-to-museum -->

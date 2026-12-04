@@ -1,230 +1,151 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>BlackBerry - BBM Forever</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: Arial, sans-serif; background: linear-gradient(135deg, #000, #1a1a1a); display: flex; align-items: center; justify-content: center; min-height: 100vh; overflow: hidden; }
-        .phone-frame { width: 320px; height: 580px; background: #000; border-radius: 25px; padding: 15px; box-shadow: 0 20px 60px rgba(0,0,0,0.8), inset 0 0 0 3px #333; position: relative; }
-        .screen { width: 100%; height: 420px; background: #1a1a1a; border-radius: 10px; overflow: hidden; position: relative; }
-        .status-bar { background: linear-gradient(to bottom, #2a2a2a, #1a1a1a); padding: 5px 10px; display: flex; justify-content: space-between; color: white; font-size: 10px; }
-        .bbm-screen { width: 100%; height: 100%; background: #000; color: white; }
-        .bbm-header { background: linear-gradient(to bottom, #666, #333); padding: 12px; text-align: center; font-weight: bold; border-bottom: 2px solid #000; }
-        .contact-list { padding: 5px; }
-        .contact-item { background: #1a1a1a; margin-bottom: 2px; padding: 10px; display: flex; align-items: center; gap: 10px; cursor: pointer; border-left: 3px solid transparent; }
-        .contact-item:hover { background: #2a2a2a; border-left-color: #00aa00; }
-        .contact-avatar { width: 40px; height: 40px; background: linear-gradient(135deg, #00aa00, #008800); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; }
-        .contact-info { flex: 1; }
-        .contact-name { font-weight: bold; font-size: 13px; }
-        .contact-status { font-size: 10px; color: #888; margin-top: 2px; }
-        .contact-pm { color: #00aa00; font-size: 10px; }
-        .keyboard { background: #1a1a1a; padding: 15px 10px; border-radius: 0 0 10px 10px; }
-        .keyboard-row { display: flex; gap: 2px; margin-bottom: 2px; justify-content: center; }
-        .key { background: #333; color: white; border: 1px solid #000; border-radius: 3px; padding: 8px; font-size: 10px; cursor: pointer; min-width: 24px; text-align: center; box-shadow: 0 2px 0 #000; }
-        .key:active { transform: translateY(1px); box-shadow: 0 1px 0 #000; }
-        .key.wide { flex: 1; }
-        .trackpad { width: 50px; height: 50px; background: #222; border-radius: 50%; margin: 10px auto; border: 2px solid #333; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: inset 0 2px 5px rgba(0,0,0,0.5); }
-        .trackpad:active { background: #111; }
-        .menu-btn { background: #333; color: white; padding: 6px 12px; border-radius: 15px; font-size: 10px; margin: 0 3px; border: 1px solid #000; }
-        .chat-window { display: none; width: 100%; height: 100%; background: #000; flex-direction: column; }
-        .chat-window.show { display: flex; }
-        .chat-header { background: #333; padding: 10px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #000; }
-        .chat-messages { flex: 1; padding: 10px; overflow-y: auto; }
-        .message { margin-bottom: 10px; }
-        .message-bubble { background: #1a4d1a; padding: 8px 12px; border-radius: 15px; max-width: 80%; font-size: 12px; }
-        .message-bubble.sent { background: #004d00; margin-left: auto; }
-        .message-time { font-size: 9px; color: #666; margin-top: 3px; }
-        .chat-input-area { background: #1a1a1a; padding: 10px; display: flex; gap: 5px; }
-        .chat-input { flex: 1; background: #000; border: 1px solid #333; padding: 8px; border-radius: 15px; color: white; font-size: 11px; }
-        .send-btn { background: #00aa00; color: white; border: none; padding: 8px 15px; border-radius: 15px; cursor: pointer; font-weight: bold; }
-        .pin-badge { background: #cc0000; color: white; padding: 2px 6px; border-radius: 10px; font-size: 9px; font-weight: bold; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BlackBerry - BBM Forever</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:linear-gradient(135deg,#000,#1a1a1a);display:flex;align-items:center;justify-content:center;min-height:100vh;padding:16px;color:#fff}
+.phone-frame{width:340px;max-width:100%;background:#000;border-radius:28px;padding:14px;box-shadow:0 20px 60px rgba(0,0,0,.8),inset 0 0 0 3px #333}
+.screen{width:100%;height:440px;background:#1a1a1a;border-radius:10px;overflow:hidden;position:relative}
+.status-bar{background:linear-gradient(to bottom,#2a2a2a,#1a1a1a);padding:5px 10px;display:flex;justify-content:space-between;color:#fff;font-size:10px}
+.view{display:none;height:calc(100% - 24px);background:#000}.view.active{display:flex;flex-direction:column}
+.header{background:linear-gradient(to bottom,#666,#333);padding:10px 12px;text-align:center;font-weight:bold;border-bottom:2px solid #000;position:relative}
+.header small{display:block;font-size:10px;color:#bbb;font-weight:normal;margin-top:2px}
+.back{position:absolute;left:8px;top:8px;background:#333;color:#fff;border:1px solid #000;border-radius:12px;padding:4px 8px;font-size:10px;cursor:pointer}
+.list{padding:5px;overflow:auto;flex:1}
+.item{background:#1a1a1a;margin-bottom:2px;padding:10px;display:flex;align-items:center;gap:10px;cursor:pointer;border-left:3px solid transparent}
+.item:hover{background:#2a2a2a;border-left-color:#00aa00}
+.avatar{width:38px;height:38px;background:linear-gradient(135deg,#00aa00,#008800);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.name{font-weight:bold;font-size:13px}.status{font-size:10px;color:#888;margin-top:2px}.pin{color:#00aa00;font-size:10px}
+.dot{margin-left:auto;font-size:12px}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:6px;background:#111;border-top:1px solid #222}
+.actions button,.btn{background:#333;color:#fff;border:1px solid #000;border-radius:12px;padding:7px 6px;font-size:10px;cursor:pointer}
+.actions button.active,.btn.active{background:#005500;border-color:#00aa00}
+.chat-messages,.email-body{flex:1;padding:10px;overflow-y:auto;background:#000}
+.msg{margin-bottom:10px}.bubble{background:#1a4d1a;padding:8px 12px;border-radius:15px;max-width:80%;font-size:12px;line-height:1.4}.bubble.sent{background:#004d00;margin-left:auto}.time{font-size:9px;color:#666;margin-top:3px}
+.compose{background:#1a1a1a;padding:8px;display:flex;gap:5px;border-top:1px solid #222}
+.compose input,.field input,.field textarea,.field select{flex:1;background:#000;border:1px solid #333;padding:8px;border-radius:15px;color:#fff;font-size:11px}
+.send{background:#00aa00;color:#fff;border:none;padding:8px 12px;border-radius:15px;cursor:pointer;font-weight:bold}
+.field{padding:10px;border-bottom:1px solid #222}.field label{display:block;font-size:10px;color:#aaa;margin-bottom:4px}.field input,.field textarea,.field select{width:100%;border-radius:8px}
+.field textarea{min-height:70px;resize:vertical}
+.profile-card{padding:14px;font-size:12px;line-height:1.7;color:#ddd}
+.badge{display:inline-block;background:#004d00;color:#9f9;padding:2px 6px;border-radius:10px;font-size:10px;margin-left:4px}
+.email-item{padding:10px;border-bottom:1px solid #222;cursor:pointer}.email-item:hover{background:#151515}.email-item b{font-size:12px;display:block}.email-item span{font-size:10px;color:#888}
+.kbd{background:#1a1a1a;padding:10px;border-radius:0 0 10px 10px;margin-top:8px}
+.row{display:flex;gap:2px;margin-bottom:2px;justify-content:center}
+.key{background:#333;color:#fff;border:1px solid #000;border-radius:3px;padding:7px 6px;font-size:10px;cursor:pointer;min-width:24px;text-align:center;box-shadow:0 2px 0 #000;user-select:none}
+.key:active{transform:translateY(1px);box-shadow:0 1px 0 #000}.key.wide{flex:1}
+.nav-row{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:8px}
+.trackpad{width:48px;height:48px;background:#222;border-radius:50%;border:2px solid #333;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:inset 0 2px 5px rgba(0,0,0,.5);color:#666}
+.toast{position:absolute;left:50%;top:34px;transform:translateX(-50%);background:rgba(0,80,0,.95);color:#fff;padding:6px 10px;border-radius:12px;font-size:10px;display:none;z-index:5}
+.toast.show{display:block}
+@media (max-width:380px){.phone-frame{padding:10px}.screen{height:420px}}
+</style>
 </head>
 <body>
-    <div class="phone-frame">
-        <div class="screen">
-            <div class="status-bar">
-                <span>📶 ●●●●● BlackBerry</span>
-                <span>🔋 85% 2:34 PM</span>
-            </div>
+<div class="phone-frame">
+  <div class="screen">
+    <div class="status-bar"><span>📶 BlackBerry</span><span id="clock">2:34 PM</span><span>🔋 85%</span></div>
+    <div class="toast" id="toast"></div>
 
-            <div class="bbm-screen" id="contactList">
-                <div class="bbm-header">
-                    <div style="font-size: 16px;">BlackBerry Messenger</div>
-                    <div style="font-size: 10px; color: #aaa;">PIN: 2A4B6C8D</div>
-                </div>
-
-                <div class="contact-list">
-                    <div class="contact-item" onclick="openChat('Sarah', '2B5C7E9F')">
-                        <div class="contact-avatar">👩</div>
-                        <div class="contact-info">
-                            <div class="contact-name">Sarah</div>
-                            <div class="contact-status">At work... so bored</div>
-                            <div class="contact-pm">PIN: 2B5C7E9F</div>
-                        </div>
-                        <div style="color: #00aa00;">●</div>
-                    </div>
-
-                    <div class="contact-item" onclick="openChat('Mike', '3C6D8F0A')">
-                        <div class="contact-avatar" style="background: linear-gradient(135deg, #0066cc, #004499);">👨</div>
-                        <div class="contact-info">
-                            <div class="contact-name">Mike</div>
-                            <div class="contact-status">BBM me!</div>
-                            <div class="contact-pm">PIN: 3C6D8F0A</div>
-                        </div>
-                        <div style="color: #00aa00;">●</div>
-                    </div>
-
-                    <div class="contact-item" onclick="openChat('Jessica', '4D7E9A1B')">
-                        <div class="contact-avatar" style="background: linear-gradient(135deg, #cc00cc, #990099);">👧</div>
-                        <div class="contact-info">
-                            <div class="contact-name">Jessica</div>
-                            <div class="contact-status">Love my BlackBerry!</div>
-                            <div class="contact-pm">PIN: 4D7E9A1B</div>
-                        </div>
-                        <div style="color: #666;">●</div>
-                    </div>
-
-                    <div class="contact-item" onclick="openChat('Tom', '5E8F0B2C')">
-                        <div class="contact-avatar" style="background: linear-gradient(135deg, #ff6600, #cc5500);">🧑</div>
-                        <div class="contact-info">
-                            <div class="contact-name">Tom</div>
-                            <div class="contact-status">In a meeting</div>
-                            <div class="contact-pm">PIN: 5E8F0B2C</div>
-                        </div>
-                        <div style="color: #ffaa00;">●</div>
-                    </div>
-
-                    <div class="contact-item" onclick="openChat('Katie', '6F9A1C3D')">
-                        <div class="contact-avatar" style="background: linear-gradient(135deg, #ff0066, #cc0055);">👩</div>
-                        <div class="contact-info">
-                            <div class="contact-name">Katie</div>
-                            <div class="contact-status">Ping me anytime!</div>
-                            <div class="contact-pm">PIN: 6F9A1C3D</div>
-                        </div>
-                        <div style="color: #00aa00;">●</div>
-                    </div>
-
-                    <div style="text-align: center; padding: 20px; color: #666; font-size: 11px;">
-                        <div>📧 32 unread emails</div>
-                        <div style="margin-top: 10px;">📱 Add Contact by PIN</div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="chat-window" id="chatWindow">
-                <div class="chat-header">
-                    <button class="menu-btn" onclick="backToList()">← Back</button>
-                    <div>
-                        <div id="chatName" style="font-weight: bold;">Sarah</div>
-                        <div id="chatPin" style="font-size: 9px; color: #888;">PIN: 2B5C7E9F</div>
-                    </div>
-                    <button class="menu-btn">⋮</button>
-                </div>
-
-                <div class="chat-messages" id="chatMessages">
-                    <div class="message">
-                        <div class="message-bubble">Hey! You there?</div>
-                        <div class="message-time">2:15 PM • D</div>
-                    </div>
-                    <div class="message">
-                        <div class="message-bubble sent">Yeah what's up?</div>
-                        <div class="message-time" style="text-align: right;">2:16 PM • R</div>
-                    </div>
-                    <div class="message">
-                        <div class="message-bubble">Want to grab lunch?</div>
-                        <div class="message-time">2:17 PM • R</div>
-                    </div>
-                </div>
-
-                <div class="chat-input-area">
-                    <input type="text" class="chat-input" id="messageInput" placeholder="Type a message..." onkeypress="handleEnter(event)">
-                    <button class="send-btn" onclick="sendMessage()">Send</button>
-                </div>
-            </div>
-        </div>
-
-        <div style="text-align: center; margin-top: 10px;">
-            <button class="menu-btn">Menu</button>
-            <div class="trackpad" onclick="clickTrackpad()">
-                <div style="font-size: 12px; color: #666;">◉</div>
-            </div>
-            <button class="menu-btn">Back</button>
-        </div>
-
-        <div class="keyboard">
-            <div class="keyboard-row">
-                <div class="key">Q</div><div class="key">W</div><div class="key">E</div><div class="key">R</div><div class="key">T</div><div class="key">Y</div><div class="key">U</div><div class="key">I</div><div class="key">O</div><div class="key">P</div>
-            </div>
-            <div class="keyboard-row">
-                <div class="key">A</div><div class="key">S</div><div class="key">D</div><div class="key">F</div><div class="key">G</div><div class="key">H</div><div class="key">J</div><div class="key">K</div><div class="key">L</div>
-            </div>
-            <div class="keyboard-row">
-                <div class="key">⇧</div><div class="key">Z</div><div class="key">X</div><div class="key">C</div><div class="key">V</div><div class="key">B</div><div class="key">N</div><div class="key">M</div><div class="key">⌫</div>
-            </div>
-            <div class="keyboard-row">
-                <div class="key">alt</div><div class="key wide">___________</div><div class="key">↵</div>
-            </div>
-        </div>
+    <div class="view active" id="view-contacts">
+      <div class="header">BlackBerry Messenger<small id="myPin">PIN: 2A4B6C8D • <span id="myStatus">Available</span></small></div>
+      <div class="list" id="contactList"></div>
+      <div class="actions">
+        <button class="active" data-view="contacts">BBM</button>
+        <button data-view="add">Add PIN</button>
+        <button data-view="email">Email</button>
+      </div>
     </div>
 
-    <script>
-        let currentChat = '';
+    <div class="view" id="view-chat">
+      <div class="header"><button class="back" id="backBtn">← Back</button><div id="chatName">Sarah</div><small id="chatPin">PIN: 2B5C7E9F</small></div>
+      <div class="chat-messages" id="chatMessages"></div>
+      <div class="compose"><input id="msgInput" placeholder="Type a message..." maxlength="140"><button class="send" id="sendBtn">Send</button></div>
+    </div>
 
-        function openChat(name, pin) {
-            currentChat = name;
-            document.getElementById('chatName').textContent = name;
-            document.getElementById('chatPin').textContent = 'PIN: ' + pin;
-            document.getElementById('contactList').style.display = 'none';
-            document.getElementById('chatWindow').classList.add('show');
-        }
+    <div class="view" id="view-add">
+      <div class="header"><button class="back" data-back="contacts">← Back</button>Add Contact<small>Invite by BlackBerry PIN</small></div>
+      <div class="field"><label>Name</label><input id="addName" placeholder="Contact name"></div>
+      <div class="field"><label>PIN (8 chars)</label><input id="addPin" placeholder="e.g. 7A8B9C0D" maxlength="8"></div>
+      <div class="field"><label>Status</label><input id="addStatus" placeholder="What's their vibe?" value="New to BBM!"></div>
+      <div style="padding:10px"><button class="btn active" id="addContactBtn" style="width:100%;padding:10px">Send PIN Invite</button></div>
+      <div class="profile-card" style="padding-top:0;color:#888">Tip: In the BBM era, your PIN was your identity. Share carefully.</div>
+    </div>
 
-        function backToList() {
-            document.getElementById('chatWindow').classList.remove('show');
-            document.getElementById('contactList').style.display = 'block';
-        }
+    <div class="view" id="view-email">
+      <div class="header"><button class="back" data-back="contacts">← Back</button>Inbox<small><span id="unreadCount">3</span> unread emails</small></div>
+      <div class="list" id="emailList"></div>
+      <div class="actions">
+        <button data-view="contacts">BBM</button>
+        <button data-view="profile">Profile</button>
+        <button class="active" data-view="email">Email</button>
+      </div>
+    </div>
 
-        function sendMessage() {
-            const input = document.getElementById('messageInput');
-            const text = input.value.trim();
-            if (!text) return;
+    <div class="view" id="view-profile">
+      <div class="header"><button class="back" data-back="contacts">← Back</button>My Profile<small>Edit your BBM presence</small></div>
+      <div class="field"><label>Display Name</label><input id="profileName" value="You"></div>
+      <div class="field"><label>Status Message</label><input id="profileStatus" value="Available"></div>
+      <div class="field"><label>Personal Message</label><textarea id="profilePm">BBM me!</textarea></div>
+      <div style="padding:10px"><button class="btn active" id="saveProfile" style="width:100%;padding:10px">Save Profile</button></div>
+      <div class="profile-card" id="profilePreview"></div>
+    </div>
+  </div>
 
-            const messagesDiv = document.getElementById('chatMessages');
-            const msgDiv = document.createElement('div');
-            msgDiv.className = 'message';
-            msgDiv.innerHTML = `
-                <div class="message-bubble sent">${text}</div>
-                <div class="message-time" style="text-align: right;">2:34 PM • D</div>
-            `;
-            messagesDiv.appendChild(msgDiv);
-            messagesDiv.scrollTop = messagesDiv.scrollHeight;
-            input.value = '';
+  <div class="nav-row">
+    <button class="btn" id="menuBtn">Menu</button>
+    <div class="trackpad" id="trackpad">◉</div>
+    <button class="btn" id="pingBtn">Ping</button>
+  </div>
+  <div class="kbd">
+    <div class="row" id="keys1"></div>
+    <div class="row" id="keys2"></div>
+    <div class="row" id="keys3"></div>
+    <div class="row"><div class="key" data-k="alt">alt</div><div class="key wide" data-k=" ">space</div><div class="key" data-k="back">⌫</div><div class="key" data-k="enter">↵</div></div>
+  </div>
+</div>
 
-            // Simulate "R" (Read) status after 1 second
-            setTimeout(() => {
-                const timeEls = msgDiv.querySelectorAll('.message-time');
-                timeEls[0].textContent = timeEls[0].textContent.replace('D', 'R');
-            }, 1000);
-        }
+<script>
+const contacts=[
+  {id:'c1',name:'Sarah',pin:'2B5C7E9F',emoji:'👩',color:'linear-gradient(135deg,#00aa00,#008800)',status:'At work... so bored',presence:'online',msgs:[{from:'them',text:'Hey! You there?',time:'2:15 PM',state:'R'},{from:'me',text:'Yeah what\'s up?',time:'2:16 PM',state:'R'},{from:'them',text:'Want to grab lunch?',time:'2:17 PM',state:'R'}]},
+  {id:'c2',name:'Mike',pin:'3C6D8F0A',emoji:'👨',color:'linear-gradient(135deg,#0066cc,#004499)',status:'BBM me!',presence:'online',msgs:[{from:'them',text:'Did you get the email?',time:'1:50 PM',state:'R'}]},
+  {id:'c3',name:'Jessica',pin:'4D7E9A1B',emoji:'👧',color:'linear-gradient(135deg,#cc00cc,#990099)',status:'Love my BlackBerry!',presence:'offline',msgs:[{from:'them',text:'This keyboard is elite.',time:'Yesterday',state:'R'}]},
+  {id:'c4',name:'Tom',pin:'5E8F0B2C',emoji:'🧑',color:'linear-gradient(135deg,#ff6600,#cc5500)',status:'In a meeting',presence:'busy',msgs:[{from:'them',text:'Ping me after 3.',time:'12:02 PM',state:'R'}]}
+];
+const emails=[
+  {id:'e1',from:'IT Dept',sub:'BlackBerry Enterprise Server maintenance',body:'BES maintenance tonight at 11 PM. Email delivery may be delayed briefly.',unread:true},
+  {id:'e2',from:'Mom',sub:'Call me!',body:'Your phone keeps buzzing. Is that the BBM thing? Call me when you can.',unread:true},
+  {id:'e3',from:'Carrier',sub:'Your data plan',body:'You have used 80% of your 500MB data plan. Consider upgrading.',unread:true},
+  {id:'e4',from:'Boss',sub:'Q3 Report',body:'Please send the Q3 report before end of day. Thanks.',unread:false}
+];
+const state={view:'contacts',chatId:'c1',profile:{name:'You',status:'Available',pm:'BBM me!'}};
+const $=s=>document.querySelector(s); const $$=s=>Array.from(document.querySelectorAll(s));
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),1600);}
+function showView(id){state.view=id;$$('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+id));$$('.actions button[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===id)); if(id==='contacts') renderContacts(); if(id==='email') renderEmails(); if(id==='profile') renderProfile(); }
+function presenceDot(p){return p==='online'?'#00aa00':p==='busy'?'#ffaa00':'#666';}
+function renderContacts(){ $('#contactList').innerHTML=contacts.map(c=>`<div class="item" data-id="${c.id}"><div class="avatar" style="background:${c.color}">${c.emoji}</div><div><div class="name">${c.name}</div><div class="status">${c.status}</div><div class="pin">PIN: ${c.pin}</div></div><div class="dot" style="color:${presenceDot(c.presence)}">●</div></div>`).join('')+`<div style="text-align:center;padding:16px;color:#666;font-size:11px"><div>📧 ${emails.filter(e=>e.unread).length} unread emails</div><div style="margin-top:8px">Tap Add PIN to grow your BBM circle</div></div>`; $$('#contactList .item').forEach(el=>el.onclick=()=>openChat(el.dataset.id)); }
+function openChat(id){state.chatId=id;const c=contacts.find(x=>x.id===id);$('#chatName').textContent=c.name;$('#chatPin').textContent='PIN: '+c.pin;renderMessages();showView('chat');}
+function renderMessages(){const c=contacts.find(x=>x.id===state.chatId);$('#chatMessages').innerHTML=c.msgs.map(m=>`<div class="msg"><div class="bubble ${m.from==='me'?'sent':''}">${escapeHtml(m.text)}</div><div class="time" style="${m.from==='me'?'text-align:right':''}">${m.time}${m.from==='me'?' • '+m.state:''}</div></div>`).join('');$('#chatMessages').scrollTop=$('#chatMessages').scrollHeight;}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function sendMessage(){const input=$('#msgInput'); const text=input.value.trim(); if(!text) return; const c=contacts.find(x=>x.id===state.chatId); const msg={from:'me',text,time:timeNow(),state:'D'}; c.msgs.push(msg); input.value=''; renderMessages(); setTimeout(()=>{msg.state='R';renderMessages();},900); setTimeout(()=>{c.msgs.push({from:'them',text:autoReply(text,c.name),time:timeNow(),state:'R'});renderMessages();toast('New BBM from '+c.name);},1800); }
+function autoReply(text,name){const t=text.toLowerCase(); if(t.includes('ping')) return 'PONG! You still got it.'; if(t.includes('lunch')) return 'Meet in 10?'; if(t.includes('ok')||t.includes('cool')) return '😎'; return `Haha, got you ${state.profile.name}.`; }
+function timeNow(){const d=new Date(); let h=d.getHours(),m=d.getMinutes(); const am=h>=12?'PM':'AM'; h=h%12||12; return `${h}:${String(m).padStart(2,'0')} ${am}`;}
+function renderEmails(){ $('#unreadCount').textContent=emails.filter(e=>e.unread).length; $('#emailList').innerHTML=emails.map(e=>`<div class="email-item" data-id="${e.id}"><b>${e.unread?'● ':''}${e.from} — ${e.sub}</b><span>${e.body}</span></div>`).join(''); $$('#emailList .email-item').forEach(el=>el.onclick=()=>{const e=emails.find(x=>x.id===el.dataset.id); e.unread=false; toast('Opened: '+e.sub); renderEmails(); renderContacts();}); }
+function renderProfile(){ $('#profilePreview').innerHTML=`<b>${escapeHtml(state.profile.name)}</b> <span class="badge">${escapeHtml(state.profile.status)}</span><br>PIN: 2A4B6C8D<br><span style="color:#888">"${escapeHtml(state.profile.pm)}"</span>`; $('#myStatus').textContent=state.profile.status; }
+function addContact(){const name=$('#addName').value.trim(); let pin=$('#addPin').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,''); const status=$('#addStatus').value.trim()||'New to BBM!'; if(!name||pin.length<4){toast('Enter name and PIN');return;} pin=pin.padEnd(8,'0').slice(0,8); const c={id:'c'+Date.now(),name,pin,emoji:'🆕',color:'linear-gradient(135deg,#444,#222)',status,presence:'online',msgs:[{from:'them',text:'PIN invite accepted! 👋',time:timeNow(),state:'R'}]}; contacts.unshift(c); $('#addName').value=''; $('#addPin').value=''; toast('Contact added'); showView('contacts'); }
+function insertKey(k){const active=document.activeElement; const input=(active && (active.tagName==='INPUT'||active.tagName==='TEXTAREA')) ? active : $('#msgInput'); if(k==='back'){input.value=input.value.slice(0,-1);} else if(k==='enter'){ if(input.id==='msgInput') sendMessage(); } else { input.value+=k; } input.focus(); }
+function buildKeys(){ const rows=['QWERTYUIOP','ASDFGHJKL','ZXCVBNM']; [$('#keys1'),$('#keys2'),$('#keys3')].forEach((r,i)=>{r.innerHTML=''; rows[i].split('').forEach(ch=>{const k=document.createElement('div');k.className='key';k.textContent=ch;k.dataset.k=ch.toLowerCase();k.onclick=()=>insertKey(k.dataset.k);r.appendChild(k);}); if(i===2){const del=document.createElement('div');del.className='key';del.textContent='⌫';del.onclick=()=>insertKey('back');r.appendChild(del);} }); $$('.key[data-k]').forEach(k=>{ if(!k.onclick) k.onclick=()=>insertKey(k.dataset.k); }); }
+$('#sendBtn').onclick=sendMessage; $('#msgInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendMessage();});
+$('#backBtn').onclick=()=>showView('contacts'); $$('[data-back]').forEach(b=>b.onclick=()=>showView(b.dataset.back)); $$('[data-view]').forEach(b=>b.onclick=()=>showView(b.dataset.view));
+$('#addContactBtn').onclick=addContact; $('#saveProfile').onclick=()=>{state.profile.name=$('#profileName').value.trim()||'You'; state.profile.status=$('#profileStatus').value.trim()||'Available'; state.profile.pm=$('#profilePm').value.trim()||''; renderProfile(); toast('Profile saved');};
+$('#menuBtn').onclick=()=>showView('profile'); $('#trackpad').onclick=()=>toast('Trackpad: scroll, click, vibe.'); $('#pingBtn').onclick=()=>{const c=contacts.find(x=>x.id===state.chatId)||contacts[0]; c.msgs.push({from:'me',text:'PING!!!',time:timeNow(),state:'D'}); if(state.view!=='chat') openChat(c.id); else renderMessages(); setTimeout(()=>{c.msgs.push({from:'them',text:'You pinged me? 😅',time:timeNow(),state:'R'}); if(state.chatId===c.id) renderMessages(); toast(c.name+' replied');},1200); };
+setInterval(()=>{$('#clock').textContent=timeNow();},10000); $('#clock').textContent=timeNow();
+buildKeys(); renderContacts(); renderProfile(); renderEmails();
+</script>
 
-        function handleEnter(e) {
-            if (e.key === 'Enter') sendMessage();
-        }
-
-        function clickTrackpad() {
-            alert('📱 BlackBerry Trackpad\n\nThe iconic optical trackpad!\n\nScroll through contacts, emails, and BBM messages with your thumb.');
-        }
-
-        // Show BlackBerry facts
-        setTimeout(() => {
-            if (confirm('📱 BlackBerry Messenger (2005-2019)\n\n• PIN-based messaging\n• D = Delivered, R = Read\n• Physical QWERTY keyboard\n• Instant messaging before smartphones\n• Peak: 80M+ users (2012)\n• Shut down May 31, 2019\n\nDid you have a BlackBerry?\n\nClick OK for more BBM memories!')) {
-                alert('📱 BBM Memories:\n\n• "What\'s your BBM PIN?"\n• The satisfying keyboard clicks\n• D... R... typing indicator\n• Custom display pictures\n• Group chats before WhatsApp\n• Status updates\n• BlackBerry killed by iPhone\n\n"BBM me!" - Everyone in 2010\n\nBlackBerry: When CEOs and teens used the same phone! 📧');
-            }
-        }, 12000);
-    </script>
-
-<!-- back-to-museum -->
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
 </body>
 </html>

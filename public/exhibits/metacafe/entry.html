@@ -1,37 +1,170 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Metacafe - Best Videos & Funny Movies</title>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Metacafe - Best Videos & Funny Movies</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}body{background:#f1f1f1;font-family:Arial,Helvetica,sans-serif;color:#333}
-.hdr{background:#fff;border-bottom:1px solid #ddd;padding:10px 18px;display:flex;align-items:center;gap:16px}
-.logo{font:900 36px Georgia,serif;color:#333;letter-spacing:-1px}.logo span{color:#f7b500}
-.nav{background:#2e2e2e;padding:8px 18px}.nav a{color:#fff;text-decoration:none;margin-right:14px;font-size:13px;font-weight:bold}.nav a:hover{color:#f7b500}
-.search{margin-left:auto}.search input{padding:7px 10px;border:1px solid #ccc;width:240px}
-.wrap{max-width:1160px;margin:16px auto;display:grid;grid-template-columns:1fr 320px;gap:16px;padding:0 12px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#f1f1f1;font-family:Arial,Helvetica,sans-serif;color:#333}
+a{color:inherit}
+.hdr{background:#fff;border-bottom:1px solid #ddd;padding:10px 18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font:900 36px Georgia,serif;color:#333;letter-spacing:-1px;cursor:pointer}.logo span{color:#f7b500}
+.search{margin-left:auto;display:flex;gap:8px;flex:1;max-width:360px}
+.search input{padding:8px 10px;border:1px solid #ccc;width:100%;font:13px Arial}
+.search button,.btn{background:#f7b500;border:1px solid #d79d00;color:#222;padding:8px 12px;font:700 12px Arial;cursor:pointer;border-radius:3px}
+.search button:hover,.btn:hover{filter:brightness(.97)}
+.nav{background:#2e2e2e;padding:8px 18px;display:flex;gap:6px;flex-wrap:wrap}
+.nav button{color:#fff;background:none;border:none;padding:6px 8px;font:700 13px Arial;cursor:pointer;border-radius:3px}
+.nav button:hover,.nav button.active{color:#222;background:#f7b500}
+.wrap{max-width:1160px;margin:16px auto;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;padding:0 12px 90px}
 .main,.box{background:#fff;border:1px solid #ddd}
-.player{aspect-ratio:16/9;background:#000;display:flex;align-items:center;justify-content:center;color:#fff;position:relative}
-.play{width:72px;height:72px;border-radius:50%;background:rgba(247,181,0,.92);color:#222;font-size:30px;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.info{padding:14px}.info h1{font-size:26px;margin-bottom:6px}.meta{font-size:12px;color:#777;margin-bottom:10px}
+.player{aspect-ratio:16/9;background:#111;display:flex;align-items:center;justify-content:center;color:#fff;position:relative;overflow:hidden}
+.player-inner{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;background:radial-gradient(circle at center,#333 0%,#111 65%)}
+.play{width:72px;height:72px;border-radius:50%;background:rgba(247,181,0,.92);color:#222;font-size:30px;display:flex;align-items:center;justify-content:center;cursor:pointer;border:none;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.play:hover{transform:scale(1.04)}
+.player h2{font-size:28px;margin-bottom:8px}
+.player p{color:#ddd;font:14px Arial}
+.bar{position:absolute;left:0;right:0;bottom:0;height:44px;background:rgba(0,0,0,.72);display:flex;align-items:center;gap:10px;padding:0 12px;font:12px Arial}
+.bar button{background:none;border:none;color:#fff;font-size:16px;cursor:pointer}
+.progress{flex:1;height:6px;background:#555;border-radius:3px;overflow:hidden;cursor:pointer}
+.progress span{display:block;height:100%;width:0;background:#f7b500}
+.vol{width:80px}
+.info{padding:14px}.info h1{font-size:28px;margin-bottom:6px}.meta{font-size:12px;color:#777;margin-bottom:10px;display:flex;gap:10px;flex-wrap:wrap}
 .desc{font-size:13px;line-height:1.6;color:#555}
-.tabs{display:flex;border-top:1px solid #eee}.tabs div{padding:10px 14px;font-size:13px;font-weight:bold;color:#666;border-right:1px solid #eee}.tabs .on{color:#222;background:#fafafa}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.pill{background:#f4f4f4;border:1px solid #ddd;padding:7px 10px;font:700 12px Arial;cursor:pointer;border-radius:3px}
+.pill.active{background:#fff3cc;border-color:#f7b500}
+.tabs{display:flex;border-top:1px solid #eee;flex-wrap:wrap}.tabs button{padding:10px 14px;font:13px Arial;font-weight:bold;color:#666;border:0;border-right:1px solid #eee;background:#fff;cursor:pointer}.tabs button.on{color:#222;background:#fafafa}
+.tab-panel{padding:14px;display:none}.tab-panel.active{display:block}
+.comment{padding:10px 0;border-bottom:1px solid #eee}.comment:last-child{border-bottom:0}
+.comment .who{font:700 12px Arial;margin-bottom:3px}.comment .txt{font:13px/1.5 Arial;color:#555}
+.comment-form{display:grid;gap:8px;margin-top:10px}
+.comment-form input,.comment-form textarea{padding:9px;border:1px solid #ccc;font:13px Arial;width:100%}
+.comment-form textarea{min-height:72px;resize:vertical}
 .box h3{padding:10px 12px;background:#fafafa;border-bottom:1px solid #eee;font-size:14px}
-.item{display:flex;gap:10px;padding:10px 12px;border-bottom:1px solid #f2f2f2}.item:last-child{border:0}
-.th{width:110px;height:62px;background:#e6e6e6;display:flex;align-items:center;justify-content:center;color:#999;flex-shrink:0;position:relative}.dur{position:absolute;right:4px;bottom:4px;background:rgba(0,0,0,.75);color:#fff;font-size:10px;padding:1px 4px}
+.item{display:flex;gap:10px;padding:10px 12px;border-bottom:1px solid #f2f2f2;cursor:pointer}.item:hover{background:#fffaf0}.item:last-child{border:0}
+.th{width:110px;height:62px;background:#e6e6e6;display:flex;align-items:center;justify-content:center;color:#666;flex-shrink:0;position:relative;font-size:24px;border:1px solid #ddd}
+.dur{position:absolute;right:4px;bottom:4px;background:rgba(0,0,0,.75);color:#fff;font-size:10px;padding:1px 4px}
 .t{font-size:13px;font-weight:bold;margin-bottom:3px}.s{font-size:11px;color:#777}
-</style></head>
+.empty{padding:14px;font:13px Arial;color:#777}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px;border-top:1px solid #eee;background:#fafafa}
+.stat{background:#fff;border:1px solid #eee;padding:10px;text-align:center}.stat b{display:block;font-size:16px;color:#222}.stat span{font:11px Arial;color:#777}
+@media (max-width:900px){.wrap{grid-template-columns:1fr}.search{margin-left:0;max-width:none;width:100%}}
+@media (max-width:560px){.logo{font-size:30px}.info h1{font-size:24px}.th{width:92px;height:54px}.stats{grid-template-columns:1fr 1fr}}
+</style>
+</head>
 <body>
-<div class="hdr"><div class="logo">meta<span>cafe</span></div><div class="search"><input placeholder="Search Metacafe"></div></div>
-<div class="nav"><a href="#">Home</a><a href="#">Movies</a><a href="#">Video Games</a><a href="#">Sports</a><a href="#">TV</a><a href="#">Music</a></div>
+<div class="hdr">
+  <div class="logo" id="homeBtn">meta<span>cafe</span></div>
+  <div class="search"><input id="searchInput" placeholder="Search Metacafe"><button id="searchBtn">Search</button></div>
+</div>
+<div class="nav" id="nav"></div>
 <div class="wrap">
-  <main class="main"><div class="player" id="pl"><div class="play" onclick="document.getElementById('pl').innerHTML='<div style=\'color:#fff;text-align:center\'><div style=\'font-size:48px\'>▶</div><div style=\'margin-top:8px;font-weight:bold\'>Playing: Top 10 Movie Mistakes You Missed</div><div style=\'color:#f7b500;font-size:12px;margin-top:6px\'>Metacafe short-form player</div></div>'">▶</div></div>
-  <div class="info"><h1>Top 10 Movie Mistakes You Missed</h1><div class="meta">By ScreenFacts • 1,842,103 views • 03:24 • Entertainment</div><div class="desc">Short-form viral entertainment from Metacafe's Producer Rewards era, where creators uploaded quick clips, trailers, and top-ten style videos.</div></div>
-  <div class="tabs"><div class="on">Comments (84)</div><div>Related</div><div>Details</div></div></main>
-  <aside class="side"><div class="box"><h3>Popular Today</h3>
-    <div class="item"><div class="th">▶<div class="dur">2:14</div></div><div><div class="t">Insane Parkour Run</div><div class="s">2.4M views</div></div></div>
-    <div class="item"><div class="th">▶<div class="dur">1:58</div></div><div><div class="t">Magic Trick Revealed</div><div class="s">980K views</div></div></div>
-    <div class="item"><div class="th">▶<div class="dur">3:31</div></div><div><div class="t">Best Game Trailer Mashup</div><div class="s">1.1M views</div></div></div>
-  </div></aside>
+  <main class="main">
+    <div class="player">
+      <div class="player-inner" id="playerInner">
+        <button class="play" id="playBtn">▶</button>
+        <h2 id="playerTitle">Top 10 Movie Mistakes You Missed</h2>
+        <p id="playerSub">Short-form viral video • Click play</p>
+      </div>
+      <div class="bar">
+        <button id="playToggle">▶</button>
+        <div class="progress" id="progress"><span id="progressFill"></span></div>
+        <span id="timeLabel">0:00 / 3:24</span>
+        <input class="vol" id="volume" type="range" min="0" max="100" value="70" aria-label="Volume">
+      </div>
+    </div>
+    <div class="info">
+      <h1 id="videoTitle">Top 10 Movie Mistakes You Missed</h1>
+      <div class="meta" id="meta"></div>
+      <div class="desc" id="desc"></div>
+      <div class="actions">
+        <button class="pill" id="likeBtn">👍 Like <span id="likeCount"></span></button>
+        <button class="pill" id="favBtn">★ Add to Favorites</button>
+        <button class="pill" id="shareBtn">↗ Share</button>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="on" data-tab="comments">Comments (<span id="commentCount">0</span>)</button>
+      <button data-tab="related">Related</button>
+      <button data-tab="details">Details</button>
+    </div>
+    <div class="tab-panel active" id="tab-comments">
+      <div id="commentsList"></div>
+      <div class="comment-form">
+        <input id="commentName" placeholder="Name" value="Guest">
+        <textarea id="commentText" placeholder="Add a comment..."></textarea>
+        <div><button class="btn" id="postComment">Post Comment</button></div>
+      </div>
+    </div>
+    <div class="tab-panel" id="tab-related"><div id="relatedPanel"></div></div>
+    <div class="tab-panel" id="tab-details"><div id="detailsPanel" style="font:13px/1.7 Arial;color:#555"></div></div>
+    <div class="stats">
+      <div class="stat"><b id="statViews">0</b><span>Views</span></div>
+      <div class="stat"><b id="statFavs">0</b><span>Favorites</span></div>
+      <div class="stat"><b id="statUploads">6</b><span>Channel Picks</span></div>
+    </div>
+  </main>
+  <aside class="side">
+    <div class="box">
+      <h3 id="sideTitle">Popular Today</h3>
+      <div id="sideList"></div>
+    </div>
+    <div class="box" style="margin-top:16px">
+      <h3>Your Favorites</h3>
+      <div id="favList" class="empty">No favorites yet. Save a clip you want to revisit.</div>
+    </div>
+  </aside>
 </div>
 
-<!-- back-to-museum -->
+<script>
+const categories=['Home','Movies','Video Games','Sports','TV','Music'];
+const videos=[
+  {id:'v1',cat:'Movies',title:'Top 10 Movie Mistakes You Missed',author:'ScreenFacts',views:1842103,dur:204,durLabel:'3:24',likes:12403,emoji:'🎬',desc:'Short-form viral entertainment from Metacafe\'s Producer Rewards era, where creators uploaded quick clips, trailers, and top-ten style videos.',tags:['movies','mistakes','top10'],comments:[{who:'CinemaNerd',txt:'The coffee cup one still gets me every time.'},{who:'RetroViewer',txt:'This is exactly what I watched after school in 2008.'}]},
+  {id:'v2',cat:'Video Games',title:'Best Game Trailer Mashup',author:'PixelRush',views:1100344,dur:211,durLabel:'3:31',likes:8601,emoji:'🎮',desc:'A rapid-fire mashup of classic trailers, cheat-code rumors, and hype moments from the era when every game launch felt huge.',tags:['games','trailers','mashup'],comments:[{who:'LANParty',txt:'I forgot how intense trailer voiceovers were.'}]},
+  {id:'v3',cat:'Sports',title:'Insane Parkour Run',author:'UrbanMotion',views:2400102,dur:134,durLabel:'2:14',likes:19320,emoji:'🏃',desc:'A rooftop parkour run filmed in one breathless take. The kind of clip that spread because everyone had to send it to one friend.',tags:['sports','parkour'],comments:[{who:'Adrenaline',txt:'My knees hurt watching this.'}]},
+  {id:'v4',cat:'TV',title:'Magic Trick Revealed',author:'ClipCaster',views:980441,dur:118,durLabel:'1:58',likes:7022,emoji:'🪄',desc:'A quick TV-style magic reveal with dramatic pauses, cheesy captions, and the exact energy of old viral video portals.',tags:['tv','magic'],comments:[{who:'Skeptic',txt:'I knew it was the sleeve!'}]},
+  {id:'v5',cat:'Music',title:'Indie Band Garage Session',author:'AmpFeed',views:642210,dur:176,durLabel:'2:56',likes:5412,emoji:'🎸',desc:'A raw garage session from an indie band before algorithmic feeds. Uploaded, shared, and discovered by accident.',tags:['music','indie'],comments:[{who:'MixTape',txt:'This would have been my MySpace profile song.'}]},
+  {id:'v6',cat:'Movies',title:'Trailer: Midnight Chase',author:'Metacafe Originals',views:1540030,dur:149,durLabel:'2:29',likes:9980,emoji:'🚗',desc:'An over-the-top action trailer with explosions, gravelly narration, and quick cuts — built for the short attention span web.',tags:['movies','trailer','action'],comments:[{who:'Popcorn',txt:'They really don\'t make trailers like this anymore.'}]}
+];
+const state={cat:'Home',query:'',current:'v1',playing:false,progress:0,liked:new Set(),favs:new Set(JSON.parse(localStorage.getItem('metacafe-favs')||'[]')),tab:'comments',tick:null};
+const $=s=>document.querySelector(s); const $$=s=>Array.from(document.querySelectorAll(s));
+function fmtTime(sec){sec=Math.max(0,Math.floor(sec));const m=Math.floor(sec/60),s=sec%60;return m+':' + String(s).padStart(2,'0');}
+function current(){return videos.find(v=>v.id===state.current);}
+function filtered(){return videos.filter(v=>(state.cat==='Home'||v.cat===state.cat) && (!state.query || (v.title+v.author+v.desc+v.tags.join(' ')).toLowerCase().includes(state.query.toLowerCase())));}
+function saveFavs(){localStorage.setItem('metacafe-favs',JSON.stringify([...state.favs]));}
+function renderNav(){ $('#nav').innerHTML=categories.map(c=>`<button class="${state.cat===c?'active':''}" data-cat="${c}">${c}</button>`).join(''); $$('#nav button').forEach(b=>b.onclick=()=>{state.cat=b.dataset.cat;state.query='';$('#searchInput').value='';renderAll();}); }
+function renderSide(){ const list=filtered(); const side=list.filter(v=>v.id!==state.current).slice(0,4); $('#sideTitle').textContent=state.query?`Results for "${state.query}"`:(state.cat==='Home'?'Popular Today':state.cat); $('#sideList').innerHTML=side.length?side.map(v=>itemHTML(v)).join(''):'<div class="empty">No videos in this view.</div>'; $$('#sideList .item').forEach(el=>el.onclick=()=>loadVideo(el.dataset.id)); renderFavs(); }
+function itemHTML(v){return `<div class="item" data-id="${v.id}"><div class="th">${v.emoji}<div class="dur">${v.durLabel}</div></div><div><div class="t">${v.title}</div><div class="s">${v.views.toLocaleString()} views • ${v.cat}</div></div></div>`;}
+function renderFavs(){ const favVideos=videos.filter(v=>state.favs.has(v.id)); $('#favList').outerHTML = `<div id="favList" class="${favVideos.length?'':'empty'}">${favVideos.length?favVideos.map(v=>itemHTML(v)).join(''):'No favorites yet. Save a clip you want to revisit.'}</div>`; $$('#favList .item').forEach(el=>el.onclick=()=>loadVideo(el.dataset.id)); }
+function renderMain(){ const v=current(); $('#playerTitle').textContent=v.title; $('#videoTitle').textContent=v.title; $('#desc').textContent=v.desc; $('#meta').innerHTML=`<span>By ${v.author}</span><span>${v.views.toLocaleString()} views</span><span>${v.durLabel}</span><span>${v.cat}</span>`; $('#likeCount').textContent=(v.likes+(state.liked.has(v.id)?1:0)).toLocaleString(); $('#likeBtn').classList.toggle('active',state.liked.has(v.id)); $('#favBtn').classList.toggle('active',state.favs.has(v.id)); $('#favBtn').textContent=state.favs.has(v.id)?'★ Favorited':'★ Add to Favorites'; $('#commentCount').textContent=v.comments.length; $('#statViews').textContent=v.views.toLocaleString(); $('#statFavs').textContent=state.favs.size; $('#detailsPanel').innerHTML=`<b>Channel:</b> ${v.author}<br><b>Category:</b> ${v.cat}<br><b>Runtime:</b> ${v.durLabel}<br><b>Tags:</b> ${v.tags.map(t=>'#'+t).join(' ')}<br><b>Era note:</b> Metacafe thrived on short, punchy clips before modern endless feeds.`; renderComments(); renderRelatedPanel(); updatePlayerUI(); }
+function renderComments(){ const v=current(); $('#commentsList').innerHTML=v.comments.map(c=>`<div class="comment"><div class="who">${escapeHtml(c.who)}</div><div class="txt">${escapeHtml(c.txt)}</div></div>`).join('') || '<div class="empty" style="padding:0">No comments yet. Start the conversation.</div>'; }
+function renderRelatedPanel(){ const rel=videos.filter(v=>v.cat===current().cat && v.id!==current().id).concat(videos.filter(v=>v.id!==current().id)).filter((v,i,a)=>a.findIndex(x=>x.id===v.id)===i).slice(0,4); $('#relatedPanel').innerHTML=rel.map(v=>itemHTML(v)).join(''); $$('#relatedPanel .item').forEach(el=>el.onclick=()=>loadVideo(el.dataset.id)); }
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function updatePlayerUI(){ const v=current(); const pct=(state.progress/v.dur)*100; $('#progressFill').style.width=pct+'%'; $('#timeLabel').textContent=`${fmtTime(state.progress)} / ${v.durLabel}`; $('#playToggle').textContent=state.playing?'❚❚':'▶'; $('#playBtn').textContent=state.playing?'❚❚':'▶'; $('#playerSub').textContent=state.playing?`Now playing • ${v.cat}`:'Short-form viral video • Click play'; $('#playerInner').style.background=state.playing?`radial-gradient(circle at center, #5a4b12 0%, #111 65%)`:'radial-gradient(circle at center,#333 0%,#111 65%)'; }
+function stopTick(){ if(state.tick){clearInterval(state.tick);state.tick=null;} }
+function startTick(){ stopTick(); state.tick=setInterval(()=>{ const v=current(); if(!state.playing) return; state.progress++; if(state.progress>=v.dur){ state.progress=v.dur; state.playing=false; v.views+=1; stopTick(); renderMain(); renderSide(); } else { updatePlayerUI(); } }, 1000); }
+function loadVideo(id){ const v=videos.find(x=>x.id===id); if(!v) return; state.current=id; state.playing=false; state.progress=0; stopTick(); v.views+=7; renderAll(); window.scrollTo({top:0,behavior:'smooth'}); }
+function togglePlay(){ state.playing=!state.playing; if(state.playing) startTick(); else stopTick(); updatePlayerUI(); }
+function renderTabs(){ $$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===state.tab)); $$('.tab-panel').forEach(p=>p.classList.toggle('active',p.id==='tab-'+state.tab)); }
+function renderAll(){ renderNav(); renderMain(); renderSide(); renderTabs(); }
+
+$('#playBtn').onclick=togglePlay; $('#playToggle').onclick=togglePlay;
+$('#progress').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();const pct=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));state.progress=Math.floor(pct*current().dur);updatePlayerUI();};
+$('#volume').oninput=e=>{ $('#playerSub').textContent = e.target.value==0 ? 'Muted' : (state.playing?`Now playing • ${current().cat}`:'Short-form viral video • Click play'); };
+$('#likeBtn').onclick=()=>{const id=state.current; if(state.liked.has(id)) state.liked.delete(id); else state.liked.add(id); renderMain();};
+$('#favBtn').onclick=()=>{const id=state.current; if(state.favs.has(id)) state.favs.delete(id); else state.favs.add(id); saveFavs(); renderMain(); renderFavs();};
+$('#shareBtn').onclick=async()=>{const v=current(); const text=`Check out "${v.title}" on Metacafe`; try{await navigator.clipboard.writeText(text);}catch(e){} $('#shareBtn').textContent='✓ Copied'; setTimeout(()=>$('#shareBtn').textContent='↗ Share',1200);};
+$$('.tabs button').forEach(b=>b.onclick=()=>{state.tab=b.dataset.tab;renderTabs();});
+$('#postComment').onclick=()=>{const who=$('#commentName').value.trim()||'Guest'; const txt=$('#commentText').value.trim(); if(!txt) return; current().comments.unshift({who,txt}); $('#commentText').value=''; renderMain(); state.tab='comments'; renderTabs();};
+$('#searchBtn').onclick=()=>{state.query=$('#searchInput').value.trim(); state.cat='Home'; renderAll();};
+$('#searchInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('#searchBtn').click();});
+$('#homeBtn').onclick=()=>{state.cat='Home';state.query='';$('#searchInput').value='';renderAll();};
+
+renderAll();
+</script>
+
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
-</body></html>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Threads (2023 Launch)</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#101010;--card:#101010;--line:#2a2a2a;--muted:#777;--text:#f5f5f5;--accent:#fff}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#000;color:var(--text);min-height:100vh;display:flex;justify-content:center}
+.app{width:min(100%,680px);min-height:100vh;background:var(--bg);border-left:1px solid #1d1d1d;border-right:1px solid #1d1d1d;position:relative;padding-bottom:72px}
+.top{position:sticky;top:0;z-index:20;background:rgba(16,16,16,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:14px 16px;display:flex;align-items:center;justify-content:center}
+.logo{font-size:34px;font-weight:700;letter-spacing:-1px;cursor:pointer;user-select:none}
+.top-actions{position:absolute;right:14px;display:flex;gap:8px}
+.icon-btn{background:none;border:none;color:#fff;font-size:20px;cursor:pointer;padding:6px;border-radius:8px}.icon-btn:hover{background:#1f1f1f}
+.tabs{display:flex;border-bottom:1px solid var(--line);position:sticky;top:63px;background:rgba(16,16,16,.95);z-index:19}
+.tab{flex:1;background:none;border:none;color:var(--muted);padding:12px;font-size:14px;font-weight:600;cursor:pointer;border-bottom:2px solid transparent}
+.tab.active{color:#fff;border-bottom-color:#fff}
+.view{display:none}.view.active{display:block}
+.composer{padding:16px;border-bottom:1px solid var(--line);display:flex;gap:12px}
+.avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;background:linear-gradient(135deg,#667eea,#764ba2);flex-shrink:0}
+.compose-main{flex:1}
+.compose-main textarea{width:100%;background:transparent;border:none;color:#fff;font:15px/1.5 inherit;resize:none;min-height:54px;outline:none}
+.compose-main textarea::placeholder{color:#777}
+.compose-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px}
+.compose-meta{font-size:12px;color:#777}
+.post-btn{background:#fff;color:#000;border:none;padding:8px 16px;border-radius:18px;font-weight:700;cursor:pointer}.post-btn:disabled{opacity:.4;cursor:default}
+.post{padding:16px;border-bottom:1px solid var(--line);display:flex;gap:12px}
+.post-body{flex:1;min-width:0}
+.post-head{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.username{font-weight:600;font-size:14px}.time{font-size:12px;color:#777}.dot{color:#777}
+.post-text{font-size:15px;line-height:1.5;white-space:pre-wrap;word-wrap:break-word}
+.post-actions{display:flex;gap:18px;margin-top:12px;align-items:center}
+.action{background:none;border:none;color:#ccc;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:6px;padding:4px 0}
+.action:hover{color:#fff}.action.liked{color:#ff4d6d}.action.reposted{color:#4cd964}
+.reply-wrap{margin-top:10px;display:none}.reply-wrap.open{display:block}
+.reply-wrap input{width:100%;background:#1b1b1b;border:1px solid #333;color:#fff;padding:10px 12px;border-radius:10px;font:14px inherit}
+.reply{margin-top:10px;padding-left:12px;border-left:2px solid #333;font-size:14px;color:#ddd}.reply b{color:#fff}
+.search-box{padding:16px;border-bottom:1px solid var(--line)}
+.search-box input{width:100%;background:#1b1b1b;border:1px solid #333;color:#fff;padding:12px 14px;border-radius:12px;font:15px inherit}
+.trend{padding:14px 16px;border-bottom:1px solid var(--line);cursor:pointer}.trend:hover{background:#171717}
+.trend .k{font-size:12px;color:#777}.trend .t{font-weight:600;margin:2px 0}.trend .n{font-size:13px;color:#999}
+.activity-item{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:flex-start}
+.activity-item .msg{font-size:14px;line-height:1.45}.activity-item .msg span{color:#999}
+.follow-btn{margin-left:auto;background:#fff;color:#000;border:none;padding:7px 14px;border-radius:10px;font-weight:700;cursor:pointer;font-size:13px}
+.follow-btn.following{background:transparent;color:#fff;border:1px solid #444}
+.profile-head{padding:24px 16px;border-bottom:1px solid var(--line)}
+.profile-row{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.profile-name{font-size:24px;font-weight:700}.profile-handle{color:#ddd;margin-top:2px}
+.profile-bio{margin-top:12px;line-height:1.5;font-size:14px;color:#ddd}
+.profile-stats{margin-top:12px;color:#777;font-size:14px}.profile-stats b{color:#ddd}
+.pills{display:flex;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.pill{padding:8px 12px;border-radius:18px;border:1px solid #333;background:#151515;color:#fff;font-size:13px;cursor:pointer}
+.pill.active{background:#fff;color:#000;border-color:#fff}
+.empty{padding:40px 20px;text-align:center;color:#777;font-size:14px}
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,680px);background:rgba(16,16,16,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;z-index:30}
+.nav-btn{flex:1;background:none;border:none;color:#777;font-size:24px;padding:14px 0;cursor:pointer}
+.nav-btn.active{color:#fff}
+.fab{position:fixed;right:calc(50% - min(100%,680px)/2 + 20px);bottom:86px;width:56px;height:56px;border-radius:16px;background:#fff;color:#000;border:none;font-size:28px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45);z-index:31}
+.toast{position:fixed;top:76px;left:50%;transform:translateX(-50%) translateY(-8px);background:#222;color:#fff;padding:10px 14px;border-radius:10px;font-size:13px;opacity:0;transition:.2s;z-index:40;border:1px solid #333}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (max-width:700px){.fab{right:20px}}
+@media (max-width:480px){.post,.composer,.profile-head,.search-box,.activity-item,.trend{padding-left:14px;padding-right:14px}.post-actions{gap:12px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <div class="logo" onclick="switchView('home')" title="Threads">@</div>
+    <div class="top-actions">
+      <button class="icon-btn" onclick="switchView('activity')" aria-label="Activity">♡</button>
+    </div>
+  </div>
+
+  <div id="view-home" class="view active">
+    <div class="composer">
+      <div class="avatar">🙂</div>
+      <div class="compose-main">
+        <div style="font-weight:600;font-size:14px;margin-bottom:4px">you</div>
+        <textarea id="composeText" placeholder="Start a thread..." maxlength="280" oninput="updateCompose()"></textarea>
+        <div class="compose-row">
+          <div class="compose-meta"><span id="charCount">0</span>/280 · Anyone can reply</div>
+          <button class="post-btn" id="postBtn" onclick="createPost()" disabled>Post</button>
+        </div>
+      </div>
+    </div>
+    <div id="feed"></div>
+  </div>
+
+  <div id="view-search" class="view">
+    <div class="search-box"><input id="searchInput" placeholder="Search" oninput="renderSearch()" aria-label="Search threads"></div>
+    <div id="searchResults"></div>
+  </div>
+
+  <div id="view-activity" class="view">
+    <div class="pills">
+      <button class="pill active" data-filter="all" onclick="setActivityFilter('all',this)">All</button>
+      <button class="pill" data-filter="follows" onclick="setActivityFilter('follows',this)">Follows</button>
+      <button class="pill" data-filter="replies" onclick="setActivityFilter('replies',this)">Replies</button>
+    </div>
+    <div id="activityList"></div>
+  </div>
+
+  <div id="view-profile" class="view">
+    <div class="profile-head">
+      <div class="profile-row">
+        <div>
+          <div class="profile-name">Museum Visitor</div>
+          <div class="profile-handle">you <span style="color:#777;font-size:12px;border:1px solid #333;padding:2px 8px;border-radius:10px">threads.net</span></div>
+        </div>
+        <div class="avatar" style="width:64px;height:64px;font-size:30px">🙂</div>
+      </div>
+      <div class="profile-bio">Exploring the early days of Threads. Text-first, Instagram-adjacent, and surprisingly calm for five minutes in July 2023.</div>
+      <div class="profile-stats"><b id="followerCount">24</b> followers · <span id="profilePostCount">0</span> threads</div>
+    </div>
+    <div id="profilePosts"></div>
+  </div>
+</div>
+
+<nav class="bottom-nav" aria-label="Primary">
+  <button class="nav-btn active" data-view="home" onclick="switchView('home')">⌂</button>
+  <button class="nav-btn" data-view="search" onclick="switchView('search')">⌕</button>
+  <button class="nav-btn" onclick="focusComposer()">✎</button>
+  <button class="nav-btn" data-view="activity" onclick="switchView('activity')">♡</button>
+  <button class="nav-btn" data-view="profile" onclick="switchView('profile')">👤</button>
+</nav>
+<button class="fab" onclick="focusComposer()" aria-label="New thread">+</button>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let currentView='home';
+let activityFilter='all';
+let posts=[
+  mkPost('sarah_tech','👤','linear-gradient(135deg,#667eea,#764ba2)','2h','Just joined Threads! This feels like early Twitter vibes 🚀',128,12,4,false,false,[{u:'mike_codes',t:'Welcome! Loving the vibe here too 👋'}]),
+  mkPost('emily_designs','👩','linear-gradient(135deg,#4facfe,#00f2fe)','45m','This is refreshing! Text-first social is back 📝✨',96,8,2,false,false,[]),
+  mkPost('newsbot','🗞️','linear-gradient(135deg,#f7971e,#ffd200)','1h','Threads crossed 100M signups at launch. The timeline is moving fast today.',210,44,19,false,false,[]),
+  mkPost('dev_journal','💻','linear-gradient(135deg,#43e97b,#38f9d7)','3h','Hot take: the no-hashtag, no-DM launch made this feel calmer than expected.',73,15,6,false,false,[])
+];
+let trends=[
+  {k:'Trending now',t:'Threads launch',n:'2.1M posts'},
+  {k:'Tech · Trending',t:'Instagram login',n:'890K posts'},
+  {k:'Culture · Trending',t:'First thread',n:'540K posts'},
+  {k:'Sports · Trending',t:'Transfer rumors',n:'312K posts'}
+];
+let activities=[
+  {type:'follows',icon:'👤',msg:'<b>alex.photo</b> started following you',time:'2m',following:false},
+  {type:'replies',icon:'💬',msg:'<b>mike_codes</b> replied to your thread <span>"Welcome to the museum"</span>',time:'18m'},
+  {type:'all',icon:'❤️',msg:'<b>sarah_tech</b> liked your post',time:'1h'},
+  {type:'follows',icon:'👤',msg:'<b>design.daily</b> started following you',time:'3h',following:true}
+];
+function mkPost(user,avatar,bg,time,text,likes,replies,reposts,liked,reposted,replyList){
+  return {id:Math.random().toString(36).slice(2),user,avatar,bg,time,text,likes,replies,reposts,liked,reposted,replyList:replyList||[],mine:user==='you'};
+}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2000);}
+function switchView(v){
+  currentView=v;
+  document.querySelectorAll('.view').forEach(el=>el.classList.remove('active'));
+  $('view-'+v).classList.add('active');
+  document.querySelectorAll('.nav-btn[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v));
+  if(v==='search') renderSearch();
+  if(v==='activity') renderActivity();
+  if(v==='profile') renderProfile();
+}
+function focusComposer(){switchView('home');$('composeText').focus();window.scrollTo({top:0,behavior:'smooth'});}
+function updateCompose(){
+  const v=$('composeText').value;
+  $('charCount').textContent=v.length;
+  $('postBtn').disabled=!v.trim();
+}
+function createPost(){
+  const text=$('composeText').value.trim();
+  if(!text) return;
+  posts.unshift(mkPost('you','🙂','linear-gradient(135deg,#667eea,#764ba2)','now',text,0,0,0,false,false,[]));
+  $('composeText').value=''; updateCompose();
+  activities.unshift({type:'all',icon:'✨',msg:'Your thread was posted to the feed',time:'now'});
+  renderFeed(); renderProfile(); toast('Thread posted');
+}
+function postHtml(p){
+  const replies=p.replyList.map(r=>`<div class="reply"><b>${esc(r.u)}</b> ${esc(r.t)}</div>`).join('');
+  return `<article class="post">
+    <div class="avatar" style="background:${p.bg}">${p.avatar}</div>
+    <div class="post-body">
+      <div class="post-head"><span class="username">${esc(p.user)}</span><span class="dot">·</span><span class="time">${esc(p.time)}</span></div>
+      <div class="post-text">${esc(p.text)}</div>
+      <div class="post-actions">
+        <button class="action ${p.liked?'liked':''}" onclick="toggleLike('${p.id}')">${p.liked?'❤️':'🤍'} <span>${p.likes}</span></button>
+        <button class="action" onclick="toggleReplyBox('${p.id}')">💬 <span>${p.replies}</span></button>
+        <button class="action ${p.reposted?'reposted':''}" onclick="toggleRepost('${p.id}')">🔁 <span>${p.reposts}</span></button>
+        <button class="action" onclick="sharePost('${p.id}')">📤</button>
+      </div>
+      <div class="reply-wrap" id="reply-${p.id}">
+        <input placeholder="Reply to @${esc(p.user)}..." maxlength="180" onkeydown="if(event.key==='Enter')submitReply('${p.id}',this)">
+        ${replies}
+      </div>
+    </div>
+  </article>`;
+}
+function renderFeed(){$('feed').innerHTML=posts.map(postHtml).join('');}
+function findPost(id){return posts.find(p=>p.id===id);}
+function toggleLike(id){const p=findPost(id); if(!p) return; p.liked=!p.liked; p.likes+=p.liked?1:-1; if(p.liked) activities.unshift({type:'all',icon:'❤️',msg:`You liked <b>@${esc(p.user)}</b>'s thread`,time:'now'}); renderFeed(); renderProfile(); toast(p.liked?'Liked':'Like removed');}
+function toggleRepost(id){const p=findPost(id); if(!p) return; p.reposted=!p.reposted; p.reposts+=p.reposted?1:-1; if(p.reposted) activities.unshift({type:'all',icon:'🔁',msg:`You reposted <b>@${esc(p.user)}</b>`,time:'now'}); renderFeed(); renderProfile(); toast(p.reposted?'Reposted':'Repost removed');}
+function toggleReplyBox(id){const el=$('reply-'+id); if(!el) return; el.classList.toggle('open'); if(el.classList.contains('open')) el.querySelector('input').focus();}
+function submitReply(id,input){const p=findPost(id); const t=input.value.trim(); if(!p||!t) return; p.replyList.push({u:'you',t}); p.replies++; input.value=''; activities.unshift({type:'replies',icon:'💬',msg:`You replied to <b>@${esc(p.user)}</b>`,time:'now'}); renderFeed(); renderProfile(); renderActivity(); const box=$('reply-'+id); if(box) box.classList.add('open'); toast('Reply posted');}
+function sharePost(id){const p=findPost(id); if(!p) return; activities.unshift({type:'all',icon:'📤',msg:`You shared <b>@${esc(p.user)}</b>'s thread`,time:'now'}); renderActivity(); toast('Link copied to clipboard (simulated)');}
+function renderSearch(){
+  const q=$('searchInput').value.trim().toLowerCase();
+  const trendHtml=trends.filter(t=>!q||t.t.toLowerCase().includes(q)||t.k.toLowerCase().includes(q)).map(t=>`<div class="trend" onclick="searchTrend('${esc(t.t)}')"><div class="k">${esc(t.k)}</div><div class="t">${esc(t.t)}</div><div class="n">${esc(t.n)}</div></div>`).join('');
+  const postMatches=posts.filter(p=>q && (p.user.toLowerCase().includes(q)||p.text.toLowerCase().includes(q)));
+  $('searchResults').innerHTML=(q?`<div style="padding:12px 16px;color:#777;font-size:13px">Results for "${esc(q)}"</div>`:'<div style="padding:12px 16px;color:#777;font-size:13px">Trending topics</div>') +
+    trendHtml + (q?`<div style="padding:12px 16px;color:#777;font-size:13px;border-top:1px solid #2a2a2a">Threads</div>`+ (postMatches.length?postMatches.map(postHtml).join(''):'<div class="empty">No threads found.</div>'):'');
+}
+function searchTrend(t){$('searchInput').value=t; renderSearch();}
+function setActivityFilter(f,btn){activityFilter=f; document.querySelectorAll('.pill').forEach(p=>p.classList.remove('active')); btn.classList.add('active'); renderActivity();}
+function renderActivity(){
+  const items=activities.filter(a=>activityFilter==='all'?true:(a.type===activityFilter || (activityFilter==='follows'&&a.type==='follows') || (activityFilter==='replies'&&a.type==='replies')));
+  $('activityList').innerHTML=items.length?items.map((a,i)=>`<div class="activity-item"><div class="avatar" style="width:36px;height:36px;font-size:18px;background:#222">${a.icon}</div><div class="msg">${a.msg}<div style="color:#777;font-size:12px;margin-top:4px">${esc(a.time)}</div></div>${a.type==='follows'?`<button class="follow-btn ${a.following?'following':''}" onclick="toggleFollow(${i})">${a.following?'Following':'Follow'}</button>`:''}</div>`).join(''):'<div class="empty">No activity yet.</div>';
+}
+function toggleFollow(i){
+  const visible=activities.filter(a=>activityFilter==='all'?true:a.type===activityFilter);
+  const item=visible[i]; if(!item) return;
+  item.following=!item.following;
+  const n=parseInt($('followerCount').textContent,10)+ (item.following?1:-1);
+  $('followerCount').textContent=Math.max(0,n);
+  renderActivity(); toast(item.following?'Following':'Unfollowed');
+}
+function renderProfile(){
+  const mine=posts.filter(p=>p.mine);
+  $('profilePostCount').textContent=mine.length;
+  $('profilePosts').innerHTML=mine.length?mine.map(postHtml).join(''):'<div class="empty">No threads yet. Post your first one.</div>';
+}
+renderFeed(); renderSearch(); renderActivity(); renderProfile();
+</script>
+
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

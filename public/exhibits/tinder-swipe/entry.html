@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tinder - Swipe Era (2012-2015)</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:linear-gradient(135deg,#fd267a 0%,#ff6036 100%);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.shell{width:min(980px,100%);display:grid;grid-template-columns:360px 1fr;gap:18px}
+.phone,.side{background:#fff;border-radius:28px;box-shadow:0 20px 60px rgba(0,0,0,.25);overflow:hidden}
+.phone{min-height:720px;position:relative}
+.header{padding:14px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee}
+.logo{font-size:32px;background:linear-gradient(135deg,#fd267a,#ff6036);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:900}
+.icons{display:flex;gap:8px}
+.icon-btn{width:36px;height:36px;border:none;border-radius:50%;background:#f6f6f6;cursor:pointer;font-size:18px}
+.icon-btn.active{background:#ffe3ec}
+.card-area{height:470px;position:relative;padding:18px}
+.card{position:absolute;inset:18px;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.15);cursor:grab;user-select:none;transition:transform .2s}
+.card:active{cursor:grabbing}.card.swiping{transition:none}
+.card.swipe-left{animation:swipeLeft .3s ease-out forwards}.card.swipe-right{animation:swipeRight .3s ease-out forwards}
+@keyframes swipeLeft{to{transform:translateX(-500px) rotate(-30deg);opacity:0}}@keyframes swipeRight{to{transform:translateX(500px) rotate(30deg);opacity:0}}
+.photo{height:360px;display:flex;align-items:center;justify-content:center;font-size:120px;position:relative}
+.badge{position:absolute;top:26px;padding:10px 14px;border:4px solid;border-radius:10px;font:900 34px/1 Arial;opacity:0;transition:.15s}
+.nope{left:20px;color:#fd267a;border-color:#fd267a;transform:rotate(-18deg)}.like{right:20px;color:#00d48a;border-color:#00d48a;transform:rotate(18deg)}
+.card.show-nope .nope,.card.show-like .like{opacity:1}
+.info{padding:16px 18px}.name{font-size:28px;font-weight:700;color:#333}.age{font-weight:400;color:#666}.meta{font-size:14px;color:#999;margin-top:6px}
+.bio{font-size:14px;color:#555;margin-top:8px;line-height:1.45}
+.actions{display:flex;justify-content:center;gap:14px;padding:10px 18px 18px}
+.act{width:58px;height:58px;border-radius:50%;border:none;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.15);font-size:26px;cursor:pointer}.act:hover{transform:scale(1.06)}.act.small{width:48px;height:48px;font-size:20px}
+.empty{display:none;text-align:center;padding:70px 30px;color:#555}.empty.active{display:block}.empty .e{font-size:72px;margin-bottom:12px}
+.side{padding:18px;display:flex;flex-direction:column;min-height:720px}
+.tabs{display:flex;gap:8px;margin-bottom:14px}.tabs button{flex:1;padding:10px;border:none;border-radius:999px;background:#f3f3f3;font:700 13px inherit;cursor:pointer}.tabs button.active{background:#ffe3ec;color:#fd267a}
+.panel{display:none;flex:1;overflow:auto}.panel.active{display:block}
+.match{display:flex;gap:10px;align-items:center;padding:10px;border-radius:14px;cursor:pointer}.match:hover{background:#fff3f7}
+.av{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;background:#ffe3ec}
+.match b{display:block;font-size:14px}.match span{font-size:12px;color:#888}
+.chat{display:flex;flex-direction:column;height:100%}
+.chat-log{flex:1;overflow:auto;background:#fafafa;border-radius:14px;padding:12px}
+.bub{max-width:80%;padding:8px 10px;border-radius:14px;margin-bottom:8px;font-size:13px;line-height:1.4}.bub.them{background:#fff;border:1px solid #eee}.bub.me{background:#fd267a;color:#fff;margin-left:auto}
+.chat-compose{display:flex;gap:8px;margin-top:10px}.chat-compose input,.filter input,.filter select{padding:10px;border:1px solid #ddd;border-radius:10px;font:14px inherit;width:100%}
+.send{background:#fd267a;color:#fff;border:none;border-radius:10px;padding:10px 12px;font-weight:700;cursor:pointer}
+.filter{display:grid;gap:10px}.filter label{font-size:13px;color:#555;display:grid;gap:6px}
+.stat{background:#fff6f9;border:1px solid #ffd4e2;border-radius:14px;padding:12px;font-size:13px;color:#555;line-height:1.6}
+.modal{position:absolute;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+.modal.show{display:flex}
+.modal-card{background:#fff;border-radius:20px;max-width:340px;width:100%;overflow:hidden}
+.modal-body{padding:18px}.modal-body h2{color:#fd267a;margin-bottom:6px}.modal-body p{font:14px/1.5 Arial;color:#555;margin-bottom:10px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.pill{background:#fff0f5;color:#fd267a;padding:4px 8px;border-radius:999px;font-size:12px;font-weight:700}
+.row{display:flex;gap:8px}.row button{flex:1;padding:10px;border:none;border-radius:10px;font-weight:700;cursor:pointer}.primary{background:#fd267a;color:#fff}.ghost{background:#f2f2f2}
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.85);color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;opacity:0;transition:.2s;z-index:50}.toast.show{opacity:1}
+@media (max-width:920px){.shell{grid-template-columns:1fr}.side{min-height:420px}}
+@media (max-width:480px){body{padding:12px}.phone,.side{border-radius:22px}.card-area{height:430px}.photo{height:320px;font-size:96px}.name{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="phone">
+    <div class="header">
+      <div class="logo">tinder</div>
+      <div class="icons">
+        <button class="icon-btn" id="btnProfile" title="Profile">👤</button>
+        <button class="icon-btn active" id="btnSwipe" title="Swipe">🔥</button>
+        <button class="icon-btn" id="btnMatches" title="Matches">💬</button>
+      </div>
+    </div>
+    <div class="card-area" id="cardArea"></div>
+    <div class="empty" id="empty"><div class="e">🎉</div><h2>That's everyone!</h2><p style="margin-top:8px;color:#777">Adjust filters or reset the deck to keep swiping.</p><button class="send" style="margin-top:14px" onclick="resetDeck()">Reset Deck</button></div>
+    <div class="actions">
+      <button class="act small" id="rewindBtn" title="Rewind">↺</button>
+      <button class="act" id="nopeBtn" title="Nope">✕</button>
+      <button class="act small" id="superBtn" title="Super Like">⭐</button>
+      <button class="act" id="likeBtn" title="Like">♥</button>
+    </div>
+    <div class="modal" id="profileModal"><div class="modal-card"><div class="photo" id="modalPhoto" style="height:240px;font-size:90px"></div><div class="modal-body"><h2 id="modalName"></h2><p id="modalBio"></p><div class="pills" id="modalPills"></div><div class="row"><button class="ghost" onclick="closeModal()">Close</button><button class="primary" onclick="likeFromModal()">Like</button></div></div></div></div>
+  </div>
+
+  <div class="side">
+    <div class="tabs">
+      <button class="active" data-tab="matches">Matches</button>
+      <button data-tab="chat">Chat</button>
+      <button data-tab="filters">Filters</button>
+    </div>
+    <div class="panel active" id="tab-matches"></div>
+    <div class="panel" id="tab-chat">
+      <div class="chat" style="height:100%">
+        <div class="chat-log" id="chatLog"><div style="color:#888;font-size:13px">Match with someone to start chatting.</div></div>
+        <div class="chat-compose"><input id="chatInput" placeholder="Say something nice..." maxlength="120"><button class="send" id="sendChat">Send</button></div>
+      </div>
+    </div>
+    <div class="panel" id="tab-filters">
+      <div class="filter">
+        <label>Max distance <input type="range" id="dist" min="1" max="10" value="10"><span id="distVal">10 miles</span></label>
+        <label>Minimum age <input type="range" id="age" min="21" max="30" value="21"><span id="ageVal">21+</span></label>
+        <label>Show <select id="show"><option value="all">Everyone</option><option value="near">Nearby (≤ 3 mi)</option><option value="popular">Popular profiles</option></select></label>
+        <div class="stat" id="stats"></div>
+        <button class="send" onclick="resetDeck()">Apply / Reset Deck</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const profiles=[
+  {id:'p1',name:'Sarah',age:24,distance:2,emoji:'👩',color:'linear-gradient(135deg,#667eea,#764ba2)',bio:'Coffee, concerts, and spontaneous road trips.',tags:['Music','Travel','Dogs'],popular:true},
+  {id:'p2',name:'Mike',age:26,distance:5,emoji:'👨',color:'linear-gradient(135deg,#f093fb,#f5576c)',bio:'Runner. Tacos. Will debate best pizza slice.',tags:['Fitness','Food'],popular:false},
+  {id:'p3',name:'Emily',age:23,distance:3,emoji:'👱‍♀️',color:'linear-gradient(135deg,#4facfe,#00f2fe)',bio:'Museum dates and terrible puns.',tags:['Art','Puns'],popular:true},
+  {id:'p4',name:'David',age:27,distance:1,emoji:'🧑',color:'linear-gradient(135deg,#43e97b,#38f9d7)',bio:'Building apps by day, cooking badly by night.',tags:['Tech','Cooking'],popular:false},
+  {id:'p5',name:'Lisa',age:25,distance:4,emoji:'👩‍🦰',color:'linear-gradient(135deg,#fa709a,#fee140)',bio:'Looking for the best dumplings in town.',tags:['Food','Books'],popular:true},
+  {id:'p6',name:'James',age:28,distance:6,emoji:'👨‍🦱',color:'linear-gradient(135deg,#30cfd0,#330867)',bio:'Photographer. Always chasing golden hour.',tags:['Photos','Hiking'],popular:false}
+];
+let deck=[], history=[], matches=[], activeMatch=null, likes=0, nopes=0, supers=0;
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),1600));}
+function filters(){return {dist:+$('#dist').value,age:+$('#age').value,show:$('#show').value};}
+function applyFilters(){const f=filters(); $('#distVal').textContent=f.dist+' miles'; $('#ageVal').textContent=f.age+'+'; return profiles.filter(p=>p.distance<=f.dist && p.age>=f.age && (f.show==='all' || (f.show==='near'&&p.distance<=3) || (f.show==='popular'&&p.popular))); }
+function resetDeck(){deck=applyFilters().map(p=>p.id); history=[]; render(); toast('Deck refreshed');}
+function currentProfile(){return profiles.find(p=>p.id===deck[0]);}
+function renderStats(){$('#stats').innerHTML=`<b>Deck:</b> ${deck.length} profiles<br><b>Likes:</b> ${likes} · <b>Nopes:</b> ${nopes} · <b>Super Likes:</b> ${supers}<br><b>Matches:</b> ${matches.length}`;}
+function renderCards(){const area=$('#cardArea'); area.innerHTML=''; const ids=deck.slice(0,2); if(!ids.length){$('#empty').classList.add('active'); renderStats(); return;} $('#empty').classList.remove('active'); ids.reverse().forEach((id,idx)=>{const p=profiles.find(x=>x.id===id); const top=idx===ids.length-1; const card=document.createElement('div'); card.className='card'; card.style.zIndex=10+idx; if(!top){card.style.transform='scale(.96) translateY(10px)';} card.innerHTML=`<div class="photo" style="background:${p.color}">${p.emoji}<div class="badge nope">NOPE</div><div class="badge like">LIKE</div></div><div class="info"><div><span class="name">${p.name}</span> <span class="age">${p.age}</span></div><div class="meta">📍 ${p.distance} miles away</div><div class="bio">${p.bio}</div></div>`; if(top) attachDrag(card); card.onclick=e=>{if(e.target.closest('.badge'))return; openModal(p.id);}; area.appendChild(card); }); renderStats(); }
+function attachDrag(card){let startX=0,curX=0,drag=false; const start=e=>{drag=true;card.classList.add('swiping');startX=(e.touches?e.touches[0].clientX:e.clientX); moveEv('add');}; const move=e=>{if(!drag)return; curX=(e.touches?e.touches[0].clientX:e.clientX); const dx=curX-startX; card.style.transform=`translateX(${dx}px) rotate(${dx*0.08}deg)`; card.classList.toggle('show-nope',dx<-40); card.classList.toggle('show-like',dx>40);}; const end=()=>{if(!drag)return; drag=false; moveEv('remove'); const dx=curX-startX; card.classList.remove('swiping','show-nope','show-like'); if(Math.abs(dx)>90) swipe(dx>0?'right':'left'); else card.style.transform=''; }; function moveEv(op){const m=op==='add'?'addEventListener':'removeEventListener'; document[m]('mousemove',move); document[m]('touchmove',move,{passive:false}); document[m]('mouseup',end); document[m]('touchend',end);} card.addEventListener('mousedown',start); card.addEventListener('touchstart',start,{passive:true}); }
+function swipe(dir){const p=currentProfile(); if(!p) return; const card=$('.card'); if(card) card.classList.add(dir==='right'?'swipe-right':'swipe-left'); history.push({id:p.id,dir}); deck.shift(); if(dir==='right'){likes++; maybeMatch(p);} else nopes++; setTimeout(()=>{renderCards();},280); }
+function superLike(){const p=currentProfile(); if(!p) return; supers++; likes++; history.push({id:p.id,dir:'super'}); deck.shift(); maybeMatch(p,true); toast('⭐ Super Like sent!'); renderCards(); }
+function maybeMatch(p,superLike=false){if(superLike || Math.random()>0.45){ if(!matches.find(m=>m.id===p.id)){ matches.unshift({id:p.id,messages:[{from:'them',text: superLike?'Super Like? Bold move. 😄':'Hey! Nice to match with you.'}]}); activeMatch=p.id; renderMatches(); renderChat(); toast(`It's a match with ${p.name}!`); } }}
+function renderMatches(){ $('#tab-matches').innerHTML = matches.length ? matches.map(m=>{const p=profiles.find(x=>x.id===m.id); const last=m.messages[m.messages.length-1]; return `<div class="match" data-id="${m.id}"><div class="av" style="background:${p.color}22">${p.emoji}</div><div style="flex:1"><b>${p.name}</b><span>${last?last.text:'New match'}</span></div></div>`;}).join('') : '<div style="color:#888;font-size:14px;padding:8px">No matches yet. Start swiping.</div>'; $$('#tab-matches .match').forEach(el=>el.onclick=()=>{activeMatch=el.dataset.id; switchTab('chat'); renderChat();}); }
+function renderChat(){ if(!activeMatch || !matches.find(m=>m.id===activeMatch)){ $('#chatLog').innerHTML='<div style="color:#888;font-size:13px">Match with someone to start chatting.</div>'; return; } const m=matches.find(x=>x.id===activeMatch); const p=profiles.find(x=>x.id===m.id); $('#chatLog').innerHTML=`<div style="font-size:12px;color:#888;margin-bottom:10px">Chat with ${p.name}</div>` + m.messages.map(msg=>`<div class="bub ${msg.from}">${escapeHtml(msg.text)}</div>`).join(''); $('#chatLog').scrollTop=$('#chatLog').scrollHeight; }
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function sendChat(){const txt=$('#chatInput').value.trim(); if(!txt || !activeMatch) return; const m=matches.find(x=>x.id===activeMatch); m.messages.push({from:'me',text:txt}); $('#chatInput').value=''; renderChat(); renderMatches(); setTimeout(()=>{m.messages.push({from:'them',text:autoReply(txt)}); renderChat(); renderMatches();},900); }
+function autoReply(t){t=t.toLowerCase(); if(t.includes('hey')||t.includes('hi')) return 'Hey! How’s your day going?'; if(t.includes('coffee')) return 'I’m always down for coffee ☕'; if(t.includes('?')) return 'Good question — tell me yours first!'; return 'Haha, love that. What are you up to this weekend?'; }
+function switchTab(name){$$('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===name)); $$('.panel').forEach(p=>p.classList.toggle('active',p.id==='tab-'+name)); $$('.icon-btn').forEach(b=>b.classList.remove('active')); if(name==='matches'||name==='chat') $('#btnMatches').classList.add('active'); if(name==='filters') $('#btnProfile').classList.add('active'); }
+function openModal(id){const p=profiles.find(x=>x.id===id); $('#modalPhoto').style.background=p.color; $('#modalPhoto').textContent=p.emoji; $('#modalName').textContent=`${p.name}, ${p.age}`; $('#modalBio').textContent=p.bio + ` • ${p.distance} miles away.`; $('#modalPills').innerHTML=p.tags.map(t=>`<span class="pill">${t}</span>`).join(''); $('#profileModal').classList.add('show'); $('#profileModal').dataset.id=id; }
+function closeModal(){$('#profileModal').classList.remove('show');}
+function likeFromModal(){closeModal(); swipe('right');}
+function render(){renderCards(); renderMatches(); renderChat(); renderStats();}
+$('#nopeBtn').onclick=()=>swipe('left'); $('#likeBtn').onclick=()=>swipe('right'); $('#superBtn').onclick=superLike; $('#rewindBtn').onclick=()=>{const last=history.pop(); if(!last){toast('Nothing to rewind');return;} deck.unshift(last.id); if(last.dir==='right'||last.dir==='super'){likes=Math.max(0,likes-1); matches=matches.filter(m=>m.id!==last.id); if(activeMatch===last.id) activeMatch=matches[0]?.id||null;} else nopes=Math.max(0,nopes-1); if(last.dir==='super') supers=Math.max(0,supers-1); render(); toast('Rewound last swipe');};
+$('#sendChat').onclick=sendChat; $('#chatInput').addEventListener('keydown',e=>{if(e.key==='Enter') sendChat();});
+$$('.tabs button').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+$('#btnMatches').onclick=()=>switchTab('matches'); $('#btnProfile').onclick=()=>switchTab('filters'); $('#btnSwipe').onclick=()=>{switchTab('matches'); toast('Swipe deck ready');};
+['dist','age','show'].forEach(id=>$('#'+id).addEventListener('input',()=>{applyFilters(); renderStats(); $('#distVal').textContent=$('#dist').value+' miles'; $('#ageVal').textContent=$('#age').value+'+';}));
+$('#profileModal').onclick=e=>{if(e.target.id==='profileModal') closeModal();};
+resetDeck();
+</script>
+
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

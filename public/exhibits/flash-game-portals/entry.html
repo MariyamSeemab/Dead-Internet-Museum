@@ -5,49 +5,58 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FreeFlashGamez.net - 1000s of Free Online Games!</title>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: Verdana, Tahoma, Arial, sans-serif; font-size: 11px; background: #0a1a3a; background: linear-gradient(#1c3d7a, #07132b 600px); color: #222; }
-  .site { width: 900px; margin: 0 auto; }
-  .head { background: linear-gradient(#5aa0ff, #1d5fc4); border: 2px solid #0b2f6b; border-top: 0; padding: 10px 14px; display: flex; align-items: center; gap: 14px; }
-  .logo { font: bold 30px 'Arial Black', Impact, Verdana; color: #ffde00; text-shadow: 2px 2px 0 #c0392b, 4px 4px 0 #000; font-style: italic; }
-  .logo small { font: bold 11px Verdana; color: #fff; text-shadow: 1px 1px 0 #000; display: block; font-style: normal; }
-  .search { margin-left: auto; display: flex; gap: 3px; } .search input { padding: 3px; width: 170px; border: 1px solid #0b2f6b; }
-  .gbtn { background: linear-gradient(#ffe36b, #f5a800); border: 1px solid #a66b00; font: bold 11px Verdana; padding: 3px 9px; cursor: pointer; border-radius: 3px; }
-  .nav { background: #0b2f6b; display: flex; border-left: 2px solid #0b2f6b; border-right: 2px solid #0b2f6b; }
-  .nav a { color: #fff; padding: 6px 12px; cursor: pointer; font-weight: bold; text-decoration: none; border-right: 1px solid #1d5fc4; }
-  .nav a.on, .nav a:hover { background: #ffde00; color: #0b2f6b; }
-  .body { display: grid; grid-template-columns: 1fr 170px; gap: 8px; background: #e8eef8; border: 2px solid #0b2f6b; border-top: 0; padding: 8px; }
-  .boxh { background: linear-gradient(#ff8a00, #d35400); color: #fff; font: bold 12px Verdana; padding: 4px 8px; border: 1px solid #8a3600; }
-  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 8px; background: #fff; border: 1px solid #9ab; border-top: 0; min-height: 300px; }
-  .card { border: 1px solid #9ab; background: #f6f9ff; padding: 5px; cursor: pointer; text-align: center; }
-  .card:hover { border-color: #ff8a00; background: #fff6df; }
-  .thumb { height: 70px; font-size: 40px; display: flex; align-items: center; justify-content: center; border: 1px solid #ccd; margin-bottom: 4px; }
-  .card b { color: #0b2f6b; display: block; }
-  .stars span { cursor: pointer; color: #ccc; font-size: 13px; } .stars span.f { color: #f5a800; }
-  .meta { color: #777; font-size: 10px; }
-  .new { background: #e00; color: #fff; font-size: 9px; padding: 0 3px; font-weight: bold; }
-  .side .boxh { margin-top: 0; } .side ol { background: #fff; border: 1px solid #9ab; border-top: 0; padding: 6px 6px 6px 24px; margin-bottom: 8px; }
-  .side li { padding: 2px 0; cursor: pointer; color: #0b2f6b; } .side li:hover { text-decoration: underline; }
-  .ad { background: #fffbe0; border: 1px dashed #c90; padding: 8px; text-align: center; margin-bottom: 8px; font-weight: bold; color: #a33; cursor: pointer; }
-  .about { width: 900px; margin: 10px auto 20px; background: #fff; border: 2px solid #0b2f6b; padding: 10px 14px; line-height: 1.6; font-size: 12px; }
-  .ov { position: fixed; inset: 0; background: rgba(0,0,20,0.8); display: none; align-items: center; justify-content: center; z-index: 10; }
-  .ov.on { display: flex; }
-  .player { background: #222; border: 3px solid #ff8a00; width: 520px; }
-  .player .ph { background: linear-gradient(#ff8a00, #d35400); color: #fff; font-weight: bold; padding: 5px 8px; display: flex; justify-content: space-between; }
-  .player .ph span { cursor: pointer; }
-  .stage { width: 514px; height: 340px; position: relative; background: #000; color: #fff; }
-  canvas { display: block; margin: 10px auto; background: #000; }
-  .pre { position: absolute; inset: 0; background: #fff; color: #333; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
-  .fakead { width: 300px; height: 150px; border: 2px solid #333; background: linear-gradient(135deg, #8ef, #fd6); display: flex; flex-direction: column; align-items: center; justify-content: center; font: bold 16px Arial; text-align: center; cursor: pointer; }
-  .lbar { width: 300px; height: 14px; border: 1px solid #333; background: #eee; } .lbar div { height: 100%; background: #3a3; }
-  .noflash { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background: #333; text-align: center; padding: 20px; }
-  .pinfo { padding: 5px 8px; color: #ccc; display: flex; justify-content: space-between; }
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Verdana,Tahoma,Arial,sans-serif;font-size:11px;background:linear-gradient(#1c3d7a,#07132b 600px);color:#222;padding-bottom:80px}
+.site{width:min(940px,96vw);margin:0 auto}
+.head{background:linear-gradient(#5aa0ff,#1d5fc4);border:2px solid #0b2f6b;border-top:0;padding:10px 14px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font:bold 30px 'Arial Black',Impact,Verdana;color:#ffde00;text-shadow:2px 2px 0 #c0392b,4px 4px 0 #000;font-style:italic;cursor:pointer}
+.logo small{font:bold 11px Verdana;color:#fff;text-shadow:1px 1px 0 #000;display:block;font-style:normal}
+.search{margin-left:auto;display:flex;gap:3px}.search input{padding:4px;width:170px;border:1px solid #0b2f6b}
+.gbtn{background:linear-gradient(#ffe36b,#f5a800);border:1px solid #a66b00;font:bold 11px Verdana;padding:4px 9px;cursor:pointer;border-radius:3px;color:#222}
+.gbtn:hover{filter:brightness(1.03)}
+.nav{background:#0b2f6b;display:flex;border-left:2px solid #0b2f6b;border-right:2px solid #0b2f6b;overflow:auto}
+.nav a{color:#fff;padding:7px 12px;cursor:pointer;font-weight:bold;text-decoration:none;border-right:1px solid #1d5fc4;white-space:nowrap}
+.nav a.on,.nav a:hover{background:#ffde00;color:#0b2f6b}
+.body{display:grid;grid-template-columns:1fr 190px;gap:8px;background:#e8eef8;border:2px solid #0b2f6b;border-top:0;padding:8px}
+.boxh{background:linear-gradient(#ff8a00,#d35400);color:#fff;font:bold 12px Verdana;padding:4px 8px;border:1px solid #8a3600}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:8px;background:#fff;border:1px solid #9ab;border-top:0;min-height:320px}
+.card{border:1px solid #9ab;background:#f6f9ff;padding:5px;cursor:pointer;text-align:center;position:relative}
+.card:hover{border-color:#ff8a00;background:#fff6df}
+.fav{position:absolute;top:4px;right:4px;border:1px solid #cda;background:#fff;padding:0 4px;font-size:12px;cursor:pointer;border-radius:3px}
+.fav.on{color:#d33}
+.thumb{height:70px;font-size:40px;display:flex;align-items:center;justify-content:center;border:1px solid #ccd;margin-bottom:4px}
+.card b{color:#0b2f6b;display:block;min-height:28px}
+.stars span{cursor:pointer;color:#ccc;font-size:13px}.stars span.f{color:#f5a800}
+.meta{color:#777;font-size:10px;margin-top:2px}
+.new{background:#e00;color:#fff;font-size:9px;padding:0 3px;font-weight:bold}
+.side .boxh{margin-top:0}.side ol,.side .box{background:#fff;border:1px solid #9ab;border-top:0;padding:6px 6px 6px 24px;margin-bottom:8px}
+.side .box{padding:8px}
+.side li{padding:2px 0;cursor:pointer;color:#0b2f6b}.side li:hover{text-decoration:underline}
+.ad{background:#fffbe0;border:1px dashed #c90;padding:8px;text-align:center;margin-bottom:8px;font-weight:bold;color:#a33;cursor:pointer}
+.about{width:min(940px,96vw);margin:10px auto 20px;background:#fff;border:2px solid #0b2f6b;padding:10px 14px;line-height:1.6;font-size:12px}
+.ov{position:fixed;inset:0;background:rgba(0,0,20,.8);display:none;align-items:center;justify-content:center;z-index:30;padding:10px}
+.ov.on{display:flex}
+.player{background:#222;border:3px solid #ff8a00;width:min(540px,100%)}
+.player .ph{background:linear-gradient(#ff8a00,#d35400);color:#fff;font-weight:bold;padding:5px 8px;display:flex;justify-content:space-between;gap:8px}
+.player .ph span{cursor:pointer}
+.stage{width:100%;max-width:534px;height:340px;position:relative;background:#000;color:#fff;margin:0 auto}
+canvas{display:block;margin:10px auto;background:#000;max-width:100%}
+.pre{position:absolute;inset:0;background:#fff;color:#333;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px}
+.fakead{width:min(300px,90%);height:150px;border:2px solid #333;background:linear-gradient(135deg,#8ef,#fd6);display:flex;flex-direction:column;align-items:center;justify-content:center;font:bold 16px Arial;text-align:center;cursor:pointer}
+.lbar{width:min(300px,90%);height:14px;border:1px solid #333;background:#eee}.lbar div{height:100%;background:#3a3}
+.noflash{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#333;text-align:center;padding:20px}
+.pinfo{padding:6px 8px;color:#ccc;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pactions{padding:0 8px 8px;display:flex;gap:6px;flex-wrap:wrap}
+.comment-list{background:#fff;border:1px solid #9ab;max-height:130px;overflow:auto;padding:6px;margin-top:6px}
+.comment{padding:4px 0;border-bottom:1px dotted #ccc;font-size:11px}.comment:last-child{border-bottom:0}
+@media (max-width:820px){.body{grid-template-columns:1fr}.grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:560px){.grid{grid-template-columns:repeat(2,1fr)}.search{margin-left:0;width:100%}.search input{flex:1;width:auto}.logo{font-size:24px}.stage{height:300px}}
 </style>
 </head>
 <body>
 <div class="site">
   <div class="head">
-    <div class="logo">FreeFlashGamez<small>★ 1000s of FREE online games ★ no download! ★</small></div>
+    <div class="logo" onclick="resetHome()">FreeFlashGamez<small>★ 1000s of FREE online games ★ no download! ★</small></div>
     <div class="search"><input id="q" placeholder="Search games..." onkeydown="if(event.key==='Enter')search()"><button class="gbtn" onclick="search()">Search</button></div>
   </div>
   <div class="nav" id="nav"></div>
@@ -60,158 +69,113 @@
       <div class="boxh">🔥 Most Played</div><ol id="top"></ol>
       <div class="ad" onclick="this.textContent='Congratulations!! You are NOT the 1,000,000th visitor. 🙃'">🎉 YOU ARE THE 1,000,000th VISITOR! CLICK HERE! 🎉</div>
       <div class="boxh">🏆 Your High Scores</div><ol id="hs"></ol>
-      <div class="boxh">📊 Site Stats</div><div style="background:#fff;border:1px solid #9ab;border-top:0;padding:6px;margin-bottom:8px">Games: <b id="gcount"></b><br>Plays today: <b id="playsToday">48,211</b><br>Online now: <b id="online">1,337</b></div>
-      <div class="gbtn" style="text-align:center" onclick="this.textContent='★ Bookmarked! (Ctrl+D) ★'">★ Bookmark Us! ★</div>
+      <div class="boxh">⭐ Favorites</div><div class="box" id="favBox">No favorites yet. Click ☆ on a game.</div>
+      <div class="boxh">📊 Site Stats</div><div class="box">Games: <b id="gcount"></b><br>Plays today: <b id="playsToday">48,211</b><br>Online now: <b id="online">1,337</b></div>
+      <button class="gbtn" style="width:100%;margin-bottom:8px" onclick="toggleFavFilter(this)">Show Favorites Only</button>
+      <button class="gbtn" style="width:100%" id="bookmarkBtn" onclick="bookmark()">★ Bookmark Us! ★</button>
     </div>
   </div>
 </div>
-<div class="about"><b>Flash game portals (about 1999-2020).</b> Hundreds of sites like this one hosted free browser games made in Macromedia (later Adobe) Flash. Developers earned money from ads shown in "preloaders" before a game started and from sponsorship deals, and sites competed with "Most Played" lists, star ratings and endless thumbnail grids. Mobile app stores, the iPhone's lack of Flash support, and browsers phasing out plugins pulled players away. Adobe ended Flash Player support on December 31, 2020, and many portals closed or became archives. Projects such as Flashpoint and the Ruffle emulator now preserve many of these games.<br><b>Try:</b> filter by category, search, rate games with the stars, sit through (or click) the preloader ad, then play <b>Brick Buster</b> (mouse or ← →) or <b>Snake Classic</b> (arrow keys). Other games show what happens to Flash content today.</div>
+<div class="about"><b>Flash game portals (1999-2020).</b> Sites like this hosted thousands of free browser games built in Flash. Preloader ads, star ratings, "Most Played" lists, and comment boxes kept players clicking. When mobile apps rose and browsers killed plugins, these portals faded; Adobe ended Flash support on Dec 31, 2020. Preservation projects like Ruffle and Flashpoint keep the era alive. <br><b>Try:</b> filter categories, search, rate games, favorite them, play <b>Brick Buster</b> or <b>Snake Classic</b>, and leave a comment.</div>
+
 <div class="ov" id="ov"><div class="player">
   <div class="ph"><b id="ptitle"></b><span onclick="closeGame()">✖ Close</span></div>
   <div class="stage" id="stage"></div>
   <div class="pinfo"><span id="pscore">Score: 0</span><span id="phelp"></span></div>
+  <div class="pactions">
+    <button class="gbtn" id="playFavBtn" onclick="toggleCurrentFav()">☆ Favorite</button>
+    <button class="gbtn" onclick="shareGame()">Share</button>
+    <button class="gbtn" onclick="addCommentPrompt()">Add Comment</button>
+  </div>
+  <div style="padding:0 8px 8px;color:#ddd"><b style="font-size:11px">Comments</b><div class="comment-list" id="commentList"></div></div>
 </div></div>
+
 <script>
-const $ = id => document.getElementById(id);
-const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const cats = ['All', 'Action', 'Puzzle', 'Arcade', 'Sports', 'Shooter'];
-const games = [
-  { n: 'Brick Buster', c: 'Arcade', e: '🧱', bg: '#335', play: 'breakout', p: 912044, r: [5, 4, 5, 4], isNew: 1 },
-  { n: 'Snake Classic', c: 'Arcade', e: '🐍', bg: '#253', play: 'snake', p: 700312, r: [4, 4, 5] },
-  { n: 'Stick Ninja 3', c: 'Action', e: '🥷', bg: '#433', p: 1544021, r: [5, 5, 4] },
-  { n: 'Bubble Popper Deluxe', c: 'Puzzle', e: '🫧', bg: '#7ad', p: 388120, r: [3, 4] },
-  { n: 'Penalty Kick Pro', c: 'Sports', e: '⚽', bg: '#3a3', p: 251887, r: [4, 3, 3] },
-  { n: 'Alien Blaster X', c: 'Shooter', e: '👾', bg: '#204', p: 842311, r: [4, 5] },
-  { n: 'Tower Defender', c: 'Action', e: '🏰', bg: '#665', p: 1203304, r: [5, 5, 5, 4] },
-  { n: 'Mahjong Mania', c: 'Puzzle', e: '🀄', bg: '#c96', p: 199044, r: [3, 3, 4] },
-  { n: 'Turbo Kart 2000', c: 'Sports', e: '🏎', bg: '#a33', p: 455910, r: [4, 4] },
-  { n: 'Zombie Splat', c: 'Shooter', e: '🧟', bg: '#353', p: 977002, r: [4, 5, 5], isNew: 1 },
-  { n: 'Dress Up Studio', c: 'Puzzle', e: '👗', bg: '#d8a', p: 610284, r: [4, 3] },
-  { n: 'Bowman Duel', c: 'Shooter', e: '🏹', bg: '#664', p: 1388876, r: [5, 4, 5] },
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cats=['All','Action','Puzzle','Arcade','Sports','Shooter'];
+const games=[
+  {id:1,n:'Brick Buster',c:'Arcade',e:'🧱',bg:'#335',play:'breakout',p:912044,r:[5,4,5,4],isNew:1,comments:[{u:'arcadeKid',t:'So addictive!'}]},
+  {id:2,n:'Snake Classic',c:'Arcade',e:'🐍',bg:'#253',play:'snake',p:700312,r:[4,4,5],comments:[{u:'nokiamaster',t:'Just like my old phone.'}]},
+  {id:3,n:'Stick Ninja 3',c:'Action',e:'🥷',bg:'#433',p:1544021,r:[5,5,4],comments:[]},
+  {id:4,n:'Bubble Popper Deluxe',c:'Puzzle',e:'🫧',bg:'#7ad',p:388120,r:[3,4],comments:[]},
+  {id:5,n:'Penalty Kick Pro',c:'Sports',e:'⚽',bg:'#3a3',p:251887,r:[4,3,3],comments:[]},
+  {id:6,n:'Alien Blaster X',c:'Shooter',e:'👾',bg:'#204',p:842311,r:[4,5],comments:[]},
+  {id:7,n:'Tower Defender',c:'Action',e:'🏰',bg:'#665',p:1203304,r:[5,5,5,4],comments:[]},
+  {id:8,n:'Mahjong Mania',c:'Puzzle',e:'🀄',bg:'#c96',p:199044,r:[3,3,4],comments:[]},
+  {id:9,n:'Turbo Kart 2000',c:'Sports',e:'🏎',bg:'#a33',p:455910,r:[4,4],comments:[]},
+  {id:10,n:'Zombie Splat',c:'Shooter',e:'🧟',bg:'#353',p:977002,r:[4,5,5],isNew:1,comments:[]},
+  {id:11,n:'Dress Up Studio',c:'Puzzle',e:'👗',bg:'#d8a',p:610284,r:[4,3],comments:[]},
+  {id:12,n:'Bowman Duel',c:'Shooter',e:'🏹',bg:'#664',p:1388876,r:[5,4,5],comments:[]}
 ];
-const hs = {};
-let cat = 'All', query = '', loopStop = null, playsToday = 48211;
-const avg = g => g.r.reduce((a, b) => a + b, 0) / g.r.length;
-function renderNav() { $('nav').innerHTML = cats.map(c => `<a class="${c === cat ? 'on' : ''}" onclick="setCat('${c}')">${c} Games</a>`).join(''); }
-function setCat(c) { cat = c; query = ''; $('q').value = ''; renderNav(); render(); }
-function search() { query = $('q').value.trim(); cat = 'All'; renderNav(); render(); }
-function render() {
-  const list = games.map((g, i) => ({ g, i })).filter(({ g }) => (cat === 'All' || g.c === cat) && g.n.toLowerCase().includes(query.toLowerCase()));
-  $('gridTitle').textContent = query ? `Search results for "${query}"` : (cat === 'All' ? 'Newest Games' : cat + ' Games');
-  $('grid').innerHTML = list.length ? list.map(({ g, i }) => {
-    const a = Math.round(avg(g));
-    return `<div class="card" onclick="openGame(${i})"><div class="thumb" style="background:${g.bg}">${g.e}</div><b>${g.n} ${g.isNew ? '<span class="new">NEW!</span>' : ''}</b>
-      <div class="stars" onclick="event.stopPropagation()">${[1, 2, 3, 4, 5].map(s => `<span class="${s <= a ? 'f' : ''}" onclick="rate(${i},${s})">★</span>`).join('')}</div>
-      <div class="meta">${g.c} · ${g.p.toLocaleString()} plays · ${avg(g).toFixed(1)}/5 (${g.r.length})</div></div>`;
-  }).join('') : `<div style="grid-column:1/-1;padding:20px">No games found for "<b>${esc(query)}</b>". Try "brick" or "snake".</div>`;
-  $('top').innerHTML = [...games].sort((a, b) => b.p - a.p).slice(0, 6).map(g => `<li onclick="openGame(${games.indexOf(g)})">${g.n}</li>`).join('');
-  $('hs').innerHTML = Object.keys(hs).length ? Object.entries(hs).map(([n, s]) => `<li>${n}: <b>${s}</b></li>`).join('') : '<li style="list-style:none;margin-left:-18px;color:#888">Play a game!</li>';
-  $('gcount').textContent = games.length + ' (+988 broken)';
+let cat='All',query='',favOnly=false,playsToday=48211,loopStop=null,currentGame=null;
+const hs={}, favs=new Set();
+const avg=g=>g.r.reduce((a,b)=>a+b,0)/g.r.length;
+function renderNav(){$('nav').innerHTML=cats.map(c=>`<a class="${c===cat?'on':''}" onclick="setCat('${c}')">${c} Games</a>`).join('');}
+function setCat(c){cat=c;query='';$('q').value='';renderNav();render();}
+function search(){query=$('q').value.trim();cat='All';renderNav();render();}
+function resetHome(){query='';$('q').value='';favOnly=false;cat='All';$('bookmarkBtn').textContent='★ Bookmark Us! ★';renderNav();render();}
+function render(){
+  const list=games.filter(g=>(cat==='All'||g.c===cat)&&g.n.toLowerCase().includes(query.toLowerCase())&&(!favOnly||favs.has(g.id)));
+  $('gridTitle').textContent=query?`Search results for "${query}"`:(favOnly?'Favorite Games':(cat==='All'?'Newest Games':cat+' Games'));
+  $('grid').innerHTML=list.length?list.map(g=>{const a=Math.round(avg(g)); return `<div class="card" onclick="openGame(${g.id})"><div class="fav ${favs.has(g.id)?'on':''}" onclick="event.stopPropagation();toggleFav(${g.id})">${favs.has(g.id)?'★':'☆'}</div><div class="thumb" style="background:${g.bg}">${g.e}</div><b>${esc(g.n)} ${g.isNew?'<span class="new">NEW!</span>':''}</b><div class="stars" onclick="event.stopPropagation()">${[1,2,3,4,5].map(s=>`<span class="${s<=a?'f':''}" onclick="rate(${g.id},${s})">★</span>`).join('')}</div><div class="meta">${g.c} · ${g.p.toLocaleString()} plays · ${avg(g).toFixed(1)}/5 (${g.r.length}) · 💬 ${g.comments.length}</div></div>`;}).join(''):`<div style="grid-column:1/-1;padding:20px">No games found. Try clearing filters or adding favorites.</div>`;
+  $('top').innerHTML=[...games].sort((a,b)=>b.p-a.p).slice(0,6).map(g=>`<li onclick="openGame(${g.id})">${esc(g.n)}</li>`).join('');
+  $('hs').innerHTML=Object.keys(hs).length?Object.entries(hs).map(([n,s])=>`<li>${esc(n)}: <b>${s}</b></li>`).join(''):'<li style="list-style:none;margin-left:-18px;color:#888">Play a game!</li>';
+  $('favBox').innerHTML=favs.size?[...favs].map(id=>games.find(g=>g.id===id)).filter(Boolean).map(g=>`<div style="padding:2px 0;cursor:pointer;color:#0b2f6b" onclick="openGame(${g.id})">★ ${esc(g.n)}</div>`).join(''):'No favorites yet. Click ☆ on a game.';
+  $('gcount').textContent=games.length+' (+988 broken)';
+  $('playsToday').textContent=playsToday.toLocaleString();
 }
-function rate(i, s) { games[i].r.push(s); render(); }
+function rate(id,s){const g=games.find(x=>x.id===id); if(!g) return; g.r.push(s); render(); if(currentGame&&currentGame.id===id) renderComments(g);} 
+function toggleFav(id){if(favs.has(id)) favs.delete(id); else favs.add(id); render(); if(currentGame&&currentGame.id===id) $('playFavBtn').textContent=favs.has(id)?'★ Favorited':'☆ Favorite';}
+function toggleFavFilter(btn){favOnly=!favOnly; btn.textContent=favOnly?'Showing Favorites':'Show Favorites Only'; render();}
+function bookmark(){$('bookmarkBtn').textContent='★ Bookmarked! (Ctrl+D) ★';}
+function openGame(id){const g=games.find(x=>x.id===id); if(!g) return; currentGame=g; g.p++; playsToday++; $('ptitle').textContent=g.n; $('pscore').textContent='Score: 0'; $('phelp').textContent=''; $('playFavBtn').textContent=favs.has(id)?'★ Favorited':'☆ Favorite'; $('ov').classList.add('on'); render(); renderComments(g);
+  let pct=0, skip=5; $('stage').innerHTML=`<div class="pre"><div style="font-weight:bold">Advertisement</div><div class="fakead" id="fakead">🦷 Whiten Your Teeth With<br>This 1 Weird Trick!<br><small style="font-size:10px">click to learn more</small></div><div class="lbar"><div id="lb" style="width:0"></div></div><div id="lt">Loading... 0%</div><button class="gbtn" id="skipBtn" disabled>Skip ad in ${skip}</button></div>`;
+  $('fakead').onclick=()=>{$('fakead').innerHTML='Thanks for your interest!<br><small>(Ad network closed circa 2012.)</small>';};
+  const t=setInterval(()=>{pct=Math.min(100,pct+4+Math.random()*7); const lb=$('lb'); if(!lb){clearInterval(t);return;} lb.style.width=pct+'%'; $('lt').textContent=pct<100?`Loading... ${Math.floor(pct)}%`:'Loaded!'; skip=Math.max(0,skip-.2); const sb=$('skipBtn'); if(pct>=100&&skip<=0){sb.disabled=false; sb.textContent='▶ PLAY GAME'; sb.onclick=()=>{clearInterval(t); startGame(g);};} else sb.textContent=skip>0?`Skip ad in ${Math.ceil(skip)}`:'Loading...';},200);
+  loopStop=()=>clearInterval(t);
+}
+function closeGame(){if(loopStop) loopStop(); loopStop=null; $('ov').classList.remove('on'); $('stage').innerHTML=''; currentGame=null; render();}
+function setScore(g,s){$('pscore').textContent='Score: '+s; if(s>(hs[g.n]||0)) hs[g.n]=s; render();}
+function renderComments(g){$('commentList').innerHTML=g.comments.length?g.comments.map(c=>`<div class="comment"><b>${esc(c.u)}:</b> ${esc(c.t)}</div>`).join(''):'<div class="comment" style="color:#666">No comments yet. Be the first!</div>';}
+function toggleCurrentFav(){if(currentGame) toggleFav(currentGame.id);}
+function shareGame(){if(!currentGame) return; alert(`Share link copied!\n\nhttps://freeflashgamez.net/play/${currentGame.id}\n\n(just kidding, but the vibe is real)`);} 
+function addCommentPrompt(){if(!currentGame) return; const text=prompt('Add a comment for '+currentGame.n+':'); if(text && text.trim()){currentGame.comments.push({u:'You',t:text.trim()}); renderComments(currentGame); render();}}
+function startGame(g){ if(g.play==='breakout') return breakout(g); if(g.play==='snake') return snake(g); $('stage').innerHTML=`<div class="noflash"><div style="font-size:40px">🧩</div><b style="font-size:14px">This content requires Adobe Flash Player.</b><div>Adobe Flash Player reached end-of-life on December 31, 2020 and no longer runs in browsers.<br>The original ${esc(g.n)}.swf could not be loaded.</div><div><button class="gbtn" onclick="openGame(1)">Play Brick Buster</button> <button class="gbtn" onclick="openGame(2)">Play Snake Classic</button></div></div>`;}
 
-function openGame(i) {
-  const g = games[i]; g.p++; playsToday++;
-  $('playsToday').textContent = playsToday.toLocaleString();
-  $('ptitle').textContent = g.n; $('pscore').textContent = 'Score: 0'; $('phelp').textContent = '';
-  $('ov').classList.add('on'); render();
-  let pct = 0, skip = 6;
-  $('stage').innerHTML = `<div class="pre"><div style="font-weight:bold">Advertisement</div>
-    <div class="fakead" id="fakead">🦷 Whiten Your Teeth With<br>This 1 Weird Trick!<br><small style="font-size:10px">click to learn more</small></div>
-    <div class="lbar"><div id="lb" style="width:0"></div></div><div id="lt">Loading... 0%</div><button class="gbtn" id="skipBtn" disabled>Skip ad in ${skip}</button></div>`;
-  $('fakead').onclick = () => { $('fakead').innerHTML = 'Thanks for your interest!<br><small>(The ad network has been closed since 2012.)</small>'; };
-  const t = setInterval(() => {
-    pct = Math.min(100, pct + 4 + Math.random() * 6);
-    if (!$('lb')) return clearInterval(t);
-    $('lb').style.width = pct + '%'; $('lt').textContent = pct < 100 ? `Loading... ${Math.floor(pct)}%` : 'Loaded!';
-    skip = Math.max(0, skip - 0.2);
-    const sb = $('skipBtn');
-    if (pct >= 100 && skip <= 0) { sb.disabled = false; sb.textContent = '▶ PLAY GAME'; sb.onclick = () => { clearInterval(t); startGame(g); }; }
-    else sb.textContent = skip > 0 ? `Skip ad in ${Math.ceil(skip)}` : 'Loading...';
-  }, 200);
-  loopStop = () => clearInterval(t);
-}
-function closeGame() { if (loopStop) loopStop(); loopStop = null; $('ov').classList.remove('on'); $('stage').innerHTML = ''; render(); }
-function setScore(g, s) { $('pscore').textContent = 'Score: ' + s; if (s > (hs[g.n] || 0)) hs[g.n] = s; }
-function startGame(g) {
-  if (g.play === 'breakout') return breakout(g);
-  if (g.play === 'snake') return snake(g);
-  $('stage').innerHTML = `<div class="noflash"><div style="font-size:40px">🧩</div><b style="font-size:14px">This content requires Adobe Flash Player.</b><div>Adobe Flash Player reached end-of-life on December 31, 2020 and no longer runs in browsers.<br>The original ${esc(g.n)}.swf could not be loaded.</div><div><button class="gbtn" onclick="openGame(0)">Play Brick Buster instead</button> <button class="gbtn" onclick="openGame(1)">Play Snake Classic</button></div></div>`;
-}
-
-function breakout(g) {
-  $('stage').innerHTML = '<canvas id="cv" width="480" height="320"></canvas>';
-  $('phelp').textContent = 'Mouse or ← → to move · click to launch';
-  const cv = $('cv'), x = cv.getContext('2d');
-  const colors = ['#e74c3c', '#e67e22', '#f1c40f', '#2ecc71', '#3498db'];
-  let bricks = [], pad = { x: 200, w: 80 }, ball, lives = 3, score = 0, level = 1, keys = {}, run = true, msg = 'Click to launch!';
-  function makeBricks() { bricks = []; for (let r = 0; r < 5; r++) for (let c = 0; c < 10; c++) bricks.push({ x: 8 + c * 47, y: 30 + r * 18, a: true, col: colors[r], pts: (5 - r) * 10 }); }
-  function resetBall() { ball = { x: pad.x + pad.w / 2, y: 290, vx: 0, vy: 0, stuck: true }; }
+function breakout(g){
+  $('stage').innerHTML='<canvas id="cv" width="480" height="320"></canvas>'; $('phelp').textContent='Mouse or ← → to move · click/space to launch';
+  const cv=$('cv'),x=cv.getContext('2d'),colors=['#e74c3c','#e67e22','#f1c40f','#2ecc71','#3498db'];
+  let bricks=[],pad={x:200,w:80},ball,lives=3,score=0,level=1,keys={},run=true,msg='Click to launch!';
+  function makeBricks(){bricks=[]; for(let r=0;r<5;r++) for(let c=0;c<10;c++) bricks.push({x:8+c*47,y:30+r*18,a:true,col:colors[r],pts:(5-r)*10});}
+  function resetBall(){ball={x:pad.x+pad.w/2,y:290,vx:0,vy:0,stuck:true};}
   makeBricks(); resetBall();
-  cv.onmousemove = e => { const r = cv.getBoundingClientRect(); pad.x = Math.max(0, Math.min(480 - pad.w, e.clientX - r.left - pad.w / 2)); };
-  cv.onclick = () => { if (lives <= 0) { lives = 3; score = 0; level = 1; makeBricks(); resetBall(); msg = 'Click to launch!'; setScore(g, 0); return; } if (ball.stuck) { ball.stuck = false; ball.vx = 2.5 * (Math.random() < 0.5 ? -1 : 1); ball.vy = -(3.5 + level * 0.4); msg = ''; } };
-  const kd = e => { keys[e.key] = true; if (e.key === ' ') cv.onclick(); }, ku = e => { keys[e.key] = false; };
-  addEventListener('keydown', kd); addEventListener('keyup', ku);
-  function step() {
-    if (!run) return;
-    if (keys.ArrowLeft) pad.x = Math.max(0, pad.x - 7); if (keys.ArrowRight) pad.x = Math.min(480 - pad.w, pad.x + 7);
-    if (ball.stuck) { ball.x = pad.x + pad.w / 2; ball.y = 290; }
-    else {
-      ball.x += ball.vx; ball.y += ball.vy;
-      if (ball.x < 5 || ball.x > 475) { ball.vx *= -1; ball.x = Math.max(5, Math.min(475, ball.x)); }
-      if (ball.y < 5) { ball.vy = Math.abs(ball.vy); }
-      if (ball.vy > 0 && ball.y > 293 && ball.y < 305 && ball.x > pad.x - 4 && ball.x < pad.x + pad.w + 4) {
-        const hit = (ball.x - (pad.x + pad.w / 2)) / (pad.w / 2); const sp = Math.hypot(ball.vx, ball.vy);
-        ball.vx = sp * Math.sin(hit * 1.1); ball.vy = -Math.abs(sp * Math.cos(hit * 1.1));
-      }
-      for (const b of bricks) if (b.a && ball.x > b.x - 4 && ball.x < b.x + 49 && ball.y > b.y - 4 && ball.y < b.y + 20) { b.a = false; ball.vy *= -1; score += b.pts; setScore(g, score); break; }
-      if (ball.y > 330) { lives--; if (lives > 0) { resetBall(); msg = 'Ouch! Click to launch'; } else { msg = 'GAME OVER - click to restart'; ball.stuck = true; } }
-      if (!bricks.some(b => b.a)) { level++; makeBricks(); resetBall(); msg = 'Level ' + level + '! Click to launch'; }
-    }
-    x.fillStyle = '#000'; x.fillRect(0, 0, 480, 320);
-    bricks.forEach(b => { if (b.a) { x.fillStyle = b.col; x.fillRect(b.x, b.y, 45, 16); x.fillStyle = 'rgba(255,255,255,0.3)'; x.fillRect(b.x, b.y, 45, 4); } });
-    x.fillStyle = '#ddd'; x.fillRect(pad.x, 298, pad.w, 10);
-    if (lives > 0 || !ball.stuck) { x.fillStyle = '#fff'; x.beginPath(); x.arc(ball.x, ball.y, 5, 0, 7); x.fill(); }
-    x.fillStyle = '#ff0'; x.font = 'bold 12px Verdana'; x.fillText(`Score ${score}   Lives ${'♥'.repeat(Math.max(0, lives))}   Level ${level}`, 8, 16);
-    if (msg) { x.textAlign = 'center'; x.font = 'bold 16px Verdana'; x.fillText(msg, 240, 200); x.textAlign = 'left'; }
-    requestAnimationFrame(step);
+  cv.onmousemove=e=>{const r=cv.getBoundingClientRect(); pad.x=Math.max(0,Math.min(480-pad.w,e.clientX-r.left-pad.w/2));};
+  const launch=()=>{if(lives<=0){lives=3;score=0;level=1;makeBricks();resetBall();msg='Click to launch!';setScore(g,0);return;} if(ball.stuck){ball.stuck=false; ball.vx=2.7*(Math.random()<.5?-1:1); ball.vy=-(3.6+level*.35); msg='';}};
+  cv.onclick=launch;
+  const kd=e=>{keys[e.key]=true; if(e.key===' ') {e.preventDefault(); launch();}}; const ku=e=>{keys[e.key]=false;};
+  addEventListener('keydown',kd); addEventListener('keyup',ku);
+  function step(){ if(!run) return; if(keys.ArrowLeft) pad.x=Math.max(0,pad.x-7); if(keys.ArrowRight) pad.x=Math.min(480-pad.w,pad.x+7); if(ball.stuck){ball.x=pad.x+pad.w/2; ball.y=290;} else { ball.x+=ball.vx; ball.y+=ball.vy; if(ball.x<5||ball.x>475){ball.vx*=-1; ball.x=Math.max(5,Math.min(475,ball.x));} if(ball.y<5) ball.vy=Math.abs(ball.vy); if(ball.vy>0&&ball.y>293&&ball.y<305&&ball.x>pad.x-4&&ball.x<pad.x+pad.w+4){const hit=(ball.x-(pad.x+pad.w/2))/(pad.w/2); const sp=Math.hypot(ball.vx,ball.vy); ball.vx=sp*Math.sin(hit*1.1); ball.vy=-Math.abs(sp*Math.cos(hit*1.1));} for(const b of bricks){if(b.a&&ball.x>b.x-4&&ball.x<b.x+49&&ball.y>b.y-4&&ball.y<b.y+20){b.a=false; ball.vy*=-1; score+=b.pts; setScore(g,score); break;}} if(ball.y>330){lives--; if(lives>0){resetBall(); msg='Ouch! Click to launch';} else {msg='GAME OVER - click to restart'; ball.stuck=true;}} if(!bricks.some(b=>b.a)){level++; makeBricks(); resetBall(); msg='Level '+level+'! Click to launch';}}
+    x.fillStyle='#000'; x.fillRect(0,0,480,320); bricks.forEach(b=>{if(b.a){x.fillStyle=b.col; x.fillRect(b.x,b.y,45,16); x.fillStyle='rgba(255,255,255,.3)'; x.fillRect(b.x,b.y,45,4);}}); x.fillStyle='#ddd'; x.fillRect(pad.x,298,pad.w,10); if(lives>0||!ball.stuck){x.fillStyle='#fff'; x.beginPath(); x.arc(ball.x,ball.y,5,0,7); x.fill();} x.fillStyle='#ff0'; x.font='bold 12px Verdana'; x.fillText(`Score ${score}   Lives ${'♥'.repeat(Math.max(0,lives))}   Level ${level}`,8,16); if(msg){x.textAlign='center'; x.font='bold 16px Verdana'; x.fillText(msg,240,200); x.textAlign='left';} requestAnimationFrame(step);
   }
-  step();
-  loopStop = () => { run = false; removeEventListener('keydown', kd); removeEventListener('keyup', ku); };
+  step(); loopStop=()=>{run=false; removeEventListener('keydown',kd); removeEventListener('keyup',ku);};
 }
 
-function snake(g) {
-  $('stage').innerHTML = '<canvas id="cv" width="480" height="320"></canvas>';
-  $('phelp').textContent = 'Arrow keys to steer · Space to restart';
-  const x = $('cv').getContext('2d'), S = 16, W = 30, H = 20;
-  let sn, dir, nextDir, food, score, dead;
-  function reset() { sn = [{ x: 10, y: 10 }, { x: 9, y: 10 }, { x: 8, y: 10 }]; dir = { x: 1, y: 0 }; nextDir = dir; score = 0; dead = false; placeFood(); setScore(g, 0); }
-  function placeFood() { do { food = { x: Math.floor(Math.random() * W), y: Math.floor(Math.random() * H) }; } while (sn.some(p => p.x === food.x && p.y === food.y)); }
-  const kd = e => {
-    const m = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[e.key];
-    if (m) { e.preventDefault(); if (m[0] !== -dir.x || m[1] !== -dir.y) nextDir = { x: m[0], y: m[1] }; }
-    if (e.key === ' ' && dead) reset();
-  };
-  addEventListener('keydown', kd); reset();
-  const t = setInterval(() => {
-    if (!dead) {
-      dir = nextDir; const h = { x: sn[0].x + dir.x, y: sn[0].y + dir.y };
-      if (h.x < 0 || h.y < 0 || h.x >= W || h.y >= H || sn.some(p => p.x === h.x && p.y === h.y)) dead = true;
-      else { sn.unshift(h); if (h.x === food.x && h.y === food.y) { score += 10; setScore(g, score); placeFood(); } else sn.pop(); }
-    }
-    x.fillStyle = '#031'; x.fillRect(0, 0, 480, 320);
-    x.fillStyle = '#f33'; x.fillRect(food.x * S + 2, food.y * S + 2, S - 4, S - 4);
-    sn.forEach((p, i) => { x.fillStyle = i ? '#3c3' : '#9f9'; x.fillRect(p.x * S + 1, p.y * S + 1, S - 2, S - 2); });
-    x.fillStyle = '#ff0'; x.font = 'bold 12px Verdana'; x.fillText('Score ' + score, 6, 14);
-    if (dead) { x.textAlign = 'center'; x.font = 'bold 18px Verdana'; x.fillText('GAME OVER - press Space', 240, 160); x.textAlign = 'left'; }
-  }, 110);
-  loopStop = () => { clearInterval(t); removeEventListener('keydown', kd); };
+function snake(g){
+  $('stage').innerHTML='<canvas id="cv" width="480" height="320"></canvas>'; $('phelp').textContent='Arrow keys to steer · Space to restart';
+  const x=$('cv').getContext('2d'),S=16,W=30,H=20; let sn,dir,nextDir,food,score,dead;
+  function reset(){sn=[{x:10,y:10},{x:9,y:10},{x:8,y:10}]; dir={x:1,y:0}; nextDir=dir; score=0; dead=false; placeFood(); setScore(g,0);} 
+  function placeFood(){do{food={x:Math.floor(Math.random()*W),y:Math.floor(Math.random()*H)};}while(sn.some(p=>p.x===food.x&&p.y===food.y));}
+  const kd=e=>{const m={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key]; if(m){e.preventDefault(); if(m[0]!==-dir.x||m[1]!==-dir.y) nextDir={x:m[0],y:m[1]}; } if(e.key===' '&&dead) reset();};
+  addEventListener('keydown',kd); reset();
+  const t=setInterval(()=>{ if(!dead){dir=nextDir; const h={x:sn[0].x+dir.x,y:sn[0].y+dir.y}; if(h.x<0||h.y<0||h.x>=W||h.y>=H||sn.some(p=>p.x===h.x&&p.y===h.y)) dead=true; else {sn.unshift(h); if(h.x===food.x&&h.y===food.y){score+=10; setScore(g,score); placeFood();} else sn.pop();}} x.fillStyle='#031'; x.fillRect(0,0,480,320); x.fillStyle='#f33'; x.fillRect(food.x*S+2,food.y*S+2,S-4,S-4); sn.forEach((p,i)=>{x.fillStyle=i?'#3c3':'#9f9'; x.fillRect(p.x*S+1,p.y*S+1,S-2,S-2);}); x.fillStyle='#ff0'; x.font='bold 12px Verdana'; x.fillText('Score '+score,6,14); if(dead){x.textAlign='center'; x.font='bold 18px Verdana'; x.fillText('GAME OVER - press Space',240,160); x.textAlign='left';}},110);
+  loopStop=()=>{clearInterval(t); removeEventListener('keydown',kd);};
 }
-setInterval(() => { $('online').textContent = (1200 + Math.floor(Math.random() * 300)).toLocaleString(); }, 3000);
+
+setInterval(()=>{$('online').textContent=(1200+Math.floor(Math.random()*300)).toLocaleString();},3000);
 renderNav(); render();
 </script>
 
-<!-- back-to-museum -->
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
 </body>
 </html>

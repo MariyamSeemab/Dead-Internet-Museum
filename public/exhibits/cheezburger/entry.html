@@ -1,36 +1,286 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>I Can Has Cheezburger?</title>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>I Can Has Cheezburger?</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}body{background:#fff8e1;font-family:Arial,Helvetica,sans-serif;color:#3d2b1f}
-.hdr{background:#ffc107;border-bottom:4px solid #e09a00;padding:10px 18px;display:flex;align-items:center;gap:16px}
-.logo{font:900 36px "Comic Sans MS","Trebuchet MS",Arial,sans-serif;color:#5d3a00}.logo span{color:#c62828}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#fff8e1;--ink:#3d2b1f;--gold:#ffc107;--gold2:#e09a00;--brown:#5d3a00;--card:#fff;--line:#e0c070}
+body{background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink);padding-bottom:70px}
+.hdr{background:var(--gold);border-bottom:4px solid var(--gold2);padding:10px 18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font:900 clamp(24px,5vw,36px)/1 "Comic Sans MS","Trebuchet MS",Arial,sans-serif;color:var(--brown)}.logo span{color:#c62828}
 .tagline{font-size:13px;color:#7a4e00}
-.nav{background:#5d3a00;padding:8px 18px}.nav a{color:#ffe082;text-decoration:none;margin-right:16px;font-weight:bold;font-size:13px}
-.nav a:hover{color:#fff}
-.wrap{max-width:1050px;margin:18px auto;display:grid;grid-template-columns:1fr 280px;gap:18px;padding:0 12px}
-.card{background:#fff;border:2px solid #e0c070;border-radius:8px;padding:18px;margin-bottom:16px;box-shadow:0 2px 6px rgba(0,0,0,.05)}
-.card h1{font-size:26px;color:#5d3a00;margin-bottom:12px;font-family:"Comic Sans MS",Arial,sans-serif}
-.lol{width:100%;max-width:600px;background:#f5f5f5;border:1px solid #ccc;aspect-ratio:4/3;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;margin:0 auto}
-.cap{position:absolute;left:8px;right:8px;text-align:center;font:900 36px Impact,Arial,sans-serif;color:#fff;text-shadow:3px 3px 0 #000,-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000}
-.cap.top{top:10px}.cap.bottom{bottom:10px}.cat{font-size:100px}
-.meta{display:flex;gap:10px;margin-top:12px;align-items:center;flex-wrap:wrap}.btn{padding:8px 14px;border:0;border-radius:4px;font-weight:bold;cursor:pointer}
-.like{background:#7cb342;color:#fff}.meh{background:#bdbdbd;color:#333}.info{font-size:12px;color:#666}
-.side .box{background:#fff;border:2px solid #e0c070;border-radius:8px;margin-bottom:14px;overflow:hidden}
-.box h3{padding:10px 12px;background:#fff3bf;color:#5d3a00;border-bottom:1px solid #f0ddb0;font-size:14px}
-.box li{list-style:none;padding:9px 12px;border-bottom:1px solid #f5efe0;font-size:13px}
-.box li:last-child{border:0}
-</style></head>
+.hdr-right{margin-left:auto;display:flex;gap:8px;align-items:center;font-size:13px;color:var(--brown)}
+.pill{background:#fff3bf;border:1px solid #d8b24a;border-radius:999px;padding:6px 10px;font-weight:700}
+.nav{background:var(--brown);padding:8px 18px;display:flex;gap:8px;flex-wrap:wrap}
+.nav button{background:none;border:0;color:#ffe082;font-weight:bold;font-size:13px;padding:6px 10px;border-radius:999px;cursor:pointer}
+.nav button.active,.nav button:hover{background:#7a4f07;color:#fff}
+.wrap{max-width:1100px;margin:18px auto;display:grid;grid-template-columns:1fr 290px;gap:18px;padding:0 12px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.card h1,.card h2{font-family:"Comic Sans MS","Trebuchet MS",Arial,sans-serif;color:var(--brown);margin-bottom:10px}
+.card h1{font-size:24px}.card h2{font-size:20px}
+.lol{width:100%;max-width:620px;background:#f5f5f5;border:1px solid #ccc;aspect-ratio:4/3;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;margin:0 auto;overflow:hidden;border-radius:4px}
+.lol .bg-emoji{font-size:min(24vw,120px);filter:drop-shadow(0 4px 8px rgba(0,0,0,.15));line-height:1}
+.cap{position:absolute;left:10px;right:10px;text-align:center;font:900 clamp(22px,4.5vw,40px)/1 Impact,"Arial Black",Arial,sans-serif;color:#fff;text-shadow:3px 3px 0 #000,-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000,0 3px 0 #000;letter-spacing:.5px;text-transform:uppercase;word-break:break-word}
+.cap.top{top:10px}.cap.bottom{bottom:10px}
+.meta{display:flex;gap:8px;margin-top:12px;align-items:center;flex-wrap:wrap}
+.btn{padding:8px 12px;border:0;border-radius:6px;font-weight:bold;cursor:pointer;font-size:13px}
+.btn:active{transform:translateY(1px)}
+.like{background:#7cb342;color:#fff}.meh{background:#ddd;color:#333}.share{background:#ff9800;color:#fff}.small{padding:6px 10px;font-size:12px}
+.info{font-size:12px;color:#666}
+.side .box{background:#fff;border:2px solid var(--line);border-radius:10px;margin-bottom:14px;overflow:hidden}
+.box h3{padding:10px 12px;background:#fff3bf;color:var(--brown);border-bottom:1px solid #f0ddb0;font-size:14px}
+.box ul{list-style:none}.box li{padding:9px 12px;border-bottom:1px solid #f5efe0;font-size:13px}.box li:last-child{border:0}
+.chan{cursor:pointer}.chan.active{background:#fff8d6;font-weight:700}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;font-size:12px;font-weight:700;margin:8px 0 4px;color:#6b4a10}
+input[type=text],select,textarea{width:100%;padding:9px;border:1px solid #d3b46b;border-radius:6px;font:inherit;background:#fffdf5}
+textarea{min-height:70px;resize:vertical}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.emoji-pick{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.emoji-pick button{font-size:24px;width:42px;height:42px;border:2px solid #ead39a;border-radius:8px;background:#fff;cursor:pointer}
+.emoji-pick button.sel{border-color:#ff9800;background:#fff3e0}
+.comments{margin-top:12px;border-top:1px dashed #dcc37a;padding-top:10px}
+.comment{background:#fffaf0;border:1px solid #ecdba8;border-radius:8px;padding:8px 10px;margin-bottom:8px;font-size:13px}
+.comment .who{font-weight:700;color:#7a4f07;font-size:12px}
+.comment-form{display:flex;gap:8px;margin-top:8px}.comment-form input{flex:1}
+.empty{padding:18px;text-align:center;color:#8a6a2a;font-size:13px;background:#fffaf0;border:1px dashed #dcc37a;border-radius:8px}
+.toast{position:fixed;bottom:16px;right:16px;background:#333;color:#fff;padding:10px 14px;border-radius:8px;font-size:13px;opacity:0;transform:translateY(10px);transition:.2s;z-index:5000}
+.toast.show{opacity:1;transform:none}
+.badge{display:inline-block;background:#fff3bf;color:#6b4a10;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;margin-left:6px}
+.muted{color:#777;font-size:12px}
+@media (max-width:860px){.wrap{grid-template-columns:1fr}.side{order:-1}}
+@media (max-width:520px){.grid2{grid-template-columns:1fr}.hdr-right{margin-left:0}.comment-form{flex-direction:column}}
+</style>
+</head>
 <body>
-<div class="hdr"><div><div class="logo">I Can Has <span>Cheezburger?</span></div><div class="tagline">LOLCats, FAILs, and the dawn of meme culture</div></div><div style="margin-left:auto;font-size:13px;color:#5d3a00">Submit | Login | Register</div></div>
-<div class="nav"><a href="#">Home</a><a href="#">LOLcats</a><a href="#">FAIL Blog</a><a href="#">Memebase</a><a href="#">Cute</a></div>
+<div class="hdr">
+  <div><div class="logo">I Can Has <span>Cheezburger?</span></div><div class="tagline">LOLCats, FAILs, and the dawn of meme culture</div></div>
+  <div class="hdr-right"><span class="pill" id="userPill">Guest LOLer</span><button class="btn small share" id="loginBtn">Log in</button></div>
+</div>
+<div class="nav" id="nav">
+  <button data-view="home" class="active">Home</button>
+  <button data-view="lolcats">LOLcats</button>
+  <button data-view="fail">FAIL Blog</button>
+  <button data-view="maker">Meme Maker</button>
+  <button data-view="favorites">My Faves <span class="badge" id="favCount">0</span></button>
+</div>
 <div class="wrap">
   <main>
-    <article class="card"><h1>I CAN HAS CHEEZBURGER?</h1><div class="lol"><div class="cap top">I CAN HAS</div><div class="cat">🐱</div><div class="cap bottom">CHEEZBURGER?</div></div><div class="meta"><button class="btn like">▲ I Can Has</button><button class="btn meh">▼ No Has</button><span class="info">5/5 Cheezburgers • 3,241 comments • Posted 2007</span></div></article>
-    <article class="card"><h1>Invisible Bike — FAIL</h1><div class="lol" style="background:linear-gradient(#cfe8ff,#eef7ff)"><div class="cap top">INVISIBLE BIKE</div><div class="cat">🚲</div><div class="cap bottom">FAIL</div></div><div class="meta"><button class="btn like">▲ I Can Has</button><span class="info">2,108 views</span></div></article>
+    <section class="card" id="makerCard">
+      <h2>🧀 LOL Builder</h2>
+      <p class="muted" style="margin-bottom:8px">Make your own meme. Pick a critter, write captions, and post it to the feed.</p>
+      <div class="grid2">
+        <div>
+          <label for="topText">Top text</label>
+          <input id="topText" type="text" maxlength="40" value="I CAN HAS">
+          <label for="bottomText">Bottom text</label>
+          <input id="bottomText" type="text" maxlength="40" value="CHEEZBURGER?">
+          <label for="chanSel">Channel</label>
+          <select id="chanSel"><option>LOLcats</option><option>FAIL Blog</option><option>Animals</option><option>Gaming</option></select>
+          <label>Pick your star</label>
+          <div class="emoji-pick" id="emojiPick"></div>
+        </div>
+        <div>
+          <label>Preview</label>
+          <div class="lol" id="previewLol" style="max-width:100%;aspect-ratio:4/3;background:linear-gradient(#fff9d6,#ffe082)">
+            <div class="cap top" id="prevTop">I CAN HAS</div>
+            <div class="bg-emoji" id="prevEmoji">🐱</div>
+            <div class="cap bottom" id="prevBottom">CHEEZBURGER?</div>
+          </div>
+          <div class="row" style="margin-top:10px">
+            <button class="btn like" id="postMeme">Post to Feed</button>
+            <button class="btn meh" id="randomMeme">Randomize</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="row" style="justify-content:space-between;margin-bottom:8px">
+        <h1 id="feedTitle" style="margin:0">Hot on Cheezburger</h1>
+        <div class="row">
+          <input id="search" type="text" placeholder="Search memes..." style="width:180px;padding:7px 9px">
+          <select id="sortSel" style="width:auto;padding:7px 9px"><option value="hot">Hot</option><option value="new">Newest</option><option value="top">Top Rated</option></select>
+        </div>
+      </div>
+      <div id="feed"></div>
+    </section>
   </main>
-  <aside class="side"><div class="box"><h3>Hot Channels</h3><ul><li>LOLcats</li><li>FAIL Blog</li><li>Memebase</li><li>Know Your Meme</li><li>Geek Universe</li></ul></div><div class="box"><h3>About</h3><ul><li>Founded 2007</li><li>Helped popularize LOLspeak</li><li>Cheezburger Network</li></ul></div></aside>
+
+  <aside class="side">
+    <div class="box">
+      <h3>Hot Channels</h3>
+      <ul id="channelList">
+        <li class="chan active" data-filter="all">All teh memes</li>
+        <li class="chan" data-filter="LOLcats">LOLcats</li>
+        <li class="chan" data-filter="FAIL Blog">FAIL Blog</li>
+        <li class="chan" data-filter="Animals">Animals</li>
+        <li class="chan" data-filter="Gaming">Gaming</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Cheezmeter</h3>
+      <ul>
+        <li>Cheezburgers awarded: <b id="statCheez">0</b></li>
+        <li>Comments posted: <b id="statComments">0</b></li>
+        <li>Memes in feed: <b id="statMemes">0</b></li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>About</h3>
+      <ul>
+        <li>Founded 2007</li>
+        <li>Helped popularize LOLspeak</li>
+        <li>Cheezburger Network</li>
+        <li style="color:#7a4f07">U maded dis? U can has internet.</li>
+      </ul>
+    </div>
+  </aside>
 </div>
+<div class="toast" id="toast"></div>
+
+<script>
+const emojis=['🐱','🐶','🐹','🦊','🐸','🐼','🚲','🍕','🎮','🦄'];
+const bgByChan={LOLcats:'linear-gradient(#fff9d6,#ffe082)','FAIL Blog':'linear-gradient(#d7ecff,#eef7ff)',Animals:'linear-gradient(#e8f5e9,#fff8d6)',Gaming:'linear-gradient(#ede7f6,#d1c4e9)'};
+let state={
+  user:'Guest LOLer',
+  view:'home',
+  filter:'all',
+  search:'',
+  sort:'hot',
+  selectedEmoji:'🐱',
+  favs:new Set(),
+  posts:[
+    {id:1,chan:'LOLcats',top:'I CAN HAS',bottom:'CHEEZBURGER?',emoji:'🐱',votes:5241,me:0,when:Date.now()-86400000*2,author:'Happycat',comments:[{who:'n00b',text:'dis is classic'},{who:'ceilingcat',text:'I approves.'}]},
+    {id:2,chan:'FAIL Blog',top:'INVISIBLE BIKE',bottom:'FAIL',emoji:'🚲',votes:2108,me:0,when:Date.now()-86400000*5,author:'FailGuy',comments:[{who:'lolz',text:'how do he even'}]},
+    {id:3,chan:'Animals',top:'OH HAI',bottom:'I IZ CUTE',emoji:'🐶',votes:1337,me:0,when:Date.now()-3600000*8,author:'DogeFan',comments:[]},
+    {id:4,chan:'Gaming',top:'ALL YOUR BASE',bottom:'ARE BELONG TO US',emoji:'🎮',votes:4096,me:0,when:Date.now()-86400000,author:'RetroGamer',comments:[{who:'CATS',text:'Somebody set up us the bomb!'}]}
+  ]
+};
+let nextId=5;
+const $=id=>document.getElementById(id);
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1800);}
+function saveFavCount(){$('favCount').textContent=state.favs.size;}
+function fmtVotes(n){return n.toLocaleString();}
+function timeAgo(ts){const s=Math.floor((Date.now()-ts)/1000); if(s<60)return 'just now'; const m=Math.floor(s/60); if(m<60)return m+'m ago'; const h=Math.floor(m/60); if(h<24)return h+'h ago'; const d=Math.floor(h/24); return d+'d ago';}
+function renderEmojiPick(){
+  $('emojiPick').innerHTML=emojis.map(e=>`<button type="button" class="${e===state.selectedEmoji?'sel':''}" data-e="${e}" aria-label="Pick ${e}">${e}</button>`).join('');
+  $('emojiPick').querySelectorAll('button').forEach(b=>b.onclick=()=>{state.selectedEmoji=b.dataset.e;syncPreview();renderEmojiPick();});
+}
+function syncPreview(){
+  $('prevTop').textContent=($('topText').value||' ').toUpperCase();
+  $('prevBottom').textContent=($('bottomText').value||' ').toUpperCase();
+  $('prevEmoji').textContent=state.selectedEmoji;
+  $('previewLol').style.background=bgByChan[$('chanSel').value]||bgByChan.LOLcats;
+}
+function visiblePosts(){
+  let list=[...state.posts];
+  const f=state.filter;
+  if(state.view==='lolcats') list=list.filter(p=>p.chan==='LOLcats');
+  else if(state.view==='fail') list=list.filter(p=>p.chan==='FAIL Blog');
+  else if(state.view==='favorites') list=list.filter(p=>state.favs.has(p.id));
+  else if(f!=='all') list=list.filter(p=>p.chan===f);
+  if(state.search) {const q=state.search.toLowerCase(); list=list.filter(p=>(p.top+p.bottom+p.author+p.chan).toLowerCase().includes(q));}
+  if(state.sort==='new') list.sort((a,b)=>b.when-a.when);
+  else if(state.sort==='top') list.sort((a,b)=>b.votes-a.votes);
+  else list.sort((a,b)=>b.votes+b.when/1e11-(a.votes+a.when/1e11));
+  return list;
+}
+function renderStats(){
+  $('statMemes').textContent=state.posts.length;
+  $('statComments').textContent=state.posts.reduce((s,p)=>s+p.comments.length,0);
+  $('statCheez').textContent=state.posts.reduce((s,p)=>s+Math.max(0,p.votes),0).toLocaleString();
+}
+function postCard(p){
+  const fav=state.favs.has(p.id);
+  return `<article class="card" data-id="${p.id}">
+    <div class="row" style="justify-content:space-between;margin-bottom:8px">
+      <h1 style="margin:0;font-size:22px">${esc(p.top)} <span class="badge">${esc(p.chan)}</span></h1>
+      <button class="btn small meh" data-act="fav" aria-label="Favorite">${fav?'★ Faved':'☆ Fave'}</button>
+    </div>
+    <div class="lol" style="background:${bgByChan[p.chan]||'#f5f5f5'}">
+      <div class="cap top">${esc(p.top)}</div>
+      <div class="bg-emoji">${p.emoji}</div>
+      <div class="cap bottom">${esc(p.bottom)}</div>
+    </div>
+    <div class="meta">
+      <button class="btn like" data-act="up">▲ I Can Has</button>
+      <button class="btn meh" data-act="down">▼ No Has</button>
+      <button class="btn share" data-act="share">Share</button>
+      <span class="info"><b>${fmtVotes(p.votes)}</b> cheezburgers • ${p.comments.length} comments • by ${esc(p.author)} • ${timeAgo(p.when)}</span>
+    </div>
+    <div class="comments">
+      <div class="muted" style="margin-bottom:6px;font-weight:700">Coments (${p.comments.length})</div>
+      <div class="comment-list">${p.comments.map(c=>`<div class="comment"><div class="who">${esc(c.who)}</div><div>${esc(c.text)}</div></div>`).join('')||'<div class="muted">No coments yet. Be furst!</div>'}</div>
+      <form class="comment-form" data-act="comment"><input type="text" placeholder="Write a coment..." maxlength="120" aria-label="Comment"><button class="btn small like" type="submit">Post</button></form>
+    </div>
+  </article>`;
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function renderFeed(){
+  const list=visiblePosts();
+  const titles={home:'Hot on Cheezburger',lolcats:'LOLcats Channel',fail:'FAIL Blog',maker:'Hot on Cheezburger',favorites:'My Fave Memes'};
+  $('feedTitle').textContent=titles[state.view]||(state.filter==='all'?'Hot on Cheezburger':state.filter);
+  $('feed').innerHTML=list.length?list.map(postCard).join(''):`<div class="empty">No memes here yet. ${state.view==='favorites'?'Star some faves!':'Try another channel or make one!'} </div>`;
+  $('feed').querySelectorAll('[data-act]').forEach(el=>{
+    const card=el.closest('[data-id]');
+    const id=+card.dataset.id;
+    const post=state.posts.find(p=>p.id===id);
+    if(el.dataset.act==='up') el.onclick=()=>vote(post,1);
+    if(el.dataset.act==='down') el.onclick=()=>vote(post,-1);
+    if(el.dataset.act==='share') el.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(location.href).catch(()=>{}); toast('Link copied! Share teh lolz!');};
+    if(el.dataset.act==='fav') el.onclick=()=>{state.favs.has(id)?state.favs.delete(id):state.favs.add(id); saveFavCount(); renderFeed();};
+  });
+  $('feed').querySelectorAll('form[data-act="comment"]').forEach(form=>{
+    form.onsubmit=e=>{e.preventDefault(); const inp=form.querySelector('input'); const text=inp.value.trim(); if(!text) return; const id=+form.closest('[data-id]').dataset.id; const post=state.posts.find(p=>p.id===id); post.comments.push({who:state.user,text}); inp.value=''; renderStats(); renderFeed(); toast('Coment posted!'); };
+  });
+  renderStats();
+}
+function vote(post,dir){
+  if(post.me===dir){post.votes-=dir; post.me=0;}
+  else {post.votes+=dir-post.me; post.me=dir;}
+  renderFeed();
+}
+$('topText').addEventListener('input',syncPreview);
+$('bottomText').addEventListener('input',syncPreview);
+$('chanSel').addEventListener('change',syncPreview);
+$('postMeme').onclick=()=>{
+  const top=$('topText').value.trim().toUpperCase();
+  const bottom=$('bottomText').value.trim().toUpperCase();
+  if(!top && !bottom) return toast('Needz caption!');
+  state.posts.unshift({id:nextId++,chan:$('chanSel').value,top:top||' ',bottom:bottom||' ',emoji:state.selectedEmoji,votes:1,me:1,when:Date.now(),author:state.user,comments:[]});
+  state.view='home'; state.filter='all'; setActiveNav('home'); setActiveChan('all');
+  renderFeed(); toast('Meme posted! Much lolz!');
+};
+$('randomMeme').onclick=()=>{
+  const ideas=[['I CAN HAS','CHEEZBURGER?','🐱','LOLcats'],['MONDAY','DO NOT WANT','🐼','LOLcats'],['SUCH CODE','VERY BUG','🐶','FAIL Blog'],['INVISIBLE','HIGH SCORE','🎮','Gaming'],['I EATED','THE PIZZA','🐹','Animals']];
+  const i=ideas[Math.floor(Math.random()*ideas.length)];
+  $('topText').value=i[0]; $('bottomText').value=i[1]; state.selectedEmoji=i[2]; $('chanSel').value=i[3];
+  syncPreview(); renderEmojiPick();
+};
+$('search').addEventListener('input',e=>{state.search=e.target.value; renderFeed();});
+$('sortSel').addEventListener('change',e=>{state.sort=e.target.value; renderFeed();});
+$('loginBtn').onclick=()=>{
+  if(state.user!=='Guest LOLer'){state.user='Guest LOLer'; $('userPill').textContent=state.user; $('loginBtn').textContent='Log in'; toast('Logged out. Bai!'); return;}
+  const name=prompt('Enter ur LOLer name:', 'CheezFan');
+  if(name && name.trim()){state.user=name.trim().slice(0,18); $('userPill').textContent=state.user; $('loginBtn').textContent='Log out'; toast('O hai, '+state.user+'!');}
+};
+function setActiveNav(view){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===view));}
+function setActiveChan(f){document.querySelectorAll('.chan').forEach(c=>c.classList.toggle('active',c.dataset.filter===f));}
+document.querySelectorAll('#nav button').forEach(btn=>btn.onclick=()=>{
+  state.view=btn.dataset.view; setActiveNav(state.view);
+  if(['lolcats','fail','favorites','home','maker'].includes(state.view)){state.filter='all'; setActiveChan('all');}
+  if(state.view==='maker') $('makerCard').scrollIntoView({behavior:'smooth',block:'start'});
+  renderFeed();
+});
+document.querySelectorAll('.chan').forEach(li=>li.onclick=()=>{state.filter=li.dataset.filter; state.view='home'; setActiveNav('home'); setActiveChan(state.filter); renderFeed();});
+
+renderEmojiPick(); syncPreview(); saveFavCount(); renderFeed();
+</script>
 
 <!-- back-to-museum -->
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
-</body></html>
+</body>
+</html>

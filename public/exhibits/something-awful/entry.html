@@ -1,36 +1,287 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Something Awful Forums</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}body{background:#f2efe2;font:13px Verdana,Arial,sans-serif;color:#222}
-.header{background:#1a3a2a;color:#fff;padding:10px 16px;display:flex;align-items:center;gap:16px;border-bottom:4px solid #6aa84f}
-.logo{font:900 28px Georgia,serif;color:#f4d03f}.logo small{display:block;font:11px Verdana;color:#bcd}
-.nav{background:#d8d2bf;padding:6px 16px;border-bottom:1px solid #999;font-size:12px}.nav a{color:#1a3a2a;margin-right:10px;text-decoration:none;font-weight:bold}
-.wrap{max-width:1200px;margin:14px auto;padding:0 12px}.crumb{font-size:11px;margin-bottom:8px;color:#555}
-.forum{border:1px solid #8a8;background:#fff}.row{display:grid;grid-template-columns:1fr 110px 110px 220px}.head{background:#6a7d5a;color:#fff;font-weight:bold}
-.cell{padding:8px;border-bottom:1px solid #d8d2bf;border-right:1px solid #e5dfcc}.row:last-child .cell{border-bottom:0}
-.title a{color:#1a3a2a;font-weight:bold;text-decoration:none}.desc{font-size:11px;color:#555;margin-top:2px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#f2efe2;font:13px Verdana,Arial,sans-serif;color:#222;min-height:100vh}
+a{color:#1a3a2a}
+.header{background:#1a3a2a;color:#fff;padding:10px 16px;display:flex;align-items:center;gap:16px;border-bottom:4px solid #6aa84f;flex-wrap:wrap}
+.logo{font:900 28px Georgia,serif;color:#f4d03f;cursor:pointer}.logo small{display:block;font:11px Verdana;color:#bcd}
+.userbar{margin-left:auto;font-size:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.userbar button{background:#355b45;color:#fff;border:1px solid #6aa84f;padding:4px 8px;cursor:pointer;font:11px Verdana}
+.nav{background:#d8d2bf;padding:6px 16px;border-bottom:1px solid #999;font-size:12px;display:flex;gap:10px;flex-wrap:wrap}
+.nav a,.nav button{color:#1a3a2a;text-decoration:none;font-weight:bold;background:none;border:0;cursor:pointer;font:inherit}
+.nav a:hover,.nav button:hover{text-decoration:underline}
+.wrap{max-width:1200px;margin:14px auto;padding:0 12px 80px}
+.crumb{font-size:11px;margin-bottom:8px;color:#555}.crumb span{cursor:pointer;color:#1a3a2a;font-weight:bold}.crumb span:hover{text-decoration:underline}
+.panel{border:1px solid #8a8;background:#fff;margin-bottom:12px}
+.panel-h{background:#6a7d5a;color:#fff;font-weight:bold;padding:8px 10px;display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.panel-h .sub{font-weight:normal;font-size:11px;color:#eef3ea}
+.row{display:grid;grid-template-columns:1fr 110px 110px 220px}.head{background:#7f9270;color:#fff;font-weight:bold}
+.cell{padding:8px;border-bottom:1px solid #d8d2bf;border-right:1px solid #e5dfcc}.row:last-child .cell{border-bottom:0}.cell:last-child{border-right:0}
+.title a,.title button{color:#1a3a2a;font-weight:bold;text-decoration:none;background:none;border:0;padding:0;font:inherit;cursor:pointer;text-align:left}
+.title a:hover,.title button:hover{text-decoration:underline}
+.desc{font-size:11px;color:#555;margin-top:2px}
 .new{color:#c00;font-weight:bold;font-size:11px}.stats{font-size:12px;color:#333;text-align:center}
 .last{font-size:11px;color:#444}.tag{display:inline-block;background:#e74c3c;color:#fff;font-size:10px;padding:1px 4px;border-radius:2px;margin-left:4px}
+.thread-row{display:grid;grid-template-columns:1fr 90px 90px 190px}.thread-row .cell{font-size:12px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.btn{background:#e7e1cd;border:1px solid #8a8;padding:6px 10px;cursor:pointer;font:12px Verdana;color:#1a3a2a;font-weight:bold}.btn:hover{background:#d8d2bf}.btn.primary{background:#6a7d5a;color:#fff;border-color:#55684a}
+.post{display:grid;grid-template-columns:180px 1fr;border-top:1px solid #d8d2bf}
+.author{background:#f0ecdc;padding:10px;border-right:1px solid #d8d2bf;font-size:11px}
+.author .name{font-weight:bold;color:#1a3a2a;font-size:13px;margin-bottom:4px}
+.avatar{width:64px;height:64px;background:#d8d2bf;border:1px solid #999;display:flex;align-items:center;justify-content:center;font-size:30px;margin:8px 0}
+.post-body{padding:10px}.post-meta{font-size:11px;color:#666;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.post-text{line-height:1.6;font-size:13px;white-space:pre-wrap}.post-text blockquote{border-left:3px solid #6aa84f;background:#f7f5ea;padding:8px;margin:8px 0;color:#444}
+.post-actions{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}.post-actions button{font-size:11px;padding:4px 8px}
+.compose{padding:12px}.compose label{display:block;font-size:11px;font-weight:bold;margin:8px 0 4px}
+.compose input,.compose textarea,.compose select{width:100%;padding:8px;border:1px solid #999;font:13px Verdana;background:#fffdf7}
+.compose textarea{min-height:130px;resize:vertical}
+.preview-box{background:#f7f5ea;border:1px solid #cfc8b0;padding:10px;margin-top:10px;font-size:12px;line-height:1.5;white-space:pre-wrap}
+.notice{background:#fff8d8;border:1px solid #d6c27a;padding:10px;font-size:12px;margin-bottom:12px}
+.rating{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.star{cursor:pointer;font-size:18px;color:#bbb;background:none;border:0}.star.on{color:#e0a800}
+.cp-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
+.cp-card{background:#f7f5ea;border:1px solid #d8d2bf;padding:10px;font-size:12px}.cp-card h4{margin-bottom:8px;color:#1a3a2a}
+.list{list-style:none}.list li{padding:4px 0;border-bottom:1px dotted #ccc}.list li:last-child{border-bottom:0}
+.hidden{display:none}
+@media (max-width:900px){.row,.thread-row{grid-template-columns:1fr 80px 80px}.row .cell:last-child,.thread-row .cell:last-child{display:none}}
+@media (max-width:700px){.post{grid-template-columns:1fr}.author{border-right:0;border-bottom:1px solid #d8d2bf;display:flex;gap:12px;align-items:center}.avatar{margin:0;width:48px;height:48px;font-size:24px}.cp-grid{grid-template-columns:1fr}}
+@media (max-width:560px){.row,.thread-row{grid-template-columns:1fr 72px}.row .cell:nth-child(3),.thread-row .cell:nth-child(3){display:none}}
 </style>
 </head>
 <body>
-<div class="header"><div class="logo">Something Awful<small>The Internet Makes You Stupid</small></div><div style="margin-left:auto;font-size:12px">Welcome, <b>LowtaxFan</b> | Private Messages (2) | Control Panel</div></div>
-<div class="nav"><a href="#">Forums</a><a href="#">Archives</a><a href="#">Comedy Goldmine</a><a href="#">FYAD</a><a href="#">Buy Forum Account - $9.95</a></div>
-<div class="wrap">
-  <div class="crumb">SA Forums > Main > General Bullshit</div>
-  <div class="forum">
-    <div class="row head"><div class="cell">Forum / Thread</div><div class="cell">Threads</div><div class="cell">Posts</div><div class="cell">Last Post</div></div>
-    <div class="row"><div class="cell title"><a href="#">General Bullshit</a><div class="desc">The legendary forum for everything and nothing. <span class="new">NEW</span></div></div><div class="cell stats">84,291</div><div class="cell stats">9,402,118</div><div class="cell last">Today 16:42<br>by GBS_Overlord</div></div>
-    <div class="row"><div class="cell title"><a href="#">FYAD - Fuck You And Die</a><div class="desc">Comedy forum. Aggressive posting required. <span class="tag">FUNNY</span></div></div><div class="cell stats">12,440</div><div class="cell stats">2,204,991</div><div class="cell last">Today 16:39<br>by ironic_lurker</div></div>
-    <div class="row"><div class="cell title"><a href="#">Post Your Favorite: The Thread Thread</a><div class="desc">Classic SA thread format. Low content, high nostalgia.</div></div><div class="cell stats">1,203</div><div class="cell stats">188,402</div><div class="cell last">Today 16:20<br>by forums_sage</div></div>
-    <div class="row"><div class="cell title"><a href="#">Let's Play! - Old School LP Archive</a><div class="desc">Screenshot LPs, video LPs, and forum history.</div></div><div class="cell stats">6,812</div><div class="cell stats">1,558,220</div><div class="cell last">Today 15:58<br>by LP_Archivist</div></div>
-    <div class="row"><div class="cell title"><a href="#">Photoshop Phriday Megathread</a><div class="desc">Before memes were called memes. <span class="new">NEW</span></div></div><div class="cell stats">942</div><div class="cell stats">77,310</div><div class="cell last">Today 14:11<br>by PhridayFan</div></div>
+<div class="header">
+  <div class="logo" onclick="showView('forums')">Something Awful<small>The Internet Makes You Stupid</small></div>
+  <div class="userbar">
+    <span>Welcome, <b id="userName">LowtaxFan</b></span>
+    <span>PMs (<span id="pmCount">2</span>)</span>
+    <button onclick="showView('cp')">Control Panel</button>
   </div>
-  <div style="margin-top:12px;background:#fff;border:1px solid #8a8;padding:10px;font-size:12px;color:#444"><b>Thread:</b> "Rate the avatar above you" — <span style="color:#1a3a2a;font-weight:bold">Page 1 2 3 ... 941</span><div style="margin-top:8px;padding:8px;background:#f7f5ea;border-left:3px solid #6aa84f"><b>PlatypusMan:</b> 4/5, classic early 2000s energy. would get probated today.</div></div>
 </div>
+<div class="nav">
+  <button onclick="showView('forums')">Forums</button>
+  <button onclick="openForum(forums[0].id)">Archives</button>
+  <button onclick="showView('cp')">User CP</button>
+  <button onclick="buyAccount()">Buy Forum Account - $9.95</button>
+  <span style="margin-left:auto;color:#555">Low-content posting is a bannable offense (sometimes)</span>
+</div>
+<div class="wrap">
+  <div class="crumb" id="crumb"></div>
+  <div id="view"></div>
+</div>
+
+<script>
+const forums=[
+  {id:'gbs',name:'General Bullshit',desc:'The legendary forum for everything and nothing.',tag:'NEW',threads:[
+    t('t1','Rate the avatar above you','PlatypusMan',941,188402,'Today 16:42','GBS_Overlord',[p('PlatypusMan','😀','Registered Idiot','Today 16:42','4/5, classic early 2000s energy. would get probated today.'),p('GBS_Overlord','👑','Forum Sage','Today 16:42','5/5. Strong "I post through dial-up" aura.'),p('ironic_lurker','🕶️','Lowtax Fan','Today 16:43','3/5. Needs more animated GIF suffering.')]),
+    t('t2','Post your weirdest childhood internet memory','forums_sage',88,1203,'Today 15:11','dialup_ghost',[p('forums_sage','📼','Archivist','Today 14:02','I used to download one MP3 overnight and pray nobody picked up the phone.'),p('dialup_ghost','☎️','ADSL Survivor','Today 15:11','My mom answered the phone at 98% on a Kazaa download. I still feel it.')]),
+    t('t3','What snack are you eating while posting?','SnackCrimes',214,5409,'Today 13:20','SnackCrimes',[p('SnackCrimes','🍕','Registered Idiot','Today 12:01','Cold pizza over keyboard. Living dangerously.')])
+  ]},
+  {id:'fyad',name:'FYAD - Fuck You And Die',desc:'Comedy forum. Aggressive posting required.',tag:'FUNNY',threads:[
+    t('t4','I made a website and it is bad','HTML_Hero',33,402,'Today 16:39','ironic_lurker',[p('HTML_Hero','💀','Probation Magnet','Today 16:10','Behold: 14 marquees and one MIDI file.'),p('ironic_lurker','🔥','Comedian','Today 16:39','This site gave my browser tetanus.')])
+  ]},
+  {id:'lp',name:'Let\'s Play! - Old School LP Archive',desc:'Screenshot LPs, video LPs, and forum history.',tag:'',threads:[
+    t('t5','Let\'s Play Myst: suffering in pre-rendered silence','LP_Archivist',120,9981,'Today 15:58','LP_Archivist',[p('LP_Archivist','📚','LP Veteran','Today 09:00','Welcome to Myst. I am already lost.'),p('PuzzlePain','🧩','Reader','Today 15:58','The real puzzle was the CD-ROM drive noise.')])
+  ]},
+  {id:'pp',name:'Photoshop Phriday Megathread',desc:'Before memes were called memes.',tag:'NEW',threads:[
+    t('t6','Photoshop the mods into movie posters','PhridayFan',56,2210,'Today 14:11','PhridayFan',[p('PhridayFan','🖼️','Goldmine Miner','Today 13:01','Make it cursed. Make it tasteful. Ideally both.')])
+  ]}
+];
+const bookmarks=[];
+let currentView='forums';
+let currentForum=null;
+let currentThread=null;
+let myRating={};
+function t(id,title,author,pages,posts,last,lastBy,postsArr){return {id,title,author,pages,posts,last,lastBy,posts:postsArr,views:posts*7+42};}
+function p(name,avatar,rank,time,text){return {name,avatar,rank,time,text};}
+function esc(s){return String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m]));}
+function showView(name){currentView=name; if(name==='forums'){currentForum=null;currentThread=null;} render();}
+function openForum(id){currentForum=forums.find(f=>f.id===id);currentThread=null;currentView='forum';render();}
+function openThread(fid,tid){currentForum=forums.find(f=>f.id===fid);currentThread=currentForum.threads.find(t=>t.id===tid);currentThread.views++;currentView='thread';render();}
+function crumb(){
+  const parts=[`<span onclick="showView('forums')">SA Forums</span>`];
+  if(currentView==='cp') parts.push('<span>User Control Panel</span>');
+  if(currentForum){parts.push(`<span onclick="openForum('${currentForum.id}')">${esc(currentForum.name)}</span>`);}
+  if(currentThread){parts.push(`<span>${esc(currentThread.title)}</span>`);}
+  document.getElementById('crumb').innerHTML=parts.join(' > ');
+}
+function render(){
+  crumb();
+  const v=document.getElementById('view');
+  if(currentView==='forums') return renderForums(v);
+  if(currentView==='forum') return renderForum(v);
+  if(currentView==='thread') return renderThread(v);
+  if(currentView==='cp') return renderCP(v);
+}
+function renderForums(v){
+  v.innerHTML=`<div class="panel">
+    <div class="panel-h"><span>Forum Index</span><span class="sub">Nobody is having a normal one online</span></div>
+    <div class="row head"><div class="cell">Forum / Thread</div><div class="cell">Threads</div><div class="cell">Posts</div><div class="cell">Last Post</div></div>
+    ${forums.map(f=>`<div class="row">
+      <div class="cell title"><button onclick="openForum('${f.id}')">${esc(f.name)}</button><div class="desc">${esc(f.desc)} ${f.tag?`<span class="${f.tag==='FUNNY'?'tag':'new'}">${f.tag}</span>`:''}</div></div>
+      <div class="cell stats">${f.threads.length.toLocaleString()}</div>
+      <div class="cell stats">${f.threads.reduce((a,t)=>a+t.posts,0).toLocaleString()}</div>
+      <div class="cell last">${esc(f.threads[0].last)}<br>by ${esc(f.threads[0].lastBy)}</div>
+    </div>`).join('')}
+  </div>
+  <div class="notice"><b>FYI:</b> You can browse forums, open threads, reply, quote posts, rate threads, and bookmark them. No actual probations were issued in the making of this exhibit.</div>`;
+}
+function renderForum(v){
+  const f=currentForum;
+  v.innerHTML=`<div class="panel">
+    <div class="panel-h"><span>${esc(f.name)}</span><span class="sub">${esc(f.desc)}</span></div>
+    <div class="thread-row head"><div class="cell">Thread</div><div class="cell">Replies</div><div class="cell">Views</div><div class="cell">Last Post</div></div>
+    ${f.threads.map(th=>`<div class="thread-row">
+      <div class="cell title"><button onclick="openThread('${f.id}','${th.id}')">${esc(th.title)}</button><div class="desc">by ${esc(th.author)} ${bookmarks.includes(th.id)?'<span class="new">★ BOOKMARKED</span>':''}</div></div>
+      <div class="cell stats">${Math.max(0,th.posts.length-1)}</div>
+      <div class="cell stats">${th.views.toLocaleString()}</div>
+      <div class="cell last">${esc(th.last)}<br>by ${esc(th.lastBy)}</div>
+    </div>`).join('')}
+  </div>
+  <div class="toolbar">
+    <button class="btn primary" onclick="newThreadPrompt()">Post New Thread</button>
+    <button class="btn" onclick="showView('forums')">Back to Index</button>
+  </div>`;
+}
+function renderThread(v){
+  const f=currentForum, th=currentThread;
+  const r=myRating[th.id]||0;
+  v.innerHTML=`<div class="panel">
+    <div class="panel-h"><span>${esc(th.title)}</span><span class="sub">${th.posts.length} posts • ${th.views.toLocaleString()} views</span></div>
+    ${th.posts.map((post,i)=>`<div class="post">
+      <div class="author"><div><div class="name">${esc(post.name)}</div><div>${esc(post.rank)}</div></div><div class="avatar">${post.avatar}</div><div>Posts: ${120+i*37}<br>Reg: Jan 2004</div></div>
+      <div class="post-body">
+        <div class="post-meta"><span>#${i+1} • ${esc(post.time)}</span><span>${bookmarks.includes(th.id)&&i===0?'★ Bookmarked':''}</span></div>
+        <div class="post-text">${formatPost(post.text)}</div>
+        <div class="post-actions">
+          <button class="btn" onclick="quotePost(${i})">Quote</button>
+          <button class="btn" onclick="reportPost(${i})">Report</button>
+        </div>
+      </div>
+    </div>`).join('')}
+  </div>
+  <div class="panel"><div class="panel-h"><span>Thread Tools</span></div>
+    <div class="compose" style="padding-bottom:0">
+      <div class="rating">Rate thread: ${[1,2,3,4,5].map(n=>`<button class="star ${n<=r?'on':''}" onclick="rateThread('${th.id}',${n})">★</button>`).join('')} <span style="font-size:11px;color:#666">${r?`You rated ${r}/5`:'No rating yet'}</span></div>
+      <div class="toolbar" style="margin-top:8px">
+        <button class="btn" onclick="toggleBookmark('${th.id}')">${bookmarks.includes(th.id)?'Remove Bookmark':'Bookmark Thread'}</button>
+        <button class="btn" onclick="openForum('${f.id}')">Back to ${esc(f.name)}</button>
+      </div>
+    </div>
+  </div>
+  <div class="panel"><div class="panel-h"><span>Post Reply</span><span class="sub">Do not actually post like it's 2003</span></div>
+    <div class="compose">
+      <label>Message</label>
+      <textarea id="replyBox" placeholder="Type your reply..." oninput="updatePreviewBox()"></textarea>
+      <div class="toolbar">
+        <button class="btn" onclick="insertTag('b')">Bold</button>
+        <button class="btn" onclick="insertTag('i')">Italic</button>
+        <button class="btn" onclick="insertTag('spoiler')">Spoiler</button>
+        <button class="btn" onclick="insertTag('quote')">Quote</button>
+      </div>
+      <label>Preview</label>
+      <div class="preview-box" id="replyPreview">Your reply preview will appear here.</div>
+      <div class="toolbar"><button class="btn primary" onclick="submitReply()">Submit Reply</button><button class="btn" onclick="document.getElementById('replyBox').value='';updatePreviewBox()">Clear</button></div>
+    </div>
+  </div>`;
+}
+function renderCP(v){
+  v.innerHTML=`<div class="panel"><div class="panel-h"><span>User Control Panel</span><span class="sub">Manage your extremely important forum identity</span></div>
+    <div class="cp-grid">
+      <div class="cp-card"><h4>Profile</h4>
+        <label style="font-size:11px;font-weight:bold;display:block;margin-bottom:4px">Username</label>
+        <input id="cpName" value="${esc(document.getElementById('userName').textContent)}" style="width:100%;padding:7px;border:1px solid #999;margin-bottom:8px">
+        <label style="font-size:11px;font-weight:bold;display:block;margin-bottom:4px">Custom Title</label>
+        <input id="cpTitle" value="Lowtax Fan" style="width:100%;padding:7px;border:1px solid #999;margin-bottom:8px">
+        <button class="btn primary" onclick="saveProfile()">Save Profile</button>
+      </div>
+      <div class="cp-card"><h4>Bookmarks</h4>
+        <ul class="list">${bookmarks.length?bookmarks.map(id=>{const found=findThread(id);return `<li><a href="#" onclick="openThread('${found.fid}','${id}');return false">${esc(found.th.title)}</a></li>`;}).join(''):'<li>No bookmarks yet. A rare moment of restraint.</li>'}</ul>
+      </div>
+      <div class="cp-card"><h4>Private Messages</h4>
+        <ul class="list">
+          <li><b>Admin:</b> Your avatar is borderline. <button class="btn" style="padding:2px 6px;margin-left:6px" onclick="readPM(this)">Read</button></li>
+          <li><b>GoonSupport:</b> Welcome to the forums. <button class="btn" style="padding:2px 6px;margin-left:6px" onclick="readPM(this)">Read</button></li>
+        </ul>
+      </div>
+      <div class="cp-card"><h4>Account Status</h4>
+        <ul class="list">
+          <li>Account type: <b id="acctType">Registered ($9.95 well spent)</b></li>
+          <li>Probation: <b style="color:#1a7a1a">None</b></li>
+          <li>Avatar: <b>😀</b></li>
+          <li><button class="btn" onclick="buyAccount()">Upgrade to Platinum (fake)</button></li>
+        </ul>
+      </div>
+    </div>
+  </div>`;
+}
+function findThread(id){for(const f of forums){const th=f.threads.find(t=>t.id===id); if(th) return {fid:f.id,th};}}
+function formatPost(text){
+  let s=esc(text);
+  s=s.replace(/\[quote\]([\s\S]*?)\[\/quote\]/g,'<blockquote>$1</blockquote>');
+  s=s.replace(/\[b\]([\s\S]*?)\[\/b\]/g,'<b>$1</b>');
+  s=s.replace(/\[i\]([\s\S]*?)\[\/i\]/g,'<i>$1</i>');
+  s=s.replace(/\[spoiler\]([\s\S]*?)\[\/spoiler\]/g,'<span style="background:#222;color:#222;border-radius:2px;padding:0 2px" onclick="this.style.color=\'#fff\'">$1</span>');
+  return s;
+}
+function updatePreviewBox(){
+  const box=document.getElementById('replyPreview'); if(!box) return;
+  const val=document.getElementById('replyBox').value;
+  box.innerHTML=val.trim()?formatPost(val):'Your reply preview will appear here.';
+}
+function insertTag(tag){
+  const ta=document.getElementById('replyBox');
+  const start=ta.selectionStart,end=ta.selectionEnd;
+  const sel=ta.value.slice(start,end)||'text';
+  const wrap=`[${tag}]${sel}[/${tag}]`;
+  ta.value=ta.value.slice(0,start)+wrap+ta.value.slice(end);
+  ta.focus(); ta.selectionStart=start; ta.selectionEnd=start+wrap.length; updatePreviewBox();
+}
+function quotePost(i){
+  const post=currentThread.posts[i];
+  const ta=document.getElementById('replyBox');
+  ta.value += (ta.value?"\n\n":"") + `[quote]${post.name} wrote:\n${post.text}[/quote]\n`;
+  updatePreviewBox(); ta.focus(); ta.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function reportPost(){alertBox('Report filed. A moderator will review this in 3-5 business decades.');}
+function submitReply(){
+  const ta=document.getElementById('replyBox');
+  const text=ta.value.trim(); if(!text) return alertBox('You cannot submit an empty post. This is not FYAD.');
+  currentThread.posts.push(p(document.getElementById('userName').textContent,'😀','Registered Idiot','Just now',text));
+  currentThread.posts_count=currentThread.posts.length; currentThread.last='Just now'; currentThread.lastBy=document.getElementById('userName').textContent;
+  ta.value=''; render(); alertBox('Reply posted. Try not to get probated.');
+}
+function rateThread(id,n){myRating[id]=n; render();}
+function toggleBookmark(id){const i=bookmarks.indexOf(id); if(i>=0) bookmarks.splice(i,1); else bookmarks.push(id); render();}
+function newThreadPrompt(){
+  const title=prompt('Thread title:','I have an opinion and you must read it');
+  if(!title) return;
+  const body=prompt('Opening post:','This is my post. There are many like it, but this one is mine.');
+  if(body===null) return;
+  const th=t('u'+Date.now(),title,document.getElementById('userName').textContent,1,1,'Just now',document.getElementById('userName').textContent,[p(document.getElementById('userName').textContent,'😀','Registered Idiot','Just now',body||'(no content)')]);
+  currentForum.threads.unshift(th); openThread(currentForum.id,th.id);
+}
+function saveProfile(){
+  const name=document.getElementById('cpName').value.trim()||'Anonymous Goon';
+  document.getElementById('userName').textContent=name;
+  alertBox('Profile saved. Your new identity has been noted by the forum janitors.');
+  render();
+}
+function readPM(btn){btn.parentElement.style.opacity='.55'; btn.textContent='Read'; btn.disabled=true; const c=document.getElementById('pmCount'); c.textContent=Math.max(0,+c.textContent-1); alertBox('PM opened. It was mildly passive-aggressive.');}
+function buyAccount(){
+  document.getElementById('acctType').textContent='Platinum (purchased with imaginary $9.95)';
+  alertBox('Payment accepted. You are now allowed to post with slightly more confidence.');
+  if(currentView==='cp') render();
+}
+function alertBox(msg){
+  const d=document.createElement('div');
+  d.style.cssText='position:fixed;right:16px;bottom:16px;background:#fff8d8;border:2px solid #6a7d5a;padding:12px 14px;z-index:100000;max-width:320px;font:12px Verdana;box-shadow:0 6px 20px rgba(0,0,0,.2)';
+  d.textContent=msg; document.body.appendChild(d); setTimeout(()=>d.remove(),2400);
+}
+render();
+</script>
 
 <!-- back-to-museum -->
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>

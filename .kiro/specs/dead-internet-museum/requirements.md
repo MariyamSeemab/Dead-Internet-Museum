@@ -82,9 +82,9 @@ The Dead Internet Museum is a Kiroween 2026 **Resurrection** entry. Dead interne
 
 **Acceptance criteria**
 1. THE project SHALL provide `npm run validate:exhibits`.
-2. FOR every painting in `public/metadata.json`, THE check SHALL resolve a folder using the same rule as `src/main.ts`, and fail if none is found.
-3. FOR every folder referenced in `src/main.ts`, THE check SHALL fail IF `public/exhibits/<folder>/entry.html` does not exist.
-4. THE check SHALL fail IF any rule in Requirement 6 is violated.
+2. FOR every painting with an explicit mapping in `src/main.ts`, THE check SHALL resolve the mapping using the same legacy-key rule as the app and fail if its `entry.html` is missing.
+3. WHEN a painting has no explicit folder mapping, THE app SHALL use `exhibits/auto-exhibit.html` and THE check SHALL warn without failing.
+4. THE check SHALL fail for invalid `yearsActive` ranges or placeholder text in standalone exhibit `manifest.json` files.
 5. THE check SHALL warn, without failing, about exhibit folders nothing references.
 6. THE check SHALL exit 0 on success and 1 on failure.
 
@@ -95,7 +95,7 @@ The Dead Internet Museum is a Kiroween 2026 **Resurrection** entry. Dead interne
 **Acceptance criteria**
 1. `npx tsc --noEmit` SHALL report 0 errors.
 2. `npm run build` SHALL run the type check and the exhibit check, then `vite build`, stopping on the first failure.
-3. THE build SHALL be served from GitHub Pages under `/dead-internet-museum/`, deployed by GitHub Actions on push to `main`.
+3. THE build SHALL be served from GitHub Pages under `/Dead-Internet-Museum/`, deployed by GitHub Actions on push to `main`.
 
 ### Requirement 9: Kiro automation
 

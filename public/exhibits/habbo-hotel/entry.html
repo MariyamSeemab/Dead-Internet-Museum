@@ -1,248 +1,202 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Habbo Hotel - Where else?</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; image-rendering: pixelated; }
-        body { font-family: Verdana, sans-serif; background: #000; overflow: hidden; }
-        .hotel-container { width: 100%; height: 100vh; display: flex; flex-direction: column; background: linear-gradient(to bottom, #1a1a1a, #000); }
-        .header { background: linear-gradient(to right, #ff6b35, #ff8c42); padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #000; }
-        .logo { font-size: 28px; font-weight: bold; color: white; text-shadow: 2px 2px #000; letter-spacing: 2px; }
-        .credits { background: #ffd700; color: #000; padding: 8px 15px; border-radius: 15px; font-weight: bold; border: 2px solid #000; }
-        .main-area { flex: 1; display: flex; }
-        .room-view { flex: 1; background: #1a1a1a; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
-        .room-grid { width: 600px; height: 450px; background: repeating-linear-gradient(45deg, #2a2a2a, #2a2a2a 20px, #333 20px, #333 40px); border: 4px solid #000; position: relative; transform: rotateX(45deg) rotateZ(45deg); transform-style: preserve-3d; }
-        .furniture-item { position: absolute; image-rendering: pixelated; cursor: pointer; transition: all 0.2s; }
-        .furniture-item:hover { transform: scale(1.1); filter: brightness(1.3); }
-        .habbo-avatar { width: 32px; height: 48px; position: absolute; cursor: pointer; transition: all 0.5s; }
-        .habbo-sprite { width: 100%; height: 100%; background: linear-gradient(135deg, #ff6b35 0%, #ff8c42 50%, #ffad5a 100%); border: 2px solid #000; position: relative; }
-        .habbo-head { width: 24px; height: 24px; background: #ffcc99; border: 2px solid #000; position: absolute; top: 0; left: 4px; border-radius: 2px; }
-        .habbo-hair { width: 20px; height: 12px; background: #3d2817; position: absolute; top: -8px; left: 2px; border-radius: 50% 50% 0 0; }
-        .habbo-eyes { width: 4px; height: 4px; background: #000; position: absolute; top: 8px; border-radius: 50%; }
-        .habbo-eye-left { left: 6px; }
-        .habbo-eye-right { right: 6px; }
-        .habbo-body { width: 20px; height: 20px; background: #0066cc; border: 2px solid #000; position: absolute; top: 24px; left: 6px; }
-        .habbo-name { position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.8); color: #ff6b35; padding: 2px 6px; border-radius: 3px; font-size: 10px; font-weight: bold; white-space: nowrap; border: 1px solid #ff6b35; }
-        .chat-bubble { position: absolute; background: white; border: 3px solid #000; padding: 8px 12px; border-radius: 15px; font-size: 11px; max-width: 150px; box-shadow: 3px 3px 0 rgba(0,0,0,0.5); z-index: 10; }
-        .chat-bubble::after { content: ''; position: absolute; bottom: -12px; left: 15px; width: 0; height: 0; border-left: 10px solid transparent; border-right: 10px solid transparent; border-top: 12px solid #000; }
-        .sidebar { width: 280px; background: #1a1a1a; border-left: 3px solid #ff6b35; display: flex; flex-direction: column; }
-        .console { background: #2a2a2a; padding: 15px; border-bottom: 2px solid #ff6b35; }
-        .console-title { color: #ff6b35; font-weight: bold; margin-bottom: 10px; font-size: 14px; }
-        .console-item { background: #1a1a1a; padding: 8px; margin-bottom: 5px; border-radius: 5px; cursor: pointer; border: 2px solid #333; color: white; font-size: 12px; }
-        .console-item:hover { border-color: #ff6b35; background: #2a2a2a; }
-        .user-list { flex: 1; padding: 15px; overflow-y: auto; }
-        .user-item { display: flex; align-items: center; gap: 10px; padding: 8px; margin-bottom: 5px; background: #2a2a2a; border-radius: 5px; cursor: pointer; border: 1px solid #333; }
-        .user-item:hover { border-color: #ff6b35; }
-        .user-avatar-mini { width: 24px; height: 24px; background: #ff6b35; border: 2px solid #000; border-radius: 2px; }
-        .user-name { color: white; font-size: 12px; font-weight: bold; }
-        .chat-box { background: #2a2a2a; padding: 15px; border-top: 2px solid #ff6b35; }
-        .chat-input { width: 100%; padding: 10px; background: #1a1a1a; border: 2px solid #ff6b35; border-radius: 5px; color: white; font-size: 12px; }
-        .toolbar { background: #2a2a2a; padding: 10px 20px; display: flex; gap: 10px; border-top: 2px solid #ff6b35; }
-        .tool-btn { background: #ff6b35; color: white; border: 2px solid #000; padding: 8px 15px; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 12px; box-shadow: 2px 2px 0 #000; }
-        .tool-btn:hover { background: #ff8c42; transform: translateY(-1px); box-shadow: 3px 3px 0 #000; }
-        .tool-btn:active { transform: translateY(1px); box-shadow: 1px 1px 0 #000; }
-        .bobba-filter { color: #ff6b35; font-weight: bold; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Habbo Hotel - Where else?</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;image-rendering:pixelated}
+body{font-family:Verdana,sans-serif;background:#000;min-height:100vh;color:#fff}
+.hotel{min-height:100vh;display:flex;flex-direction:column;background:linear-gradient(to bottom,#1a1a1a,#000)}
+.header{background:linear-gradient(to right,#ff6b35,#ff8c42);padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:3px solid #000}
+.logo{font-size:28px;font-weight:bold;color:#fff;text-shadow:2px 2px #000;letter-spacing:2px}
+.credits{background:#ffd700;color:#000;padding:8px 14px;border-radius:15px;font-weight:bold;border:2px solid #000;white-space:nowrap}
+.main{flex:1;display:flex;min-height:0}
+.room-view{flex:1;position:relative;overflow:hidden;padding:18px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 20%,#2a2a2a,#111 70%)}
+.room-card{width:min(760px,100%);background:rgba(0,0,0,.25);border:3px solid #333;padding:18px;border-radius:10px}
+.room-title{font-size:28px;color:#ff6b35;font-weight:bold;text-align:center;margin-bottom:4px}
+.room-desc{text-align:center;color:#bbb;font-size:13px;margin-bottom:14px}
+.stage{position:relative;height:320px;background:repeating-linear-gradient(45deg,#2a2a2a,#2a2a2a 20px,#333 20px,#333 40px);border:4px solid #000;overflow:hidden}
+.furn{position:absolute;font-size:30px;filter:drop-shadow(2px 2px 0 #000);cursor:pointer;user-select:none}
+.furn span{display:block;font-size:10px;color:#fff;background:rgba(0,0,0,.55);padding:2px 4px;border-radius:3px;text-align:center;margin-top:-4px}
+.habbo{position:absolute;width:44px;cursor:pointer;transition:left .35s ease,top .35s ease,transform .2s}
+.habbo:hover{transform:scale(1.05)}
+.sprite{width:34px;height:46px;margin:0 auto;position:relative}
+.head{width:24px;height:24px;background:#ffcc99;border:2px solid #000;position:absolute;top:0;left:5px}
+.hair{width:20px;height:10px;position:absolute;top:-8px;left:2px;border-radius:50% 50% 0 0}
+.eye{width:4px;height:4px;background:#000;position:absolute;top:8px;border-radius:50%}.eye.l{left:5px}.eye.r{right:5px}
+.body{width:20px;height:20px;border:2px solid #000;position:absolute;top:24px;left:7px}
+.name{font-size:10px;font-weight:bold;color:#ffb07a;text-align:center;background:rgba(0,0,0,.7);border:1px solid #ff6b35;padding:1px 4px;border-radius:3px;margin-top:2px;white-space:nowrap}
+.bubble{position:absolute;bottom:56px;left:50%;transform:translateX(-50%);background:#fff;color:#000;border:2px solid #000;padding:5px 8px;border-radius:10px;font-size:11px;max-width:170px;width:max-content;max-width:170px;z-index:5}
+.bubble:after{content:"";position:absolute;bottom:-8px;left:18px;border-left:8px solid transparent;border-right:8px solid transparent;border-top:8px solid #000}
+.sidebar{width:320px;background:#1a1a1a;border-left:3px solid #ff6b35;display:flex;flex-direction:column;min-width:0}
+.panel{padding:14px;border-bottom:2px solid #333}
+.panel h3{color:#ff6b35;font-size:13px;margin-bottom:10px}
+.room-btn,.user-item,.inv-item{background:#2a2a2a;padding:8px;margin-bottom:6px;border-radius:5px;cursor:pointer;border:2px solid #333;color:#fff;font-size:12px}
+.room-btn:hover,.user-item:hover,.inv-item:hover{border-color:#ff6b35;background:#333}
+.room-btn.active{border-color:#ff6b35;background:#3a2418}
+.user-list,.inventory{max-height:180px;overflow:auto}
+.log{flex:1;padding:14px;overflow:auto;font-size:12px;line-height:1.5}
+.log p{margin-bottom:6px;color:#ddd}.log .sys{color:#ffb07a}
+.chat{padding:14px;border-top:2px solid #ff6b35;background:#222}
+.chat input{width:100%;padding:10px;background:#1a1a1a;border:2px solid #ff6b35;border-radius:5px;color:#fff;font-size:12px}
+.toolbar{background:#2a2a2a;padding:10px 14px;display:flex;gap:8px;flex-wrap:wrap;border-top:2px solid #ff6b35}
+.tool-btn{background:#ff6b35;color:#fff;border:2px solid #000;padding:8px 12px;border-radius:5px;cursor:pointer;font-weight:bold;font-size:12px;box-shadow:2px 2px 0 #000}
+.tool-btn:hover{background:#ff8c42}.tool-btn:active{transform:translateY(1px);box-shadow:1px 1px 0 #000}
+.tool-btn.alt{background:#444}
+.status{font-size:11px;color:#ffcc9a;padding:0 14px 12px;background:#222}
+@media (max-width:900px){.main{flex-direction:column}.sidebar{width:auto;border-left:0;border-top:3px solid #ff6b35}.stage{height:290px}}
+@media (max-width:560px){body{padding-top:52px}.header{padding-top:10px}.logo{font-size:22px}.stage{height:250px}.tool-btn{flex:1}}
+</style>
 </head>
 <body>
-    <div class="hotel-container">
-        <div class="header">
-            <div class="logo">HABBO HOTEL</div>
-            <div class="credits">💰 Credits: 247</div>
-        </div>
+<div class="hotel">
+  <div class="header">
+    <div class="logo">HABBO HOTEL</div>
+    <div class="credits" id="credits">💰 Credits: 247</div>
+  </div>
+  <div class="main">
+    <section class="room-view">
+      <div class="room-card">
+        <div class="room-title" id="roomTitle">Guest Room #12345</div>
+        <div class="room-desc" id="roomDesc">"Cool Hangout Spot - No Noobs"</div>
+        <div class="stage" id="stage"></div>
+      </div>
+    </section>
+    <aside class="sidebar">
+      <div class="panel">
+        <h3>📂 NAVIGATOR</h3>
+        <div id="roomList"></div>
+      </div>
+      <div class="panel">
+        <h3>👥 USERS IN ROOM (<span id="userCount">0</span>)</h3>
+        <div class="user-list" id="userList"></div>
+      </div>
+      <div class="panel">
+        <h3>🛋️ INVENTORY</h3>
+        <div class="inventory" id="inventory"></div>
+      </div>
+      <div class="log" id="log"></div>
+      <div class="chat">
+        <input type="text" id="chatInput" placeholder="Say something..." maxlength="80" aria-label="Chat message">
+      </div>
+      <div class="status" id="status">Tip: click a room, chat, or place furniture.</div>
+    </aside>
+  </div>
+  <div class="toolbar">
+    <button class="tool-btn" data-action="wave">👋 Wave</button>
+    <button class="tool-btn" data-action="dance">💃 Dance</button>
+    <button class="tool-btn" data-action="sit">🪑 Sit</button>
+    <button class="tool-btn" data-action="trade">💰 Trade</button>
+    <button class="tool-btn alt" id="shopBtn">🛍️ Shop</button>
+  </div>
+</div>
 
-        <div class="main-area">
-            <div class="room-view">
-                <div style="text-align: center; color: #666; font-size: 48px; transform: none;">
-                    <div style="font-size: 60px; margin-bottom: 20px;">🏨</div>
-                    <div style="font-size: 24px; color: #ff6b35; font-weight: bold; margin-bottom: 15px;">Guest Room #12345</div>
-                    <div style="font-size: 14px; color: #999; margin-bottom: 30px;">"Cool Hangout Spot - No Noobs"</div>
-                    
-                    <!-- Pixel art Habbos -->
-                    <div style="display: flex; justify-content: center; gap: 40px; margin-top: 30px;">
-                        <div class="habbo-avatar" style="position: relative; cursor: pointer;" onclick="clickHabbo('DJ_Master')">
-                            <div class="habbo-sprite">
-                                <div class="habbo-head">
-                                    <div class="habbo-hair" style="background: #ff0000;"></div>
-                                    <div class="habbo-eyes habbo-eye-left"></div>
-                                    <div class="habbo-eyes habbo-eye-right"></div>
-                                </div>
-                                <div class="habbo-body" style="background: #00cc00;"></div>
-                            </div>
-                            <div class="habbo-name">DJ_Master</div>
-                            <div class="chat-bubble" style="top: -50px; left: 40px;">
-                                Pool's closed!
-                            </div>
-                        </div>
+<script>
+(function(){
+  const rooms={
+    guest:{name:'Guest Room #12345',desc:'"Cool Hangout Spot - No Noobs"',furn:[{e:'🪑',n:'Chair',x:40,y:210},{e:'🛋️',n:'Sofa',x:280,y:210},{e:'🦆',n:'Duck',x:560,y:230}],users:[{name:'DJ_Master',hair:'#ff0000',body:'#00cc00',x:140,y:120,msg:"Pool's closed!"},{name:'CoolGirl2007',hair:'#ffcc00',body:'#ff00ff',x:330,y:130,msg:'brb changing outfit'},{name:'TradeMaster',hair:'#0066cc',body:'#ffcc00',x:520,y:120,msg:'Trading rares!'}]},
+    pool:{name:'Swimming Pool',desc:'No diving. Definitely no raids.',furn:[{e:'🏊',n:'Pool',x:290,y:170},{e:'🪧',n:'Sign',x:70,y:90},{e:'🍹',n:'Snack',x:560,y:220}],users:[{name:'Lifeguard',hair:'#663300',body:'#00aaff',x:170,y:120,msg:'No running!'},{name:'AquaFan',hair:'#00ccff',body:'#ff6699',x:420,y:140,msg:'splish splash'}]},
+    cafe:{name:'Habbo Café',desc:'Coffee, gossip, and pixel drama.',furn:[{e:'☕',n:'Cafe',x:80,y:120},{e:'🍰',n:'Cake',x:340,y:220},{e:'🪑',n:'Seat',x:540,y:210}],users:[{name:'Barista',hair:'#222',body:'#8bc34a',x:200,y:120,msg:'Latte or drama?'},{name:'ChillBean',hair:'#ff9966',body:'#9966ff',x:450,y:150,msg:'afk getting snacks'}]},
+    club:{name:'Night Club',desc:'Dance floor never closes.',furn:[{e:'🎧',n:'DJ',x:70,y:110},{e:'🪩',n:'Disco',x:320,y:80},{e:'🔊',n:'Speaker',x:560,y:120}],users:[{name:'DJ_Master',hair:'#ff0000',body:'#00cc00',x:150,y:130,msg:'DROP THE BASS'},{name:'NeonKid',hair:'#00ffcc',body:'#ff00aa',x:360,y:160,msg:'dance dance!!'},{name:'GlowUp',hair:'#fff',body:'#3333ff',x:500,y:130,msg:'this song slaps'}]}
+  };
+  let current='guest', credits=247, you={name:'You',hair:'#7a4',body:'#4a90e2',x:240,y:170,msg:'',action:''};
+  const inventory=[{name:'Rubber Duck',emoji:'🦆',cost:5},{name:'Plant',emoji:'🪴',cost:8},{name:'Lamp',emoji:'💡',cost:12}];
+  const stage=document.getElementById('stage'), log=document.getElementById('log');
 
-                        <div class="habbo-avatar" style="position: relative;" onclick="clickHabbo('CoolGirl2007')">
-                            <div class="habbo-sprite">
-                                <div class="habbo-head">
-                                    <div class="habbo-hair" style="background: #ffcc00;"></div>
-                                    <div class="habbo-eyes habbo-eye-left"></div>
-                                    <div class="habbo-eyes habbo-eye-right"></div>
-                                </div>
-                                <div class="habbo-body" style="background: #ff00ff;"></div>
-                            </div>
-                            <div class="habbo-name">CoolGirl2007</div>
-                        </div>
+  function addLog(text,sys=false){ const p=document.createElement('p'); p.className=sys?'sys':''; p.textContent=text; log.appendChild(p); log.scrollTop=log.scrollHeight; }
+  function setStatus(t){document.getElementById('status').textContent=t;}
+  function renderRooms(){
+    document.getElementById('roomList').innerHTML=Object.keys(rooms).map(k=>`<div class="room-btn ${k===current?'active':''}" data-room="${k}">${rooms[k].name}</div>`).join('');
+    document.querySelectorAll('[data-room]').forEach(b=>b.onclick=()=>switchRoom(b.dataset.room));
+  }
+  function switchRoom(k){
+    current=k; you.x=240; you.y=170; you.msg=''; you.action='';
+    document.getElementById('roomTitle').textContent=rooms[k].name;
+    document.getElementById('roomDesc').textContent=rooms[k].desc;
+    addLog('🚪 You entered '+rooms[k].name, true); setStatus('Moved to '+rooms[k].name+'.');
+    renderRooms(); renderRoom();
+  }
+  function renderInventory(){
+    document.getElementById('inventory').innerHTML=inventory.map((it,i)=>`<div class="inv-item" data-place="${i}">${it.emoji} ${it.name} <span style="color:#bbb">(place)</span></div>`).join('') || '<div class="inv-item">No furniture. Visit shop.</div>';
+    document.querySelectorAll('[data-place]').forEach(el=>el.onclick=()=>placeFurniture(+el.dataset.place));
+  }
+  function placeFurniture(i){
+    const it=inventory[i]; const x=40+Math.random()*560, y=100+Math.random()*180;
+    rooms[current].furn.push({e:it.emoji,n:it.name,x,y});
+    addLog('You placed '+it.name+' in '+rooms[current].name+'.', true); setStatus('Placed '+it.name+'.'); renderRoom();
+  }
+  function roomUsers(){ return [you, ...rooms[current].users]; }
+  function renderRoom(){
+    const r=rooms[current]; stage.innerHTML='';
+    r.furn.forEach(f=>{ const d=document.createElement('div'); d.className='furn'; d.style.left=f.x+'px'; d.style.top=f.y+'px'; d.innerHTML=f.e+`<span>${f.n}</span>`; d.title=f.n; d.onclick=()=>{ addLog('You inspected '+f.n+'.',true); setStatus('Inspecting '+f.n+'.'); }; stage.appendChild(d); });
+    roomUsers().forEach((u,idx)=>{
+      const d=document.createElement('div'); d.className='habbo'; d.style.left=u.x+'px'; d.style.top=u.y+'px';
+      const action=u.action?`<div style="position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:16px">${u.action}</div>`:'';
+      const bubble=u.msg?`<div class="bubble">${escapeHtml(u.msg)}</div>`:'';
+      d.innerHTML=`${bubble}${action}<div class="sprite"><div class="head"><div class="hair" style="background:${u.hair}"></div><div class="eye l"></div><div class="eye r"></div></div><div class="body" style="background:${u.body}"></div></div><div class="name">${escapeHtml(u.name)}</div>`;
+      d.onclick=(e)=>{ e.stopPropagation(); if(u.name==='You'){ setStatus('That\'s you. Looking fabulous.'); } else { addLog('You clicked '+u.name+': "Habbo for life!"',true); setStatus('Selected '+u.name+'.'); } };
+      stage.appendChild(d);
+    });
+    document.getElementById('userCount').textContent=roomUsers().length;
+    document.getElementById('userList').innerHTML=roomUsers().map(u=>`<div class="user-item">${u.name==='You'?'🟢':'👤'} ${escapeHtml(u.name)}</div>`).join('');
+  }
+  function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 
-                        <div class="habbo-avatar" style="position: relative;" onclick="clickHabbo('TradeMaster')">
-                            <div class="habbo-sprite">
-                                <div class="habbo-head">
-                                    <div class="habbo-hair" style="background: #0066cc;"></div>
-                                    <div class="habbo-eyes habbo-eye-left"></div>
-                                    <div class="habbo-eyes habbo-eye-right"></div>
-                                </div>
-                                <div class="habbo-body" style="background: #ffcc00;"></div>
-                            </div>
-                            <div class="habbo-name">TradeMaster</div>
-                            <div class="chat-bubble" style="top: -50px; left: 40px;">
-                                Trading rares!
-                            </div>
-                        </div>
-                    </div>
+  stage.addEventListener('click',e=>{
+    const rect=stage.getBoundingClientRect(); you.x=Math.max(10,Math.min(rect.width-50,e.clientX-rect.left-20)); you.y=Math.max(30,Math.min(rect.height-60,e.clientY-rect.top-20));
+    you.action=''; renderRoom(); setStatus('You walked to a new tile.');
+  });
 
-                    <!-- Furniture items -->
-                    <div style="margin-top: 50px; color: #999; font-size: 12px;">
-                        🪑 Furniture: Blue Chair • Red Sofa • DJ Booth • Rubber Duck 🦆
-                    </div>
-                </div>
-            </div>
+  function doAction(action){
+    if(action==='wave'){ you.action='👋'; you.msg=''; addLog('You wave.',true); }
+    if(action==='dance'){ you.action='💃'; you.msg=''; addLog('You start dancing.',true); }
+    if(action==='sit'){ you.action='🪑'; you.msg=''; addLog('You sit down.',true); }
+    if(action==='trade'){
+      const offer=prompt('Trade offer: enter credits to offer (you have '+credits+')','10');
+      if(offer===null) return; const n=Math.floor(+offer);
+      if(!n||n<1||n>credits){ setStatus('Invalid trade amount.'); return; }
+      if(Math.random()>0.4){ credits-=n; addLog('Trade accepted! You spent '+n+' credits on a Rare Duck.',true); inventory.push({name:'Rare Duck',emoji:'🦆',cost:n}); renderInventory(); }
+      else { addLog('Trade declined. No deal.',true); }
+      document.getElementById('credits').textContent='💰 Credits: '+credits;
+    }
+    renderRoom(); setTimeout(()=>{ if(action!=='sit'){ you.action=''; renderRoom(); } }, 1800);
+  }
+  document.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>doAction(b.dataset.action));
+  document.getElementById('shopBtn').onclick=()=>{
+    const choice=prompt('Shop: 1) Throne (50) 2) Disco Ball (30) 3) Plant (8)\nEnter 1-3 to buy.','2');
+    const map={1:{name:'Throne',emoji:'🪑',cost:50},2:{name:'Disco Ball',emoji:'🪩',cost:30},3:{name:'Plant',emoji:'🪴',cost:8}};
+    const item=map[choice]; if(!item) return;
+    if(credits<item.cost){ setStatus('Not enough credits.'); addLog('Shop: insufficient credits.',true); return; }
+    credits-=item.cost; inventory.push(item); document.getElementById('credits').textContent='💰 Credits: '+credits;
+    addLog('Bought '+item.name+' for '+item.cost+' credits.',true); renderInventory();
+  };
 
-            <div class="sidebar">
-                <div class="console">
-                    <div class="console-title">📂 NAVIGATOR</div>
-                    <div class="console-item" onclick="goToRoom('Reception')">🏨 Hotel Reception</div>
-                    <div class="console-item" onclick="goToRoom('Pool')">🏊 Swimming Pool</div>
-                    <div class="console-item" onclick="goToRoom('Cafe')">☕ Habbo Café</div>
-                    <div class="console-item" onclick="goToRoom('Club')">🎵 Night Club</div>
-                    <div class="console-item" onclick="goToRoom('Games')">🎮 Game Hall</div>
-                    <div class="console-item" onclick="goToRoom('Trading')">💰 Trading Room</div>
-                </div>
+  function bobbaFilter(msg){ const bad=['fuck','shit','damn','hell','ass','crap']; let out=msg; bad.forEach(w=>{ out=out.replace(new RegExp(w,'gi'),'bobba'); }); return out; }
+  document.getElementById('chatInput').addEventListener('keydown',e=>{
+    if(e.key!=='Enter') return;
+    let msg=e.target.value.trim(); if(!msg) return;
+    const filtered=bobbaFilter(msg);
+    you.msg=filtered; renderRoom(); addLog('You: '+filtered+(filtered!==msg?' (filtered)':'')); e.target.value='';
+    setStatus(filtered!==msg?'Bobba filter activated.':'Message sent.');
+    setTimeout(()=>{ you.msg=''; renderRoom(); }, 3500);
+  });
 
-                <div class="user-list">
-                    <div style="color: #ff6b35; font-weight: bold; margin-bottom: 10px; font-size: 14px;">👥 USERS IN ROOM (8)</div>
-                    <div class="user-item" onclick="clickUser('DJ_Master')">
-                        <div class="user-avatar-mini" style="background: #00cc00;"></div>
-                        <div class="user-name">DJ_Master</div>
-                    </div>
-                    <div class="user-item" onclick="clickUser('CoolGirl2007')">
-                        <div class="user-avatar-mini" style="background: #ff00ff;"></div>
-                        <div class="user-name">CoolGirl2007</div>
-                    </div>
-                    <div class="user-item" onclick="clickUser('TradeMaster')">
-                        <div class="user-avatar-mini" style="background: #ffcc00;"></div>
-                        <div class="user-name">TradeMaster</div>
-                    </div>
-                    <div class="user-item" onclick="clickUser('NoobSlayer')">
-                        <div class="user-avatar-mini" style="background: #ff0000;"></div>
-                        <div class="user-name">NoobSlayer</div>
-                    </div>
-                    <div class="user-item" onclick="clickUser('RareFan99')">
-                        <div class="user-avatar-mini" style="background: #0066cc;"></div>
-                        <div class="user-name">RareFan99</div>
-                    </div>
-                </div>
+  // Ambient room chatter
+  const chatter=['brb','anyone trading?','this room is cool','lol','PC4PC?','bobba filter got me'];
+  setInterval(()=>{
+    const u=rooms[current].users[Math.floor(Math.random()*rooms[current].users.length)];
+    if(!u) return;
+    u.msg=chatter[Math.floor(Math.random()*chatter.length)];
+    addLog(u.name+': '+u.msg);
+    renderRoom();
+    setTimeout(()=>{ u.msg=''; renderRoom(); }, 3000);
+  }, 7000);
 
-                <div class="chat-box">
-                    <input type="text" class="chat-input" id="chatInput" placeholder="Say something..." onkeypress="handleChat(event)">
-                </div>
-            </div>
-        </div>
-
-        <div class="toolbar">
-            <button class="tool-btn" onclick="wave()">👋 Wave</button>
-            <button class="tool-btn" onclick="dance()">💃 Dance</button>
-            <button class="tool-btn" onclick="sit()">🪑 Sit</button>
-            <button class="tool-btn" onclick="trade()">💰 Trade</button>
-            <button class="tool-btn" onclick="furniture()">🛋️ Furniture</button>
-            <button class="tool-btn" onclick="shop()">🛍️ Shop</button>
-        </div>
-    </div>
-
-    <script>
-        function clickHabbo(name) {
-            alert('👤 ' + name + '\n\nMotto: "Habbo for life!"\nSince: 2005\nCredits: ???\n\n[Add Friend] [Trade] [Report]');
-        }
-
-        function clickUser(name) {
-            const actions = ['Add friend', 'Trade', 'Whisper', 'Report', 'Ignore'];
-            alert('User: ' + name + '\n\nChoose action:\n• ' + actions.join('\n• '));
-        }
-
-        function goToRoom(room) {
-            alert('🚪 Teleporting to ' + room + '...\n\n*Walking animation*\n\nYou arrived at ' + room + '!');
-        }
-
-        function handleChat(e) {
-            if (e.key === 'Enter') {
-                let msg = document.getElementById('chatInput').value.trim();
-                if (!msg) return;
-
-                // Bobba filter!
-                const badWords = ['fuck', 'shit', 'damn', 'hell', 'ass', 'crap'];
-                badWords.forEach(word => {
-                    const regex = new RegExp(word, 'gi');
-                    msg = msg.replace(regex, '<span class="bobba-filter">bobba</span>');
-                });
-
-                alert('💬 You: ' + msg + '\n\n' + (msg.includes('bobba') ? '⚠️ Message filtered by Habbo!\n' : '') + 'Other Habbos can see your message.');
-                document.getElementById('chatInput').value = '';
-            }
-        }
-
-        function wave() {
-            alert('👋 *waves*\n\nYour Habbo is waving!');
-        }
-
-        function dance() {
-            alert('💃 *dances*\n\n♪ Your Habbo is dancing! ♪');
-        }
-
-        function sit() {
-            alert('🪑 *sits down*\n\nYour Habbo found a seat!');
-        }
-
-        function trade() {
-            alert('💰 Trade Window\n\nTrading System:\n• Rare furniture\n• Limited edition items\n• Credits\n• HC membership\n\nWhat do you want to trade?');
-        }
-
-        function furniture() {
-            alert('🛋️ Furniture Catalog\n\nPopular items:\n• Rubber Duck 🦆 - 5 credits\n• Blue Chair - 3 credits\n• Red Sofa - 8 credits\n• DJ Booth - 25 credits\n• Throne - 100 credits\n• HC Sofa (Members only)');
-        }
-
-        function shop() {
-            alert('🛍️ Habbo Shop\n\nBuy with credits:\n• Clothes & Hair\n• Room Badges\n• HC Club Membership\n• Rare furniture\n• Name change\n• Room backgrounds');
-        }
-
-        // Show "Pool's closed" meme
-        setTimeout(() => {
-            if (confirm('🏊 Pool\'s Closed Due to AIDS\n\n(Remember the famous Habbo raid of 2006?)\n\nClick OK to learn about Habbo history')) {
-                alert('Habbo Hotel History:\n\n2000: Launched in Finland\n2001: International expansion\n2006: "Pool\'s closed" raid\n2012: Peak popularity\n2020: Flash shutdown, moved to Unity\n\nOne of the longest-running virtual worlds!');
-            }
-        }, 12000);
-
-        // Random chat messages
-        const randomChats = [
-            { name: 'DJ_Master', msg: 'Anyone trading?' },
-            { name: 'CoolGirl2007', msg: 'This room is cool!' },
-            { name: 'TradeMaster', msg: 'HC sofa for 20 credits' },
-            { name: 'NoobSlayer', msg: 'bobba bobba bobba' },
-            { name: 'RareFan99', msg: 'Looking for rares!' }
-        ];
-
-        setInterval(() => {
-            if (Math.random() < 0.3) {
-                const chat = randomChats[Math.floor(Math.random() * randomChats.length)];
-                console.log('💬 ' + chat.name + ': ' + chat.msg);
-            }
-        }, 5000);
-    </script>
-
-<!-- back-to-museum -->
+  renderRooms(); renderInventory(); switchRoom('guest');
+  addLog('Welcome to Habbo Hotel. Where else?', true);
+})();
+</script>
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
 </body>
 </html>

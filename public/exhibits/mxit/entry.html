@@ -5,48 +5,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MXit - Free Mobile Chat</title>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    background: linear-gradient(135deg, #0a3d0a, #1a1a1a);
-    height: 100vh; display: flex; align-items: center; justify-content: center; gap: 50px;
-    font-family: Arial, sans-serif;
-  }
-  .phone {
-    width: 230px; height: 470px;
-    background: linear-gradient(160deg, #444, #151515);
-    border-radius: 24px; padding: 28px 14px;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.7);
-  }
-  .screen { width: 202px; height: 250px; background: #000; border: 2px solid #000; display: flex; flex-direction: column; font-size: 11px; overflow: hidden; }
-  .top { background: linear-gradient(#5cb85c, #2d7a2d); color: #fff; padding: 3px 5px; display: flex; justify-content: space-between; font-weight: bold; }
-  .view { flex: 1; overflow-y: auto; background: #fff; color: #111; }
-  .soft { background: #222; color: #9f9; display: flex; justify-content: space-between; padding: 3px 6px; font-weight: bold; }
-  .tabs { display: flex; background: #e8f5e8; border-bottom: 1px solid #9c9; }
-  .tabs span { flex: 1; text-align: center; padding: 3px 0; cursor: pointer; font-size: 10px; }
-  .tabs span.on { background: #5cb85c; color: #fff; }
-  .contact { display: flex; align-items: center; gap: 5px; padding: 4px 5px; border-bottom: 1px solid #eee; cursor: pointer; }
-  .contact.sel { background: #c8f0c8; }
-  .dot { width: 9px; height: 9px; border-radius: 50%; }
-  .on-d { background: #2ecc40; } .away-d { background: #ffb400; } .off-d { background: #aaa; }
-  .contact .mood { color: #777; font-size: 9px; margin-left: auto; }
-  .chat { padding: 4px; }
-  .msg { margin: 3px 0; padding: 3px 5px; border-radius: 6px; max-width: 85%; word-wrap: break-word; }
-  .me { background: #d4f7d4; margin-left: auto; }
-  .them { background: #eee; }
-  .msg .who { font-weight: bold; font-size: 9px; color: #2d7a2d; }
-  .input { display: flex; border-top: 1px solid #ccc; }
-  .input input { flex: 1; border: none; padding: 4px; font-size: 11px; outline: none; }
-  .input button { border: none; background: #5cb85c; color: #fff; padding: 0 6px; cursor: pointer; }
-  .moolah { padding: 8px; }
-  .keys { margin-top: 14px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
-  .k { height: 26px; border-radius: 8px; background: linear-gradient(#555, #222); color: #ddd; border: 1px solid #000; cursor: pointer; font-size: 11px; }
-  .k:active { background: #777; }
-  .k small { display: block; font-size: 7px; color: #999; }
-  .nav { display: flex; justify-content: space-between; margin-top: 10px; }
-  .nav .k { width: 46px; }
-  .info { max-width: 360px; color: #d8f5d8; line-height: 1.6; font-size: 14px; }
-  .info h1 { font-size: 34px; color: #5cb85c; margin-bottom: 8px; }
-  .stat { background: rgba(255,255,255,0.08); padding: 8px; border-radius: 5px; margin-top: 10px; font-size: 13px; }
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:linear-gradient(135deg,#0a3d0a,#1a1a1a);min-height:100vh;display:flex;align-items:center;justify-content:center;gap:40px;padding:24px 16px 90px;font-family:Arial,sans-serif}
+.phone{width:250px;max-width:100%;height:500px;background:linear-gradient(160deg,#444,#151515);border-radius:24px;padding:28px 14px;box-shadow:0 20px 50px rgba(0,0,0,.7);position:relative}
+.screen{width:100%;height:265px;background:#000;border:2px solid #000;display:flex;flex-direction:column;font-size:11px;overflow:hidden}
+.top{background:linear-gradient(#5cb85c,#2d7a2d);color:#fff;padding:3px 5px;display:flex;justify-content:space-between;font-weight:bold}
+.view{flex:1;overflow-y:auto;background:#fff;color:#111}
+.soft{background:#222;color:#9f9;display:flex;justify-content:space-between;padding:3px 6px;font-weight:bold}
+.soft span{cursor:pointer}
+.tabs{display:flex;background:#e8f5e8;border-bottom:1px solid #9c9}
+.tabs span{flex:1;text-align:center;padding:4px 0;cursor:pointer;font-size:10px}
+.tabs span.on{background:#5cb85c;color:#fff}
+.contact{display:flex;align-items:center;gap:5px;padding:5px;border-bottom:1px solid #eee;cursor:pointer}
+.contact.sel,.contact:hover{background:#c8f0c8}
+.dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}.on-d{background:#2ecc40}.away-d{background:#ffb400}.off-d{background:#aaa}
+.mood{color:#777;font-size:9px;margin-left:auto;text-align:right;max-width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chat{padding:4px}
+.msg{margin:3px 0;padding:4px 6px;border-radius:6px;max-width:85%;word-wrap:break-word}
+.me{background:#d4f7d4;margin-left:auto}.them{background:#eee}
+.msg .who{font-weight:bold;font-size:9px;color:#2d7a2d}
+.input{display:flex;border-top:1px solid #ccc;background:#fff}
+.input input{flex:1;border:none;padding:5px;font-size:11px;outline:none}
+.input button{border:none;background:#5cb85c;color:#fff;padding:0 8px;cursor:pointer;font-weight:bold}
+.keys{margin-top:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.k{height:28px;border-radius:8px;background:linear-gradient(#555,#222);color:#ddd;border:1px solid #000;cursor:pointer;font-size:11px}
+.k:active{background:#777}.k small{display:block;font-size:7px;color:#999;line-height:1}
+.nav{display:flex;justify-content:space-between;margin-top:10px;gap:4px}
+.nav .k{flex:1}
+.info{max-width:360px;color:#d8f5d8;line-height:1.6;font-size:14px}
+.info h1{font-size:34px;color:#5cb85c;margin-bottom:8px}
+.stat{background:rgba(255,255,255,.08);padding:8px;border-radius:5px;margin-top:10px;font-size:13px}
+.note{padding:10px;line-height:1.5}.note h4{color:#2d7a2d;margin-bottom:6px}
+.field{width:100%;padding:5px;border:1px solid #9c9;margin:4px 0 8px;font-size:11px}
+.mini-btn{background:#5cb85c;color:#fff;border:0;padding:5px 8px;cursor:pointer;font-weight:bold;margin-right:4px;margin-top:4px}
+.mini-btn.gray{background:#777}
+@media (max-width:760px){body{flex-direction:column;gap:20px}.info{max-width:500px}}
 </style>
 </head>
 <body>
@@ -65,142 +58,110 @@
   </div>
   <div class="keys" id="keys"></div>
 </div>
-
 <div class="info">
   <h1>MXit</h1>
   <p>MXit was South Africa's biggest social network (2005-2016). It ran as a Java app on cheap feature phones and sent messages over GPRS data, which cost a fraction of an SMS. At its peak it had about 50 million users across Africa.</p>
-  <div class="stat">💰 <b>Moolah</b> was MXit's in-app currency. You spent it on games, chat rooms ("MXit Chat Zones") and stickers.</div>
-  <div class="stat">📱 Type with the T9 keypad (press 2 twice for "b") or with your keyboard. Select a contact and press OK to chat. Friends reply automatically.</div>
+  <div class="stat"><b>Try 3 flows:</b> open a contact and chat, visit a Chat Zone room, or use Options to buy Moolah, play a game, set your mood, and add a contact.</div>
+  <div class="stat">📱 Use the T9 keypad (multi-tap) or your keyboard in chat. D-pad arrows move selection; OK opens.</div>
 </div>
 
 <script>
-const $ = id => document.getElementById(id);
-const contacts = [
-  { n: 'Thabo', s: 'on', m: 'chillin 😎', log: [] },
-  { n: 'Lerato', s: 'on', m: 'exams 2moro', log: [] },
-  { n: 'Sipho', s: 'away', m: 'soccer!!', log: [] },
-  { n: 'Naledi', s: 'on', m: 'lol', log: [] },
-  { n: 'Jo\'burg Chat Zone', s: 'on', m: '1,204 online', log: [], room: true },
-  { n: 'Kagiso', s: 'off', m: '', log: [] },
+const $=id=>document.getElementById(id);
+const contacts=[
+  {n:'Thabo',s:'on',m:'chillin 😎',log:[{w:'Thabo',t:'eish, u there?'}]},
+  {n:'Lerato',s:'on',m:'exams 2moro',log:[{w:'Lerato',t:'pls send notes 😭'}]},
+  {n:'Sipho',s:'away',m:'soccer!!',log:[{w:'Sipho',t:'brb, match starting'}]},
+  {n:'Naledi',s:'on',m:'lol',log:[]},
+  {n:"Jo'burg Chat Zone",s:'on',m:'1,204 online',log:[],room:true},
+  {n:'Kagiso',s:'off',m:'',log:[]},
 ];
-const replies = ['lol ya', 'hw r u?', 'shot bru', 'kwaai!', 'wat u doin?', 'haha 😂', 'cool cool', 'c u l8r', 'sharp sharp', 'eish!'];
-const roomUsers = ['CoolGuy99', 'Princess_Z', 'DJ_Mo', 'BlingBling', 'Soweto_Kid'];
-let screen = 'list', tab = 0, sel = 0, chatIdx = -1, moolah = 50;
-const t9 = { '2': 'abc', '3': 'def', '4': 'ghi', '5': 'jkl', '6': 'mno', '7': 'pqrs', '8': 'tuv', '9': 'wxyz', '0': ' ', '1': '.,?!' };
-let lastKey = null, lastTime = 0, tapIdx = 0;
-
-function render() {
-  const v = $('view');
-  $('moolahTop').textContent = '💰 ' + moolah;
-  if (screen === 'list') {
-    const filtered = tab === 0 ? contacts : tab === 1 ? contacts.filter(c => c.s !== 'off' && !c.room) : contacts.filter(c => c.room);
-    v.innerHTML = `<div class="tabs">${['All', 'Online', 'Zones'].map((t, i) => `<span class="${i === tab ? 'on' : ''}" onclick="tab=${i};sel=0;render()">${t}</span>`).join('')}</div>` +
-      filtered.map((c, i) => `<div class="contact ${i === sel ? 'sel' : ''}" onclick="sel=${i};openChat(${contacts.indexOf(c)})">
-        <span class="dot ${c.s}-d"></span>${c.room ? '👥 ' : ''}${c.n}<span class="mood">${c.m}</span></div>`).join('');
-    $('lsk').textContent = 'Options'; $('rsk').textContent = 'Exit';
-  } else if (screen === 'chat') {
-    const c = contacts[chatIdx];
-    v.innerHTML = `<div style="background:#e8f5e8;padding:2px 5px;font-weight:bold">${c.room ? '👥' : '💬'} ${c.n}</div>
-      <div class="chat" id="chat">${c.log.map(m => `<div class="msg ${m.me ? 'me' : 'them'}">${m.me ? '' : `<div class="who">${m.w}</div>`}${m.t}</div>`).join('') || '<div style="color:#999;text-align:center;margin-top:20px">Say hi!</div>'}</div>`;
-    v.innerHTML += `<div class="input"><input id="txt" placeholder="Type msg..." maxlength="200" onkeydown="if(event.key==='Enter')send()"><button onclick="send()">➤</button></div>`;
-    v.scrollTop = v.scrollHeight;
-    $('lsk').textContent = 'Send'; $('rsk').textContent = 'Back';
-    setTimeout(() => $('txt') && $('txt').focus(), 0);
-  } else if (screen === 'options') {
-    const opts = ['💰 Buy Moolah', '🎮 Games (5 moolah)', '😊 Set mood', '➕ Add contact', '⚙ Settings'];
-    v.innerHTML = opts.map((o, i) => `<div class="contact ${i === sel ? 'sel' : ''}" onclick="sel=${i};pick(${i})">${o}</div>`).join('');
-    $('lsk').textContent = 'Select'; $('rsk').textContent = 'Back';
-  } else if (screen === 'note') {
-    $('lsk').textContent = ''; $('rsk').textContent = 'Back';
-  }
+const replies=['lol ya','hw r u?','shot bru','kwaai!','wat u doin?','haha 😂','cool cool','c u l8r','sharp sharp','eish!'];
+const roomUsers=['CoolGuy99','Princess_Z','DJ_Mo','BlingBling','Soweto_Kid'];
+let screen='list',tab=0,sel=0,chatIdx=-1,moolah=50,profile={name:'You',mood:'online on mxit'};
+const t9={'2':'abc','3':'def','4':'ghi','5':'jkl','6':'mno','7':'pqrs','8':'tuv','9':'wxyz','0':' ','1':'.,?!'};
+let lastKey=null,lastTime=0,tapIdx=0;
+function render(){
+  const v=$('view');
+  $('moolahTop').textContent='💰 '+moolah;
+  if(screen==='list'){
+    const filtered=tab===0?contacts:tab===1?contacts.filter(c=>c.s!=='off'&&!c.room):contacts.filter(c=>c.room);
+    v.innerHTML=`<div class="tabs">${['All','Online','Zones'].map((t,i)=>`<span class="${i===tab?'on':''}" onclick="tab=${i};sel=0;render()">${t}</span>`).join('')}</div>` +
+      filtered.map((c,i)=>`<div class="contact ${i===sel?'sel':''}" onclick="sel=${i};openChat(${contacts.indexOf(c)})"><span class="dot ${c.s}-d"></span>${c.room?'👥 ':''}${esc(c.n)}<span class="mood">${esc(c.m||c.s)}</span></div>`).join('') +
+      `<div style="padding:6px 5px;color:#666;font-size:10px">Profile: ${esc(profile.mood)}</div>`;
+    $('lsk').textContent='Options'; $('rsk').textContent='Exit';
+  } else if(screen==='chat'){
+    const c=contacts[chatIdx];
+    v.innerHTML=`<div style="background:#e8f5e8;padding:3px 5px;font-weight:bold;position:sticky;top:0">${c.room?'👥':'💬'} ${esc(c.n)} ${c.room?'<span style="font-weight:normal;color:#555">(1 moolah/msg)</span>':''}</div>
+      <div class="chat" id="chat">${c.log.map(m=>`<div class="msg ${m.me?'me':'them'}">${m.me?'':`<div class="who">${esc(m.w)}</div>`}${esc(m.t)}</div>`).join('')||'<div style="color:#999;text-align:center;margin-top:20px">Say hi!</div>'}</div>`;
+    v.innerHTML+=`<div class="input"><input id="txt" placeholder="Type msg..." maxlength="200" onkeydown="if(event.key==='Enter'){send();event.preventDefault();}"><button onclick="send()">➤</button></div>`;
+    setTimeout(()=>{const chat=$('chat'); if(chat) chat.parentElement.scrollTop=chat.parentElement.scrollHeight; const t=$('txt'); if(t) t.focus();},0);
+    $('lsk').textContent='Send'; $('rsk').textContent='Back';
+  } else if(screen==='options'){
+    const opts=['💰 Buy Moolah','🎮 Play Number Game','😊 Set Mood','➕ Add Contact','📊 Profile & Stats','⚙ Settings'];
+    v.innerHTML=`<div style="padding:6px;background:#e8f5e8;font-weight:bold">Options</div>`+opts.map((o,i)=>`<div class="contact ${i===sel?'sel':''}" onclick="sel=${i};pickOption(${i})">${o}</div>`).join('');
+    $('lsk').textContent='Select'; $('rsk').textContent='Back';
+  } else if(screen==='note') { $('lsk').textContent=''; $('rsk').textContent='Back'; }
 }
-
-function openChat(i) {
-  if (contacts[i].s === 'off') { note(`${contacts[i].n} is offline. Your message will be delivered when they log in.`); return; }
-  chatIdx = i; screen = 'chat'; render();
-  if (contacts[i].room && !contacts[i].log.length) {
-    contacts[i].log.push({ w: 'ZoneBot', t: 'Welcome to Jo\'burg Chat Zone! Be nice 🙂' });
-    render();
-  }
-}
-
-function send() {
-  const box = $('txt');
-  if (!box || !box.value.trim()) return;
-  const c = contacts[chatIdx];
-  c.log.push({ me: true, t: box.value.trim() });
-  if (c.room) { moolah = Math.max(0, moolah - 1); }
-  render();
-  const delay = 900 + Math.random() * 1500;
-  setTimeout(() => {
-    const who = c.room ? roomUsers[Math.floor(Math.random() * roomUsers.length)] : c.n;
-    c.log.push({ w: who, t: replies[Math.floor(Math.random() * replies.length)] });
-    if (screen === 'chat' && chatIdx === contacts.indexOf(c)) render();
-  }, delay);
-}
-
-function pick(i) {
-  if (i === 0) { moolah += 100; note('✓ 100 moolah added!\nR5.00 charged to your airtime.'); }
-  else if (i === 1) {
-    if (moolah < 5) { note('Not enough moolah!'); return; }
-    moolah -= 5;
-    const n = Math.floor(Math.random() * 10) + 1;
-    const g = prompt('🎲 Guess the number (1-10):');
-    note(+g === n ? `🎉 Correct! It was ${n}. +20 moolah` : `❌ Nope, it was ${n}.`);
-    if (+g === n) moolah += 20;
-  }
-  else if (i === 2) { const m = prompt('Your new mood:'); if (m) note('Mood set: ' + m); }
-  else if (i === 3) {
-    const n = prompt('Contact MXit ID or cell number:');
-    if (n) { contacts.splice(contacts.length - 1, 0, { n, s: 'on', m: 'new friend', log: [] }); note(`Invite sent to ${n}. They accepted!`); }
-  }
-  else note('Settings\nData used: 34 KB\nCost: R0.07\n\n(vs. R7.50 in SMS!)');
-}
-
-function note(t) { screen = 'note'; $('view').innerHTML = `<div class="moolah">${t.replace(/\n/g, '<br>')}</div>`; render(); }
-
-function soft(s) {
-  if (s === 'l') {
-    if (screen === 'list') { screen = 'options'; sel = 0; }
-    else if (screen === 'chat') { send(); return; }
-    else if (screen === 'options') { pick(sel); return; }
-  } else {
-    if (screen === 'list') { note('Bye! 👋\n\nMXit closed.'); return; }
-    screen = 'list'; sel = 0;
-  }
+function openChat(i){
+  const c=contacts[i];
+  if(c.s==='off'){note(`<h4>${esc(c.n)} is offline</h4>Your message will be delivered when they log in.<br><br><button class="mini-btn" onclick="screen='list';render()">OK</button>`); return;}
+  chatIdx=i; screen='chat';
+  if(c.room && !c.log.length) c.log.push({w:'ZoneBot',t:"Welcome to Jo'burg Chat Zone! Be nice 🙂"});
   render();
 }
-function move(d) {
-  const n = $('view').querySelectorAll('.contact').length;
-  if (!n) return;
-  sel = (sel + d + n) % n; render();
+function send(){
+  const box=$('txt'); if(!box||!box.value.trim()) return;
+  const c=contacts[chatIdx];
+  const text=box.value.trim();
+  if(c.room && moolah<=0){note('<h4>No Moolah!</h4>Chat Zone messages cost 1 moolah.<br><br><button class="mini-btn" onclick="screen=\'options\';sel=0;render()">Get Moolah</button>'); return;}
+  c.log.push({me:true,t:text}); if(c.room) moolah=Math.max(0,moolah-1);
+  render();
+  setTimeout(()=>{
+    const who=c.room?roomUsers[Math.floor(Math.random()*roomUsers.length)]:c.n;
+    const reply=c.room?replies[Math.floor(Math.random()*replies.length)]:(text.includes('?')?'ya, good question! '+replies[Math.floor(Math.random()*replies.length)]:replies[Math.floor(Math.random()*replies.length)]);
+    c.log.push({w:who,t:reply});
+    if(screen==='chat' && chatIdx===contacts.indexOf(c)) render();
+  },900+Math.random()*1400);
 }
-function select() {
-  const items = $('view').querySelectorAll('.contact');
-  if (items[sel]) items[sel].click();
-  else if (screen === 'chat') send();
-}
-
-// T9 multi-tap keypad
-const labels = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '*', '0', '#'];
-$('keys').innerHTML = labels.map(k => `<button class="k" onclick="t9Key('${k}')">${k}<small>${t9[k] || (k === '#' ? '⌫' : k === '*' ? '😊' : '')}</small></button>`).join('');
-function t9Key(k) {
-  const box = $('txt');
-  if (!box) { if (k >= '1' && k <= '9') { const items = $('view').querySelectorAll('.contact'); if (items[+k - 1]) items[+k - 1].click(); } return; }
-  if (k === '#') { box.value = box.value.slice(0, -1); lastKey = null; return; }
-  if (k === '*') { box.value += ' :-)'; return; }
-  const letters = t9[k];
-  const now = Date.now();
-  if (k === lastKey && now - lastTime < 900) {
-    tapIdx = (tapIdx + 1) % letters.length;
-    box.value = box.value.slice(0, -1) + letters[tapIdx];
-  } else {
-    tapIdx = 0; box.value += letters[0];
+function pickOption(i){
+  if(i===0){moolah+=100; note('<h4>Moolah Added</h4>+100 moolah!<br>R5.00 charged to your airtime.<br><br><button class="mini-btn" onclick="screen=\'options\';render()">Back</button>');}
+  else if(i===1){
+    if(moolah<5){note('<h4>Not enough moolah</h4>You need 5 moolah to play.<br><br><button class="mini-btn" onclick="pickOption(0)">Buy Moolah</button>'); return;}
+    moolah-=5; const n=Math.floor(Math.random()*10)+1;
+    note(`<h4>🎲 Number Game</h4>Guess 1-10. Win 20 moolah!<input class="field" id="guess" type="number" min="1" max="10"><div><button class="mini-btn" onclick="resolveGuess(${n})">Guess</button><button class="mini-btn gray" onclick="screen='options';render()">Cancel</button></div>`);
+    setTimeout(()=>{$('guess')&&$('guess').focus();},0);
   }
-  lastKey = k; lastTime = now;
+  else if(i===2){note(`<h4>Set Mood</h4><input class="field" id="moodIn" value="${esc(profile.mood)}" maxlength="30"><div><button class="mini-btn" onclick="saveMood()">Save</button><button class="mini-btn gray" onclick="screen='options';render()">Cancel</button></div>`); setTimeout(()=>{$('moodIn')&&$('moodIn').focus();},0);}
+  else if(i===3){note(`<h4>Add Contact</h4>MXit ID or cell number:<input class="field" id="addIn" placeholder="0825551234" maxlength="20"><div><button class="mini-btn" onclick="addContact()">Send Invite</button><button class="mini-btn gray" onclick="screen='options';render()">Cancel</button></div>`); setTimeout(()=>{$('addIn')&&$('addIn').focus();},0);}
+  else if(i===4){const msgs=contacts.reduce((a,c)=>a+c.log.length,0); note(`<h4>Profile & Stats</h4>Name: ${esc(profile.name)}<br>Mood: ${esc(profile.mood)}<br>Moolah: ${moolah}<br>Contacts: ${contacts.length}<br>Messages: ${msgs}<br><br><button class="mini-btn" onclick="screen='options';render()">Back</button>`);}
+  else if(i===5){note(`<h4>Settings</h4>Data used: 34 KB<br>Cost: R0.07<br>(vs R7.50 in SMS!)<br><br>Status: <select class="field" id="statusSel"><option value="on">Online</option><option value="away">Away</option><option value="off">Appear Offline</option></select><button class="mini-btn" onclick="saveStatus()">Apply</button>`); setTimeout(()=>{const s=$('statusSel'); if(s) s.value='on';},0);}
 }
-
-setInterval(() => { const d = new Date(); $('clock').textContent = d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0'); }, 1000);
+function resolveGuess(n){const g=+($('guess').value); if(g===n){moolah+=20; note(`<h4>🎉 Correct!</h4>It was ${n}. You won 20 moolah!<br><br><button class="mini-btn" onclick="screen='options';render()">Nice</button>`);} else {note(`<h4>❌ Nope</h4>It was ${n}. Better luck next time.<br><br><button class="mini-btn" onclick="pickOption(1)">Play Again</button><button class="mini-btn gray" onclick="screen='options';render()">Back</button>`);} }
+function saveMood(){const m=$('moodIn').value.trim(); if(m) profile.mood=m; note('<h4>Mood Updated</h4>'+esc(profile.mood)+'<br><br><button class="mini-btn" onclick="screen=\'list\';render()">Done</button>');}
+function addContact(){const n=$('addIn').value.trim(); if(!n) return; contacts.splice(contacts.length-1,0,{n:n.slice(0,18),s:'on',m:'new friend',log:[{w:n.slice(0,18),t:'hey! thanks for the add 🙂'}]}); note(`<h4>Contact Added</h4>${esc(n)} accepted your invite!<br><br><button class="mini-btn" onclick="screen='list';tab=0;render()">Open Contacts</button>`);}
+function saveStatus(){const s=$('statusSel').value; profile.status=s; note(`<h4>Status Updated</h4>You appear ${s==='on'?'online':s==='away'?'away':'offline'}.<br><br><button class="mini-btn" onclick="screen='options';render()">Back</button>`);}
+function note(html){screen='note'; $('view').innerHTML=`<div class="note">${html}</div>`; render();}
+function soft(s){
+  if(s==='l'){ if(screen==='list'){screen='options'; sel=0;} else if(screen==='chat'){send(); return;} else if(screen==='options'){pickOption(sel); return;} }
+  else { if(screen==='list'){note('<h4>Bye! 👋</h4>MXit closed.<br><br><button class="mini-btn" onclick="screen=\'list\';render()">Reopen</button>'); return;} screen='list'; sel=0; }
+  render();
+}
+function move(d){ const n=$('view').querySelectorAll('.contact').length; if(!n) return; sel=(sel+d+n)%n; render(); }
+function select(){ const items=$('view').querySelectorAll('.contact'); if(items[sel]) items[sel].click(); else if(screen==='chat') send(); }
+const labels=['1','2','3','4','5','6','7','8','9','*','0','#'];
+$('keys').innerHTML=labels.map(k=>`<button class="k" onclick="t9Key('${k}')">${k}<small>${t9[k]||(k==='#'?'⌫':k==='*'?'😊':'')}</small></button>`).join('');
+function t9Key(k){
+  const box=$('txt');
+  if(!box){ if(k>='1'&&k<='9'){const items=$('view').querySelectorAll('.contact'); if(items[+k-1]) items[+k-1].click();} return; }
+  if(k==='#'){box.value=box.value.slice(0,-1); lastKey=null; return;}
+  if(k==='*'){box.value+=' :-) '; return;}
+  const letters=t9[k]; const now=Date.now();
+  if(k===lastKey && now-lastTime<900){ tapIdx=(tapIdx+1)%letters.length; box.value=box.value.slice(0,-1)+letters[tapIdx]; }
+  else { tapIdx=0; box.value+=letters[0]; }
+  lastKey=k; lastTime=now;
+}
+function esc(s){return String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m]));}
+setInterval(()=>{const d=new Date(); $('clock').textContent=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');},1000);
 render();
 </script>
 

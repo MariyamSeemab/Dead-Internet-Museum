@@ -1,524 +1,253 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RealPlayer - Buffering...</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            overflow: hidden;
-        }
-
-        .realplayer-window {
-            width: 480px;
-            background: #2a2a3e;
-            border-radius: 8px;
-            box-shadow: 0 10px 50px rgba(0,0,0,0.5);
-            overflow: hidden;
-        }
-
-        .title-bar {
-            background: linear-gradient(to bottom, #4a5568, #2d3748);
-            color: white;
-            padding: 8px 12px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-size: 12px;
-        }
-
-        .title-text {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .real-logo {
-            width: 20px;
-            height: 20px;
-            background: linear-gradient(135deg, #ff6b00, #ff9500);
-            border-radius: 3px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            font-size: 14px;
-        }
-
-        .video-area {
-            background: #000;
-            aspect-ratio: 4/3;
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .buffering-screen {
-            text-align: center;
-            color: white;
-        }
-
-        .buffering-logo {
-            width: 80px;
-            height: 80px;
-            background: linear-gradient(135deg, #ff6b00, #ff9500);
-            border-radius: 50%;
-            margin: 0 auto 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 40px;
-            font-weight: bold;
-            animation: pulse 1.5s infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.1); opacity: 0.8; }
-        }
-
-        .buffering-text {
-            font-size: 18px;
-            margin-bottom: 15px;
-        }
-
-        .buffering-bar {
-            width: 300px;
-            height: 20px;
-            background: #333;
-            border-radius: 10px;
-            margin: 0 auto;
-            overflow: hidden;
-            border: 2px solid #555;
-        }
-
-        .buffering-progress {
-            height: 100%;
-            background: linear-gradient(90deg, #ff6b00, #ff9500);
-            width: 0%;
-            transition: width 0.3s;
-            border-radius: 8px;
-        }
-
-        .connection-info {
-            font-size: 11px;
-            color: #aaa;
-            margin-top: 10px;
-        }
-
-        .video-content {
-            width: 100%;
-            height: 100%;
-            display: none;
-            position: relative;
-        }
-
-        .video-placeholder {
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, #2a2a3e 0%, #1a1a2e 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 48px;
-        }
-
-        .controls {
-            background: linear-gradient(to bottom, #3a3a4e, #2a2a3e);
-            padding: 12px;
-        }
-
-        .transport-controls {
-            display: flex;
-            gap: 5px;
-            justify-content: center;
-            margin-bottom: 10px;
-        }
-
-        .control-btn {
-            width: 32px;
-            height: 32px;
-            background: linear-gradient(to bottom, #4a5568, #2d3748);
-            border: 1px solid #555;
-            border-radius: 4px;
-            color: white;
-            font-size: 14px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .control-btn:hover {
-            background: linear-gradient(to bottom, #5a6578, #3d4758);
-        }
-
-        .control-btn:active {
-            background: #2d3748;
-        }
-
-        .play-btn {
-            background: linear-gradient(135deg, #ff6b00, #ff9500);
-            border: none;
-            font-size: 18px;
-        }
-
-        .timeline {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 8px;
-        }
-
-        .time-display {
-            font-size: 11px;
-            color: #aaa;
-            min-width: 50px;
-        }
-
-        .progress-bar {
-            flex: 1;
-            height: 8px;
-            background: #1a1a2e;
-            border-radius: 4px;
-            position: relative;
-            cursor: pointer;
-        }
-
-        .progress-fill {
-            height: 100%;
-            background: linear-gradient(90deg, #ff6b00, #ff9500);
-            border-radius: 4px;
-            width: 0%;
-        }
-
-        .volume-control {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .volume-slider {
-            width: 80px;
-            height: 6px;
-            background: #1a1a2e;
-            border-radius: 3px;
-            position: relative;
-            cursor: pointer;
-        }
-
-        .volume-fill {
-            height: 100%;
-            background: #ff6b00;
-            border-radius: 3px;
-            width: 70%;
-        }
-
-        .status-bar {
-            background: #1a1a2e;
-            padding: 6px 12px;
-            font-size: 10px;
-            color: #888;
-            display: flex;
-            justify-content: space-between;
-        }
-
-        .playlist {
-            background: #2a2a3e;
-            padding: 10px;
-            max-height: 150px;
-            overflow-y: auto;
-            border-top: 1px solid #444;
-        }
-
-        .playlist-item {
-            padding: 6px;
-            color: #ccc;
-            font-size: 11px;
-            cursor: pointer;
-            border-radius: 3px;
-            margin-bottom: 2px;
-        }
-
-        .playlist-item:hover {
-            background: #3a3a4e;
-        }
-
-        .playlist-item.active {
-            background: linear-gradient(90deg, #ff6b00, #ff9500);
-            color: white;
-        }
-
-        .bitrate-indicator {
-            display: inline-block;
-            padding: 2px 6px;
-            background: #ff6b00;
-            color: white;
-            border-radius: 3px;
-            font-size: 9px;
-            margin-left: 5px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RealPlayer - The RealOne Experience</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:linear-gradient(135deg,#1a1a2e 0%,#16213e 100%);display:flex;align-items:center;justify-content:center;min-height:100vh;padding:16px;color:#ddd}
+.shell{width:min(920px,100%);background:#2a2a3e;border-radius:10px;box-shadow:0 10px 50px rgba(0,0,0,.5);overflow:hidden;border:1px solid #444}
+.title-bar{background:linear-gradient(to bottom,#4a5568,#2d3748);color:#fff;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;font-size:12px}
+.title-text{display:flex;align-items:center;gap:8px}.real-logo{width:20px;height:20px;background:linear-gradient(135deg,#ff6b00,#ff9500);border-radius:3px;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:14px;color:#fff}
+.win-btns span{display:inline-block;width:18px;text-align:center;color:#bbb}
+.layout{display:grid;grid-template-columns:1.45fr 1fr;min-height:560px}
+.player-col{display:flex;flex-direction:column;min-width:0}
+.video-area{background:#000;aspect-ratio:4/3;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.buffering-screen{text-align:center;color:#fff;padding:20px}
+.buf-logo{width:80px;height:80px;background:linear-gradient(135deg,#ff6b00,#ff9500);border-radius:50%;margin:0 auto 18px;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:bold;animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.1);opacity:.8}}
+.buffering-text{font-size:18px;margin-bottom:12px}
+.buffering-bar{width:min(300px,80vw);height:20px;background:#333;border-radius:10px;margin:0 auto;overflow:hidden;border:2px solid #555}
+.buffering-progress{height:100%;background:linear-gradient(90deg,#ff6b00,#ff9500);width:0%;transition:width .25s;border-radius:8px}
+.connection-info{font-size:11px;color:#aaa;margin-top:10px;line-height:1.5}
+.video-content{width:100%;height:100%;display:none;position:relative}
+.stage{width:100%;height:100%;background:linear-gradient(135deg,#2a2a3e,#1a1a2e);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;position:relative}
+.stage .big{font-size:72px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+.stage .label{font-size:14px;color:#ddd}
+.viz{position:absolute;left:0;right:0;bottom:0;height:70px;display:flex;align-items:flex-end;gap:3px;padding:0 10px 10px}
+.viz span{flex:1;background:linear-gradient(to top,#ff6b00,#ffd08a);min-height:4px;border-radius:2px 2px 0 0;opacity:.9}
+.overlay{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.55);padding:6px 8px;border-radius:4px;font-size:11px}
+.controls{background:linear-gradient(to bottom,#3a3a4e,#2a2a3e);padding:12px}
+.timeline{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.time-display{font-size:11px;color:#aaa;min-width:46px}
+.progress-bar{flex:1;height:8px;background:#1a1a2e;border-radius:4px;position:relative;cursor:pointer}
+.progress-fill{height:100%;background:linear-gradient(90deg,#ff6b00,#ff9500);border-radius:4px;width:0%}
+.transport-controls{display:flex;gap:5px;justify-content:center;margin-bottom:10px;flex-wrap:wrap}
+.control-btn{width:34px;height:32px;background:linear-gradient(to bottom,#4a5568,#2d3748);border:1px solid #555;border-radius:4px;color:#fff;font-size:14px;cursor:pointer}
+.control-btn:hover{background:linear-gradient(to bottom,#5a6578,#3d4758)}
+.play-btn{background:linear-gradient(135deg,#ff6b00,#ff9500);border:none;font-size:16px;width:44px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.volume-control{display:flex;align-items:center;gap:8px}
+.volume-slider{width:100px;height:6px;background:#1a1a2e;border-radius:3px;position:relative;cursor:pointer}
+.volume-fill{height:100%;background:#ff6b00;border-radius:3px;width:70%}
+.status-bar{background:#1a1a2e;padding:6px 12px;font-size:10px;color:#888;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.bitrate-indicator{display:inline-block;padding:2px 6px;background:#ff6b00;color:#fff;border-radius:3px;font-size:9px;margin-left:5px}
+.side{border-left:1px solid #444;background:#242438;display:flex;flex-direction:column;min-width:0}
+.side-tabs{display:flex;border-bottom:1px solid #444}.side-tabs button{flex:1;background:#2e2e44;color:#bbb;border:none;padding:10px;font-size:12px;cursor:pointer;font-weight:bold}
+.side-tabs button.active{background:#242438;color:#ff9500;border-bottom:2px solid #ff9500}
+.panel{padding:10px;overflow-y:auto;flex:1;display:none}.panel.active{display:block}
+.playlist-item{padding:8px;color:#ccc;font-size:12px;cursor:pointer;border-radius:4px;margin-bottom:4px;border:1px solid transparent}
+.playlist-item:hover{background:#33334d}.playlist-item.active{background:linear-gradient(90deg,#ff6b00,#ff9500);color:#fff}
+.playlist-item small{color:inherit;opacity:.8}
+.lib-group{margin-bottom:14px}.lib-group h4{font-size:12px;color:#ff9500;margin-bottom:6px;text-transform:uppercase}
+.lib-row{display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:6px 0;border-bottom:1px solid #333;gap:8px}
+.lib-row button{background:#3a3a4e;color:#fff;border:1px solid #555;padding:3px 8px;font-size:11px;cursor:pointer;border-radius:3px}
+.eq-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}
+.eq-col{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10px;color:#aaa}
+.eq-col input[type=range]{writing-mode:vertical-lr;direction:rtl;width:28px;height:120px}
+.preset-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.preset-row button,.tiny{background:#3a3a4e;color:#fff;border:1px solid #555;padding:5px 8px;font-size:11px;cursor:pointer;border-radius:3px}
+.preset-row button.active{background:#ff6b00;border-color:#ff9500}
+.stat{font-size:11px;color:#aaa;line-height:1.6;background:#1d1d2e;padding:8px;border-radius:4px}
+@media (max-width:820px){.layout{grid-template-columns:1fr}.side{border-left:none;border-top:1px solid #444;min-height:280px}}
+</style>
 </head>
 <body>
-    <div class="realplayer-window">
-        <div class="title-bar">
-            <div class="title-text">
-                <div class="real-logo">R</div>
-                <span>RealPlayer G2</span>
-            </div>
-            <div>×</div>
+<div class="shell">
+  <div class="title-bar">
+    <div class="title-text"><div class="real-logo">R</div><span>RealPlayer G2 - <span id="titleClip">Sample Music Clip.rm</span></span></div>
+    <div class="win-btns"><span>_</span><span>□</span><span>×</span></div>
+  </div>
+  <div class="layout">
+    <div class="player-col">
+      <div class="video-area">
+        <div class="buffering-screen" id="bufferingScreen">
+          <div class="buf-logo">R</div>
+          <div class="buffering-text" id="bufferText">Buffering...</div>
+          <div class="buffering-bar"><div class="buffering-progress" id="bufferingProgress"></div></div>
+          <div class="connection-info">Connected at <span id="connectionSpeed">28.8 Kbps</span><br><span id="bufferStatus">0%</span> buffered • <span id="bufferHint">Please wait...</span></div>
         </div>
-
-        <div class="video-area">
-            <div class="buffering-screen" id="bufferingScreen">
-                <div class="buffering-logo">R</div>
-                <div class="buffering-text">Buffering...</div>
-                <div class="buffering-bar">
-                    <div class="buffering-progress" id="bufferingProgress"></div>
-                </div>
-                <div class="connection-info">
-                    Connected at <span id="connectionSpeed">28.8 Kbps</span><br>
-                    <span id="bufferStatus">0%</span> buffered
-                </div>
-            </div>
-
-            <div class="video-content" id="videoContent">
-                <div class="video-placeholder">🎬</div>
-            </div>
+        <div class="video-content" id="videoContent">
+          <div class="stage">
+            <div class="overlay" id="overlay">READY</div>
+            <div class="big" id="stageIcon">🎵</div>
+            <div class="label" id="stageLabel">Sample Music Clip</div>
+            <div class="viz" id="viz"></div>
+          </div>
         </div>
-
-        <div class="controls">
-            <div class="timeline">
-                <div class="time-display" id="currentTime">00:00</div>
-                <div class="progress-bar" onclick="seekVideo(event)">
-                    <div class="progress-fill" id="progressFill"></div>
-                </div>
-                <div class="time-display" id="totalTime">02:35</div>
-            </div>
-
-            <div class="transport-controls">
-                <button class="control-btn" onclick="skipBackward()">⏮</button>
-                <button class="control-btn" onclick="rewind()">⏪</button>
-                <button class="control-btn play-btn" id="playBtn" onclick="togglePlay()">▶</button>
-                <button class="control-btn" onclick="fastForward()">⏩</button>
-                <button class="control-btn" onclick="skipForward()">⏭</button>
-                <button class="control-btn" onclick="stopVideo()">⏹</button>
-            </div>
-
-            <div class="volume-control">
-                <button class="control-btn" onclick="toggleMute()">🔊</button>
-                <div class="volume-slider" onclick="setVolume(event)">
-                    <div class="volume-fill" id="volumeFill"></div>
-                </div>
-                <button class="control-btn" onclick="toggleFullscreen()">⛶</button>
-            </div>
+      </div>
+      <div class="controls">
+        <div class="timeline">
+          <div class="time-display" id="currentTime">00:00</div>
+          <div class="progress-bar" id="progressBar"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="time-display" id="totalTime">02:35</div>
         </div>
-
-        <div class="status-bar">
-            <div>
-                <span id="statusText">Ready</span>
-                <span class="bitrate-indicator" id="bitrateDisplay">56k</span>
-            </div>
-            <div id="clipInfo">sample_video.rm</div>
+        <div class="transport-controls">
+          <button class="control-btn" onclick="prevClip()" title="Previous">⏮</button>
+          <button class="control-btn" onclick="rewind()" title="Rewind">⏪</button>
+          <button class="control-btn play-btn" id="playBtn" onclick="togglePlay()" title="Play/Pause">▶</button>
+          <button class="control-btn" onclick="fastForward()" title="Fast forward">⏩</button>
+          <button class="control-btn" onclick="nextClip()" title="Next">⏭</button>
+          <button class="control-btn" onclick="stopVideo()" title="Stop">⏹</button>
         </div>
-
-        <div class="playlist">
-            <div class="playlist-item active" onclick="playClip(0)">
-                🎵 Sample Music Clip.rm <span class="bitrate-indicator">32k</span>
-            </div>
-            <div class="playlist-item" onclick="playClip(1)">
-                📻 Internet Radio Stream.ram <span class="bitrate-indicator">20k</span>
-            </div>
-            <div class="playlist-item" onclick="playClip(2)">
-                🎬 Movie Trailer.rm <span class="bitrate-indicator">56k</span>
-            </div>
-            <div class="playlist-item" onclick="playClip(3)">
-                📰 News Report.rm <span class="bitrate-indicator">28k</span>
-            </div>
+        <div class="row">
+          <div class="volume-control">
+            <button class="control-btn" onclick="toggleMute()" id="muteBtn">🔊</button>
+            <div class="volume-slider" id="volumeSlider"><div class="volume-fill" id="volumeFill"></div></div>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <button class="tiny" onclick="cycleQuality()">Quality: <span id="qualityLabel">56k</span></button>
+            <button class="tiny" onclick="toggleShuffle()">Shuffle: <span id="shuffleLabel">Off</span></button>
+          </div>
         </div>
+      </div>
+      <div class="status-bar">
+        <div><span id="statusText">Ready</span><span class="bitrate-indicator" id="bitrateDisplay">56k</span></div>
+        <div id="clipInfo">sample_video.rm</div>
+      </div>
     </div>
+    <div class="side">
+      <div class="side-tabs">
+        <button class="active" data-panel="playlist" onclick="showPanel('playlist')">Playlist</button>
+        <button data-panel="library" onclick="showPanel('library')">Media Library</button>
+        <button data-panel="eq" onclick="showPanel('eq')">Equalizer</button>
+      </div>
+      <div class="panel active" id="panel-playlist"></div>
+      <div class="panel" id="panel-library"></div>
+      <div class="panel" id="panel-eq"></div>
+    </div>
+  </div>
+</div>
 
-    <script>
-        let isPlaying = false;
-        let currentProgress = 0;
-        let bufferProgress = 0;
-        let isBuffering = true;
+<script>
+const CLIPS=[
+  {id:0,name:'Sample Music Clip.rm',title:'Sample Music Clip',icon:'🎵',duration:155,bitrate:'32k',type:'Music',channel:'Local File'},
+  {id:1,name:'Internet Radio Stream.ram',title:'Internet Radio Stream',icon:'📻',duration:210,bitrate:'20k',type:'Radio',channel:'Shoutcast'},
+  {id:2,name:'Movie Trailer.rm',title:'Movie Trailer',icon:'🎬',duration:92,bitrate:'56k',type:'Video',channel:'MovieWeb'},
+  {id:3,name:'News Report.rm',title:'News Report',icon:'📰',duration:124,bitrate:'28k',type:'News',channel:'RealNews'},
+  {id:4,name:'Dial-up Jam.rm',title:'Dial-up Jam',icon:'💾',duration:138,bitrate:'16k',type:'Music',channel:'Underground'}
+];
+let state={index:0,playing:false,buffering:false,progress:0,buffer:0,volume:70,muted:false,quality:'56k',shuffle:false,panel:'playlist',eq:[3,4,2,5,3],preset:'Custom'};
+const speeds=['28.8 Kbps','33.6 Kbps','56 Kbps','14.4 Kbps'];
+const $=id=>document.getElementById(id);
 
-        function startBuffering() {
-            isBuffering = true;
-            document.getElementById('bufferingScreen').style.display = 'block';
-            document.getElementById('videoContent').style.display = 'none';
-            document.getElementById('statusText').textContent = 'Buffering...';
+function renderViz(){
+  $('viz').innerHTML=Array.from({length:24},(_,i)=>`<span style="height:${8+Math.random()*50}px"></span>`).join('');
+}
+setInterval(()=>{if(state.playing&&!state.buffering){[...$('viz').children].forEach((b,i)=>{b.style.height=(6+Math.abs(Math.sin(Date.now()/180+i*0.7))*55*(state.eq[i%5]/6+0.4))+'px';});}},120);
 
-            const speeds = ['28.8 Kbps', '33.6 Kbps', '56 Kbps', '14.4 Kbps'];
-            document.getElementById('connectionSpeed').textContent = speeds[Math.floor(Math.random() * speeds.length)];
+function clip(){return CLIPS[state.index]}
+function fmt(s){s=Math.max(0,Math.floor(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function setStatus(t){$('statusText').textContent=t;$('overlay').textContent=t.toUpperCase()}
 
-            bufferProgress = 0;
-            const bufferInterval = setInterval(() => {
-                bufferProgress += Math.random() * 15;
-                if (bufferProgress >= 100) {
-                    bufferProgress = 100;
-                    clearInterval(bufferInterval);
-                    setTimeout(finishBuffering, 500);
-                }
-                document.getElementById('bufferingProgress').style.width = bufferProgress + '%';
-                document.getElementById('bufferStatus').textContent = Math.floor(bufferProgress) + '%';
-            }, 300);
-        }
+function showPanel(p){
+  state.panel=p;
+  document.querySelectorAll('.side-tabs button').forEach(b=>b.classList.toggle('active',b.dataset.panel===p));
+  document.querySelectorAll('.panel').forEach(el=>el.classList.toggle('active',el.id==='panel-'+p));
+  renderSide();
+}
+function renderSide(){renderPlaylist();renderLibrary();renderEq()}
+function renderPlaylist(){
+  $('panel-playlist').innerHTML=`<div style="font-size:11px;color:#999;margin-bottom:8px">Click a clip to load it. RealPlayer will buffer, obviously.</div>`+
+    CLIPS.map((c,i)=>`<div class="playlist-item ${i===state.index?'active':''}" onclick="loadClip(${i})"><div><b>${c.icon} ${c.title}</b></div><small>${c.type} • ${c.bitrate} • ${fmt(c.duration)}</small></div>`).join('');
+}
+function renderLibrary(){
+  const groups={};
+  CLIPS.forEach(c=>{(groups[c.type]=groups[c.type]||[]).push(c)});
+  $('panel-library').innerHTML=Object.entries(groups).map(([g,items])=>`<div class="lib-group"><h4>${g}</h4>${items.map(c=>`<div class="lib-row"><div><div>${c.icon} ${c.title}</div><div style="color:#888;font-size:11px">${c.channel}</div></div><button onclick="loadClip(${c.id})">Play</button></div>`).join('')}</div>`).join('')+
+    `<div class="stat"><b>Library stats</b><br>${CLIPS.length} clips indexed<br>Shuffle: ${state.shuffle?'On':'Off'}<br>Quality: ${state.quality}<br>Current preset: ${state.preset}</div>`;
+}
+function renderEq(){
+  const presets=['Flat','Rock','Pop','Voice','Bass'];
+  $('panel-eq').innerHTML=`<div style="font-size:11px;color:#999">Tune the equalizer. It won't fix 28.8k audio, but it feels powerful.</div>
+    <div class="preset-row" style="margin-top:10px">${presets.map(p=>`<button class="${state.preset===p?'active':''}" onclick="applyPreset('${p}')">${p}</button>`).join('')}</div>
+    <div class="eq-grid">${['60Hz','230Hz','910Hz','4kHz','14kHz'].map((l,i)=>`<div class="eq-col"><input type="range" min="0" max="6" value="${state.eq[i]}" oninput="setEq(${i},this.value)"><span>${state.eq[i]}</span><span>${l}</span></div>`).join('')}</div>
+    <div class="stat">Tip: "Voice" makes news clips clearer. "Bass" makes your tiny speakers regret everything.</div>`;
+}
+function setEq(i,v){state.eq[i]=+v;state.preset='Custom';renderEq()}
+function applyPreset(p){
+  const map={Flat:[3,3,3,3,3],Rock:[5,4,2,4,5],Pop:[4,5,3,4,4],Voice:[1,3,5,4,2],Bass:[6,5,3,2,1]};
+  state.eq=[...map[p]]; state.preset=p; renderEq();
+}
 
-        function finishBuffering() {
-            isBuffering = false;
-            document.getElementById('bufferingScreen').style.display = 'none';
-            document.getElementById('videoContent').style.display = 'block';
-            document.getElementById('statusText').textContent = 'Playing';
-            isPlaying = true;
-            document.getElementById('playBtn').textContent = '⏸';
-            startPlayback();
-        }
+function loadClip(i,autoplay=true){
+  state.index=i; state.progress=0; state.playing=false; clearInterval(playTimer);
+  const c=clip();
+  $('titleClip').textContent=c.name; $('clipInfo').textContent=c.name; $('totalTime').textContent=fmt(c.duration);
+  $('stageIcon').textContent=c.icon; $('stageLabel').textContent=c.title; $('bitrateDisplay').textContent=c.bitrate;
+  $('playBtn').textContent='▶'; updateProgress(); renderSide();
+  startBuffering(autoplay);
+}
+function startBuffering(autoplay){
+  state.buffering=true; state.buffer=0;
+  $('bufferingScreen').style.display='block'; $('videoContent').style.display='none';
+  $('connectionSpeed').textContent=speeds[Math.floor(Math.random()*speeds.length)];
+  setStatus('Buffering'); $('bufferText').textContent='Buffering...';
+  clearInterval(bufTimer);
+  bufTimer=setInterval(()=>{
+    state.buffer+=Math.random()*16+6;
+    if(state.buffer>=100){state.buffer=100;clearInterval(bufTimer);setTimeout(()=>finishBuffering(autoplay),350);}
+    $('bufferingProgress').style.width=state.buffer+'%';
+    $('bufferStatus').textContent=Math.floor(state.buffer)+'%';
+    $('bufferHint').textContent=state.buffer<40?'Negotiating with a peer on dial-up...':state.buffer<80?'Almost enough to start stuttering...':'Ready any second...';
+  },280);
+}
+function finishBuffering(autoplay){
+  state.buffering=false;
+  $('bufferingScreen').style.display='none'; $('videoContent').style.display='block';
+  if(autoplay){state.playing=true;$('playBtn').textContent='⏸';setStatus('Playing');startPlayback();}
+  else {setStatus('Ready');}
+}
+let bufTimer=null, playTimer=null;
+function startPlayback(){
+  clearInterval(playTimer);
+  playTimer=setInterval(()=>{
+    if(!state.playing||state.buffering) return;
+    const c=clip();
+    state.progress+=0.25;
+    if(state.progress>=c.duration){state.progress=c.duration;state.playing=false;$('playBtn').textContent='▶';setStatus('Stopped');clearInterval(playTimer);updateProgress();return;}
+    if(Math.random()<0.008){startBuffering(true);return;}
+    updateProgress();
+  },250);
+}
+function updateProgress(){
+  const c=clip(); const pct=(state.progress/c.duration)*100;
+  $('progressFill').style.width=pct+'%'; $('currentTime').textContent=fmt(state.progress);
+}
+function togglePlay(){
+  if(state.buffering) return;
+  if($('videoContent').style.display==='none'){startBuffering(true);return;}
+  state.playing=!state.playing;
+  $('playBtn').textContent=state.playing?'⏸':'▶'; setStatus(state.playing?'Playing':'Paused');
+  if(state.playing) startPlayback();
+}
+function stopVideo(){state.playing=false;state.progress=0;$('playBtn').textContent='▶';setStatus('Stopped');updateProgress()}
+function rewind(){if(state.buffering) return; state.progress=Math.max(0,state.progress-5); updateProgress();}
+function fastForward(){if(state.buffering) return; state.progress=Math.min(clip().duration,state.progress+5); updateProgress(); if(Math.random()<0.55) startBuffering(state.playing)}
+function prevClip(){loadClip((state.index-1+CLIPS.length)%CLIPS.length,true)}
+function nextClip(){
+  if(state.shuffle){let n=state.index; while(n===state.index&&CLIPS.length>1) n=Math.floor(Math.random()*CLIPS.length); loadClip(n,true); return;}
+  loadClip((state.index+1)%CLIPS.length,true);
+}
+function toggleMute(){state.muted=!state.muted;$('volumeFill').style.width=(state.muted?0:state.volume)+'%';$('muteBtn').textContent=state.muted?'🔇':'🔊'}
+function cycleQuality(){const q=['16k','28k','56k','Broadband']; state.quality=q[(q.indexOf(state.quality)+1)%q.length]; $('qualityLabel').textContent=state.quality; renderLibrary(); if(state.playing) startBuffering(true);}
+function toggleShuffle(){state.shuffle=!state.shuffle;$('shuffleLabel').textContent=state.shuffle?'On':'Off';renderLibrary()}
+$('progressBar').addEventListener('click',e=>{if(state.buffering) return; const r=e.currentTarget.getBoundingClientRect(); const pct=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)); state.progress=pct*clip().duration; updateProgress(); if(Math.random()<0.45) startBuffering(state.playing);});
+$('volumeSlider').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect(); state.volume=Math.round(Math.min(100,Math.max(0,(e.clientX-r.left)/r.width*100))); state.muted=false; $('muteBtn').textContent='🔊'; $('volumeFill').style.width=state.volume+'%';});
 
-        function togglePlay() {
-            if (isBuffering) return;
-
-            isPlaying = !isPlaying;
-            document.getElementById('playBtn').textContent = isPlaying ? '⏸' : '▶';
-            document.getElementById('statusText').textContent = isPlaying ? 'Playing' : 'Paused';
-
-            if (isPlaying) {
-                startPlayback();
-            }
-        }
-
-        let playbackInterval;
-        function startPlayback() {
-            clearInterval(playbackInterval);
-            playbackInterval = setInterval(() => {
-                if (isPlaying && !isBuffering) {
-                    currentProgress += 0.5;
-                    if (currentProgress >= 100) {
-                        currentProgress = 0;
-                        isPlaying = false;
-                        document.getElementById('playBtn').textContent = '▶';
-                        document.getElementById('statusText').textContent = 'Stopped';
-                    }
-                    updateProgress();
-
-                    // Random rebuffering
-                    if (Math.random() < 0.01) {
-                        startBuffering();
-                    }
-                }
-            }, 100);
-        }
-
-        function updateProgress() {
-            document.getElementById('progressFill').style.width = currentProgress + '%';
-            const totalSeconds = 155; // 2:35
-            const currentSeconds = Math.floor((currentProgress / 100) * totalSeconds);
-            const mins = Math.floor(currentSeconds / 60);
-            const secs = currentSeconds % 60;
-            document.getElementById('currentTime').textContent = 
-                `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
-        }
-
-        function stopVideo() {
-            isPlaying = false;
-            currentProgress = 0;
-            document.getElementById('playBtn').textContent = '▶';
-            document.getElementById('statusText').textContent = 'Stopped';
-            updateProgress();
-        }
-
-        function seekVideo(e) {
-            if (isBuffering) return;
-            const bar = e.currentTarget;
-            const rect = bar.getBoundingClientRect();
-            const percent = ((e.clientX - rect.left) / rect.width) * 100;
-            currentProgress = percent;
-            updateProgress();
-            if (Math.random() < 0.5) {
-                startBuffering();
-            }
-        }
-
-        function setVolume(e) {
-            const slider = e.currentTarget;
-            const rect = slider.getBoundingClientRect();
-            const percent = ((e.clientX - rect.left) / rect.width) * 100;
-            document.getElementById('volumeFill').style.width = percent + '%';
-        }
-
-        function toggleMute() {
-            const fill = document.getElementById('volumeFill');
-            fill.style.width = fill.style.width === '0%' ? '70%' : '0%';
-        }
-
-        function rewind() {
-            if (!isBuffering) {
-                currentProgress = Math.max(0, currentProgress - 5);
-                updateProgress();
-            }
-        }
-
-        function fastForward() {
-            if (!isBuffering) {
-                currentProgress = Math.min(100, currentProgress + 5);
-                updateProgress();
-                if (Math.random() < 0.7) startBuffering();
-            }
-        }
-
-        function skipBackward() {
-            currentProgress = 0;
-            updateProgress();
-        }
-
-        function skipForward() {
-            playClip(1);
-        }
-
-        function toggleFullscreen() {
-            alert('RealPlayer G2 Fullscreen Mode!\n\nPress ESC to exit fullscreen.');
-        }
-
-        function playClip(index) {
-            document.querySelectorAll('.playlist-item').forEach((item, i) => {
-                item.classList.toggle('active', i === index);
-            });
-            
-            const clips = [
-                { name: 'sample_video.rm', bitrate: '32k' },
-                { name: 'radio_stream.ram', bitrate: '20k' },
-                { name: 'trailer.rm', bitrate: '56k' },
-                { name: 'news.rm', bitrate: '28k' }
-            ];
-
-            document.getElementById('clipInfo').textContent = clips[index].name;
-            document.getElementById('bitrateDisplay').textContent = clips[index].bitrate;
-            
-            stopVideo();
-            startBuffering();
-        }
-
-        // Start initial buffering
-        window.addEventListener('load', () => {
-            setTimeout(startBuffering, 1000);
-        });
-    </script>
-
+renderViz(); renderSide(); loadClip(0,true);
+</script>
 <!-- back-to-museum -->
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
 </body>

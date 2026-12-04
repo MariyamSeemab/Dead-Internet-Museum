@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zoom Gallery View (2020)</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#1a1a1a;--panel:#242424;--panel2:#2d2d2d;--muted:#a9a9a9;--green:#0e72ed;--red:#e02828}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#111;color:#fff;min-height:100vh;overflow:hidden}
+.app{height:100vh;display:flex;flex-direction:column}
+.topbar{height:52px;background:#1f1f1f;border-bottom:1px solid #333;display:flex;align-items:center;justify-content:space-between;padding:0 14px;gap:10px}
+.meeting-title{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meeting-meta{font-size:12px;color:#bdbdbd;display:flex;gap:12px;align-items:center}
+.pill{background:#303030;padding:4px 8px;border-radius:999px}
+.main{flex:1;display:flex;min-height:0}
+.stage{flex:1;display:flex;flex-direction:column;min-width:0;padding:12px;gap:10px}
+.view-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.view-tab{background:#2b2b2b;color:#ddd;border:1px solid #3a3a3a;padding:7px 12px;border-radius:8px;font-size:12px;cursor:pointer}
+.view-tab.active{background:#0e72ed;border-color:#0e72ed;color:#fff}
+.grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.grid.speaker{grid-template-columns:2fr 1fr;grid-template-rows:1fr}
+.tile{position:relative;border-radius:10px;overflow:hidden;background:#2a2a2a;border:2px solid transparent;min-height:120px;display:flex;align-items:center;justify-content:center}
+.tile.speaking{border-color:#43c463;box-shadow:0 0 0 1px #43c463 inset}
+.tile.pinned::after{content:"📌 Pinned";position:absolute;top:8px;right:8px;background:rgba(0,0,0,.55);font-size:11px;padding:3px 7px;border-radius:999px}
+.avatar{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:clamp(42px,6vw,72px);position:relative}
+.avatar .bg{position:absolute;inset:0}
+.avatar .emoji{position:relative;z-index:1;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
+.avatar.off .emoji{opacity:.2}
+.avatar.off::before{content:"Camera Off";position:absolute;z-index:2;font-size:13px;color:#ddd;background:rgba(0,0,0,.45);padding:6px 10px;border-radius:999px}
+.name-tag{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.62);padding:4px 8px;border-radius:4px;font-size:12px;font-weight:600;max-width:70%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.status-icons{position:absolute;right:8px;bottom:8px;display:flex;gap:6px;font-size:14px}
+.status-icons span{background:rgba(0,0,0,.55);padding:2px 5px;border-radius:4px}
+.tile .hover-actions{position:absolute;top:8px;left:8px;display:flex;gap:6px;opacity:0;transition:.2s}
+.tile:hover .hover-actions,.tile:focus-within .hover-actions{opacity:1}
+.mini-btn{background:rgba(0,0,0,.55);color:#fff;border:1px solid rgba(255,255,255,.15);font-size:11px;padding:4px 6px;border-radius:6px;cursor:pointer}
+.mini-btn:hover{background:rgba(255,255,255,.15)}
+.sidebar{width:320px;max-width:100%;background:#1d1d1d;border-left:1px solid #333;display:flex;flex-direction:column;min-height:0}
+.sidebar.hidden{display:none}
+.side-head{padding:12px 14px;border-bottom:1px solid #333;display:flex;justify-content:space-between;align-items:center;font-weight:600}
+.side-tabs{display:flex;border-bottom:1px solid #333}
+.side-tab{flex:1;padding:10px;background:none;border:none;color:#bbb;cursor:pointer;font-weight:600}
+.side-tab.active{color:#fff;border-bottom:2px solid #0e72ed}
+.side-body{flex:1;min-height:0;overflow:auto;padding:10px}
+.person{display:flex;align-items:center;gap:10px;padding:8px;border-radius:8px}
+.person:hover{background:#2a2a2a}
+.person .dot{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px}
+.person .meta{flex:1;min-width:0}
+.person .n{font-size:13px;font-weight:600}.person .s{font-size:11px;color:#aaa}
+.chat-msg{padding:8px 0;border-bottom:1px solid #2d2d2d}
+.chat-msg .who{font-size:12px;font-weight:700;color:#8ec0ff}.chat-msg .time{font-size:11px;color:#888;margin-left:6px}
+.chat-msg .txt{font-size:13px;color:#eee;margin-top:3px;line-height:1.4;word-wrap:break-word}
+.chat-compose{padding:10px;border-top:1px solid #333;display:flex;gap:8px}
+.chat-compose input{flex:1;background:#2a2a2a;border:1px solid #3a3a3a;color:#fff;padding:10px;border-radius:8px;font-size:13px}
+.chat-compose button{background:#0e72ed;color:#fff;border:none;padding:0 14px;border-radius:8px;font-weight:600;cursor:pointer}
+.controls{height:78px;background:#1b1b1b;border-top:1px solid #333;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 14px;position:relative}
+.ctrl{width:74px;height:56px;border:none;border-radius:10px;background:#2b2b2b;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px}
+.ctrl .ic{font-size:20px;line-height:1}
+.ctrl:hover{background:#363636}
+.ctrl.active{background:#214a2b}
+.ctrl.danger{background:#d93a3a}.ctrl.danger:hover{background:#bf2d2d}
+.ctrl.off{background:#4a2020}
+.ctrl small{font-size:10px;color:#ddd}
+.leave-wrap{position:absolute;right:14px}
+.toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%);background:rgba(30,30,30,.95);border:1px solid #444;padding:10px 14px;border-radius:10px;font-size:13px;z-index:50;opacity:0;pointer-events:none;transition:.25s}
+.toast.show{opacity:1}
+.reactions{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.float-react{position:absolute;bottom:20px;font-size:28px;animation:floatUp 2.2s ease-out forwards}
+@keyframes floatUp{from{transform:translateY(0) scale(.8);opacity:0}20%{opacity:1}to{transform:translateY(-220px) scale(1.2);opacity:0}}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:60;padding:20px}
+.modal.show{display:flex}
+.modal-card{background:#242424;border:1px solid #444;border-radius:12px;max-width:420px;width:100%;padding:20px}
+.modal-card h3{margin-bottom:8px}.modal-card p{color:#ccc;font-size:14px;line-height:1.5;margin-bottom:16px}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end}
+.btn{padding:10px 14px;border-radius:8px;border:1px solid #555;background:#333;color:#fff;cursor:pointer;font-weight:600}
+.btn.primary{background:#0e72ed;border-color:#0e72ed}.btn.danger{background:#d93a3a;border-color:#d93a3a}
+.screen-share{position:absolute;inset:0;background:linear-gradient(180deg,#f5f7fb,#dde7f5);color:#222;display:none;flex-direction:column}
+.screen-share.show{display:flex}
+.ss-top{background:#fff;border-bottom:1px solid #ccd7e6;padding:10px 14px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.ss-body{flex:1;padding:18px;display:grid;grid-template-columns:220px 1fr;gap:14px;min-height:0}
+.ss-nav,.ss-doc{background:#fff;border:1px solid #ccd7e6;border-radius:10px;padding:14px;overflow:auto}
+.ss-doc h2{color:#0e72ed;margin-bottom:8px}.ss-doc p{margin-bottom:10px;line-height:1.5;font-size:14px}
+.ss-doc .bar{height:10px;background:#e5edf8;border-radius:999px;margin:8px 0 14px;overflow:hidden}.ss-doc .bar span{display:block;height:100%;background:#0e72ed}
+@media (max-width:980px){.sidebar{width:290px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.speaker{grid-template-columns:1fr;grid-template-rows:1.2fr .8fr}}
+@media (max-width:720px){body{overflow:auto}.app{height:auto;min-height:100vh}.main{flex-direction:column}.sidebar{width:100%;border-left:none;border-top:1px solid #333;max-height:320px}.controls{height:auto;flex-wrap:wrap;justify-content:center;padding-bottom:16px}.leave-wrap{position:static;width:100%;display:flex;justify-content:center}.ctrl{width:68px}.ss-body{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <div class="meeting-title" id="meetingTitle">Weekly Team Sync — Product Design</div>
+    <div class="meeting-meta">
+      <span class="pill" id="timer">00:00</span>
+      <span class="pill" id="participantCount">6 participants</span>
+    </div>
+  </div>
+  <div class="main">
+    <div class="stage">
+      <div class="view-tabs">
+        <button class="view-tab active" id="galleryViewBtn" onclick="setView('gallery')">Gallery View</button>
+        <button class="view-tab" id="speakerViewBtn" onclick="setView('speaker')">Speaker View</button>
+        <button class="view-tab" onclick="toggleScreenShare()" id="shareTabBtn">Share Screen</button>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+    <aside class="sidebar hidden" id="sidebar">
+      <div class="side-head"><span id="sideTitle">Chat</span><button class="mini-btn" onclick="closeSidebar()">Close</button></div>
+      <div class="side-tabs">
+        <button class="side-tab active" id="chatTab" onclick="setSideTab('chat')">Chat</button>
+        <button class="side-tab" id="peopleTab" onclick="setSideTab('people')">People</button>
+      </div>
+      <div class="side-body" id="sideBody"></div>
+      <div class="chat-compose" id="chatCompose">
+        <input id="chatInput" placeholder="Message everyone..." maxlength="200" onkeydown="if(event.key==='Enter')sendChat()">
+        <button onclick="sendChat()">Send</button>
+      </div>
+    </aside>
+  </div>
+  <div class="controls">
+    <button class="ctrl" id="muteBtn" onclick="toggleMute()"><span class="ic" id="muteIc">🎤</span><span id="muteLbl">Mute</span></button>
+    <button class="ctrl" id="videoBtn" onclick="toggleVideo()"><span class="ic" id="videoIc">📹</span><span id="videoLbl">Stop Video</span></button>
+    <button class="ctrl" id="participantsBtn" onclick="openSidebar('people')"><span class="ic">👥</span><span>Participants</span></button>
+    <button class="ctrl" id="chatBtn" onclick="openSidebar('chat')"><span class="ic">💬</span><span>Chat</span></button>
+    <button class="ctrl" id="shareBtn" onclick="toggleScreenShare()"><span class="ic">🖥️</span><span id="shareLbl">Share</span></button>
+    <button class="ctrl" onclick="sendReaction()"><span class="ic">👏</span><span>React</span></button>
+    <div class="leave-wrap"><button class="ctrl danger" onclick="openLeave()"><span class="ic">📞</span><span>Leave</span></button></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal" id="leaveModal">
+  <div class="modal-card">
+    <h3>Leave meeting?</h3>
+    <p>You can return to the gallery any time. This simulates the end of a Zoom call.</p>
+    <div class="modal-actions">
+      <button class="btn" onclick="closeLeave()">Cancel</button>
+      <button class="btn danger" onclick="leaveMeeting()">Leave Meeting</button>
+    </div>
+  </div>
+</div>
+<div class="modal" id="endedModal">
+  <div class="modal-card">
+    <h3>Meeting ended</h3>
+    <p id="endedText">You left the meeting. Want to rejoin the room?</p>
+    <div class="modal-actions">
+      <button class="btn primary" onclick="rejoinMeeting()">Rejoin</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const participants=[
+  {id:'me',name:'You',emoji:'🧑‍💻',bg:'linear-gradient(135deg,#667eea,#764ba2)',muted:false,video:true,host:true,you:true},
+  {id:'p1',name:'John Smith',emoji:'👨‍💼',bg:'linear-gradient(135deg,#5f72bd,#9b23ea)',muted:false,video:true},
+  {id:'p2',name:'Sarah J.',emoji:'👩‍💻',bg:'linear-gradient(135deg,#f093fb,#f5576c)',muted:true,video:true},
+  {id:'p3',name:'Mike Chen',emoji:'🧑‍🎨',bg:'linear-gradient(135deg,#4facfe,#00f2fe)',muted:false,video:true},
+  {id:'p4',name:'Emily R.',emoji:'👩‍🔬',bg:'linear-gradient(135deg,#43e97b,#38f9d7)',muted:false,video:false},
+  {id:'p5',name:'David K.',emoji:'👨‍🏫',bg:'linear-gradient(135deg,#fa709a,#fee140)',muted:true,video:true}
+];
+let view='gallery', sideTab='chat', sidebarOpen=false, screenSharing=false, pinnedId=null, speakerId='p1', seconds=0, left=false;
+const chat=[
+  {who:'John Smith',time:'09:01',txt:'Morning everyone! Can you all hear me?'},
+  {who:'Sarah J.',time:'09:02',txt:'Yep, loud and clear.'},
+  {who:'System',time:'09:03',txt:'Tip: use Share Screen to present the sprint board.'}
+];
+const reactions=['👏','👍','😂','🎉','❤️','😮'];
+function $(id){return document.getElementById(id)}
+function fmtTime(s){const m=String(Math.floor(s/60)).padStart(2,'0');const ss=String(s%60).padStart(2,'0');return m+':'+ss}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),1800)}
+function render(){
+  $('participantCount').textContent=participants.length+' participants';
+  const grid=$('grid');grid.className='grid'+(view==='speaker'?' speaker':'');
+  const ordered=getOrdered();
+  grid.innerHTML=ordered.map(p=>tileHTML(p)).join('');
+  renderSidebar();
+  syncControls();
+}
+function getOrdered(){
+  if(view!=='speaker') return participants;
+  const main=participants.find(p=>p.id===(pinnedId||speakerId))||participants[0];
+  const rest=participants.filter(p=>p.id!==main.id);
+  return [main,...rest];
+}
+function tileHTML(p){
+  const speaking=!p.muted && (p.id===speakerId || (p.you && !p.muted && Math.random()<0.02));
+  const classes=['tile']; if(p.id===speakerId) classes.push('speaking'); if(p.id===pinnedId) classes.push('pinned');
+  return `<div class="${classes.join(' ')}">
+    <div class="avatar ${p.video?'':'off'}"><div class="bg" style="background:${p.bg}"></div><div class="emoji">${p.emoji}</div></div>
+    <div class="hover-actions">
+      <button class="mini-btn" onclick="pin('${p.id}')">${p.id===pinnedId?'Unpin':'Pin'}</button>
+      <button class="mini-btn" onclick="spotlight('${p.id}')">Spotlight</button>
+    </div>
+    <div class="name-tag">${p.name}${p.you?' (You)':''}${p.host?' • Host':''}</div>
+    <div class="status-icons"><span>${p.muted?'🔇':'🎤'}</span>${!p.video?'<span>📷</span>':''}</div>
+    ${screenSharing && p.id===speakerId?screenShareHTML():''}
+    <div class="reactions" id="react-${p.id}"></div>
+  </div>`;
+}
+function screenShareHTML(){
+  return `<div class="screen-share show"><div class="ss-top"><span>John Smith is sharing: Sprint Board</span><span style="font-size:12px;color:#555">Live</span></div><div class="ss-body"><div class="ss-nav"><strong>Agenda</strong><p style="margin-top:8px;font-size:13px;line-height:1.6">1. Q2 goals<br>2. Design review<br>3. Launch checklist<br>4. Open questions</p></div><div class="ss-doc"><h2>Q2 Launch Checklist</h2><p>Design handoff complete and QA is in progress.</p><div class="bar"><span style="width:72%"></span></div><p><b>Risks:</b> onboarding copy needs final review.</p><p><b>Next:</b> usability test on Thursday.</p></div></div></div>`;
+}
+function setView(v){view=v;$('galleryViewBtn').classList.toggle('active',v==='gallery');$('speakerViewBtn').classList.toggle('active',v==='speaker');render();}
+function openSidebar(tab){sidebarOpen=true;$('sidebar').classList.remove('hidden');setSideTab(tab||sideTab);}
+function closeSidebar(){sidebarOpen=false;$('sidebar').classList.add('hidden');}
+function setSideTab(tab){sideTab=tab;$('chatTab').classList.toggle('active',tab==='chat');$('peopleTab').classList.toggle('active',tab==='people');$('chatCompose').style.display=tab==='chat'?'flex':'none';$('sideTitle').textContent=tab==='chat'?'Meeting Chat':'Participants';renderSidebar();}
+function renderSidebar(){
+  if(!sidebarOpen) return;
+  const body=$('sideBody');
+  if(sideTab==='people'){
+    body.innerHTML=participants.map(p=>`<div class="person"><div class="dot" style="background:${p.bg}">${p.emoji}</div><div class="meta"><div class="n">${p.name}${p.you?' (You)':''}</div><div class="s">${p.host?'Host • ':''}${p.muted?'Muted':'Unmuted'} • ${p.video?'Camera on':'Camera off'}</div></div><div>${p.id===speakerId?'🟢':''}</div></div>`).join('');
+  } else {
+    body.innerHTML=chat.map(m=>`<div class="chat-msg"><div><span class="who">${escapeHtml(m.who)}</span><span class="time">${m.time}</span></div><div class="txt">${escapeHtml(m.txt)}</div></div>`).join('');
+    body.scrollTop=body.scrollHeight;
+  }
+}
+function escapeHtml(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function sendChat(){const inp=$('chatInput');const txt=inp.value.trim();if(!txt||left) return;chat.push({who:'You',time:fmtTime(seconds),txt});inp.value='';if(!sidebarOpen) openSidebar('chat'); else renderSidebar();toast('Message sent');maybeReply(txt);}
+function maybeReply(txt){
+  if(/screen|share|board/i.test(txt)){setTimeout(()=>botMsg('John Smith','Sure — I can keep the sprint board up for a bit.'),900);} 
+  else if(/hello|hi|morning/i.test(txt)){setTimeout(()=>botMsg('Emily R.','Hi! Glad you could join.'),800);} 
+}
+function botMsg(who,txt){chat.push({who,time:fmtTime(seconds),txt});if(sidebarOpen&&sideTab==='chat') renderSidebar();toast(who+' sent a message');}
+function toggleMute(){const me=participants[0];me.muted=!me.muted;toast(me.muted?'You are muted':'You are unmuted');render();}
+function toggleVideo(){const me=participants[0];me.video=!me.video;toast(me.video?'Camera on':'Camera off');render();}
+function syncControls(){const me=participants[0];$('muteIc').textContent=me.muted?'🔇':'🎤';$('muteLbl').textContent=me.muted?'Unmute':'Mute';$('muteBtn').classList.toggle('off',me.muted);$('videoIc').textContent=me.video?'📹':'🚫';$('videoLbl').textContent=me.video?'Stop Video':'Start Video';$('videoBtn').classList.toggle('off',!me.video);$('shareBtn').classList.toggle('active',screenSharing);$('shareLbl').textContent=screenSharing?'Stop Share':'Share';$('shareTabBtn').textContent=screenSharing?'Stop Sharing':'Share Screen';}
+function toggleScreenShare(){screenSharing=!screenSharing; if(screenSharing){speakerId='p1';view='speaker';$('galleryViewBtn').classList.remove('active');$('speakerViewBtn').classList.add('active');toast('John Smith started screen sharing');chat.push({who:'System',time:fmtTime(seconds),txt:'John Smith is sharing their screen.'});} else {toast('Screen sharing stopped');chat.push({who:'System',time:fmtTime(seconds),txt:'Screen sharing stopped.'});} if(sidebarOpen&&sideTab==='chat') renderSidebar(); render();}
+function sendReaction(){const r=reactions[Math.floor(Math.random()*reactions.length)];spawnReaction('me',r);toast('Reaction sent: '+r);setTimeout(()=>{const p=participants[1+Math.floor(Math.random()*5)];spawnReaction(p.id,reactions[Math.floor(Math.random()*reactions.length)]);},500+Math.random()*800);} 
+function spawnReaction(id,r){const host=document.getElementById('react-'+id);if(!host) return;const el=document.createElement('div');el.className='float-react';el.textContent=r;el.style.left=(20+Math.random()*60)+'%';host.appendChild(el);setTimeout(()=>el.remove(),2200);}
+function pin(id){pinnedId=pinnedId===id?null:id;toast(pinnedId?'Pinned participant':'Pin removed');render();}
+function spotlight(id){speakerId=id;if(view!=='speaker') setView('speaker');toast('Spotlighted '+(participants.find(p=>p.id===id)||{}).name);render();}
+function openLeave(){$('leaveModal').classList.add('show')}
+function closeLeave(){$('leaveModal').classList.remove('show')}
+function leaveMeeting(){closeLeave();left=true;$('endedModal').classList.add('show');}
+function rejoinMeeting(){left=false;$('endedModal').classList.remove('show');seconds=0;chat.push({who:'System',time:'00:00',txt:'You rejoined the meeting.'});toast('Rejoined meeting');render();}
+setInterval(()=>{if(left) return;seconds++;$('timer').textContent=fmtTime(seconds);if(seconds%17===0){const p=participants[1+Math.floor(Math.random()*5)];p.muted=Math.random()>0.45; if(Math.random()>0.7) speakerId=p.id; render();}
+ if(seconds===12){botMsg('Mike Chen','I dropped the mockups in chat.');}
+},1000);
+// occasional speaking rotation
+setInterval(()=>{if(left||screenSharing) return;const pool=participants.filter(p=>!p.you);speakerId=pool[Math.floor(Math.random()*pool.length)].id;render();},7000);
+render();
+</script>
+
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

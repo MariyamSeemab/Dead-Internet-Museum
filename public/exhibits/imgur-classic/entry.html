@@ -5,60 +5,70 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Imgur (2011)</title>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { background: #121211; height: 100vh; display: flex; align-items: center; justify-content: center; gap: 36px; font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: #ddd; }
-  .site { width: 720px; height: 580px; background: #2b2b2b; border: 1px solid #444; border-radius: 4px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.6); }
-  .top { display: flex; align-items: center; gap: 14px; padding: 10px 16px; background: linear-gradient(#3a3a3a, #262626); border-bottom: 1px solid #111; }
-  .logo { font: bold 30px 'Trebuchet MS', Arial; letter-spacing: -1px; cursor: pointer; }
-  .logo .i { color: #85bf25; } .logo .m { color: #1bb76e; } .logo .g { color: #34a1d7; } .logo .u { color: #8d63c5; } .logo .r { color: #e1366e; }
-  .top a { color: #bbb; cursor: pointer; font-weight: bold; }
-  .top a:hover, .top a.on { color: #fff; }
-  .top select { margin-left: auto; background: #1d1d1d; color: #ddd; border: 1px solid #555; padding: 3px; }
-  .main { flex: 1; overflow-y: auto; padding: 14px 16px; }
-  .drop { border: 3px dashed #555; border-radius: 6px; background: #333; padding: 22px; text-align: center; cursor: pointer; transition: all 0.2s; }
-  .drop.over { border-color: #85bf25; background: #3a4a2a; }
-  .drop h2 { color: #fff; font-size: 20px; margin-bottom: 6px; }
-  .btn { background: linear-gradient(#6aa52a, #4c8a12); color: #fff; border: 1px solid #3c6d0e; border-radius: 3px; padding: 6px 12px; font-weight: bold; cursor: pointer; font-size: 12px; }
-  .btn.grey { background: linear-gradient(#555, #3c3c3c); border-color: #222; }
-  .gen { display: flex; gap: 6px; justify-content: center; margin-top: 10px; flex-wrap: wrap; }
-  .gen span { font-size: 26px; cursor: pointer; padding: 2px 5px; border-radius: 4px; border: 2px solid transparent; }
-  .gen span.on { border-color: #85bf25; background: #444; }
-  .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 14px; }
-  .thumb { aspect-ratio: 1; border: 2px solid #1d1d1d; cursor: pointer; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 50px; background: #222; }
-  .thumb:hover { border-color: #85bf25; }
-  .thumb img { width: 100%; height: 100%; object-fit: cover; }
-  .thumb .pts { position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.7); font-size: 10px; padding: 2px 4px; color: #ccc; }
-  h3 { color: #fff; font-size: 14px; margin-top: 16px; }
-  .imgpage { display: flex; gap: 14px; }
-  .imgcol { flex: 1; min-width: 0; }
-  .imgtitle { font-size: 18px; color: #fff; margin-bottom: 8px; }
-  .bigimg { background: #1d1d1d; display: flex; align-items: center; justify-content: center; height: 280px; font-size: 150px; border: 1px solid #111; overflow: hidden; }
-  .bigimg img { max-width: 100%; max-height: 100%; }
-  .votebar { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
-  .arrow { width: 30px; height: 26px; border: 1px solid #555; background: #333; cursor: pointer; font-size: 14px; border-radius: 3px; color: #aaa; }
-  .arrow.up.on { background: #85bf25; color: #fff; } .arrow.down.on { background: #e1366e; color: #fff; }
-  .side { width: 210px; flex-shrink: 0; }
-  .side label { display: block; color: #999; font-size: 11px; margin-top: 8px; }
-  .linkrow { display: flex; }
-  .linkrow input { flex: 1; min-width: 0; background: #1d1d1d; color: #ccc; border: 1px solid #555; padding: 4px; font-size: 11px; }
-  .linkrow button { background: #444; color: #fff; border: 1px solid #555; font-size: 10px; padding: 0 6px; cursor: pointer; }
-  .comment { background: #333; padding: 6px 8px; margin-top: 6px; border-radius: 3px; }
-  .comment .who { color: #34a1d7; font-weight: bold; font-size: 11px; }
-  .comment .cv { color: #85bf25; cursor: pointer; font-size: 11px; margin-left: 6px; }
-  .cbox { display: flex; gap: 6px; margin-top: 8px; }
-  .cbox input { flex: 1; background: #1d1d1d; border: 1px solid #555; color: #ddd; padding: 6px; }
-  .nav { display: flex; gap: 6px; margin-bottom: 8px; }
-  .info { width: 300px; line-height: 1.6; font-size: 14px; color: #ccc; }
-  .info h1 { font-size: 30px; color: #fff; margin-bottom: 8px; }
-  .info .box { background: #2b2b2b; padding: 10px; border-radius: 6px; margin-top: 10px; border-left: 3px solid #85bf25; }
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#121211;min-height:100vh;display:flex;align-items:center;justify-content:center;gap:28px;padding:20px;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#ddd}
+.site{width:min(760px,100%);min-height:600px;background:#2b2b2b;border:1px solid #444;border-radius:4px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.top{display:flex;align-items:center;gap:12px;padding:10px 16px;background:linear-gradient(#3a3a3a,#262626);border-bottom:1px solid #111;flex-wrap:wrap}
+.logo{font:bold 30px 'Trebuchet MS',Arial;letter-spacing:-1px;cursor:pointer;user-select:none}
+.logo .i{color:#85bf25}.logo .m{color:#1bb76e}.logo .g{color:#34a1d7}.logo .u{color:#8d63c5}.logo .r{color:#e1366e}
+.top a{color:#bbb;cursor:pointer;font-weight:bold}.top a:hover,.top a.on{color:#fff}
+.top .spacer{flex:1}
+.top select,.top input{background:#1d1d1d;color:#ddd;border:1px solid #555;padding:4px 6px;font-size:12px}
+.top input{width:150px}
+.main{flex:1;overflow-y:auto;padding:14px 16px}
+.drop{border:3px dashed #555;border-radius:6px;background:#333;padding:22px;text-align:center;cursor:pointer;transition:.2s}
+.drop.over{border-color:#85bf25;background:#3a4a2a}
+.drop h2{color:#fff;font-size:20px;margin-bottom:6px}
+.btn{background:linear-gradient(#6aa52a,#4c8a12);color:#fff;border:1px solid #3c6d0e;border-radius:3px;padding:6px 12px;font-weight:bold;cursor:pointer;font-size:12px}
+.btn.grey{background:linear-gradient(#555,#3c3c3c);border-color:#222}
+.btn:disabled{opacity:.5;cursor:default}
+.gen{display:flex;gap:6px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.gen span{font-size:26px;cursor:pointer;padding:2px 5px;border-radius:4px;border:2px solid transparent}
+.gen span.on{border-color:#85bf25;background:#444}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:14px}
+.thumb{aspect-ratio:1;border:2px solid #1d1d1d;cursor:pointer;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:50px;background:#222}
+.thumb:hover{border-color:#85bf25}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb .pts{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.72);font-size:10px;padding:2px 4px;color:#ccc}
+.thumb .fav{position:absolute;top:4px;right:4px;background:rgba(0,0,0,.55);border:none;color:#fff;width:22px;height:22px;border-radius:3px;cursor:pointer;font-size:12px}
+.thumb .fav.on{color:#ffd54a}
+h3{color:#fff;font-size:14px;margin:16px 0 8px}
+.imgpage{display:flex;gap:14px}
+.imgcol{flex:1;min-width:0}
+.imgtitle{font-size:18px;color:#fff;margin-bottom:8px}
+.bigimg{background:#1d1d1d;display:flex;align-items:center;justify-content:center;min-height:280px;font-size:150px;border:1px solid #111;overflow:hidden}
+.bigimg img{max-width:100%;max-height:420px}
+.votebar{display:flex;align-items:center;gap:10px;margin:8px 0;flex-wrap:wrap}
+.arrow{width:30px;height:26px;border:1px solid #555;background:#333;cursor:pointer;font-size:14px;border-radius:3px;color:#aaa}
+.arrow.up.on{background:#85bf25;color:#fff}.arrow.down.on{background:#e1366e;color:#fff}
+.side{width:220px;flex-shrink:0}
+.side label{display:block;color:#999;font-size:11px;margin-top:8px}
+.linkrow{display:flex}.linkrow input{flex:1;min-width:0;background:#1d1d1d;color:#ccc;border:1px solid #555;padding:4px;font-size:11px}
+.linkrow button{background:#444;color:#fff;border:1px solid #555;font-size:10px;padding:0 6px;cursor:pointer}
+.comment{background:#333;padding:6px 8px;margin-top:6px;border-radius:3px}
+.comment .who{color:#34a1d7;font-weight:bold;font-size:11px}.comment .cv{color:#85bf25;cursor:pointer;font-size:11px;margin-left:6px}
+.cbox{display:flex;gap:6px;margin-top:8px}.cbox input{flex:1;background:#1d1d1d;border:1px solid #555;color:#ddd;padding:6px}
+.navbtns{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+.info{width:300px;line-height:1.6;font-size:14px;color:#ccc}
+.info h1{font-size:30px;color:#fff;margin-bottom:8px}
+.info .box{background:#2b2b2b;padding:10px;border-radius:6px;margin-top:10px;border-left:3px solid #85bf25}
+.empty{padding:20px;text-align:center;color:#888}
+@media (max-width:1100px){body{flex-direction:column}.info{width:min(760px,100%)}}
+@media (max-width:760px){.grid{grid-template-columns:repeat(3,1fr)}.imgpage{flex-direction:column}.side{width:100%}.top input{width:120px}}
+@media (max-width:480px){.grid{grid-template-columns:repeat(2,1fr)}.bigimg{min-height:220px;font-size:110px}.logo{font-size:26px}}
 </style>
 </head>
 <body>
 <div class="site">
   <div class="top">
     <div class="logo" onclick="show('gallery')"><span class="i">i</span><span class="m">m</span><span class="g">g</span><span class="u">u</span><span class="r">r</span></div>
-    <a id="nav-gallery" onclick="show('gallery')">gallery</a><a id="nav-upload" onclick="show('upload')">upload</a><a onclick="randomImg()">random</a>
-    <select id="sort" onchange="show('gallery')"><option value="viral">Most Viral</option><option value="new">Newest</option><option value="top">Top Rated</option></select>
+    <a id="nav-gallery" onclick="show('gallery')">gallery</a>
+    <a id="nav-upload" onclick="show('upload')">upload</a>
+    <a id="nav-favs" onclick="show('favs')">favorites</a>
+    <a onclick="randomImg()">random</a>
+    <div class="spacer"></div>
+    <input id="search" placeholder="search titles" oninput="render()">
+    <select id="sort" onchange="render()"><option value="viral">Most Viral</option><option value="new">Newest</option><option value="top">Top Rated</option></select>
   </div>
   <div class="main" id="main"></div>
   <input type="file" id="file" accept="image/*" style="display:none">
@@ -66,134 +76,84 @@
 
 <div class="info">
   <h1>Imgur, 2009-today</h1>
-  <p>In 2009 a student built Imgur as a simple, free image host for Reddit: no account, no clutter, just upload and get a direct link. By 2011 its own gallery of "most viral" images had become a community with votes and comments.</p>
-  <div class="box">📌 Imgur still exists, but it grew into a social site with its own memes and ads. In 2023 it began deleting old anonymous uploads and explicit images, so many direct links embedded around the web over the years now show the "image removed" placeholder.</div>
-  <p style="margin-top:10px"><b>Try:</b> upload your own picture (it stays local in your browser) or generate one, vote it up, comment, copy the direct link, and switch the sort to see "Most Viral" change.</p>
+  <p>Imgur started as a simple, fast image host for Reddit: no account, no clutter, just upload and share. Its gallery turned viral images into a community of votes, comments, and inside jokes.</p>
+  <div class="box">📌 This exhibit recreates the classic feel. Uploads stay local in your browser. Try uploading/generating an image, voting, commenting, copying share links, saving favorites, and sorting the gallery.</div>
+  <p style="margin-top:10px"><b>Interactive flows:</b> upload/generate, browse/sort/search/favorite, open image to vote/comment/copy links.</p>
 </div>
 
 <script>
-const $ = id => document.getElementById(id);
-const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const pick = a => a[Math.floor(Math.random() * a.length)];
-const bgs = ['radial-gradient(#ffe29f,#ff719a)', 'radial-gradient(#a1c4fd,#5b6fd8)', 'radial-gradient(#d4fc79,#3fa66b)', 'radial-gradient(#fbc2eb,#a18cd1)', 'radial-gradient(#fdfbfb,#9aa5b1)', 'radial-gradient(#f6d365,#d9822b)'];
-const genEmoji = ['🐱', '🐶', '🦉', '🍕', '🌮', '🚀', '🐧', '🦄', '🌋', '🤖', '🐢', '🍩'];
-const users = ['PixelPirate', 'NotAnOwl', 'lurker_2009', 'UpvoteFairy', 'CaptionBot3000', 'TacoTuesday', 'SirReposts', 'quietkoala'];
-const replies = ['This made my day.', 'Have an upvote, stranger.', 'OP delivers.', 'I see what you did there.', 'Saving this forever.', 'Came here from Reddit.', 'Front page material.', 'Take my upvote!', 'This is why I love imgur.'];
-let images = [
-  ['My cat judging my life choices', '🐱', 0, 412, 18, 9800, 200], ['When the pizza arrives early', '🍕', 5, 298, 12, 7200, 140], ['Found this owl outside my office', '🦉', 4, 520, 30, 15100, 320],
-  ['Built a cardboard rocket for my kid', '🚀', 1, 188, 4, 3900, 60], ['Penguin with places to be', '🐧', 1, 640, 22, 21000, 600], ['Volcano cake. Nailed it.', '🌋', 0, 95, 15, 2500, 30],
-  ['My robot costume (homemade)', '🤖', 4, 233, 10, 5100, 90], ['Tortoise vs. lettuce: the rematch', '🐢', 2, 371, 8, 8800, 240], ['Rate my taco', '🌮', 5, 64, 20, 1400, 15],
-  ['Unicorn spotted at the zoo (it is a horse)', '🦄', 3, 157, 9, 3300, 50]
-].map((a, i) => ({ id: makeId(), title: a[0], type: 'emoji', em: a[1], bg: a[2], ups: a[3], downs: a[4], views: a[5], age: a[6], my: 0, mine: false,
-  comments: [{ u: pick(users), t: pick(replies), p: 5 + i * 3, my: 0 }, { u: pick(users), t: pick(replies), p: i, my: 0 }] }));
-let view = 'gallery', currentId = null, genPick = 0, uploadedCount = 0;
-
-function makeId() { const c = 'abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s = ''; for (let i = 0; i < 5; i++) s += c[Math.floor(Math.random() * c.length)]; return s; }
-function points(im) { return im.ups - im.downs + im.my; }
-function viral(im) { return (points(im) * 2 + im.views / 40 + im.comments.length * 15) / Math.pow(im.age + 30, 0.6); }
-function sorted() {
-  const by = $('sort').value, list = [...images];
-  if (by === 'new') list.sort((a, b) => a.age - b.age);
-  else if (by === 'top') list.sort((a, b) => points(b) - points(a));
-  else list.sort((a, b) => viral(b) - viral(a));
-  return list;
-}
-function pic(im, big) {
-  if (im.type === 'data') return `<img src="${esc(im.src)}" alt="${esc(im.title)}">`;
-  return `<span style="font-size:${big ? 150 : 50}px">${im.em}</span>`;
-}
-function picStyle(im) { return im.type === 'emoji' ? `background:${bgs[im.bg]}` : ''; }
-function show(v, id) {
-  view = v; if (id) currentId = id;
-  $('nav-gallery').classList.toggle('on', v === 'gallery'); $('nav-upload').classList.toggle('on', v === 'upload');
-  render(); $('main').scrollTop = 0;
-}
-function render() {
-  const m = $('main');
-  if (view === 'upload' || view === 'gallery') {
-    const list = sorted();
-    m.innerHTML = `<div class="drop" id="drop" onclick="$('file').click()"><h2>📤 Click here to upload an image</h2><div>or drag and drop it here. No account needed. Max 10 MB.<br><small style="color:#888">(Your image never leaves your browser in this museum.)</small></div></div>
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const bgs=['radial-gradient(#ffe29f,#ff719a)','radial-gradient(#a1c4fd,#5b6fd8)','radial-gradient(#d4fc79,#3fa66b)','radial-gradient(#fbc2eb,#a18cd1)','radial-gradient(#fdfbfb,#9aa5b1)','radial-gradient(#f6d365,#d9822b)'];
+const genEmoji=['🐱','🐶','🦉','🍕','🌮','🚀','🐧','🦄','🌋','🤖','🐢','🍩'];
+const users=['PixelPirate','NotAnOwl','lurker_2009','UpvoteFairy','CaptionBot3000','TacoTuesday','SirReposts','quietkoala'];
+const replies=['This made my day.','Have an upvote, stranger.','OP delivers.','I see what you did there.','Saving this forever.','Came here from Reddit.','Front page material.','Take my upvote!'];
+let images=[
+  ['My cat judging my life choices','🐱',0,412,18,9800,200],['When the pizza arrives early','🍕',5,298,12,7200,140],['Found this owl outside my office','🦉',4,520,30,15100,320],
+  ['Built a cardboard rocket for my kid','🚀',1,188,4,3900,60],['Penguin with places to be','🐧',1,640,22,21000,600],['Volcano cake. Nailed it.','🌋',0,95,15,2500,30],
+  ['My robot costume (homemade)','🤖',4,233,10,5100,90],['Tortoise vs. lettuce: the rematch','🐢',2,371,8,8800,240],['Rate my taco','🌮',5,64,20,1400,15],
+  ['Unicorn spotted at the zoo (it is a horse)','🦄',3,157,9,3300,50]
+].map((a,i)=>({id:makeId(),title:a[0],type:'emoji',em:a[1],bg:a[2],ups:a[3],downs:a[4],views:a[5],age:a[6],my:0,mine:false,comments:[{u:pick(users),t:pick(replies),p:5+i*3,my:0},{u:pick(users),t:pick(replies),p:i+1,my:0}]}));
+let view='gallery', currentId=null, genPick=0;
+let favs=new Set(JSON.parse(localStorage.getItem('imgur-favs')||'[]'));
+function saveFavs(){localStorage.setItem('imgur-favs',JSON.stringify([...favs]));}
+function makeId(){const c='abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<5;i++)s+=c[Math.floor(Math.random()*c.length)];return s;}
+function points(im){return im.ups-im.downs+im.my;}
+function viral(im){return (points(im)*2+im.views/40+im.comments.length*15)/Math.pow(im.age+30,0.6);}
+function filtered(){const q=$('search').value.trim().toLowerCase(); let list=[...images]; if(view==='favs') list=list.filter(i=>favs.has(i.id)); if(q) list=list.filter(i=>i.title.toLowerCase().includes(q)); const by=$('sort').value; if(by==='new') list.sort((a,b)=>a.age-b.age); else if(by==='top') list.sort((a,b)=>points(b)-points(a)); else list.sort((a,b)=>viral(b)-viral(a)); return list;}
+function pic(im,big){ if(im.type==='data') return `<img src="${esc(im.src)}" alt="${esc(im.title)}">`; return `<span style="font-size:${big?150:50}px">${im.em}</span>`; }
+function picStyle(im){ return im.type==='emoji' ? `background:${bgs[im.bg]}` : ''; }
+function show(v,id){ view=v; if(id) currentId=id; $('nav-gallery').classList.toggle('on',v==='gallery'); $('nav-upload').classList.toggle('on',v==='upload'); $('nav-favs').classList.toggle('on',v==='favs'); render(); $('main').scrollTop=0; }
+function render(){
+  const m=$('main');
+  if(view==='gallery'||view==='upload'||view==='favs'){
+    const list=filtered();
+    m.innerHTML=`
+      ${view!=='favs'?`<div class="drop" id="drop" onclick="$('file').click()"><h2>📤 Click here to upload an image</h2><div>or drag and drop it here. No account needed.<br><small style="color:#888">(Your image never leaves your browser in this museum.)</small></div></div>
       <div style="text-align:center;margin-top:10px;color:#999">No image handy? Generate one:</div>
-      <div class="gen">${genEmoji.map((e, i) => `<span class="${i === genPick ? 'on' : ''}" onclick="genPick=${i};render()">${e}</span>`).join('')}</div>
-      <div style="text-align:center;margin-top:8px"><input id="genTitle" maxlength="60" placeholder="Give it a title" style="background:#1d1d1d;border:1px solid #555;color:#ddd;padding:6px;width:220px"> <button class="btn" onclick="generate()">Generate &amp; upload</button></div>
-      ${view === 'gallery' ? `<h3>${{ viral: 'Most Viral', new: 'Newest', top: 'Top Rated' }[$('sort').value]} images</h3>
-      <div class="grid">${list.map(im => `<div class="thumb" style="${picStyle(im)}" onclick="openImg('${im.id}')" title="${esc(im.title)}">${pic(im)}<div class="pts">${points(im)} pts · ${im.views.toLocaleString()} views</div></div>`).join('')}</div>` : ''}`;
-    wireDrop();
-    return;
+      <div class="gen">${genEmoji.map((e,i)=>`<span class="${i===genPick?'on':''}" onclick="genPick=${i};render()">${e}</span>`).join('')}</div>
+      <div style="text-align:center;margin-top:8px"><input id="genTitle" maxlength="60" placeholder="Give it a title" style="background:#1d1d1d;border:1px solid #555;color:#ddd;padding:6px;width:min(220px,60vw)"> <button class="btn" onclick="generate()">Generate & upload</button></div>`:''}
+      <h3>${view==='favs'?'Your Favorites':({viral:'Most Viral',new:'Newest',top:'Top Rated'}[$('sort').value])} ${view==='favs'?`(${list.length})`:''}</h3>
+      ${list.length?`<div class="grid">${list.map(im=>`<div class="thumb" style="${picStyle(im)}" onclick="openImg('${im.id}')" title="${esc(im.title)}">${pic(im)}<button class="fav ${favs.has(im.id)?'on':''}" onclick="event.stopPropagation();toggleFav('${im.id}')">${favs.has(im.id)?'★':'☆'}</button><div class="pts">${points(im)} pts · ${im.views.toLocaleString()} views</div></div>`).join('')}</div>`:`<div class="empty">${view==='favs'?'No favorites yet. Star an image to save it.':'No images match your search.'}</div>`}`;
+    wireDrop(); return;
   }
-  const im = images.find(x => x.id === currentId);
-  if (!im) { show('gallery'); return; }
-  const url = `http://i.imgur.com/${im.id}.${im.type === 'data' ? (im.ext || 'jpg') : 'png'}`;
-  m.innerHTML = `<div class="nav"><button class="btn grey" onclick="step(-1)">◀ prev</button><button class="btn grey" onclick="step(1)">next ▶</button><button class="btn grey" onclick="show('gallery')">back to gallery</button></div>
+  const im=images.find(x=>x.id===currentId);
+  if(!im){show('gallery');return;}
+  im.views++;
+  const url=`http://i.imgur.com/${im.id}.${im.type==='data'?(im.ext||'jpg'):'png'}`;
+  m.innerHTML=`<div class="navbtns"><button class="btn grey" onclick="step(-1)">◀ prev</button><button class="btn grey" onclick="step(1)">next ▶</button><button class="btn grey" onclick="show('gallery')">back to gallery</button><button class="btn ${favs.has(im.id)?'':'grey'}" onclick="toggleFav('${im.id}');render()">${favs.has(im.id)?'★ Favorited':'☆ Favorite'}</button></div>
     <div class="imgpage"><div class="imgcol">
       <div class="imgtitle">${esc(im.title)}</div>
-      <div class="bigimg" style="${picStyle(im)}">${pic(im, true)}</div>
-      <div class="votebar"><button class="arrow up ${im.my === 1 ? 'on' : ''}" onclick="vote(1)">▲</button><button class="arrow down ${im.my === -1 ? 'on' : ''}" onclick="vote(-1)">▼</button>
-        <b style="color:#fff;font-size:16px">${points(im)} points</b><span style="color:#888">${im.ups + (im.my === 1 ? 1 : 0)} up · ${im.downs + (im.my === -1 ? 1 : 0)} down · ${im.views.toLocaleString()} views</span></div>
+      <div class="bigimg" style="${picStyle(im)}">${pic(im,true)}</div>
+      <div class="votebar"><button class="arrow up ${im.my===1?'on':''}" onclick="vote(1)">▲</button><button class="arrow down ${im.my===-1?'on':''}" onclick="vote(-1)">▼</button>
+      <b style="color:#fff;font-size:16px">${points(im)} points</b><span style="color:#888">${im.ups+(im.my===1?1:0)} up · ${im.downs+(im.my===-1?1:0)} down · ${im.views.toLocaleString()} views</span></div>
       <b>${im.comments.length} comments</b>
-      <div class="cbox"><input id="cIn" maxlength="140" placeholder="Write a comment (140 chars)" onkeydown="if(event.key==='Enter')addComment()"><button class="btn" onclick="addComment()">Post</button></div>
-      ${[...im.comments].sort((a, b) => (b.p + b.my) - (a.p + a.my)).map(c => `<div class="comment"><span class="who">${esc(c.u)}</span> <span style="color:#888;font-size:11px">${c.p + c.my} pts</span>
-        <span class="cv" onclick="cvote(${im.comments.indexOf(c)})">${c.my ? '✓ upvoted' : '▲ upvote'}</span><div>${esc(c.t)}</div></div>`).join('')}
+      <div class="cbox"><input id="cIn" maxlength="140" placeholder="Write a comment..." onkeydown="if(event.key==='Enter')addComment()"><button class="btn" onclick="addComment()">Post</button></div>
+      ${[...im.comments].sort((a,b)=>(b.p+b.my)-(a.p+a.my)).map((c,idx)=>`<div class="comment"><span class="who">${esc(c.u)}</span> <span style="color:#888;font-size:11px">${c.p+c.my} pts</span><span class="cv" onclick="cvote(${im.comments.indexOf(c)})">${c.my?'✓ upvoted':'▲ upvote'}</span><div>${esc(c.t)}</div></div>`).join('')}
     </div><div class="side">
       <b style="color:#fff">Share this image</b>
-      ${[['Direct Link', url], ['Image page', `http://imgur.com/${im.id}`], ['HTML', `<img src="${url}" alt="" title="Hosted by imgur.com" />`], ['BBCode (forums)', `[IMG]${url}[/IMG]`]].map(([l, v], i) =>
-        `<label>${l}</label><div class="linkrow"><input id="lnk${i}" readonly value="${esc(v)}" onclick="this.select()"><button onclick="copyLink(${i}, this)">copy</button></div>`).join('')}
-      <p style="color:#888;font-size:11px;margin-top:12px">${im.mine ? '⭐ Uploaded by you' : 'Submitted by ' + esc(im.comments[0] ? im.comments[0].u : 'anonymous')} · ${im.age < 60 ? im.age + ' min ago' : Math.round(im.age / 60) + ' hours ago'}</p>
+      ${[['Direct Link',url],['Image page',`http://imgur.com/${im.id}`],['HTML',`<img src="${url}" alt="" title="Hosted by imgur.com" />`],['BBCode',`[IMG]${url}[/IMG]`]].map(([l,v],i)=>`<label>${l}</label><div class="linkrow"><input id="lnk${i}" readonly value="${esc(v)}" onclick="this.select()"><button onclick="copyLink(${i},this)">copy</button></div>`).join('')}
+      <p style="color:#888;font-size:11px;margin-top:12px">${im.mine?'⭐ Uploaded by you':'Submitted by '+esc(im.comments[0]?im.comments[0].u:'anonymous')} · ${im.age<60?im.age+' min ago':Math.round(im.age/60)+' hours ago'}</p>
     </div></div>`;
 }
-function wireDrop() {
-  const d = $('drop'); if (!d) return;
-  d.ondragover = e => { e.preventDefault(); d.classList.add('over'); };
-  d.ondragleave = () => d.classList.remove('over');
-  d.ondrop = e => { e.preventDefault(); d.classList.remove('over'); if (e.dataTransfer.files[0]) readFile(e.dataTransfer.files[0]); };
-}
-$('file').onchange = e => { if (e.target.files[0]) readFile(e.target.files[0]); e.target.value = ''; };
-function readFile(f) {
-  if (!f.type.startsWith('image/')) { alert('Imgur only accepts images (JPG, PNG, GIF).'); return; }
-  if (f.size > 10 * 1024 * 1024) { alert('That image is over 10 MB.'); return; }
-  const r = new FileReader();
-  r.onload = () => addImage({ type: 'data', src: r.result, ext: (f.type.split('/')[1] || 'jpg').replace('jpeg', 'jpg'), title: f.name.replace(/\.[^.]+$/, '').slice(0, 60) || 'Untitled' });
-  r.readAsDataURL(f);
-}
-function generate() {
-  const t = $('genTitle').value.trim() || 'Look at this ' + ['majestic', 'tiny', 'confused', 'heroic'][genPick % 4] + ' thing I made';
-  addImage({ type: 'emoji', em: genEmoji[genPick], bg: genPick % bgs.length, title: t.slice(0, 60) });
-}
-function addImage(o) {
-  const im = Object.assign({ id: makeId(), ups: 1, downs: 0, views: 1, age: 0, my: 0, mine: true, comments: [] }, o);
-  images.push(im); uploadedCount++;
-  show('image', im.id);
-  setTimeout(() => { im.ups += 3; im.views += 40; if (view === 'image' && currentId === im.id) render(); }, 1800);
-  setTimeout(() => { im.comments.push({ u: pick(users), t: pick(replies), p: 2, my: 0 }); im.ups += 6; im.views += 120; if (view === 'image' && currentId === im.id) render(); }, 4000);
-}
-function openImg(id) { const im = images.find(x => x.id === id); im.views++; show('image', id); }
-function step(d) {
-  const list = sorted(), i = list.findIndex(x => x.id === currentId);
-  const n = list[(i + d + list.length) % list.length]; openImg(n.id);
-}
-function randomImg() { openImg(pick(images).id); }
-function vote(d) { const im = images.find(x => x.id === currentId); im.my = im.my === d ? 0 : d; render(); }
-function cvote(i) { const c = images.find(x => x.id === currentId).comments[i]; c.my = c.my ? 0 : 1; render(); }
-function addComment() {
-  const v = $('cIn').value.trim(); if (!v) return;
-  const im = images.find(x => x.id === currentId);
-  im.comments.push({ u: 'you', t: v.slice(0, 140), p: 1, my: 0 }); render();
-  setTimeout(() => { im.comments.push({ u: pick(users), t: pick(['^ this', 'Agreed!', 'Underrated comment.', 'Ha!']), p: 1, my: 0 }); if (currentId === im.id && view === 'image') render(); }, 2500);
-}
-function copyLink(i, btn) {
-  const inp = $('lnk' + i); inp.select();
-  const done = () => { btn.textContent = 'copied!'; setTimeout(() => btn.textContent = 'copy', 1200); };
-  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(inp.value).then(done, () => { try { document.execCommand('copy'); } catch (e) {} done(); });
-  else { try { document.execCommand('copy'); } catch (e) {} done(); }
-}
-setInterval(() => {
-  images.forEach(im => { im.age += 1; im.views += Math.floor(Math.random() * 6); if (Math.random() < 0.15) im.ups++; });
-  if (view === 'gallery' && !document.activeElement.matches('input')) render();
-}, 5000);
+function wireDrop(){const d=$('drop'); if(!d) return; d.ondragover=e=>{e.preventDefault();d.classList.add('over');}; d.ondragleave=()=>d.classList.remove('over'); d.ondrop=e=>{e.preventDefault();d.classList.remove('over'); if(e.dataTransfer.files[0]) readFile(e.dataTransfer.files[0]);};}
+$('file').onchange=e=>{if(e.target.files[0]) readFile(e.target.files[0]); e.target.value='';};
+function readFile(f){ if(!f.type.startsWith('image/')){alert('Imgur only accepts images.');return;} if(f.size>10*1024*1024){alert('That image is over 10 MB.');return;} const r=new FileReader(); r.onload=()=>addImage({type:'data',src:r.result,ext:(f.type.split('/')[1]||'jpg').replace('jpeg','jpg'),title:f.name.replace(/\.[^.]+$/,'').slice(0,60)||'Untitled'}); r.readAsDataURL(f); }
+function generate(){ const t=($('genTitle')?$('genTitle').value.trim():'') || 'Look at this '+['majestic','tiny','confused','heroic'][genPick%4]+' thing'; addImage({type:'emoji',em:genEmoji[genPick],bg:genPick%bgs.length,title:t.slice(0,60)}); }
+function addImage(o){ const im=Object.assign({id:makeId(),ups:1,downs:0,views:1,age:0,my:0,mine:true,comments:[]},o); images.unshift(im); show('image',im.id); setTimeout(()=>{im.ups+=3;im.views+=40;if(view==='image'&&currentId===im.id)render();},1600); setTimeout(()=>{im.comments.push({u:pick(users),t:pick(replies),p:2,my:0});im.ups+=6;im.views+=120;if(view==='image'&&currentId===im.id)render();},3600); }
+function openImg(id){currentId=id;show('image',id);}
+function step(d){const list=filtered(); const idx=list.findIndex(x=>x.id===currentId); if(idx<0) return; const n=list[(idx+d+list.length)%list.length]; openImg(n.id); }
+function randomImg(){openImg(pick(images).id);}
+function vote(d){const im=images.find(x=>x.id===currentId); im.my=im.my===d?0:d; render();}
+function cvote(i){const c=images.find(x=>x.id===currentId).comments[i]; c.my=c.my?0:1; render();}
+function addComment(){const v=$('cIn').value.trim(); if(!v) return; const im=images.find(x=>x.id===currentId); im.comments.push({u:'you',t:v.slice(0,140),p:1,my:0}); render(); setTimeout(()=>{im.comments.push({u:pick(users),t:pick(['^ this','Agreed!','Underrated comment.','Ha!']),p:1,my:0}); if(currentId===im.id&&view==='image') render();},2200); }
+function copyLink(i,btn){ const inp=$('lnk'+i); inp.select(); const done=()=>{btn.textContent='copied!'; setTimeout(()=>btn.textContent='copy',1200);}; if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(inp.value).then(done,()=>{try{document.execCommand('copy');}catch(e){} done();}); else {try{document.execCommand('copy');}catch(e){} done();} }
+function toggleFav(id){ if(favs.has(id)) favs.delete(id); else favs.add(id); saveFavs(); if(view!=='image') render(); }
+setInterval(()=>{ images.forEach(im=>{im.age++; im.views+=Math.floor(Math.random()*4); if(Math.random()<0.12) im.ups++;}); if((view==='gallery'||view==='favs') && !document.activeElement.matches('input,textarea')) render(); },5000);
 show('gallery');
 </script>
 
-<!-- back-to-museum -->
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
 </body>
 </html>

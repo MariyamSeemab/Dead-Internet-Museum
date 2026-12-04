@@ -1,318 +1,241 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Adobe Flash Player - Dead Internet Museum</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: Arial, sans-serif;
-      background: linear-gradient(135deg, #cc0000 0%, #ff3333 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      padding: 20px;
-    }
-    .container {
-      width: 100%;
-      max-width: 900px;
-      background: #2b2b2b;
-      border-radius: 10px;
-      overflow: hidden;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
-    }
-    .flash-player {
-      background: #000;
-      aspect-ratio: 16/9;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .flash-logo {
-      font-size: 120px;
-      animation: pulse 2s infinite;
-    }
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.1); }
-    }
-    .play-btn {
-      position: absolute;
-      width: 80px;
-      height: 80px;
-      background: rgba(255,255,255,0.9);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: all 0.3s;
-      font-size: 40px;
-    }
-    .play-btn:hover {
-      background: white;
-      transform: scale(1.1);
-    }
-    .update-warning {
-      background: #fff3cd;
-      border: 2px solid #ffc107;
-      padding: 20px;
-      display: flex;
-      align-items: center;
-      gap: 15px;
-      animation: slideDown 0.5s;
-    }
-    @keyframes slideDown {
-      from { transform: translateY(-100%); }
-      to { transform: translateY(0); }
-    }
-    .update-warning button {
-      padding: 10px 20px;
-      background: #ff3333;
-      color: white;
-      border: none;
-      border-radius: 5px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .controls {
-      background: #3a3a3a;
-      padding: 15px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .control-btn {
-      background: #555;
-      border: none;
-      color: white;
-      padding: 8px 15px;
-      border-radius: 5px;
-      cursor: pointer;
-      font-size: 16px;
-    }
-    .control-btn:hover { background: #666; }
-    .progress-bar {
-      flex: 1;
-      height: 6px;
-      background: #555;
-      border-radius: 3px;
-      margin: 0 15px;
-      position: relative;
-      cursor: pointer;
-    }
-    .progress-fill {
-      height: 100%;
-      background: #ff3333;
-      border-radius: 3px;
-      width: 0%;
-      transition: width 0.3s;
-    }
-    .volume { display: flex; align-items: center; gap: 10px; color: white; }
-    .games-section {
-      background: #fff;
-      padding: 30px;
-    }
-    .games-section h2 {
-      color: #cc0000;
-      margin-bottom: 20px;
-    }
-    .games-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 20px;
-      margin-bottom: 30px;
-    }
-    .game-card {
-      background: #f0f0f0;
-      border: 2px solid #ddd;
-      border-radius: 8px;
-      padding: 15px;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.3s;
-    }
-    .game-card:hover {
-      border-color: #ff3333;
-      transform: translateY(-5px);
-      box-shadow: 0 5px 15px rgba(204,0,0,0.3);
-    }
-    .game-icon {
-      font-size: 48px;
-      margin-bottom: 10px;
-    }
-    .game-title {
-      font-weight: bold;
-      margin-bottom: 5px;
-    }
-    .info-box {
-      background: #fff9e6;
-      border: 3px solid #ff3333;
-      border-radius: 10px;
-      padding: 25px;
-      margin-top: 20px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adobe Flash Player - Dead Internet Museum</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:linear-gradient(135deg,#b80000 0%,#ff3b2f 100%);min-height:100vh;padding:20px;color:#222}
+.container{max-width:980px;margin:0 auto;background:#2b2b2b;border-radius:12px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#1f1f1f;color:#ddd;font:12px Arial;border-bottom:1px solid #444}
+.topbar b{color:#fff}
+.flash-player{background:#000;aspect-ratio:16/9;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.stage{width:100%;height:100%;display:flex;align-items:center;justify-content:center;position:relative;color:#fff}
+.flash-logo{font-size:120px;animation:pulse 2s infinite;filter:drop-shadow(0 0 20px rgba(255,80,40,.5))}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.play-btn{position:absolute;width:80px;height:80px;background:rgba(255,255,255,.92);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.25s;font-size:38px;color:#222;border:none}
+.play-btn:hover{background:#fff;transform:scale(1.08)}
+.update-warning{background:#fff3cd;border-bottom:2px solid #ffc107;padding:14px 18px;display:none;align-items:center;gap:14px;color:#4a3b00}
+.update-warning.show{display:flex}
+.update-warning button{padding:9px 14px;background:#ff3333;color:#fff;border:none;border-radius:5px;font-weight:bold;cursor:pointer}
+.controls{background:#3a3a3a;padding:12px 14px;display:flex;gap:10px;align-items:center;color:#fff;flex-wrap:wrap}
+.control-btn{background:#555;border:none;color:#fff;padding:8px 12px;border-radius:5px;cursor:pointer;font-size:15px}.control-btn:hover{background:#666}.control-btn.active{background:#ff3333}
+.progress-bar{flex:1;min-width:140px;height:8px;background:#555;border-radius:4px;position:relative;cursor:pointer}
+.progress-fill{height:100%;background:linear-gradient(90deg,#ff3333,#ff7a45);border-radius:4px;width:0%}
+.time{font:12px Arial;color:#ddd;min-width:86px;text-align:center}
+.volume{display:flex;align-items:center;gap:8px;font-size:13px}.volume input{width:110px}
+.games-section{background:#fff;padding:24px}
+.games-section h2{color:#cc0000;margin-bottom:8px}
+.sub{color:#666;font:14px/1.5 Arial;margin-bottom:18px}
+.games-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:20px}
+.game-card{background:#f5f5f5;border:2px solid #ddd;border-radius:8px;padding:14px;text-align:center;cursor:pointer;transition:.25s}
+.game-card:hover,.game-card.active{border-color:#ff3333;transform:translateY(-3px);box-shadow:0 5px 15px rgba(204,0,0,.2)}
+.game-icon{font-size:42px;margin-bottom:8px}.game-title{font-weight:bold;margin-bottom:4px}.game-card div:last-child{font-size:12px;color:#666}
+.panel-row{display:grid;grid-template-columns:1.3fr .7fr;gap:16px}
+.info-box,.side-box{background:#fff9e6;border:2px solid #ffccaa;border-radius:10px;padding:18px}
+.info-box h3,.side-box h3{color:#cc0000;margin-bottom:10px}
+.info-box p,.info-box li,.side-box p,.side-box li{font:14px/1.7 Arial;color:#333}
+.info-box ul,.side-box ul{margin-left:20px}
+.mini{width:100%;height:100%;display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;gap:12px}
+.mini.active{display:flex}
+.mini h3{font-size:28px}.mini p{font:14px/1.5 Arial;color:#ddd;max-width:560px}
+.canvas-wrap{background:#111;border:1px solid #444;border-radius:8px;padding:8px}
+canvas{display:block;max-width:100%;height:auto;background:#0d0d0d;border-radius:4px;cursor:crosshair}
+.mini-controls{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.mini-controls button{background:#ff3333;color:#fff;border:none;padding:8px 12px;border-radius:5px;cursor:pointer;font-weight:bold}
+.mini-controls button.alt{background:#555}
+.statline{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font:13px Arial;color:#ffd0c7}
+.popup{position:absolute;right:18px;top:18px;background:#fff;color:#222;border:2px solid #ff3333;padding:12px;border-radius:8px;width:min(280px,calc(100% - 36px));box-shadow:0 8px 24px rgba(0,0,0,.35);display:none;z-index:5}
+.popup.show{display:block}
+.popup h4{color:#cc0000;margin-bottom:6px}.popup p{font:12px/1.5 Arial;margin-bottom:8px}
+.popup .row{display:flex;gap:8px}.popup button{flex:1;padding:8px;border:none;border-radius:4px;cursor:pointer;font-weight:bold}
+.popup .install{background:#ff3333;color:#fff}.popup .later{background:#ddd}
+@media (max-width:800px){.panel-row{grid-template-columns:1fr}}
+@media (max-width:560px){body{padding:12px}.games-section{padding:18px}.controls{gap:8px}.time{min-width:auto;width:100%;text-align:left}.volume{width:100%}.volume input{flex:1;width:auto}.flash-logo{font-size:88px}}
+</style>
 </head>
 <body>
-  <div class="container">
-    <div class="update-warning" id="updateWarning" style="display: none;">
-      <div style="font-size: 32px;">⚠️</div>
-      <div style="flex: 1;">
-        <strong>Adobe Flash Player is out of date!</strong><br>
-        Update now to view this content. (You've seen this 1000 times)
+<div class="container">
+  <div class="topbar"><div><b>Adobe Flash Player 10</b> — Museum Emulator</div><div id="statusText">Ready</div></div>
+  <div class="update-warning" id="updateWarning">
+    <div style="font-size:28px">⚠️</div>
+    <div style="flex:1"><strong>Adobe Flash Player is out of date!</strong><br><span id="updateMsg">Update now to view this content. (You've seen this 1000 times)</span></div>
+    <button id="updateBtn">Update Now</button>
+  </div>
+
+  <div class="flash-player">
+    <div class="stage" id="stage">
+      <div id="homeStage" class="mini active" style="display:flex">
+        <div class="flash-logo">🔥</div>
+        <button class="play-btn" id="bigPlay">▶</button>
+        <p style="position:absolute;bottom:22px;color:#bbb;font:13px Arial">Choose a classic below or press play</p>
       </div>
-      <button onclick="fakeUpdate()">Update Now</button>
-    </div>
-    
-    <div class="flash-player" id="player">
-      <div class="flash-logo">🔥</div>
-      <div class="play-btn" onclick="playContent()">▶️</div>
-    </div>
-    
-    <div class="controls">
-      <button class="control-btn" onclick="playPause()">⏯️</button>
-      <button class="control-btn" onclick="stop()">⏹️</button>
-      <div class="progress-bar" onclick="seek(event)">
-        <div class="progress-fill" id="progress"></div>
-      </div>
-      <div class="volume">
-        🔊 <input type="range" min="0" max="100" value="50" />
+      <div id="gameStage" class="mini">
+        <h3 id="gameTitle"></h3>
+        <p id="gameDesc"></p>
+        <div class="statline" id="statline"></div>
+        <div class="canvas-wrap"><canvas id="gameCanvas" width="560" height="300"></canvas></div>
+        <div class="mini-controls" id="miniControls"></div>
       </div>
     </div>
-    
-    <div class="games-section">
-      <h2>🎮 Classic Flash Games & Content</h2>
-      
-      <div class="games-grid">
-        <div class="game-card" onclick="playGame('Stick Fight')">
-          <div class="game-icon">🤺</div>
-          <div class="game-title">Stick Fight</div>
-          <div>Xiao Xiao animations</div>
-        </div>
-        
-        <div class="game-card" onclick="playGame('Homestar Runner')">
-          <div class="game-icon">⭐</div>
-          <div class="game-title">Homestar Runner</div>
-          <div>Strong Bad Emails</div>
-        </div>
-        
-        <div class="game-card" onclick="playGame('Line Rider')">
-          <div class="game-icon">🛷</div>
-          <div class="game-title">Line Rider</div>
-          <div>Draw tracks, watch chaos</div>
-        </div>
-        
-        <div class="game-card" onclick="playGame('Fancy Pants')">
-          <div class="game-icon">🏃</div>
-          <div class="game-title">Fancy Pants</div>
-          <div>Smooth platformer</div>
-        </div>
-        
-        <div class="game-card" onclick="playGame('Club Penguin')">
-          <div class="game-icon">🐧</div>
-          <div class="game-title">Club Penguin</div>
-          <div>Virtual penguin world</div>
-        </div>
-        
-        <div class="game-card" onclick="playGame('Bloons Tower Defense')">
-          <div class="game-icon">🎈</div>
-          <div class="game-title">Bloons TD</div>
-          <div>Pop those balloons!</div>
-        </div>
-      </div>
-      
+    <div class="popup" id="popup">
+      <h4>Security Update Recommended</h4>
+      <p>Flash Player 11.2.202.235 is available. Installing from random popups is exactly how 2009 got interesting.</p>
+      <div class="row"><button class="install" id="popupInstall">Install</button><button class="later" id="popupLater">Later</button></div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="control-btn" id="playPause">⏯</button>
+    <button class="control-btn" id="stopBtn">⏹</button>
+    <div class="progress-bar" id="progressBar"><div class="progress-fill" id="progress"></div></div>
+    <div class="time" id="timeLabel">00:00 / 01:00</div>
+    <div class="volume">🔊 <input type="range" min="0" max="100" value="60" id="volume"><button class="control-btn" id="muteBtn">Mute</button></div>
+  </div>
+
+  <div class="games-section">
+    <h2>🎮 Classic Flash Games & Content</h2>
+    <p class="sub">Pick a cartridge. Each one launches a small interactive Flash-era tribute — no plugins, no malware, just the vibes.</p>
+    <div class="games-grid" id="gamesGrid"></div>
+    <div class="panel-row">
       <div class="info-box">
-        <h3 style="color: #cc0000; margin-bottom: 15px;">💀 Adobe Flash Player (1996-2020)</h3>
-        
-        <p><strong>Peak:</strong> Installed on 99% of desktop computers</p>
-        <p><strong>Powered:</strong> Games, videos, animations, entire websites</p>
-        <p><strong>Famous for:</strong> Newgrounds, YouTube (originally), online games</p>
-        
-        <p style="margin-top: 20px;"><strong>Why it died:</strong></p>
-        <ul style="margin-left: 25px; line-height: 1.8;">
+        <h3>💀 Adobe Flash Player (1996-2020)</h3>
+        <p><strong>Peak:</strong> Installed on nearly every desktop. <strong>Powered:</strong> games, videos, animations, whole websites.</p>
+        <p style="margin-top:10px"><strong>Why it died:</strong></p>
+        <ul>
           <li>Security vulnerabilities everywhere</li>
-          <li>HTML5 could do everything better</li>
-          <li>Mobile devices didn't support it (iPhone killed it)</li>
-          <li>Adobe officially ended support December 31, 2020</li>
+          <li>HTML5, CSS, and JS caught up</li>
+          <li>Mobile devices rejected plugins (iPhone was the fatal blow)</li>
+          <li>Adobe ended support December 31, 2020</li>
         </ul>
-        
-        <p style="margin-top: 20px;"><strong>What replaced it:</strong> HTML5, CSS3, JavaScript, WebGL</p>
-        
-        <p style="margin-top: 20px;"><strong>RIP Flash:</strong> Millions of games and animations lost forever. Preservation efforts like Flashpoint and Ruffle keep some alive.</p>
-        
-        <p style="margin-top: 20px; font-style: italic; color: #666;">
-          💡 Remember waiting 10 minutes for a 2-minute animation to load? Good times! 🔥
-        </p>
+        <p style="margin-top:10px"><strong>Legacy:</strong> Newgrounds, Homestar Runner, browser games, and a generation that learned to wait for loading bars.</p>
+      </div>
+      <div class="side-box">
+        <h3>Player Log</h3>
+        <ul id="log"></ul>
       </div>
     </div>
   </div>
-  
-  <script>
-    let playing = false;
-    let progress = 0;
-    
-    function playContent() {
-      document.getElementById('updateWarning').style.display = 'flex';
-    }
-    
-    function fakeUpdate() {
-      alert('⚠️ DOWNLOADING UPDATE...\n\n' +
-            'FlashPlayer_32.0.0.465.exe\n\n' +
-            '(This was actually malware 50% of the time)\n\n' +
-            'Real Flash Player updates came from:\n' +
-            '• Random popups ❌\n' +
-            '• Download.com toolbar bundles ❌\n' +
-            '• Adobe.com ✓ (but who had time for that?)');
-      document.getElementById('updateWarning').style.display = 'none';
-    }
-    
-    function playPause() {
-      playing = !playing;
-      if (playing) {
-        const interval = setInterval(() => {
-          if (!playing) {
-            clearInterval(interval);
-            return;
-          }
-          progress += 1;
-          if (progress > 100) progress = 0;
-          document.getElementById('progress').style.width = progress + '%';
-        }, 100);
-      }
-    }
-    
-    function stop() {
-      playing = false;
-      progress = 0;
-      document.getElementById('progress').style.width = '0%';
-    }
-    
-    function seek(e) {
-      const bar = e.currentTarget;
-      const rect = bar.getBoundingClientRect();
-      const percent = ((e.clientX - rect.left) / rect.width) * 100;
-      progress = percent;
-      document.getElementById('progress').style.width = percent + '%';
-    }
-    
-    function playGame(name) {
-      const messages = {
-        'Stick Fight': '🤺 Xiao Xiao Stick Fighter\n\nThose smooth stick figure fight animations that everyone shared!\n\n*epic kung fu moves*',
-        'Homestar Runner': '⭐ "Dear Strong Bad..."\n\nCheck your email! The best Flash cartoon series.\n\n"The Cheat is GROUNDED!"',
-        'Line Rider': '🛷 Draw a track...\n\nWatch the little sledder ride your creation!\n\n(Usually ending in disaster)',
-        'Fancy Pants': '🏃 Super smooth platformer\n\nThat drawing-style runner game everyone played in computer class',
-        'Club Penguin': '🐧 Waddle around!\n\nMeet penguins! Throw snowballs! Get banned for saying "poop"!',
-        'Bloons Tower Defense': '🎈 POP! 💥\n\nPlace monkey towers and pop balloons.\n\nAddictive tower defense that ate hours of class time!'
-      };
-      
-      alert(messages[name] || `Loading ${name}...\n\n*Flash Player crashes*\n\nTry refreshing!`);
-    }
-  </script>
+</div>
 
-<!-- back-to-museum -->
+<script>
+const games=[
+  {id:'stick',icon:'🤺',title:'Stick Fight',tag:'Xiao Xiao animations',desc:'Click Attack to throw punches and kicks. Land combos before the timer runs out.',color:'#ff5a3c'},
+  {id:'liner',icon:'🛷',title:'Line Rider',tag:'Draw tracks, watch chaos',desc:'Draw a slope with your mouse/touch, then press Ride to send the sledder down your line.',color:'#5ad1ff'},
+  {id:'bloons',icon:'🎈',title:'Bloons TD',tag:'Pop those balloons!',desc:'Click balloons before they escape. Each pop scores points; misses cost lives.',color:'#ffd54a'},
+  {id:'penguin',icon:'🐧',title:'Club Penguin',tag:'Virtual penguin world',desc:'Move with arrow keys or buttons, collect coins, and throw snowballs around the room.',color:'#7ad0ff'},
+  {id:'runner',icon:'🏃',title:'Fancy Pants',tag:'Smooth platformer',desc:'Run and jump over obstacles. Time your jumps to keep your momentum.',color:'#9aff7a'},
+  {id:'homestar',icon:'⭐',title:'Homestar Runner',tag:'Strong Bad Emails',desc:'Pick a fake email and get a Strong Bad-style response. A tiny interactive cartoon terminal.',color:'#ffd36d'}
+];
+const state={game:null,playing:false,progress:0,duration:60,volume:60,muted:false,timer:null,gameTimer:null,score:0,lives:3,timeLeft:30,runnerX:40,runnerY:220,runnerVY:0,obstacles:[],coins:[],penguin:{x:280,y:170},snowballs:[],lines:[],riding:false,rider:{x:40,y:40,vx:2,vy:0},combo:0};
+const $=s=>document.querySelector(s); const canvas=$('#gameCanvas'); const ctx=canvas.getContext('2d');
+function log(msg){const li=document.createElement('li');li.textContent=msg;$('#log').prepend(li);while($('#log').children.length>6)$('#log').lastChild.remove();}
+function setStatus(t){$('#statusText').textContent=t;}
+function renderGames(){ $('#gamesGrid').innerHTML=games.map(g=>`<div class="game-card ${state.game===g.id?'active':''}" data-id="${g.id}"><div class="game-icon">${g.icon}</div><div class="game-title">${g.title}</div><div>${g.tag}</div></div>`).join(''); $$('#gamesGrid .game-card').forEach(c=>c.onclick=()=>loadGame(c.dataset.id)); }
+function updateControls(){ $('#progress').style.width=(state.progress/state.duration*100)+'%'; $('#timeLabel').textContent=`${fmt(state.progress)} / ${fmt(state.duration)}`; $('#playPause').classList.toggle('active',state.playing); $('#muteBtn').textContent=state.muted?'Unmute':'Mute'; }
+function fmt(s){s=Math.floor(s);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+function stopMainTimer(){if(state.timer){clearInterval(state.timer);state.timer=null;}}
+function startMainTimer(){stopMainTimer();state.timer=setInterval(()=>{if(!state.playing)return;state.progress+=0.25;if(state.progress>=state.duration){state.progress=state.duration;state.playing=false;setStatus('Finished');log('Playback reached the end.');stopMainTimer();}updateControls();},250);} 
+function playPause(){ if(!state.game){$('#updateWarning').classList.add('show');log('Tried to play with nothing loaded. Classic.');return;} state.playing=!state.playing; setStatus(state.playing?'Playing':'Paused'); if(state.playing) startMainTimer(); updateControls(); }
+function stopAll(){ state.playing=false; state.progress=0; stopMainTimer(); stopGame(); updateControls(); setStatus('Stopped'); }
+function stopGame(){ if(state.gameTimer){clearInterval(state.gameTimer);state.gameTimer=null;} state.riding=false; }
+function resetStage(){ stopGame(); ctx.clearRect(0,0,canvas.width,canvas.height); $('#miniControls').innerHTML=''; $('#statline').innerHTML=''; }
+function loadGame(id){ const g=games.find(x=>x.id===id); if(!g) return; state.game=id; state.progress=0; state.playing=true; state.duration=60; $('#homeStage').classList.remove('active'); $('#homeStage').style.display='none'; $('#gameStage').classList.add('active'); $('#gameTitle').textContent=g.icon+' '+g.title; $('#gameDesc').textContent=g.desc; setStatus('Loading '+g.title+'...'); log('Loaded '+g.title+'.'); $('#updateWarning').classList.remove('show'); renderGames(); resetStage(); setupGame(id); startMainTimer(); updateControls(); if(Math.random()<0.35) setTimeout(()=>$('#popup').classList.add('show'),900); }
+function setupGame(id){
+  if(id==='stick') return stickGame();
+  if(id==='liner') return linerGame();
+  if(id==='bloons') return bloonsGame();
+  if(id==='penguin') return penguinGame();
+  if(id==='runner') return runnerGame();
+  if(id==='homestar') return homestarGame();
+}
+function stat(items){ $('#statline').innerHTML=items.map(i=>`<span><b>${i[0]}:</b> ${i[1]}</span>`).join(''); }
+function btn(label,fn,alt){ const b=document.createElement('button'); b.textContent=label; if(alt)b.className='alt'; b.onclick=fn; $('#miniControls').appendChild(b); return b; }
+
+// Stick Fight
+function stickGame(){ state.score=0; state.timeLeft=30; state.combo=0; let enemyX=420,hit=0; stat([['Score',0],['Combo',0],['Time','30s']]); btn('Attack',()=>{ if(state.timeLeft<=0) return; state.combo++; state.score+=10+state.combo*2; hit=8; enemyX=360+Math.random()*140; stat([['Score',state.score],['Combo',state.combo],['Time',state.timeLeft+'s']]); log('Stick combo x'+state.combo+'!'); }); btn('Reset',()=>stickGame(),true); draw(); state.gameTimer=setInterval(()=>{ state.timeLeft--; if(hit>0) hit--; enemyX += (420-enemyX)*0.1; draw(); stat([['Score',state.score],['Combo',state.combo],['Time',Math.max(0,state.timeLeft)+'s']]); if(state.timeLeft<=0){ stopGame(); setStatus('Stick Fight complete'); log('Stick Fight score: '+state.score); } },1000);
+  function draw(){ ctx.clearRect(0,0,560,300); ctx.fillStyle='#111'; ctx.fillRect(0,0,560,300); ctx.fillStyle='#222'; ctx.fillRect(0,250,560,50); ctx.strokeStyle='#fff'; ctx.lineWidth=4; // player
+    ctx.beginPath(); ctx.arc(140,140,20,0,Math.PI*2); ctx.stroke(); ctx.beginPath(); ctx.moveTo(140,160); ctx.lineTo(140,220); ctx.lineTo(110,250); ctx.moveTo(140,220); ctx.lineTo(170,250); ctx.moveTo(140,180); ctx.lineTo(110,200); ctx.moveTo(140,180); ctx.lineTo(hit?210:185,hit?165:195); ctx.stroke();
+    // enemy
+    ctx.strokeStyle=hit?'#ff7777':'#7ad0ff'; ctx.beginPath(); ctx.arc(enemyX,140,20,0,Math.PI*2); ctx.stroke(); ctx.beginPath(); ctx.moveTo(enemyX,160); ctx.lineTo(enemyX,220); ctx.lineTo(enemyX-30,250); ctx.moveTo(enemyX,220); ctx.lineTo(enemyX+30,250); ctx.moveTo(enemyX,180); ctx.lineTo(enemyX-40,200); ctx.moveTo(enemyX,180); ctx.lineTo(enemyX+35,170); ctx.stroke();
+    if(hit){ ctx.fillStyle='#ff3333'; ctx.font='bold 28px Arial'; ctx.fillText('POW!', 230,120); }
+    ctx.fillStyle='#bbb'; ctx.font='14px Arial'; ctx.fillText(state.timeLeft<=0?'Time! Final score: '+state.score:'Mash Attack for combos', 20,30);
+  }
+}
+
+// Line Rider
+function linerGame(){ state.lines=[]; state.riding=false; state.rider={x:30,y:40,vx:2.2,vy:0}; stat([['Mode','Draw'],['Lines',0]]); btn('Ride',()=>{state.riding=true;state.rider={x:30,y:40,vx:2.2,vy:0};stat([['Mode','Ride'],['Lines',state.lines.length]]);}); btn('Clear',()=>linerGame(),true);
+  let drawing=false,last=null; const pos=e=>{const r=canvas.getBoundingClientRect();const p=e.touches?e.touches[0]:e;return {x:(p.clientX-r.left)*(canvas.width/r.width),y:(p.clientY-r.top)*(canvas.height/r.height)};};
+  const down=e=>{drawing=true;last=pos(e);}; const move=e=>{if(!drawing||state.riding)return; const p=pos(e); state.lines.push({x1:last.x,y1:last.y,x2:p.x,y2:p.y}); last=p; stat([['Mode','Draw'],['Lines',state.lines.length]]); draw(); e.preventDefault();}; const up=()=>{drawing=false;last=null;};
+  canvas.onmousedown=down; canvas.onmousemove=move; window.onmouseup=up; canvas.ontouchstart=down; canvas.ontouchmove=move; canvas.ontouchend=up;
+  function draw(){ ctx.clearRect(0,0,560,300); ctx.fillStyle='#0f1720'; ctx.fillRect(0,0,560,300); ctx.strokeStyle='#5ad1ff'; ctx.lineWidth=3; ctx.beginPath(); state.lines.forEach(l=>{ctx.moveTo(l.x1,l.y1);ctx.lineTo(l.x2,l.y2);}); ctx.stroke(); // rider
+    ctx.fillStyle='#fff'; ctx.fillRect(state.rider.x-6,state.rider.y-16,12,12); ctx.strokeStyle='#ffcc66'; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(state.rider.x-12,state.rider.y); ctx.lineTo(state.rider.x+12,state.rider.y); ctx.stroke(); ctx.fillStyle='#8ecfff'; ctx.font='13px Arial'; ctx.fillText(state.riding?'Wheee!':'Draw a track, then press Ride',20,24);
+  }
+  draw(); state.gameTimer=setInterval(()=>{ if(!state.riding){draw();return;} const r=state.rider; r.vy+=0.18; r.x+=r.vx; r.y+=r.vy; // collide with lines
+    for(const l of state.lines){ const minX=Math.min(l.x1,l.x2)-2,maxX=Math.max(l.x1,l.x2)+2; if(r.x<minX||r.x>maxX) continue; const t=(r.x-l.x1)/(l.x2-l.x1||0.0001); const y=l.y1+t*(l.y2-l.y1); if(r.y>y-2 && r.y<y+12 && r.vy>0){ r.y=y-2; r.vy=r.vy*-0.2; r.vx*=0.995; r.vx+= (l.x2-l.x1)*0.0008; if(Math.abs(r.vy)<0.5) r.vy=0; } }
+    if(r.y>290){r.y=290;r.vy*=-0.3;} if(r.x>570||r.y>320||r.x<0){state.riding=false;setStatus('Ride complete');log('Line Rider run ended.');}
+    draw(); },30);
+}
+
+// Bloons
+function bloonsGame(){ state.score=0; state.lives=3; let balloons=[]; const spawn=()=>balloons.push({x:30+Math.random()*500,y:320,r:18+Math.random()*14,spd:0.5+Math.random()*1.2,color:['#ff5a5a','#ffd54a','#7aff7a','#7ad0ff'][Math.floor(Math.random()*4)]});
+  for(let i=0;i<4;i++) spawn(); stat([['Score',0],['Lives',3]]); btn('Spawn Wave',()=>{for(let i=0;i<3;i++)spawn();},true);
+  canvas.onclick=e=>{const r=canvas.getBoundingClientRect();const x=(e.clientX-r.left)*(canvas.width/r.width),y=(e.clientY-r.top)*(canvas.height/r.height); let hit=false; balloons=balloons.filter(b=>{const d=Math.hypot(b.x-x,b.y-y); if(d<b.r){state.score+=10;hit=true;return false;} return true;}); if(hit){stat([['Score',state.score],['Lives',state.lives]]); log('Popped a bloon!');} };
+  function draw(){ ctx.clearRect(0,0,560,300); ctx.fillStyle='#102033'; ctx.fillRect(0,0,560,300); balloons.forEach(b=>{ctx.fillStyle=b.color; ctx.beginPath(); ctx.arc(b.x,b.y,b.r,0,Math.PI*2); ctx.fill(); ctx.strokeStyle='rgba(255,255,255,.5)'; ctx.stroke(); ctx.beginPath(); ctx.moveTo(b.x,b.y+b.r); ctx.lineTo(b.x,b.y+b.r+18); ctx.stroke();}); ctx.fillStyle='#fff'; ctx.font='13px Arial'; ctx.fillText('Click balloons before they float away',20,24); }
+  draw(); state.gameTimer=setInterval(()=>{ balloons.forEach(b=>b.y-=b.spd); const escaped=balloons.filter(b=>b.y<-30).length; if(escaped){balloons=balloons.filter(b=>b.y>=-30); state.lives-=escaped; stat([['Score',state.score],['Lives',Math.max(0,state.lives)]]); if(state.lives<=0){stopGame();setStatus('Game over');log('Bloons escaped! Final score '+state.score);} }
+    if(Math.random()<0.04) spawn(); draw(); },30);
+}
+
+// Penguin
+function penguinGame(){ state.penguin={x:280,y:170}; state.coins=[...Array(5)].map(()=>({x:40+Math.random()*480,y:40+Math.random()*220,c:false})); state.snowballs=[]; state.score=0; stat([['Coins','0/5'],['Snowballs',0]]);
+  btn('Throw Snowball',()=>{state.snowballs.push({x:state.penguin.x+12,y:state.penguin.y,vx:4,vy:-1.5,life:80});stat([['Coins',state.score+'/5'],['Snowballs',state.snowballs.length]]);});
+  btn('Reset Room',()=>penguinGame(),true);
+  const keys={}; window.onkeydown=e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key)) e.preventDefault(); keys[e.key]=true; if(e.key===' ') {state.snowballs.push({x:state.penguin.x+12,y:state.penguin.y,vx:4,vy:-1.5,life:80});}}; window.onkeyup=e=>keys[e.key]=false;
+  function draw(){ ctx.clearRect(0,0,560,300); ctx.fillStyle='#dff3ff'; ctx.fillRect(0,0,560,300); ctx.fillStyle='#f7fbff'; ctx.fillRect(0,230,560,70); ctx.fillStyle='#8ad0ff'; ctx.fillRect(220,40,120,70); ctx.fillStyle='#fff'; ctx.fillText('❄',275,80); ctx.font='28px Arial';
+    state.coins.forEach(c=>{if(!c.c){ctx.fillText('🪙',c.x,c.y);} }); ctx.fillText('🐧',state.penguin.x,state.penguin.y); ctx.font='18px Arial'; state.snowballs.forEach(s=>ctx.fillText('⚪',s.x,s.y)); ctx.fillStyle='#335'; ctx.font='13px Arial'; ctx.fillText('Arrow keys move • Space throws snowball',20,24); }
+  draw(); state.gameTimer=setInterval(()=>{ const p=state.penguin; if(keys.ArrowLeft) p.x-=3; if(keys.ArrowRight) p.x+=3; if(keys.ArrowUp) p.y-=3; if(keys.ArrowDown) p.y+=3; p.x=Math.max(10,Math.min(520,p.x)); p.y=Math.max(40,Math.min(250,p.y));
+    state.coins.forEach(c=>{if(!c.c && Math.hypot(c.x-p.x,c.y-p.y)<28){c.c=true;state.score++;log('Collected a coin!');}});
+    state.snowballs.forEach(s=>{s.x+=s.vx; s.y+=s.vy; s.vy+=0.03; s.life--;}); state.snowballs=state.snowballs.filter(s=>s.life>0 && s.x<580);
+    stat([['Coins',state.score+'/5'],['Snowballs',state.snowballs.length]]); if(state.score===5){setStatus('All coins collected!');}
+    draw(); },30);
+}
+
+// Runner
+function runnerGame(){ state.score=0; state.lives=3; state.runnerY=220; state.runnerVY=0; state.obstacles=[]; let t=0; stat([['Score',0],['Lives',3]]);
+  const jump=()=>{ if(state.runnerY>=220){state.runnerVY=-9; log('Jump!');} };
+  btn('Jump',jump); btn('Reset',()=>runnerGame(),true); canvas.onclick=jump; window.onkeydown=e=>{ if(e.code==='Space'){e.preventDefault(); jump();}};
+  function draw(){ ctx.clearRect(0,0,560,300); const g=ctx.createLinearGradient(0,0,0,300); g.addColorStop(0,'#2b1055'); g.addColorStop(1,'#7597de'); ctx.fillStyle=g; ctx.fillRect(0,0,560,300); ctx.fillStyle='#3f2f2f'; ctx.fillRect(0,250,560,50); ctx.fillStyle='#9aff7a'; ctx.fillRect(60,state.runnerY-30,26,30); ctx.fillStyle='#fff'; ctx.fillRect(66,state.runnerY-42,14,12); ctx.fillStyle='#ff6b6b'; state.obstacles.forEach(o=>ctx.fillRect(o.x,230,24,20)); ctx.fillStyle='#fff'; ctx.font='13px Arial'; ctx.fillText('Space / click / Jump to avoid obstacles',20,24); }
+  draw(); state.gameTimer=setInterval(()=>{ t++; if(t%70===0) state.obstacles.push({x:570}); state.runnerVY+=0.5; state.runnerY+=state.runnerVY; if(state.runnerY>220){state.runnerY=220;state.runnerVY=0;} state.obstacles.forEach(o=>o.x-=4); state.obstacles=state.obstacles.filter(o=>o.x>-30);
+    for(const o of state.obstacles){ if(o.x<86 && o.x>34 && state.runnerY>205){ o.x=-100; state.lives--; log('Ouch!'); if(state.lives<=0){stopGame();setStatus('Runner crashed');}} }
+    if(state.playing) state.score++; stat([['Score',state.score],['Lives',Math.max(0,state.lives)]]); draw(); },30);
+}
+
+// Homestar
+function homestarGame(){ const emails=[
+  {q:'Dear Strong Bad, how do you draw Trogdor?',a:'First, draw an S. For snake. Or dragon. Then consummate it with fire! Also, add beefy arms.'},
+  {q:'Dear Strong Bad, can I have your autograph?',a:'Sure. Just send me a self-addressed stamped envelope and 400 dollars of snack cakes.'},
+  {q:'Dear Strong Bad, what is the internet?',a:'It\'s a place where you can get emails, cartoons, and 14 popups asking to install Flash Player.'}
+ ]; let i=0; stat([['Inbox','3 emails'],['Mood','Dramatic']]); const box=document.createElement('div'); box.style.cssText='background:#111;border:1px solid #444;padding:12px;border-radius:8px;max-width:520px;text-align:left;font:13px/1.6 Arial;color:#ddd'; $('#miniControls').before(box);
+  function render(){ box.innerHTML=`<div style="color:#ffd36d;font-weight:bold;margin-bottom:6px">📧 ${emails[i].q}</div><div>${emails[i].a}</div>`; }
+  btn('Next Email',()=>{i=(i+1)%emails.length;render();log('Opened another Strong Bad email.');}); btn('Reply "DELETED!"',()=>{box.innerHTML+='<div style="margin-top:8px;color:#ff8080;font-weight:bold">DELETED!!</div>';log('Deleted an email dramatically.');},true); render(); drawHomestar();
+  function drawHomestar(){ ctx.clearRect(0,0,560,300); ctx.fillStyle='#163'; ctx.fillRect(0,0,560,300); ctx.fillStyle='#0e0'; ctx.font='bold 28px Arial'; ctx.fillText('COMPY 386', 190,60); ctx.fillStyle='#111'; ctx.fillRect(170,80,220,120); ctx.fillStyle='#7cff7c'; ctx.font='14px monospace'; ctx.fillText('> check email', 190,120); ctx.fillText('> strong_bad.exe', 190,145); ctx.fillText('> deleted!', 190,170); }
+  state.gameTimer=setInterval(drawHomestar,1000);
+}
+
+$('#bigPlay').onclick=()=>loadGame('stick');
+$('#playPause').onclick=playPause;
+$('#stopBtn').onclick=stopAll;
+$('#progressBar').onclick=e=>{const r=e.currentTarget.getBoundingClientRect(); state.progress=((e.clientX-r.left)/r.width)*state.duration; updateControls();};
+$('#volume').oninput=e=>{state.volume=+e.target.value; if(state.volume>0) state.muted=false; updateControls(); log('Volume '+state.volume+'%');};
+$('#muteBtn').onclick=()=>{state.muted=!state.muted; updateControls(); log(state.muted?'Muted.':'Unmuted.');};
+$('#updateBtn').onclick=()=>{ $('#updateMsg').textContent='Update installed! (Just kidding. It is 2026.)'; log('Fake Flash update installed.'); setTimeout(()=>$('#updateWarning').classList.remove('show'),1500); };
+$('#popupInstall').onclick=()=>{ $('#popup').classList.remove('show'); $('#updateWarning').classList.add('show'); log('Popup tried to install a toolbar.'); };
+$('#popupLater').onclick=()=>{ $('#popup').classList.remove('show'); log('Dismissed sketchy Flash popup.'); };
+
+renderGames(); updateControls(); log('Flash museum emulator ready.');
+</script>
+
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
 </body>
 </html>

@@ -1,152 +1,291 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Desktop PC Tower - Dead Internet Museum</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      color: #fff;
-      padding: 20px;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    
-    .container {
-      max-width: 1000px;
-      background: rgba(0, 0, 0, 0.3);
-      border-radius: 20px;
-      padding: 40px;
-      backdrop-filter: blur(10px);
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-    }
-    
-    h1 {
-      text-align: center;
-      font-size: 48px;
-      margin-bottom: 30px;
-      text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
-    }
-    
-    .pc-image {
-      text-align: center;
-      font-size: 120px;
-      margin: 30px 0;
-    }
-    
-    .info-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-      margin: 30px 0;
-    }
-    
-    .info-card {
-      background: rgba(255, 255, 255, 0.1);
-      padding: 20px;
-      border-radius: 10px;
-      border: 2px solid rgba(255, 255, 255, 0.2);
-    }
-    
-    .info-card h3 {
-      color: #ffeb3b;
-      margin-bottom: 10px;
-    }
-    
-    .specs {
-      background: rgba(0, 0, 0, 0.5);
-      padding: 20px;
-      border-radius: 10px;
-      margin: 20px 0;
-    }
-    
-    .specs h3 {
-      color: #4CAF50;
-      margin-bottom: 15px;
-    }
-    
-    .spec-line {
-      margin: 8px 0;
-      padding-left: 20px;
-    }
-    
-    .coming-soon {
-      text-align: center;
-      font-size: 24px;
-      color: #ffeb3b;
-      margin-top: 30px;
-      padding: 20px;
-      border: 2px dashed rgba(255, 235, 59, 0.5);
-      border-radius: 10px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Desktop PC Tower - Interactive Exhibit</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Tahoma,"MS Sans Serif",Arial,sans-serif;background:#0f4f45;overflow:hidden;color:#111}
+#screen{position:relative;width:100%;height:100vh;min-height:640px}
+.boot{position:absolute;inset:0;background:#000;color:#cfcfcf;font:16px/1.6 "Courier New",monospace;padding:24px;display:flex;flex-direction:column;justify-content:space-between;z-index:50}
+.boot .logo{color:#fff;font:700 28px Tahoma;margin-bottom:12px}
+.boot .bar{width:min(360px,90vw);height:22px;border:2px solid #888;padding:2px;margin-top:14px}
+.boot .bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#1a4,#7f7);transition:width .2s}
+.boot small{color:#8d8d8d}
+.desktop{position:absolute;inset:0;background:linear-gradient(180deg,#2d86a8,#1f6f8f 55%,#1a6b5d);display:none}
+.desktop::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 15%,rgba(255,255,255,.18),transparent 35%);pointer-events:none}
+.icons{position:absolute;top:14px;left:12px;display:grid;gap:12px;z-index:2}
+.icon{width:84px;color:#fff;text-align:center;font-size:12px;text-shadow:1px 1px 1px #000;cursor:pointer;padding:6px;border:1px dotted transparent;border-radius:4px;user-select:none}
+.icon:hover,.icon.selected{background:rgba(0,40,120,.35);border-color:rgba(255,255,255,.6)}
+.icon .glyph{font-size:34px;line-height:1;margin-bottom:4px;filter:drop-shadow(1px 2px 0 rgba(0,0,0,.35))}
+.taskbar{position:absolute;left:0;right:0;bottom:0;height:40px;background:linear-gradient(#d8d4c8,#beb8a8);border-top:2px solid #fff;display:flex;align-items:center;gap:6px;padding:4px;z-index:40}
+.start{height:30px;padding:0 12px 0 8px;border:2px solid #fff;border-right-color:#666;border-bottom-color:#666;background:linear-gradient(#ece7d8,#d1cab9);font-weight:700;display:flex;align-items:center;gap:6px;cursor:pointer}
+.start:active,.start.active{border-color:#666 #fff #fff #666;background:#cfc8b7}
+.tasks{flex:1;display:flex;gap:4px;overflow:auto}
+.taskbtn{min-width:140px;max-width:220px;height:30px;padding:0 8px;border:2px solid #fff;border-right-color:#666;border-bottom-color:#666;background:#d9d2c2;font:12px Tahoma;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.taskbtn.active{border-color:#666 #fff #fff #666;background:#efeade}
+.tray{height:30px;min-width:120px;padding:0 10px;border:2px solid #777;border-right-color:#fff;border-bottom-color:#fff;background:#d8d1c0;display:flex;align-items:center;justify-content:flex-end;gap:8px;font-size:12px}
+.start-menu{position:absolute;left:4px;bottom:42px;width:280px;background:#d4d0c8;border:2px solid #fff;border-right-color:#555;border-bottom-color:#555;display:none;z-index:45;box-shadow:4px 4px 0 rgba(0,0,0,.2)}
+.start-menu.show{display:flex}
+.start-banner{width:42px;background:linear-gradient(#1b4ea3,#163d82);color:#fff;display:flex;align-items:end;justify-content:center;padding:10px 0;font:700 20px/1 Arial;letter-spacing:1px}
+.start-banner span{transform:rotate(-90deg);transform-origin:center;white-space:nowrap;margin-bottom:50px}
+.start-items{flex:1;padding:6px}
+.start-items button{width:100%;display:flex;align-items:center;gap:8px;padding:8px;border:0;background:transparent;font:13px Tahoma;cursor:pointer;text-align:left}
+.start-items button:hover{background:#2957b2;color:#fff}
+.window{position:absolute;min-width:280px;min-height:180px;background:#d4d0c8;border:2px solid #fff;border-right-color:#4b4b4b;border-bottom-color:#4b4b4b;box-shadow:4px 6px 0 rgba(0,0,0,.25);display:flex;flex-direction:column;overflow:hidden}
+.titlebar{height:30px;background:linear-gradient(90deg,#0a246a,#a6caf0);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:space-between;padding:0 4px 0 8px;cursor:move;user-select:none}
+.window.inactive .titlebar{background:linear-gradient(90deg,#7a7a7a,#c2c2c2)}
+.win-controls{display:flex;gap:2px}
+.win-controls button{width:22px;height:22px;border:2px solid #fff;border-right-color:#555;border-bottom-color:#555;background:#d4d0c8;color:#000;font:700 12px/1 Tahoma;cursor:pointer}
+.menurow{padding:4px 8px;font-size:12px;border-bottom:1px solid #b6b0a2;background:#d4d0c8}
+.content{flex:1;background:#fff;border:2px solid #808080;border-color:#808080 #fff #fff #808080;margin:6px;padding:8px;overflow:auto;font-size:13px}
+.status{padding:3px 8px;font-size:12px;border-top:1px solid #b6b0a2;background:#d4d0c8}
+textarea.notepad{width:100%;height:100%;min-height:220px;border:0;resize:none;outline:none;font:14px "Courier New",monospace}
+.mycomp{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.drive{padding:10px;border:1px solid #ddd;background:#f7f7f7;cursor:pointer;text-align:center;border-radius:4px}
+.drive:hover{background:#eaf3ff;border-color:#8cb6e8}
+.paint-wrap{display:grid;grid-template-columns:48px 1fr;gap:8px;height:100%;min-height:260px}
+.palette{display:grid;grid-template-columns:repeat(2,20px);gap:4px;align-content:start}
+.swatch{width:20px;height:20px;border:1px solid #555;cursor:pointer}
+.paint-area{display:flex;flex-direction:column;gap:8px}
+#paint{width:100%;max-width:100%;height:260px;border:1px solid #999;background:#fff;touch-action:none;cursor:crosshair}
+.cmd{background:#000;color:#d6d6d6;font:13px "Courier New",monospace;padding:10px;height:100%;min-height:240px}
+.cmd .line{white-space:pre-wrap;margin-bottom:4px}
+.cmd input{background:#000;color:#fff;border:0;outline:none;font:inherit;width:70%}
+.mines-grid{display:grid;grid-template-columns:repeat(8,34px);gap:4px;justify-content:start}
+.mine-cell{width:34px;height:34px;border:2px solid #fff;border-right-color:#666;border-bottom-color:#666;background:#cfc8b7;font:700 14px Tahoma;cursor:pointer}
+.mine-cell.revealed{border:2px solid #888;background:#e6e0d3;cursor:default}
+.screensaver{position:absolute;inset:0;background:#000;display:none;z-index:60;overflow:hidden}
+.screensaver canvas{width:100%;height:100%;display:block}
+.screensaver .hint{position:absolute;bottom:20px;width:100%;text-align:center;color:#7fd;font:14px Tahoma;opacity:.8}
+.shutdown{position:absolute;inset:0;background:rgba(0,20,60,.55);display:none;align-items:center;justify-content:center;z-index:70}
+.shutdown .box{width:min(420px,92vw);background:#d4d0c8;border:2px solid #fff;border-right-color:#555;border-bottom-color:#555}
+.shutdown .box h3{background:linear-gradient(90deg,#0a246a,#5b84c4);color:#fff;padding:8px 10px;font-size:14px}
+.shutdown .box .body{padding:16px;font-size:13px;line-height:1.6}
+.shutdown .actions{display:flex;gap:8px;justify-content:flex-end;padding:0 16px 16px}
+.btn{padding:6px 12px;border:2px solid #fff;border-right-color:#555;border-bottom-color:#555;background:#d4d0c8;font:12px Tahoma;cursor:pointer}
+.btn:active{border-color:#555 #fff #fff #555}
+.crt{position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(255,255,255,.03),rgba(0,0,0,.03));mix-blend-mode:soft-light;opacity:.35}
+@media (max-width:800px){.window{width:calc(100vw - 16px)!important;left:8px!important;top:8px!important;height:calc(100vh - 100px)!important}.icons{grid-template-columns:repeat(3,84px);gap:6px}.taskbtn{min-width:90px}}
+@media (max-width:480px){.icons{grid-template-columns:repeat(3,72px)}.icon{width:72px;font-size:11px}.icon .glyph{font-size:28px}.titlebar{font-size:12px}.tray{min-width:90px}}
+</style>
 </head>
 <body>
-  <div class="container">
-    <h1>🖥️ Desktop PC Tower 🖥️</h1>
-    
-    <div class="pc-image">🏢</div>
-    
-    <div class="specs">
-      <h3>⚙️ Typical Late 90s/Early 2000s Specs</h3>
-      <div class="spec-line">🔸 Intel Pentium III or AMD Athlon processor</div>
-      <div class="spec-line">🔸 128-512 MB of RAM</div>
-      <div class="spec-line">🔸 20-80 GB Hard Drive</div>
-      <div class="spec-line">🔸 56K Dial-Up Modem (built-in!)</div>
-      <div class="spec-line">🔸 CD-ROM or DVD-ROM Drive</div>
-      <div class="spec-line">🔸 Floppy Disk Drive (3.5")</div>
-      <div class="spec-line">🔸 Windows 98 / ME / XP</div>
+<div id="screen">
+  <div class="boot" id="boot">
+    <div>
+      <div class="logo">Museum PC BIOS v1.98</div>
+      <div id="bootLines"></div>
+      <div class="bar"><span id="bootBar"></span></div>
     </div>
-    
-    <div class="info-grid">
-      <div class="info-card">
-        <h3>📅 The Era</h3>
-        <p><strong>Years:</strong> 1980s - 2010s<br>
-        <strong>Peak:</strong> 1995-2010<br>
-        The beige (later black) tower under every desk. This was THE computer for home and office.</p>
-      </div>
-      
-      <div class="info-card">
-        <h3>💀 Why It Died</h3>
-        <p>
-          Laptops became powerful enough for most tasks. Tablets and smartphones emerged. 
-          Why have a bulky tower when you can have everything in a thin laptop or tablet?
-        </p>
-      </div>
-      
-      <div class="info-card">
-        <h3>🔄 What Replaced It</h3>
-        <p>
-          Laptops, ultrabooks, tablets, all-in-one PCs, and smartphones. 
-          The desktop PC lives on mainly for gaming and professional workstations.
-        </p>
-      </div>
-      
-      <div class="info-card">
-        <h3>🎮 Fun Facts</h3>
-        <p>
-          • The floppy drive was obsolete but included until ~2005<br>
-          • Dial-up modems stayed until broadband took over<br>
-          • Everyone had a drawer full of random cables
-        </p>
-      </div>
-    </div>
-    
-    <div class="coming-soon">
-      🚧 Full interactive exhibit coming soon! 🚧<br>
-      <small style="font-size: 16px; margin-top: 10px; display: block;">
-        Will include: Boot sequence simulation, Windows 98 startup sound, 
-        screensaver demos, and more!
-      </small>
-    </div>
+    <small>Press Power in Start menu later to reboot. Click anywhere to skip boot animation.</small>
   </div>
 
-<!-- back-to-museum -->
+  <div class="desktop" id="desktop">
+    <div class="icons" id="icons">
+      <div class="icon" data-app="mycomputer"><div class="glyph">🖥️</div>My Computer</div>
+      <div class="icon" data-app="notepad"><div class="glyph">📝</div>Notepad</div>
+      <div class="icon" data-app="paint"><div class="glyph">🎨</div>Paint</div>
+      <div class="icon" data-app="mines"><div class="glyph">💣</div>Minesweeper</div>
+      <div class="icon" data-app="cmd"><div class="glyph">⌨️</div>Command Prompt</div>
+      <div class="icon" data-app="recycle"><div class="glyph">🗑️</div>Recycle Bin</div>
+    </div>
+    <div id="windows"></div>
+    <div class="screensaver" id="screensaver"><canvas id="ssCanvas"></canvas><div class="hint">Move mouse or press any key to wake up</div></div>
+    <div class="shutdown" id="shutdown">
+      <div class="box">
+        <h3>Shut Down Windows</h3>
+        <div class="body" id="shutdownText">What do you want the computer to do?</div>
+        <div class="actions" id="shutdownActions">
+          <button class="btn" data-action="restart">Restart</button>
+          <button class="btn" data-action="screensaver">Screensaver</button>
+          <button class="btn" data-action="cancel">Cancel</button>
+        </div>
+      </div>
+    </div>
+    <div class="start-menu" id="startMenu">
+      <div class="start-banner"><span>Windows 98</span></div>
+      <div class="start-items">
+        <button data-app="mycomputer">🖥️ My Computer</button>
+        <button data-app="notepad">📝 Notepad</button>
+        <button data-app="paint">🎨 Paint</button>
+        <button data-app="mines">💣 Minesweeper</button>
+        <button data-app="cmd">⌨️ Command Prompt</button>
+        <button data-action="screensaver">🌌 Screensaver</button>
+        <button data-action="shutdown">⏻ Shut Down...</button>
+      </div>
+    </div>
+    <div class="taskbar">
+      <button class="start" id="startBtn"><span style="font-size:16px">🪟</span>Start</button>
+      <div class="tasks" id="tasks"></div>
+      <div class="tray"><span>🔊</span><span id="clock"></span></div>
+    </div>
+  </div>
+  <div class="crt"></div>
+</div>
+
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+
+<script>
+const bootLinesArr=["Award Modular BIOS v4.51PG","Pentium III 700MHz Processor","Memory Test: 262144K OK","Detecting IDE Drives ... OK","CD-ROM Drive: MUSEUM-CD 52X","Sound Blaster 16 Compatible ... OK","Starting Windows 98..."];
+const bootLines=document.getElementById('bootLines');
+const bootBar=document.getElementById('bootBar');
+let bootI=0, bootDone=false;
+function addBoot(){
+  if(bootI<bootLinesArr.length){const d=document.createElement('div');d.textContent=bootLinesArr[bootI++];bootLines.appendChild(d);bootBar.style.width=(bootI/bootLinesArr.length*100)+'%';setTimeout(addBoot,350);} 
+  else setTimeout(finishBoot,700);
+}
+function finishBoot(){if(bootDone) return; bootDone=true; document.getElementById('boot').style.display='none'; document.getElementById('desktop').style.display='block'; openApp('mycomputer');}
+document.getElementById('boot').addEventListener('click',finishBoot);
+addBoot();
+
+const windowsEl=document.getElementById('windows');
+const tasksEl=document.getElementById('tasks');
+const startMenu=document.getElementById('startMenu');
+const startBtn=document.getElementById('startBtn');
+let z=10, activeId=null, idleTimer;
+const apps={
+  mycomputer:{title:'My Computer', w:520,h:340,content:()=>`<div class="mycomp">
+    <div class="drive" data-drive="C:"><div style="font-size:34px">💽</div><b>Local Disk (C:)</b><div>2.1 GB free</div></div>
+    <div class="drive" data-drive="A:"><div style="font-size:34px">💾</div><b>3½ Floppy (A:)</b><div>Insert disk</div></div>
+    <div class="drive" data-drive="D:"><div style="font-size:34px">📀</div><b>CD-ROM (D:)</b><div>Museum Mix '99</div></div>
+    <div class="drive" data-drive="Control Panel"><div style="font-size:34px">⚙️</div><b>Control Panel</b><div>System settings</div></div>
+  </div><div style="margin-top:12px;font-size:12px;color:#444" id="driveInfo">Double-click a drive to inspect it.</div>`},
+  notepad:{title:'Notepad - untitled.txt', w:520,h:360,content:()=>`<textarea class="notepad" id="noteArea">Welcome to Windows 98!
+
+Things to do:
+- Play Minesweeper
+- Draw in Paint
+- Open Command Prompt and type HELP
+- Try the screensaver from Start menu</textarea>`},
+  paint:{title:'Paint - untitled', w:620,h:420,content:()=>`<div class="paint-wrap"><div class="palette" id="palette"></div><div class="paint-area"><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="clearPaint">Clear</button><label style="font-size:12px;display:flex;align-items:center;gap:6px">Brush <input type="range" id="brush" min="2" max="18" value="5"></label></div><canvas id="paint" width="520" height="280"></canvas></div></div>`},
+  mines:{title:'Minesweeper', w:360,h:430,content:()=>`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><div id="mineStatus">Mines: 10</div><button class="btn" id="mineReset">🙂 New Game</button></div><div class="mines-grid" id="mineGrid"></div><div style="margin-top:10px;font-size:12px;color:#444">Left click to reveal, right click to flag.</div>`},
+  cmd:{title:'Command Prompt', w:560,h:360,content:()=>`<div class="cmd" id="cmd"><div class="line">Microsoft(R) Windows 98</div><div class="line">(C)Copyright Microsoft Corp 1981-1999.</div><div class="line">Type HELP for commands.</div><div class="line" id="cmdOut"></div><div class="line">C:\\WINDOWS&gt; <input id="cmdIn" autocomplete="off" spellcheck="false"></div></div>`},
+  recycle:{title:'Recycle Bin', w:420,h:260,content:()=>`<p>The Recycle Bin is empty.</p><p style="margin-top:8px;color:#555;font-size:12px">Deleted files would appear here in a full Windows install. This museum copy keeps things tidy.</p>`}
+};
+
+function openApp(id){
+  startMenu.classList.remove('show'); startBtn.classList.remove('active');
+  let win=document.querySelector(`.window[data-id="${id}"]`);
+  if(win){focusWin(win); return;}
+  const app=apps[id]; if(!app) return;
+  win=document.createElement('div');
+  win.className='window'; win.dataset.id=id;
+  const isMobile=innerWidth<=800;
+  win.style.width=(isMobile?Math.min(innerWidth-16,app.w):app.w)+'px';
+  win.style.height=(isMobile?Math.min(innerHeight-100,app.h):app.h)+'px';
+  win.style.left=(isMobile?8:40+Math.random()*120)+'px';
+  win.style.top=(isMobile?8:30+Math.random()*80)+'px';
+  win.style.zIndex=++z;
+  win.innerHTML=`<div class="titlebar"><span>${app.title}</span><div class="win-controls"><button data-act="min">_</button><button data-act="close">×</button></div></div><div class="menurow">File  Edit  View  Help</div><div class="content">${app.content()}</div><div class="status">Ready</div>`;
+  windowsEl.appendChild(win);
+  const task=document.createElement('button');
+  task.className='taskbtn active'; task.dataset.id=id; task.textContent=app.title; task.onclick=()=>toggleMin(id);
+  tasksEl.appendChild(task);
+  win.querySelector('[data-act="close"]').onclick=()=>closeApp(id);
+  win.querySelector('[data-act="min"]').onclick=()=>minimizeApp(id);
+  win.addEventListener('mousedown',()=>focusWin(win));
+  makeDrag(win, win.querySelector('.titlebar'));
+  initApp(id, win);
+  focusWin(win);
+}
+function focusWin(win){document.querySelectorAll('.window').forEach(w=>w.classList.add('inactive'));win.classList.remove('inactive');win.style.display='flex';win.style.zIndex=++z;activeId=win.dataset.id;document.querySelectorAll('.taskbtn').forEach(b=>b.classList.toggle('active',b.dataset.id===activeId));}
+function closeApp(id){document.querySelector(`.window[data-id="${id}"]`)?.remove();document.querySelector(`.taskbtn[data-id="${id}"]`)?.remove();activeId=null;}
+function minimizeApp(id){const w=document.querySelector(`.window[data-id="${id}"]`); if(w){w.style.display='none';document.querySelector(`.taskbtn[data-id="${id}"]`)?.classList.remove('active');}}
+function toggleMin(id){const w=document.querySelector(`.window[data-id="${id}"]`); if(!w) return; if(w.style.display==='none' || w.classList.contains('inactive')) focusWin(w); else minimizeApp(id);}
+function makeDrag(win, handle){let sx,sy,sl,st,drag=false;handle.addEventListener('pointerdown',e=>{if(e.target.closest('button')||innerWidth<=800) return;drag=true;sx=e.clientX;sy=e.clientY;sl=parseInt(win.style.left);st=parseInt(win.style.top);handle.setPointerCapture(e.pointerId);});handle.addEventListener('pointermove',e=>{if(!drag) return;win.style.left=Math.max(0,sl+e.clientX-sx)+'px';win.style.top=Math.max(0,st+e.clientY-sy)+'px';});handle.addEventListener('pointerup',()=>drag=false);}
+
+function initApp(id, win){
+  if(id==='mycomputer'){
+    win.querySelectorAll('.drive').forEach(d=>d.addEventListener('dblclick',()=>{win.querySelector('#driveInfo').innerHTML=`<b>${d.dataset.drive}</b> opened. ${d.dataset.drive==='A:'?'No floppy disk detected.':'Files are ready in this museum simulation.'}`;}));
+  }
+  if(id==='paint') initPaint(win);
+  if(id==='mines') initMines(win);
+  if(id==='cmd') initCmd(win);
+}
+
+function initPaint(win){
+  const colors=['#000','#777','#800','#f80','#080','#0af','#00f','#80f','#fff','#ccc','#f00','#ff0','#0f0','#0ff','#48f','#f4a'];
+  const pal=win.querySelector('#palette'); let color='#000';
+  colors.forEach(c=>{const s=document.createElement('button');s.className='swatch';s.style.background=c;s.onclick=()=>color=c;pal.appendChild(s);});
+  const c=win.querySelector('#paint'), ctx=c.getContext('2d'); ctx.fillStyle='#fff'; ctx.fillRect(0,0,c.width,c.height);
+  let draw=false;
+  const pos=e=>{const r=c.getBoundingClientRect();return {x:(e.clientX-r.left)*c.width/r.width,y:(e.clientY-r.top)*c.height/r.height};};
+  c.addEventListener('pointerdown',e=>{draw=true;const p=pos(e);ctx.strokeStyle=color;ctx.lineWidth=+win.querySelector('#brush').value;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(p.x,p.y);});
+  c.addEventListener('pointermove',e=>{if(!draw) return;const p=pos(e);ctx.lineTo(p.x,p.y);ctx.stroke();});
+  addEventListener('pointerup',()=>draw=false);
+  win.querySelector('#clearPaint').onclick=()=>{ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);};
+}
+
+function initMines(win){
+  const grid=win.querySelector('#mineGrid'), status=win.querySelector('#mineStatus'), reset=win.querySelector('#mineReset');
+  const size=8, mines=10; let cells=[], over=false, revealed=0, flags=0;
+  function build(){
+    grid.innerHTML=''; cells=[]; over=false; revealed=0; flags=0; status.textContent='Mines: 10'; reset.textContent='🙂 New Game';
+    for(let i=0;i<size*size;i++){cells.push({mine:false,r:false,f:false,n:0,el:null});}
+    let placed=0; while(placed<mines){const i=Math.floor(Math.random()*cells.length); if(!cells[i].mine){cells[i].mine=true;placed++;}}
+    for(let i=0;i<cells.length;i++){
+      const x=i%size,y=Math.floor(i/size); let n=0;
+      for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy) continue;const nx=x+dx,ny=y+dy; if(nx>=0&&nx<size&&ny>=0&&ny<size&&cells[ny*size+nx].mine) n++;}
+      cells[i].n=n;
+      const b=document.createElement('button'); b.className='mine-cell'; b.oncontextmenu=e=>{e.preventDefault();flag(i);}; b.onclick=()=>reveal(i); cells[i].el=b; grid.appendChild(b);
+    }
+  }
+  function flag(i){const c=cells[i]; if(over||c.r) return; c.f=!c.f; c.el.textContent=c.f?'🚩':''; flags+=c.f?1:-1; status.textContent='Mines: '+(mines-flags);}
+  function reveal(i){const c=cells[i]; if(over||c.r||c.f) return; c.r=true; c.el.classList.add('revealed');
+    if(c.mine){c.el.textContent='💥'; over=true; reset.textContent='😵'; cells.forEach(cell=>{if(cell.mine) cell.el.textContent='💣';}); status.textContent='Boom! Game over'; return;}
+    revealed++; if(c.n){c.el.textContent=c.n; c.el.style.color=['','#00f','#070','#a00','#008','#800','#088','#000','#777'][c.n];}
+    else {const x=i%size,y=Math.floor(i/size); for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const nx=x+dx,ny=y+dy; if(nx>=0&&nx<size&&ny>=0&&ny<size) reveal(ny*size+nx);}}
+    if(revealed===size*size-mines){over=true;reset.textContent='😎';status.textContent='You cleared the field!';}
+  }
+  reset.onclick=build; build();
+}
+
+function initCmd(win){
+  const input=win.querySelector('#cmdIn'); const out=win.querySelector('#cmdOut');
+  const print=s=>{const d=document.createElement('div'); d.className='line'; d.textContent=s; out.appendChild(d); win.querySelector('#cmd').scrollTop=99999;};
+  input.addEventListener('keydown',e=>{
+    if(e.key!=='Enter') return;
+    const cmd=input.value.trim(); print('C:\\WINDOWS> '+cmd); const c=cmd.toLowerCase(); input.value='';
+    if(!c) return;
+    if(c==='help') print('Commands: HELP, DIR, CLS, VER, TIME, ECHO, EXIT');
+    else if(c==='dir') print('WINDOWS   <DIR>\nSYSTEM    <DIR>\nAUTOEXEC  BAT\nREADME    TXT');
+    else if(c==='cls') out.innerHTML='';
+    else if(c==='ver') print('Windows 98 [Version 4.10.1998]');
+    else if(c==='time') print('Current time: '+new Date().toLocaleTimeString());
+    else if(c.startsWith('echo ')) print(cmd.slice(5));
+    else if(c==='exit') closeApp('cmd');
+    else print('Bad command or file name');
+  });
+  input.focus();
+}
+
+document.querySelectorAll('.icon').forEach(ic=>{ic.addEventListener('click',()=>{document.querySelectorAll('.icon').forEach(i=>i.classList.remove('selected'));ic.classList.add('selected');}); ic.addEventListener('dblclick',()=>openApp(ic.dataset.app)); ic.addEventListener('touchend',e=>{if(ic.classList.contains('selected')){openApp(ic.dataset.app);} else {document.querySelectorAll('.icon').forEach(i=>i.classList.remove('selected'));ic.classList.add('selected');}} ,{passive:true});});
+
+startBtn.onclick=(e)=>{e.stopPropagation();startMenu.classList.toggle('show');startBtn.classList.toggle('active');};
+document.addEventListener('click',e=>{if(!e.target.closest('.start-menu')&&!e.target.closest('#startBtn')){startMenu.classList.remove('show');startBtn.classList.remove('active');}});
+startMenu.querySelectorAll('[data-app]').forEach(b=>b.onclick=()=>openApp(b.dataset.app));
+startMenu.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>{startMenu.classList.remove('show');startBtn.classList.remove('active'); if(b.dataset.action==='screensaver') startScreensaver(); if(b.dataset.action==='shutdown') openShutdown();});
+
+function openShutdown(){document.getElementById('shutdown').style.display='flex';}
+document.querySelectorAll('#shutdownActions button').forEach(b=>b.onclick=()=>{
+  const a=b.dataset.action;
+  if(a==='cancel') document.getElementById('shutdown').style.display='none';
+  if(a==='screensaver'){document.getElementById('shutdown').style.display='none';startScreensaver();}
+  if(a==='restart'){document.getElementById('shutdown').style.display='none'; location.reload();}
+});
+
+const ss=document.getElementById('screensaver'); const ssCanvas=document.getElementById('ssCanvas'); const sctx=ssCanvas.getContext('2d'); let ssAnim;
+function startScreensaver(){ss.style.display='block'; resizeSS(); let x=80,y=80,dx=2.2,dy=1.8,hue=0; cancelAnimationFrame(ssAnim); const step=()=>{sctx.fillStyle='rgba(0,0,0,0.18)';sctx.fillRect(0,0,ssCanvas.width,ssCanvas.height);hue=(hue+2)%360;sctx.fillStyle=`hsl(${hue},100%,60%)`;sctx.font='bold 42px Tahoma';sctx.fillText('Windows 98',x,y);const tw=260,th=42;x+=dx;y+=dy;if(x<0||x+tw>ssCanvas.width)dx*=-1;if(y<th||y>ssCanvas.height)dy*=-1;ssAnim=requestAnimationFrame(step);}; step();}
+function stopScreensaver(){ss.style.display='none'; cancelAnimationFrame(ssAnim);}
+function resizeSS(){ssCanvas.width=innerWidth; ssCanvas.height=innerHeight;}
+addEventListener('resize',resizeSS);
+['mousemove','keydown','mousedown','touchstart'].forEach(ev=>addEventListener(ev,()=>{if(ss.style.display==='block') stopScreensaver(); resetIdle();},{passive:true}));
+function resetIdle(){clearTimeout(idleTimer); idleTimer=setTimeout(()=>{if(document.getElementById('desktop').style.display==='block') startScreensaver();},90000);} resetIdle();
+
+function tick(){document.getElementById('clock').textContent=new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});} tick(); setInterval(tick,10000);
+</script>
 </body>
 </html>

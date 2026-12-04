@@ -5,51 +5,50 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FarmVille on Facebook</title>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'Trebuchet MS', Arial, sans-serif; background: #3b5998; color: #333; user-select: none; }
-  .fbbar { color: #fff; padding: 6px 14px; font: bold 16px 'lucida grande', Arial; }
-  .game { width: 900px; margin: 0 auto; background: #fff; border-radius: 4px; overflow: hidden; }
-  .hud { display: flex; gap: 10px; align-items: center; padding: 6px 10px; background: linear-gradient(#ffe98a, #f5c542); border-bottom: 3px solid #b07e14; }
-  .hud .logo { font: bold 22px 'Comic Sans MS', 'Trebuchet MS'; color: #c0392b; text-shadow: 1px 1px 0 #fff; margin-right: 10px; }
-  .pill { background: #fff; border: 2px solid #b07e14; border-radius: 14px; padding: 2px 10px; font-weight: bold; font-size: 13px; }
-  .xpbar { width: 120px; height: 10px; background: #fff; border: 1px solid #b07e14; border-radius: 5px; overflow: hidden; display: inline-block; vertical-align: middle; }
-  .xpbar div { height: 100%; background: #2ecc71; }
-  .field-wrap { display: grid; grid-template-columns: 1fr 190px; }
-  .field { background: radial-gradient(circle at 50% 40%, #8fd15a, #5fa83a); padding: 20px; display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; position: relative; min-height: 430px; align-content: start; }
-  .plot { aspect-ratio: 1; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 26px; cursor: pointer; position: relative; transition: transform 0.1s; }
-  .plot:hover { transform: scale(1.06); outline: 2px solid #fff; }
-  .plot.grass { background: #6dbb45; } .plot.plowed { background: repeating-linear-gradient(0deg, #8b5a2b 0 6px, #6e4420 6px 10px); }
-  .plot.growing { background: repeating-linear-gradient(0deg, #8b5a2b 0 6px, #6e4420 6px 10px); }
-  .plot.ready { background: repeating-linear-gradient(0deg, #8b5a2b 0 6px, #6e4420 6px 10px); animation: bounce 1s infinite; }
-  .plot.withered { background: #7a6a4a; filter: grayscale(0.7); }
-  @keyframes bounce { 50% { transform: translateY(-3px); } }
-  .plot .bar { position: absolute; bottom: 3px; left: 4px; right: 4px; height: 4px; background: rgba(0,0,0,0.3); border-radius: 2px; overflow: hidden; }
-  .plot .bar div { height: 100%; background: #f1c40f; }
-  .plot.animal { background: #6dbb45; font-size: 30px; }
-  .float { position: absolute; font: bold 14px 'Trebuchet MS'; color: #fff; text-shadow: 1px 1px 2px #000; pointer-events: none; animation: rise 1s forwards; z-index: 5; }
-  @keyframes rise { to { transform: translateY(-40px); opacity: 0; } }
-  .panel { background: #fdf3d3; border-left: 3px solid #b07e14; padding: 8px; font-size: 12px; overflow-y: auto; max-height: 470px; }
-  .panel h4 { color: #8a5a00; margin: 8px 0 4px; }
-  .tool, .seed { display: flex; align-items: center; gap: 6px; padding: 5px; border-radius: 6px; cursor: pointer; border: 2px solid transparent; margin-bottom: 3px; background: #fff; }
-  .tool.on, .seed.on { border-color: #e67e22; background: #ffe8c4; }
-  .seed small { margin-left: auto; color: #8a5a00; }
-  .seed.locked { opacity: 0.4; cursor: not-allowed; }
-  .neighbors { display: flex; gap: 6px; padding: 8px 10px; background: linear-gradient(#ffe98a, #f5c542); border-top: 3px solid #b07e14; align-items: center; }
-  .nb { width: 58px; text-align: center; font-size: 10px; cursor: pointer; background: #fff; border: 2px solid #b07e14; border-radius: 6px; padding: 3px; }
-  .nb span { display: block; font-size: 22px; }
-  .nb.helped { opacity: 0.5; }
-  .popup-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.4); display: none; align-items: center; justify-content: center; z-index: 10; }
-  .popup-bg.on { display: flex; }
-  .popup { width: 380px; background: #fff; border: 4px solid #b07e14; border-radius: 10px; padding: 16px; text-align: center; }
-  .popup h2 { color: #c0392b; margin-bottom: 8px; }
-  .popup .post { background: #f2f2f2; border: 1px solid #ccc; padding: 8px; text-align: left; margin: 10px 0; font: 11px 'lucida grande'; }
-  .btn { background: linear-gradient(#5cd65c, #2e8b2e); color: #fff; border: 2px solid #1d6b1d; border-radius: 6px; padding: 6px 16px; font-weight: bold; cursor: pointer; margin: 0 3px; }
-  .btn.grey { background: linear-gradient(#ddd, #aaa); border-color: #888; color: #333; }
-  .about { width: 900px; margin: 10px auto 20px; background: #fff; border-radius: 4px; padding: 10px 14px; line-height: 1.55; font-size: 13px; }
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Trebuchet MS',Arial,sans-serif;background:#3b5998;color:#333;user-select:none}
+.fbbar{color:#fff;padding:8px 14px;font:bold 18px 'lucida grande',Arial;display:flex;justify-content:space-between;align-items:center}
+.fbbar small{font-size:12px;opacity:.85}
+.game{max-width:980px;margin:0 auto;background:#fff;border-radius:4px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.hud{display:flex;gap:8px;align-items:center;padding:8px 10px;background:linear-gradient(#ffe98a,#f5c542);border-bottom:3px solid #b07e14;flex-wrap:wrap}
+.logo{font:bold 24px 'Comic Sans MS','Trebuchet MS';color:#c0392b;text-shadow:1px 1px 0 #fff;margin-right:6px}
+.pill{background:#fff;border:2px solid #b07e14;border-radius:14px;padding:3px 10px;font-weight:bold;font-size:13px}
+.xpbar{width:120px;height:10px;background:#fff;border:1px solid #b07e14;border-radius:5px;overflow:hidden;display:inline-block;vertical-align:middle}
+.xpbar div{height:100%;background:#2ecc71}
+.btn{background:linear-gradient(#5cd65c,#2e8b2e);color:#fff;border:2px solid #1d6b1d;border-radius:6px;padding:6px 12px;font-weight:bold;cursor:pointer;margin:0 2px}
+.btn.grey{background:linear-gradient(#ddd,#aaa);border-color:#888;color:#333}
+.btn.orange{background:linear-gradient(#ffb347,#e67e22);border-color:#a85d00}
+.field-wrap{display:grid;grid-template-columns:1fr 220px}
+.field{background:radial-gradient(circle at 50% 40%,#8fd15a,#5fa83a);padding:18px;display:grid;grid-template-columns:repeat(8,1fr);gap:4px;position:relative;min-height:430px;align-content:start}
+.plot{aspect-ratio:1;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:24px;cursor:pointer;position:relative;transition:transform .1s}
+.plot:hover{transform:scale(1.05);outline:2px solid #fff}
+.plot.grass{background:#6dbb45}.plot.plowed,.plot.growing,.plot.ready{background:repeating-linear-gradient(0deg,#8b5a2b 0 6px,#6e4420 6px 10px)}
+.plot.ready{animation:bounce 1s infinite}.plot.withered{background:#7a6a4a;filter:grayscale(.7)}.plot.animal{background:#6dbb45;font-size:28px}
+@keyframes bounce{50%{transform:translateY(-3px)}}
+.plot .bar{position:absolute;bottom:3px;left:4px;right:4px;height:4px;background:rgba(0,0,0,.3);border-radius:2px;overflow:hidden}
+.plot .bar div{height:100%;background:#f1c40f}
+.float{position:absolute;font:bold 14px 'Trebuchet MS';color:#fff;text-shadow:1px 1px 2px #000;pointer-events:none;animation:rise 1s forwards;z-index:5}
+@keyframes rise{to{transform:translateY(-40px);opacity:0}}
+.panel{background:#fdf3d3;border-left:3px solid #b07e14;padding:8px;font-size:12px;overflow-y:auto;max-height:500px}
+.panel h4{color:#8a5a00;margin:8px 0 4px}
+.tool,.seed,.quest{display:flex;align-items:center;gap:6px;padding:6px;border-radius:6px;cursor:pointer;border:2px solid transparent;margin-bottom:4px;background:#fff}
+.tool.on,.seed.on{border-color:#e67e22;background:#ffe8c4}.seed small{margin-left:auto;color:#8a5a00}.seed.locked{opacity:.45;cursor:not-allowed}
+.quest{cursor:default;font-size:11px}.quest.done{background:#eaf8ea;border-color:#8bc34a}
+.neighbors{display:flex;gap:6px;padding:8px 10px;background:linear-gradient(#ffe98a,#f5c542);border-top:3px solid #b07e14;align-items:center;overflow:auto}
+.nb{width:62px;text-align:center;font-size:10px;cursor:pointer;background:#fff;border:2px solid #b07e14;border-radius:6px;padding:3px;flex:0 0 auto}
+.nb span{display:block;font-size:22px}.nb.helped{opacity:.5}
+.popup-bg{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;align-items:center;justify-content:center;z-index:10;padding:14px}
+.popup-bg.on{display:flex}.popup{width:min(460px,100%);background:#fff;border:4px solid #b07e14;border-radius:10px;padding:16px;text-align:center;max-height:90vh;overflow:auto}
+.popup h2{color:#c0392b;margin-bottom:8px}.popup .post{background:#f2f2f2;border:1px solid #ccc;padding:8px;text-align:left;margin:10px 0;font:12px 'lucida grande'}
+.list{display:flex;flex-direction:column;gap:8px;text-align:left;margin:10px 0}
+.list .row{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff8e1;border:1px solid #ead39a;padding:8px;border-radius:8px}
+.about{max-width:980px;margin:10px auto 24px;background:#fff;border-radius:4px;padding:12px 14px;line-height:1.55;font-size:13px}
+@media (max-width:860px){.field-wrap{grid-template-columns:1fr}.panel{max-height:none;border-left:none;border-top:3px solid #b07e14}}
+@media (max-width:560px){.field{grid-template-columns:repeat(6,1fr);padding:12px}.plot{font-size:20px}}
 </style>
 </head>
 <body>
-<div class="fbbar">facebook</div>
+<div class="fbbar"><span>facebook</span><small>FarmVille app · 2009</small></div>
 <div class="game">
   <div class="hud">
     <span class="logo">🌻 FarmVille</span>
@@ -57,7 +56,11 @@
     <span class="pill">💵 <span id="cash">3</span> FV$</span>
     <span class="pill">⭐ Lv <span id="level">1</span> <span class="xpbar"><div id="xp" style="width:0%"></div></span></span>
     <span class="pill">⚡ <span id="energy">30</span></span>
-    <span style="margin-left:auto"><button class="btn" onclick="buyCash()">+ Farm Cash</button></span>
+    <span style="margin-left:auto;display:flex;gap:4px;flex-wrap:wrap">
+      <button class="btn orange" onclick="openMarket()">Market</button>
+      <button class="btn grey" onclick="openGifts()">Gifts (<span id="giftCount">1</span>)</button>
+      <button class="btn" onclick="buyCash()">+ Farm Cash</button>
+    </span>
   </div>
   <div class="field-wrap">
     <div class="field" id="field"></div>
@@ -66,145 +69,93 @@
       <div class="tool on" data-tool="multi" onclick="setTool('multi')">🖐 Multi-tool</div>
       <div class="tool" data-tool="plow" onclick="setTool('plow')">⛏ Plow (15🪙)</div>
       <div class="tool" data-tool="delete" onclick="setTool('delete')">🗑 Delete</div>
-      <h4>Seeds (market)</h4>
+      <div style="display:flex;gap:4px;margin:6px 0"><button class="btn grey" style="flex:1;padding:5px" onclick="harvestAll()">Harvest Ready</button><button class="btn grey" style="flex:1;padding:5px" onclick="plowAll()">Plow Empty</button></div>
+      <h4>Seeds</h4>
       <div id="seeds"></div>
       <h4>Animals</h4>
-      <div class="seed" onclick="buyAnimal('🐄', 'Cow', 300)">🐄 Cow <small>300🪙</small></div>
-      <div class="seed" onclick="buyAnimal('🐔', 'Chicken', 100)">🐔 Chicken <small>100🪙</small></div>
-      <div class="seed" onclick="buyAnimal('🦄', 'Unicorn', 0, 10)">🦄 Unicorn <small>10 FV$</small></div>
+      <div class="seed" onclick="buyAnimal('🐄','Cow',300,0,50)">🐄 Cow <small>300🪙</small></div>
+      <div class="seed" onclick="buyAnimal('🐔','Chicken',100,0,20)">🐔 Chicken <small>100🪙</small></div>
+      <div class="seed" onclick="buyAnimal('🦄','Unicorn',0,10,120)">🦄 Unicorn <small>10 FV$</small></div>
+      <h4>Quests</h4>
+      <div id="quests"></div>
     </div>
   </div>
   <div class="neighbors" id="neighbors"></div>
 </div>
-<div class="about"><b>FarmVille (2009-2020).</b> Zynga's farming game ran inside Facebook and had about 80 million monthly players at its peak. Crops took real hours to grow and <b>withered</b> if you didn't come back in time, so people set alarms to harvest strawberries at 3 AM. Energy and Farm Cash pushed players toward paying, and constant "<i>Help me!</i>" posts flooded friends' News Feeds. FarmVille ended when Flash shut down on December 31, 2020.<br><b>Try:</b> plow, plant, harvest before crops wither, buy animals, help neighbors, level up and share the bragging post. In this exhibit, crop timers run in seconds rather than hours.</div>
+<div class="about"><b>FarmVille (2009-2020).</b> Zynga's farming game ran inside Facebook and reached about 80 million monthly players at its peak. Crops took real hours to grow and withered if you didn't come back. Energy, Farm Cash, and "Help me!" posts made it a social loop. In this museum version, timers run in seconds. <b>Try:</b> plow, plant, harvest, buy animals, visit neighbors, open the market/gifts, and complete quests.</div>
 
 <div class="popup-bg" id="popup"><div class="popup" id="popupBody"></div></div>
 
 <script>
-const $ = id => document.getElementById(id);
-const crops = [
-  { e: '🍓', n: 'Strawberries', cost: 10, sell: 35, grow: 8, xp: 1, lvl: 1 },
-  { e: '🌽', n: 'Corn', cost: 20, sell: 60, grow: 14, xp: 2, lvl: 1 },
-  { e: '🎃', n: 'Pumpkin', cost: 30, sell: 90, grow: 20, xp: 2, lvl: 2 },
-  { e: '🍅', n: 'Tomatoes', cost: 40, sell: 130, grow: 26, xp: 3, lvl: 3 },
-  { e: '🌻', n: 'Sunflowers', cost: 60, sell: 200, grow: 34, xp: 4, lvl: 4 },
+const $=id=>document.getElementById(id);
+const crops=[
+  {e:'🍓',n:'Strawberries',cost:10,sell:35,grow:8,xp:1,lvl:1},
+  {e:'🌽',n:'Corn',cost:20,sell:60,grow:14,xp:2,lvl:1},
+  {e:'🎃',n:'Pumpkin',cost:30,sell:90,grow:20,xp:2,lvl:2},
+  {e:'🍅',n:'Tomatoes',cost:40,sell:130,grow:26,xp:3,lvl:3},
+  {e:'🌻',n:'Sunflowers',cost:60,sell:200,grow:34,xp:4,lvl:4}
 ];
-const neighbors = [['Mom', '👵'], ['Jess', '👩'], ['Chris', '🧔'], ['Ashley', '👱‍♀️'], ['Mike', '🧑'], ['Add', '➕']];
-const state = { coins: 200, cash: 3, xp: 0, level: 1, energy: 30, tool: 'multi', seed: 0 };
-const plots = Array.from({ length: 48 }, (_, i) => ({ s: i < 8 ? 'plowed' : 'grass' }));
-const helped = new Set();
+const neighbors=[['Mom','👵'],['Jess','👩'],['Chris','🧔'],['Ashley','👱‍♀️'],['Mike','🧑'],['Add','➕']];
+const state={coins:200,cash:3,xp:0,level:1,energy:30,tool:'multi',seed:0,harvests:0,helps:0,buys:0};
+const gifts=[{name:'Mystery Egg',icon:'🥚',reward:()=>{state.coins+=75; addXp(2); return '+75🪙 +2⭐';}}];
+const quests=[
+  {id:'q1',text:'Harvest 3 crops',check:()=>state.harvests>=3,claimed:false,reward:'+50🪙'},
+  {id:'q2',text:'Help 2 neighbors',check:()=>state.helps>=2,claimed:false,reward:'+1 FV$'},
+  {id:'q3',text:'Buy 1 animal',check:()=>state.buys>=1,claimed:false,reward:'+40🪙'}
+];
+const plots=Array.from({length:48},(_,i)=>({s:i<8?'plowed':'grass'}));
+const helped=new Set();
 
-function xpNeeded(l) { return 10 + l * 15; }
-function addXp(n) {
-  state.xp += n;
-  while (state.xp >= xpNeeded(state.level)) { state.xp -= xpNeeded(state.level); state.level++; state.energy += 10; levelUp(); }
+function xpNeeded(l){return 10+l*15}
+function addXp(n){ state.xp+=n; while(state.xp>=xpNeeded(state.level)){state.xp-=xpNeeded(state.level); state.level++; state.energy+=10; levelUp();} hud(); renderSeeds(); renderQuests(); }
+function hud(){ $('coins').textContent=state.coins; $('cash').textContent=state.cash; $('level').textContent=state.level; $('energy').textContent=state.energy; $('xp').style.width=(state.xp/xpNeeded(state.level)*100)+'%'; $('giftCount').textContent=gifts.length; }
+function renderSeeds(){ $('seeds').innerHTML=crops.map((c,i)=>`<div class="seed ${i===state.seed&&state.tool==='seed'?'on':''} ${c.lvl>state.level?'locked':''}" onclick="pickSeed(${i})">${c.e} ${c.n}<small>${c.lvl>state.level?'🔒 Lv'+c.lvl:c.cost+'🪙 · '+c.grow+'s'}</small></div>`).join(''); }
+function renderQuests(){ $('quests').innerHTML=quests.map(q=>{const done=q.check(); return `<div class="quest ${done?'done':''}"><span>${done?'✅':'⬜'}</span><span style="flex:1">${q.text}</span><span>${done && !q.claimed?`<button class="btn" style="padding:2px 8px;font-size:11px" onclick="claimQuest('${q.id}')">Claim</button>`:q.claimed?'Claimed':q.reward}</span></div>`;}).join(''); }
+function claimQuest(id){ const q=quests.find(x=>x.id===id); if(!q||!q.check()||q.claimed) return; q.claimed=true; if(id==='q1'){state.coins+=50;} if(id==='q2'){state.cash+=1;} if(id==='q3'){state.coins+=40;} hud(); renderQuests(); popup(`<h2>Quest Complete!</h2><p>${q.text}</p><p><b>Reward:</b> ${q.reward}</p><br><button class="btn" onclick="closePop()">Nice!</button>`); }
+function setTool(t){ state.tool=t; document.querySelectorAll('.tool').forEach(el=>el.classList.toggle('on',el.dataset.tool===t)); renderSeeds(); }
+function pickSeed(i){ if(crops[i].lvl>state.level) return; state.seed=i; setTool('seed'); }
+function render(){ const now=Date.now(); $('field').innerHTML=plots.map((p,i)=>{ let content='',extra='',cls=p.s; if(p.s==='growing'){const c=crops[p.c],pct=Math.min(1,(now-p.t)/(c.grow*1000)); content=pct<0.5?'🌱':'🌿'; extra=`<div class="bar"><div style="width:${pct*100}%"></div></div>`;} else if(p.s==='ready') content=crops[p.c].e; else if(p.s==='withered') content='🥀'; else if(p.s==='animal') content=p.a; return `<div class="plot ${cls}" onclick="clickPlot(${i},event)">${content}${extra}</div>`; }).join(''); hud(); }
+function floatText(e,text,color='#fff'){ const f=document.createElement('div'); f.className='float'; f.textContent=text; f.style.color=color; const r=$('field').getBoundingClientRect(); f.style.left=(e.clientX-r.left-10)+'px'; f.style.top=(e.clientY-r.top-20)+'px'; $('field').appendChild(f); setTimeout(()=>f.remove(),1000); }
+function outOfEnergy(){ popup(`<h2>⚡ Out of energy!</h2><p>Wait for refill, ask friends, or buy some.</p><br><button class="btn" onclick="if(state.cash>=2){state.cash-=2;state.energy+=10;hud();closePop();}else{buyCash()}">Refill (2 FV$)</button> <button class="btn grey" onclick="askEnergy()">Ask friends</button>`); }
+function askEnergy(){ closePop(); popup(`<h2>Request sent!</h2><div class="post"><b>You</b> needs energy to finish plowing in FarmVille! Can you send a bottle? ⚡<br><span style="color:#3b5998">Send Energy</span></div><p>Posted to your neighbors' feeds.</p><br><button class="btn" onclick="closePop()">OK</button>`); setTimeout(()=>{state.energy=Math.min(30,state.energy+5); hud();},2500); }
+function clickPlot(i,e){
+  const p=plots[i], tool=state.tool;
+  if(tool==='delete'){ if(p.s!=='grass'){ plots[i]={s:'grass'}; render(); } return; }
+  if(p.s==='ready' && (tool==='multi'||tool==='seed')){ if(state.energy<=0) return outOfEnergy(); const c=crops[p.c]; state.coins+=c.sell; state.energy--; state.harvests++; addXp(c.xp); plots[i]={s:'plowed'}; render(); renderQuests(); floatText(e,`+${c.sell}🪙 +${c.xp}⭐`,'#ffe066'); return; }
+  if(p.s==='withered'){ plots[i]={s:'plowed'}; render(); floatText(e,'Crops withered! 😢','#fbb'); return; }
+  if(p.s==='animal'){ if(Date.now()-(p.t||0)<10000) return floatText(e,'Not ready yet','#fbb'); p.t=Date.now(); state.coins+=p.v; addXp(1); render(); floatText(e,`+${p.v}🪙`,'#ffe066'); return; }
+  if(p.s==='grass' && (tool==='plow'||tool==='multi')){ if(state.coins<15) return floatText(e,'Need 15🪙','#fbb'); if(state.energy<=0) return outOfEnergy(); state.coins-=15; state.energy--; addXp(1); plots[i]={s:'plowed'}; render(); floatText(e,'-15🪙 +1⭐'); return; }
+  if(p.s==='plowed' && (tool==='seed'||tool==='multi')){ const c=crops[state.seed]; if(state.coins<c.cost) return floatText(e,`Need ${c.cost}🪙`,'#fbb'); state.coins-=c.cost; addXp(1); plots[i]={s:'growing',c:state.seed,t:Date.now()}; render(); floatText(e,`-${c.cost}🪙`); return; }
 }
-function hud() {
-  $('coins').textContent = state.coins; $('cash').textContent = state.cash; $('level').textContent = state.level; $('energy').textContent = state.energy;
-  $('xp').style.width = (state.xp / xpNeeded(state.level) * 100) + '%';
-}
-function renderSeeds() {
-  $('seeds').innerHTML = crops.map((c, i) => `<div class="seed ${i === state.seed && state.tool === 'seed' ? 'on' : ''} ${c.lvl > state.level ? 'locked' : ''}" onclick="pickSeed(${i})">${c.e} ${c.n}<small>${c.lvl > state.level ? '🔒 Lv' + c.lvl : c.cost + '🪙 · ' + c.grow + 's'}</small></div>`).join('');
-}
-function setTool(t) { state.tool = t; document.querySelectorAll('.tool').forEach(el => el.classList.toggle('on', el.dataset.tool === t)); renderSeeds(); }
-function pickSeed(i) { if (crops[i].lvl > state.level) return; state.seed = i; setTool('seed'); }
+function buyAnimal(a,n,coins,cash,v){ if(state.coins<coins||state.cash<cash) return popup(`<h2>Not enough ${cash?'Farm Cash':'coins'}!</h2><p>Visit the market or buy Farm Cash.</p><br><button class="btn" onclick="buyCash()">Buy Farm Cash</button><button class="btn grey" onclick="closePop()">Close</button>`); const i=plots.findIndex(p=>p.s==='grass'); if(i<0) return popup('<h2>No room!</h2><p>Delete a plot to make space.</p><br><button class="btn" onclick="closePop()">OK</button>'); state.coins-=coins; state.cash-=cash; state.buys++; plots[i]={s:'animal',a,v,t:0}; addXp(5); render(); renderQuests(); popup(`<h2>${a} ${n} purchased!</h2><p>Your ${n.toLowerCase()} is ready to produce every 10 seconds.</p><br><button class="btn" onclick="closePop()">Yay!</button>`); }
+function harvestAll(){ let n=0; plots.forEach((p)=>{ if(p.s==='ready' && state.energy>0){ const c=crops[p.c]; state.coins+=c.sell; state.energy--; state.harvests++; addXp(c.xp); p.s='plowed'; n++; }}); render(); renderQuests(); popup(`<h2>Harvest complete</h2><p>Harvested ${n} plot(s).</p><br><button class="btn" onclick="closePop()">OK</button>`); }
+function plowAll(){ let n=0; plots.forEach(p=>{ if(p.s==='grass' && state.coins>=15 && state.energy>0){ state.coins-=15; state.energy--; addXp(1); p.s='plowed'; n++; }}); render(); popup(`<h2>Plowing complete</h2><p>Plowed ${n} plot(s).</p><br><button class="btn" onclick="closePop()">OK</button>`); }
+function buyCash(){ closePop(); popup(`<h2>💵 Add Farm Cash</h2><p>$5.00 = 25 FV$<br>$20.00 = 110 FV$<br>$50.00 = 300 FV$</p><p style="font-size:11px;color:#888;margin-top:6px">(Museum mode: free. In 2010 Zynga made $597M from purchases like this.)</p><br><button class="btn" onclick="state.cash+=25;hud();closePop()">Buy 25 FV$</button> <button class="btn grey" onclick="closePop()">Cancel</button>`); }
+function levelUp(){ popup(`<h2>⭐ Level ${state.level}!</h2><p>You unlocked new seeds! +10 energy.</p><div class="post"><b>You</b> just reached level ${state.level} in FarmVille! 🌻 Click here to get a free gift!<br><span style="color:#3b5998">Claim gift · Play FarmVille</span></div><button class="btn" onclick="closePop();state.coins+=25;hud()">Share</button> <button class="btn grey" onclick="closePop()">Skip</button>`); }
+function renderNeighbors(){ $('neighbors').innerHTML='<b style="margin-right:6px">Neighbors:</b>'+neighbors.map(([n,e],i)=>`<div class="nb ${helped.has(i)?'helped':''}" onclick="visit(${i})"><span>${e}</span>${n}</div>`).join(''); }
+function visit(i){ if(neighbors[i][0]==='Add') return popup('<h2>Add neighbors</h2><p>Invite friends to play FarmVille! (Spams their News Feed.)</p><br><button class="btn" onclick="closePop();neighbors.splice(5,0,[\'Lisa\',\'👧\']);renderNeighbors()">Send invites</button>'); if(helped.has(i)) return popup(`<h2>Already helped</h2><p>You've already helped ${neighbors[i][0]} today. Come back tomorrow!</p><br><button class="btn" onclick="closePop()">OK</button>`); helped.add(i); state.coins+=30; state.helps++; addXp(2); hud(); renderNeighbors(); renderQuests(); popup(`<h2>Visiting ${neighbors[i][0]}'s farm ${neighbors[i][1]}</h2><p>You fertilized 5 crops and chased away a raccoon! +30🪙 +2⭐</p><br><button class="btn" onclick="closePop()">Go home</button>`); }
+function openMarket(){ popup(`<h2>🛒 Market</h2><div class="list">
+  <div class="row"><div>🌾 Fuel refill</div><button class="btn" onclick="if(state.cash>=1){state.cash-=1;state.energy=30;hud();closePop()}else{alert('Need 1 FV$')}">1 FV$</button></div>
+  <div class="row"><div>🚜 Tractor (cosmetic bragging rights)</div><button class="btn" onclick="if(state.coins>=500){state.coins-=500;hud();closePop();popup('<h2>🚜 Tractor acquired!</h2><p>It looks fast parked next to your strawberries.</p><br><button class=\\'btn\\' onclick=\\'closePop()\\'>Sweet</button>')}else{alert('Need 500 coins')}">500🪙</button></div>
+  <div class="row"><div>🎁 Mystery Gift Box</div><button class="btn" onclick="if(state.coins>=100){state.coins-=100;gifts.push({name:'Mystery Gift',icon:'🎁',reward:()=>{const c=50+Math.floor(Math.random()*75);state.coins+=c;addXp(1);return '+'+c+'🪙 +1⭐';}});hud();closePop();openGifts()}else{alert('Need 100 coins')}">100🪙</button></div>
+</div><button class="btn grey" onclick="closePop()">Close</button>`); }
+function openGifts(){ if(!gifts.length) return popup('<h2>🎁 Gifts</h2><p>No gifts right now. Visit neighbors or buy a mystery box.</p><br><button class="btn grey" onclick="closePop()">Close</button>'); popup(`<h2>🎁 Gift Inbox</h2><div class="list">${gifts.map((g,i)=>`<div class="row"><div>${g.icon} ${g.name}</div><button class="btn" onclick="openGift(${i})">Open</button></div>`).join('')}</div><button class="btn grey" onclick="closePop()">Close</button>`); }
+function openGift(i){ const g=gifts.splice(i,1)[0]; const reward=g.reward(); hud(); openGifts(); const body=$('popupBody'); if(body) body.insertAdjacentHTML('afterbegin', `<div class="post"><b>Gift opened!</b> ${g.icon} ${g.name}<br>Reward: ${reward}</div>`); }
+function popup(html){ $('popupBody').innerHTML=html; $('popup').classList.add('on'); }
+function closePop(){ $('popup').classList.remove('on'); }
 
-function render() {
-  const now = Date.now();
-  $('field').innerHTML = plots.map((p, i) => {
-    let content = '', extra = '';
-    if (p.s === 'growing') {
-      const c = crops[p.c], pct = Math.min(1, (now - p.t) / (c.grow * 1000));
-      content = pct < 0.5 ? '🌱' : '🌿';
-      extra = `<div class="bar"><div style="width:${pct * 100}%"></div></div>`;
-    } else if (p.s === 'ready') content = crops[p.c].e;
-    else if (p.s === 'withered') content = '🥀';
-    else if (p.s === 'animal') content = p.a;
-    return `<div class="plot ${p.s}" onclick="click_(${i}, event)" title="${p.s === 'ready' ? 'Harvest!' : p.s}">${content}${extra}</div>`;
-  }).join('');
-  hud();
-}
-function floatText(e, text, color = '#fff') {
-  const f = document.createElement('div'); f.className = 'float'; f.textContent = text; f.style.color = color;
-  const r = $('field').getBoundingClientRect();
-  f.style.left = (e.clientX - r.left - 10) + 'px'; f.style.top = (e.clientY - r.top - 20) + 'px';
-  $('field').appendChild(f); setTimeout(() => f.remove(), 1000);
-}
-function click_(i, e) {
-  const p = plots[i], tool = state.tool;
-  if (tool === 'delete') { if (p.s !== 'grass') { plots[i] = { s: 'grass' }; render(); } return; }
-  if (p.s === 'ready' && (tool === 'multi' || tool === 'seed')) {
-    if (state.energy <= 0) return outOfEnergy();
-    const c = crops[p.c]; state.coins += c.sell; state.energy--; addXp(c.xp);
-    plots[i] = { s: 'plowed' }; render(); floatText(e, `+${c.sell}🪙 +${c.xp}⭐`, '#ffe066'); return;
-  }
-  if (p.s === 'withered') { plots[i] = { s: 'plowed' }; floatText(e, 'Crops withered! 😢', '#fbb'); render(); return; }
-  if (p.s === 'animal') {
-    if (Date.now() - (p.t || 0) < 10000) return floatText(e, 'Not ready yet', '#fbb');
-    p.t = Date.now(); state.coins += p.v; addXp(1); render(); floatText(e, `+${p.v}🪙 ${p.a === '🐄' ? '🥛' : p.a === '🐔' ? '🥚' : '✨'}`, '#ffe066'); return;
-  }
-  if (p.s === 'grass' && (tool === 'plow' || tool === 'multi')) {
-    if (state.coins < 15) return floatText(e, 'Need 15🪙', '#fbb');
-    if (state.energy <= 0) return outOfEnergy();
-    state.coins -= 15; state.energy--; addXp(1); plots[i] = { s: 'plowed' }; render(); floatText(e, '-15🪙 +1⭐'); return;
-  }
-  if (p.s === 'plowed' && (tool === 'seed' || tool === 'multi')) {
-    const c = crops[state.seed];
-    if (state.coins < c.cost) return floatText(e, `Need ${c.cost}🪙`, '#fbb');
-    state.coins -= c.cost; addXp(1);
-    plots[i] = { s: 'growing', c: state.seed, t: Date.now() }; render(); floatText(e, `-${c.cost}🪙`); return;
-  }
-}
-function buyAnimal(a, n, coins, cash = 0) {
-  if (state.coins < coins || state.cash < cash) return popup(`<h2>Not enough ${cash ? 'Farm Cash' : 'coins'}!</h2><p>Get more Farm Cash for real money?</p><br><button class="btn" onclick="buyCash()">Buy Farm Cash</button><button class="btn grey" onclick="closePop()">No thanks</button>`);
-  const i = plots.findIndex(p => p.s === 'grass');
-  if (i < 0) return popup('<h2>No room!</h2><p>Delete a plot to make space.</p><br><button class="btn" onclick="closePop()">OK</button>');
-  state.coins -= coins; state.cash -= cash;
-  plots[i] = { s: 'animal', a, v: a === '🦄' ? 120 : a === '🐄' ? 50 : 20, t: 0 };
-  addXp(5); render();
-}
-function outOfEnergy() {
-  popup(`<h2>⚡ Out of energy!</h2><p>Wait for energy to refill, ask friends to send you energy, or buy some.</p><br><button class="btn" onclick="state.energy+=10;state.cash=Math.max(0,state.cash-2);closePop();hud()">Refill (2 FV$)</button><button class="btn grey" onclick="askEnergy()">Ask friends</button>`);
-}
-function askEnergy() {
-  closePop();
-  popup(`<h2>Request sent!</h2><div class="post"><b>You</b> needs energy to finish plowing in FarmVille! Can you send a bottle? ⚡<br><span style="color:#3b5998">Send Energy</span></div><p>Posted to the News Feed of all 6 neighbors.</p><br><button class="btn" onclick="closePop()">OK</button>`);
-  setTimeout(() => { state.energy += 5; hud(); }, 3000);
-}
-function buyCash() {
-  closePop();
-  popup(`<h2>💵 Add Farm Cash</h2><p>$5.00 = 25 FV$<br>$20.00 = 110 FV$<br>$50.00 = 300 FV$</p><p style="font-size:11px;color:#888;margin-top:6px">(Museum mode: it's free. In 2010 Zynga made $597M, mostly from purchases like this.)</p><br><button class="btn" onclick="state.cash+=25;hud();closePop()">Buy 25 FV$</button><button class="btn grey" onclick="closePop()">Cancel</button>`);
-}
-function levelUp() {
-  popup(`<h2>⭐ Level ${state.level}!</h2><p>You unlocked new seeds! +10 energy.</p><div class="post"><b>You</b> just reached level ${state.level} in FarmVille! 🌻 Click here to get a free gift!<br><span style="color:#3b5998">Claim gift · Play FarmVille</span></div><button class="btn" onclick="closePop();shared()">Share</button><button class="btn grey" onclick="closePop()">Skip</button>`);
-  renderSeeds();
-}
-function shared() { state.coins += 25; hud(); }
-function renderNeighbors() {
-  $('neighbors').innerHTML = '<b style="margin-right:6px">Neighbors:</b>' + neighbors.map(([n, e], i) => `<div class="nb ${helped.has(i) ? 'helped' : ''}" onclick="visit(${i})"><span>${e}</span>${n}</div>`).join('');
-}
-function visit(i) {
-  if (neighbors[i][0] === 'Add') return popup('<h2>Add neighbors</h2><p>Invite friends to play FarmVille! (Spams their News Feed.)</p><br><button class="btn" onclick="closePop();neighbors.splice(5,0,[\'Lisa\',\'👧\']);renderNeighbors()">Send invites</button>');
-  if (helped.has(i)) return popup(`<h2>Already helped</h2><p>You've already helped ${neighbors[i][0]} today. Come back tomorrow!</p><br><button class="btn" onclick="closePop()">OK</button>`);
-  helped.add(i); state.coins += 30; addXp(2); hud(); renderNeighbors();
-  popup(`<h2>Visiting ${neighbors[i][0]}'s farm ${neighbors[i][1]}</h2><p>You fertilized 5 crops and chased away a raccoon! +30🪙 +2⭐</p><br><button class="btn" onclick="closePop()">Go home</button>`);
-}
-function popup(html) { $('popupBody').innerHTML = html; $('popup').classList.add('on'); }
-function closePop() { $('popup').classList.remove('on'); }
-
-setInterval(() => {
-  const now = Date.now(); let changed = false;
-  plots.forEach(p => {
-    if (p.s === 'growing' && now - p.t >= crops[p.c].grow * 1000) { p.s = 'ready'; p.rt = now; changed = true; }
-    else if (p.s === 'ready' && now - p.rt > crops[p.c].grow * 2000) { p.s = 'withered'; changed = true; }
+setInterval(()=>{
+  const now=Date.now();
+  plots.forEach(p=>{
+    if(p.s==='growing' && now-p.t>=crops[p.c].grow*1000){ p.s='ready'; p.rt=now; }
+    else if(p.s==='ready' && now-p.rt>crops[p.c].grow*2000){ p.s='withered'; }
   });
-  render();
-}, 500);
-setInterval(() => { if (state.energy < 30) { state.energy++; hud(); } }, 8000);
-renderSeeds(); renderNeighbors(); render();
+  render(); renderQuests();
+},500);
+setInterval(()=>{ if(state.energy<30){ state.energy++; hud(); } },8000);
+renderSeeds(); renderNeighbors(); renderQuests(); render();
 </script>
 
-<!-- back-to-museum -->
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
 </body>
 </html>

@@ -1,641 +1,221 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Xanga - Your Personal Blog</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Verdana, Arial, sans-serif;
-            background: #e8f4f8;
-            color: #333;
-            font-size: 12px;
-        }
-
-        .xanga-header {
-            background: linear-gradient(to bottom, #0066cc, #0052a3);
-            padding: 10px 0;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
-        }
-
-        .header-content {
-            max-width: 1000px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 20px;
-        }
-
-        .xanga-logo {
-            font-size: 32px;
-            font-weight: bold;
-            color: white;
-            font-style: italic;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-        }
-
-        .xanga-nav {
-            display: flex;
-            gap: 15px;
-        }
-
-        .xanga-nav a {
-            color: white;
-            text-decoration: none;
-            padding: 6px 12px;
-            border-radius: 3px;
-            font-size: 11px;
-            font-weight: bold;
-            transition: all 0.3s;
-        }
-
-        .xanga-nav a:hover {
-            background: rgba(255,255,255,0.2);
-        }
-
-        .main-container {
-            max-width: 1000px;
-            margin: 20px auto;
-            display: grid;
-            grid-template-columns: 220px 1fr 220px;
-            gap: 15px;
-            padding: 0 20px;
-        }
-
-        .sidebar {
-            background: white;
-            border: 1px solid #c0c0c0;
-            border-radius: 5px;
-            padding: 10px;
-        }
-
-        .sidebar-section {
-            margin-bottom: 15px;
-            padding-bottom: 15px;
-            border-bottom: 1px dashed #ddd;
-        }
-
-        .sidebar-section:last-child {
-            border-bottom: none;
-        }
-
-        .sidebar-title {
-            background: linear-gradient(to bottom, #f0f0f0, #d8d8d8);
-            padding: 6px 10px;
-            margin: -10px -10px 10px -10px;
-            font-weight: bold;
-            font-size: 11px;
-            color: #333;
-            border-bottom: 1px solid #c0c0c0;
-            border-radius: 5px 5px 0 0;
-        }
-
-        .profile-box {
-            text-align: center;
-            padding: 15px 10px;
-        }
-
-        .profile-pic {
-            width: 120px;
-            height: 120px;
-            border: 3px solid #0066cc;
-            border-radius: 5px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 10px;
-            font-size: 48px;
-            color: white;
-        }
-
-        .profile-name {
-            font-size: 16px;
-            font-weight: bold;
-            color: #0066cc;
-            margin-bottom: 5px;
-        }
-
-        .profile-tagline {
-            font-size: 11px;
-            color: #666;
-            font-style: italic;
-            margin-bottom: 10px;
-        }
-
-        .profile-stats {
-            display: flex;
-            justify-content: space-around;
-            margin-top: 10px;
-            padding-top: 10px;
-            border-top: 1px solid #e0e0e0;
-        }
-
-        .stat {
-            text-align: center;
-        }
-
-        .stat-number {
-            font-weight: bold;
-            font-size: 14px;
-            color: #0066cc;
-        }
-
-        .stat-label {
-            font-size: 10px;
-            color: #666;
-        }
-
-        .blog-content {
-            background: white;
-            border: 1px solid #c0c0c0;
-            border-radius: 5px;
-        }
-
-        .blog-header {
-            background: linear-gradient(to bottom, #f0f0f0, #d8d8d8);
-            padding: 15px 20px;
-            border-bottom: 1px solid #c0c0c0;
-            border-radius: 5px 5px 0 0;
-        }
-
-        .blog-title {
-            font-size: 24px;
-            font-weight: bold;
-            color: #0066cc;
-            margin-bottom: 5px;
-        }
-
-        .blog-subtitle {
-            font-size: 11px;
-            color: #666;
-            font-style: italic;
-        }
-
-        .blog-post {
-            padding: 20px;
-            border-bottom: 2px dashed #e0e0e0;
-        }
-
-        .post-title {
-            font-size: 18px;
-            font-weight: bold;
-            color: #0066cc;
-            margin-bottom: 8px;
-            cursor: pointer;
-        }
-
-        .post-title:hover {
-            text-decoration: underline;
-        }
-
-        .post-meta {
-            font-size: 10px;
-            color: #999;
-            margin-bottom: 15px;
-        }
-
-        .post-content {
-            line-height: 1.6;
-            color: #333;
-            margin-bottom: 15px;
-        }
-
-        .post-content p {
-            margin-bottom: 10px;
-        }
-
-        .post-mood {
-            background: #fffde7;
-            border-left: 3px solid #ffd54f;
-            padding: 8px 12px;
-            margin: 10px 0;
-            font-size: 11px;
-        }
-
-        .post-music {
-            background: #e3f2fd;
-            border-left: 3px solid #42a5f5;
-            padding: 8px 12px;
-            margin: 10px 0;
-            font-size: 11px;
-        }
-
-        .post-actions {
-            display: flex;
-            gap: 15px;
-            margin-top: 15px;
-            padding-top: 10px;
-            border-top: 1px solid #f0f0f0;
-        }
-
-        .post-action {
-            font-size: 11px;
-            color: #0066cc;
-            cursor: pointer;
-            font-weight: bold;
-        }
-
-        .post-action:hover {
-            text-decoration: underline;
-        }
-
-        .comments-section {
-            background: #f9f9f9;
-            padding: 15px 20px;
-            border-top: 1px solid #e0e0e0;
-        }
-
-        .comment {
-            background: white;
-            border: 1px solid #e0e0e0;
-            padding: 10px;
-            margin-bottom: 10px;
-            border-radius: 3px;
-        }
-
-        .comment-header {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 8px;
-        }
-
-        .comment-avatar {
-            width: 30px;
-            height: 30px;
-            border-radius: 3px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-weight: bold;
-            font-size: 12px;
-        }
-
-        .comment-author {
-            font-weight: bold;
-            color: #0066cc;
-            font-size: 11px;
-        }
-
-        .comment-date {
-            color: #999;
-            font-size: 10px;
-            margin-left: auto;
-        }
-
-        .comment-text {
-            font-size: 11px;
-            line-height: 1.5;
-            color: #333;
-        }
-
-        .link-list {
-            list-style: none;
-        }
-
-        .link-list li {
-            margin-bottom: 8px;
-        }
-
-        .link-list a {
-            color: #0066cc;
-            text-decoration: none;
-            font-size: 11px;
-        }
-
-        .link-list a:hover {
-            text-decoration: underline;
-        }
-
-        .friend-item {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 8px;
-            padding: 5px;
-            background: #f9f9f9;
-            border-radius: 3px;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-
-        .friend-item:hover {
-            background: #e3f2fd;
-        }
-
-        .friend-avatar {
-            width: 32px;
-            height: 32px;
-            border-radius: 3px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-weight: bold;
-            font-size: 12px;
-        }
-
-        .friend-name {
-            font-size: 11px;
-            font-weight: bold;
-            color: #333;
-        }
-
-        .xanga-btn {
-            background: linear-gradient(to bottom, #0066cc, #0052a3);
-            color: white;
-            border: 1px solid #004080;
-            padding: 6px 15px;
-            border-radius: 3px;
-            cursor: pointer;
-            font-size: 11px;
-            font-weight: bold;
-            transition: all 0.3s;
-        }
-
-        .xanga-btn:hover {
-            background: linear-gradient(to bottom, #0052a3, #004080);
-        }
-
-        .subscribe-box {
-            background: #fff3cd;
-            border: 2px solid #ffc107;
-            padding: 15px;
-            text-align: center;
-            border-radius: 5px;
-            margin: 10px 0;
-        }
-
-        .subscribe-title {
-            font-weight: bold;
-            color: #856404;
-            margin-bottom: 8px;
-            font-size: 12px;
-        }
-
-        .subscribe-text {
-            font-size: 10px;
-            color: #856404;
-            margin-bottom: 10px;
-        }
-
-        @keyframes slideIn {
-            from { opacity: 0; transform: translateX(-20px); }
-            to { opacity: 1; transform: translateX(0); }
-        }
-
-        .blog-post {
-            animation: slideIn 0.5s ease-out;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xanga - Your Personal Blog</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Verdana,Arial,sans-serif;background:#e8f4f8;color:#333;font-size:12px}
+.xanga-header{background:linear-gradient(to bottom,#0066cc,#0052a3);padding:10px 0;box-shadow:0 2px 5px rgba(0,0,0,.3)}
+.header-content{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 20px;gap:12px;flex-wrap:wrap}
+.xanga-logo{font-size:32px;font-weight:bold;color:#fff;font-style:italic;text-shadow:2px 2px 4px rgba(0,0,0,.3)}
+.xanga-nav{display:flex;gap:8px;flex-wrap:wrap}
+.xanga-nav a{color:#fff;text-decoration:none;padding:6px 12px;border-radius:3px;font-size:11px;font-weight:bold;cursor:pointer}
+.xanga-nav a:hover,.xanga-nav a.active{background:rgba(255,255,255,.2)}
+.main-container{max-width:1100px;margin:20px auto;display:grid;grid-template-columns:220px 1fr 220px;gap:15px;padding:0 20px}
+.sidebar,.blog-content{background:#fff;border:1px solid #c0c0c0;border-radius:5px}
+.sidebar{padding:10px}
+.sidebar-section{margin-bottom:15px;padding-bottom:15px;border-bottom:1px dashed #ddd}.sidebar-section:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.sidebar-title{background:linear-gradient(to bottom,#f0f0f0,#d8d8d8);padding:6px 10px;margin:-10px -10px 10px -10px;font-weight:bold;font-size:11px;color:#333;border-bottom:1px solid #c0c0c0;border-radius:5px 5px 0 0}
+.profile-box{text-align:center;padding:15px 10px}
+.profile-pic{width:120px;height:120px;border:3px solid #0066cc;border-radius:5px;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:48px;color:#fff}
+.profile-name{font-size:16px;font-weight:bold;color:#0066cc;margin-bottom:5px}
+.profile-tagline{font-size:11px;color:#666;font-style:italic;margin-bottom:10px}
+.profile-stats{display:flex;justify-content:space-around;margin-top:10px;padding-top:10px;border-top:1px solid #e0e0e0}
+.stat-number{font-weight:bold;font-size:14px;color:#0066cc}.stat-label{font-size:10px;color:#666}
+.blog-header{background:linear-gradient(to bottom,#f0f0f0,#d8d8d8);padding:15px 20px;border-bottom:1px solid #c0c0c0;border-radius:5px 5px 0 0}
+.blog-title{font-size:24px;font-weight:bold;color:#0066cc;margin-bottom:5px}.blog-subtitle{font-size:11px;color:#666;font-style:italic}
+.composer{padding:16px 20px;border-bottom:2px dashed #e0e0e0;background:#fbfdff}
+.composer h3{font-size:14px;color:#0066cc;margin-bottom:10px}
+.composer input,.composer textarea,.composer select{width:100%;padding:8px;border:1px solid #bbb;border-radius:3px;font:12px Verdana,Arial,sans-serif;margin-bottom:8px}
+.composer textarea{min-height:90px;resize:vertical}
+.composer .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{background:linear-gradient(to bottom,#0066cc,#0052a3);color:#fff;border:1px solid #004080;padding:7px 14px;border-radius:3px;cursor:pointer;font-size:11px;font-weight:bold}
+.btn.secondary{background:#f3f3f3;color:#333;border-color:#bbb}
+.blog-post{padding:20px;border-bottom:2px dashed #e0e0e0}
+.post-title{font-size:18px;font-weight:bold;color:#0066cc;margin-bottom:8px}
+.post-meta{font-size:10px;color:#999;margin-bottom:12px}
+.post-mood,.post-music{padding:8px 12px;margin:10px 0;font-size:11px;border-left:3px solid}
+.post-mood{background:#fffde7;border-color:#ffd54f}.post-music{background:#e3f2fd;border-color:#42a5f5}
+.post-content{line-height:1.6;color:#333;margin-bottom:12px}.post-content p{margin-bottom:10px}
+.post-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid #f0f0f0}
+.post-action{font-size:11px;color:#0066cc;cursor:pointer;font-weight:bold;background:none;border:none;padding:0}
+.post-action:hover{text-decoration:underline}
+.comments-section{background:#f9f9f9;padding:12px 20px;border-top:1px solid #e0e0e0}
+.comment{background:#fff;border:1px solid #e0e0e0;padding:10px;margin-bottom:10px;border-radius:3px}
+.comment-header{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.comment-avatar{width:30px;height:30px;border-radius:3px;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:bold;font-size:12px}
+.comment-author{font-weight:bold;color:#0066cc;font-size:11px}.comment-date{color:#999;font-size:10px;margin-left:auto}
+.comment-text{font-size:11px;line-height:1.5}
+.comment-form{display:flex;gap:8px;margin-top:10px}.comment-form input{flex:1;padding:8px;border:1px solid #bbb;border-radius:3px;font:11px Verdana}
+.link-list{list-style:none}.link-list li{margin-bottom:8px}.link-list a{color:#0066cc;text-decoration:none;font-size:11px;cursor:pointer}.link-list a:hover{text-decoration:underline}
+.friend-item{display:flex;align-items:center;gap:8px;margin-bottom:8px;padding:5px;background:#f9f9f9;border-radius:3px;cursor:pointer}
+.friend-item:hover{background:#e3f2fd}
+.friend-avatar{width:32px;height:32px;border-radius:3px;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:bold;font-size:12px}
+.friend-name{font-size:11px;font-weight:bold;color:#333}
+.subscribe-box{background:#fff3cd;border:2px solid #ffc107;padding:15px;text-align:center;border-radius:5px;margin:10px 0}
+.empty{padding:24px;color:#777;text-align:center}
+.notice{padding:10px 20px;background:#eef7ff;color:#245;border-bottom:1px solid #d8e8f8;font-size:11px}
+@media (max-width:980px){.main-container{grid-template-columns:1fr 1fr}.blog-content{grid-column:1/-1;grid-row:1}}
+@media (max-width:680px){.main-container{grid-template-columns:1fr}.composer .row{grid-template-columns:1fr}.header-content{padding-top:44px}}
+</style>
 </head>
 <body>
-    <div class="xanga-header">
-        <div class="header-content">
-            <div class="xanga-logo">Xanga</div>
-            <div class="xanga-nav">
-                <a href="#" onclick="navigate('home')">Home</a>
-                <a href="#" onclick="navigate('friends')">Friends</a>
-                <a href="#" onclick="navigate('groups')">Groups</a>
-                <a href="#" onclick="navigate('search')">Search</a>
-                <a href="#" onclick="navigate('premium')">Premium</a>
-            </div>
+  <div class="xanga-header">
+    <div class="header-content">
+      <div class="xanga-logo">Xanga</div>
+      <div class="xanga-nav">
+        <a class="active" data-view="home" onclick="setView('home',this)">Home</a>
+        <a data-view="friends" onclick="setView('friends',this)">Friends</a>
+        <a data-view="archive" onclick="setView('archive',this)">Archive</a>
+        <a data-view="settings" onclick="setView('settings',this)">Settings</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-container">
+    <div class="sidebar">
+      <div class="sidebar-title">Profile</div>
+      <div class="profile-box">
+        <div class="profile-pic" id="profilePic">📝</div>
+        <div class="profile-name" id="profileName">MyXanga2007</div>
+        <div class="profile-tagline" id="profileTag">Living life one blog post at a time...</div>
+        <div class="profile-stats">
+          <div class="stat"><div class="stat-number" id="statPosts">2</div><div class="stat-label">Posts</div></div>
+          <div class="stat"><div class="stat-number" id="statFriends">5</div><div class="stat-label">Friends</div></div>
+          <div class="stat"><div class="stat-number" id="statViews">5412</div><div class="stat-label">Views</div></div>
         </div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-title">Subscriptions</div>
+        <ul class="link-list" id="subsList"></ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-title">My Footprints</div>
+        <div id="footprints"></div>
+      </div>
     </div>
 
-    <div class="main-container">
-        <div class="sidebar">
-            <div class="sidebar-title">Profile</div>
-            <div class="profile-box">
-                <div class="profile-pic">📝</div>
-                <div class="profile-name">MyXanga2007</div>
-                <div class="profile-tagline">Living life one blog post at a time...</div>
-                <div class="profile-stats">
-                    <div class="stat">
-                        <div class="stat-number">847</div>
-                        <div class="stat-label">Posts</div>
-                    </div>
-                    <div class="stat">
-                        <div class="stat-number">1.2k</div>
-                        <div class="stat-label">Friends</div>
-                    </div>
-                    <div class="stat">
-                        <div class="stat-number">5.4k</div>
-                        <div class="stat-label">Views</div>
-                    </div>
-                </div>
-            </div>
+    <div class="blog-content">
+      <div class="blog-header">
+        <div class="blog-title" id="blogTitle">My Xanga Blog</div>
+        <div class="blog-subtitle" id="blogSubtitle">Random thoughts and daily adventures...</div>
+      </div>
+      <div class="notice" id="notice">Welcome back! New comments are waiting on your latest post.</div>
 
-            <div class="sidebar-section">
-                <div class="sidebar-title">Subscriptions</div>
-                <ul class="link-list">
-                    <li><a href="#" onclick="viewBlog('Jessica')">Jessica's Diary</a></li>
-                    <li><a href="#" onclick="viewBlog('Mike')">Mike's Thoughts</a></li>
-                    <li><a href="#" onclick="viewBlog('Sarah')">Sarah's World</a></li>
-                    <li><a href="#" onclick="viewBlog('David')">David's Blog</a></li>
-                    <li><a href="#" onclick="viewBlog('Emily')">Emily's Life</a></li>
-                </ul>
-            </div>
-
-            <div class="sidebar-section">
-                <div class="sidebar-title">My Footprints</div>
-                <div style="font-size: 10px; color: #666; padding: 5px;">
-                    <strong>Recent Visitors:</strong><br>
-                    <div class="friend-item" style="margin-top: 8px;">
-                        <div class="friend-avatar">A</div>
-                        <div class="friend-name">Alex</div>
-                    </div>
-                    <div class="friend-item">
-                        <div class="friend-avatar">K</div>
-                        <div class="friend-name">Katie</div>
-                    </div>
-                    <div class="friend-item">
-                        <div class="friend-avatar">R</div>
-                        <div class="friend-name">Ryan</div>
-                    </div>
-                </div>
-            </div>
+      <div id="view-home">
+        <div class="composer">
+          <h3>Write a new post</h3>
+          <input id="postTitle" placeholder="Post title">
+          <div class="row">
+            <select id="postMood"><option value="😊 Excited">Mood: 😊 Excited</option><option value="😌 Contemplative">Mood: 😌 Contemplative</option><option value="🎶 Musical">Mood: 🎶 Musical</option><option value="😤 Annoyed">Mood: 😤 Annoyed</option></select>
+            <select id="postMusic"><option value="Paramore - Misery Business">Listening to: Paramore - Misery Business</option><option value="Dashboard Confessional - Vindicated">Listening to: Dashboard Confessional - Vindicated</option><option value="My Chemical Romance - Helena">Listening to: My Chemical Romance - Helena</option><option value="Linkin Park - Numb">Listening to: Linkin Park - Numb</option></select>
+          </div>
+          <textarea id="postBody" placeholder="What's on your mind?"></textarea>
+          <button class="btn" onclick="publishPost()">Publish Post</button>
         </div>
+        <div id="posts"></div>
+      </div>
 
-        <div class="blog-content">
-            <div class="blog-header">
-                <div class="blog-title">My Xanga Blog</div>
-                <div class="blog-subtitle">Random thoughts and daily adventures...</div>
-            </div>
-
-            <div class="blog-post">
-                <div class="post-title" onclick="expandPost(1)">Today was amazing! ⭐</div>
-                <div class="post-meta">Monday, March 15, 2007 at 8:42 PM | 23 comments | Edit</div>
-                
-                <div class="post-mood">Current Mood: 😊 Excited</div>
-                <div class="post-music">Listening to: "Paramore - Misery Business"</div>
-                
-                <div class="post-content">
-                    <p>OMG you guys, today was seriously the best day ever!! I can't even begin to describe how amazing it was...</p>
-                    <p>So we went to the mall after school and ran into everyone from our group. We ended up hanging out at the food court for like 3 hours just talking and laughing. I seriously haven't laughed that hard in forever! 😂</p>
-                    <p>Then we went to Hot Topic and I found the CUTEST band tee. I had to get it even though I'm supposed to be saving money lol. But seriously, it was too perfect to pass up!</p>
-                    <p>Anyway, can't wait for tomorrow. We're planning to meet up at the movies. Life is good right now! 💙</p>
-                </div>
-
-                <div class="post-actions">
-                    <span class="post-action" onclick="likePost(1)">❤️ Kudos (47)</span>
-                    <span class="post-action" onclick="commentPost(1)">💬 Comment</span>
-                    <span class="post-action" onclick="sharePost(1)">📤 Share</span>
-                </div>
-            </div>
-
-            <div class="comments-section">
-                <h4 style="margin-bottom: 10px; font-size: 12px;">Comments (23)</h4>
-                
-                <div class="comment">
-                    <div class="comment-header">
-                        <div class="comment-avatar">J</div>
-                        <span class="comment-author">Jessica</span>
-                        <span class="comment-date">8:55 PM</span>
-                    </div>
-                    <div class="comment-text">OMG I know right!! Today was SO much fun! We need to do that again soon! 💕</div>
-                </div>
-
-                <div class="comment">
-                    <div class="comment-header">
-                        <div class="comment-avatar">M</div>
-                        <span class="comment-author">Mike</span>
-                        <span class="comment-date">9:12 PM</span>
-                    </div>
-                    <div class="comment-text">Haha yeah it was awesome! See you tomorrow at the movies! 🎬</div>
-                </div>
-
-                <div class="comment">
-                    <div class="comment-header">
-                        <div class="comment-avatar">S</div>
-                        <span class="comment-author">Sarah</span>
-                        <span class="comment-date">9:34 PM</span>
-                    </div>
-                    <div class="comment-text">I'm so jealous I had to miss it! 😭 Next time for sure!</div>
-                </div>
-
-                <button class="xanga-btn" style="margin-top: 10px;" onclick="addComment()">Add Comment</button>
-            </div>
-
-            <div class="blog-post">
-                <div class="post-title" onclick="expandPost(2)">Rainy Day Thoughts 🌧️</div>
-                <div class="post-meta">Sunday, March 14, 2007 at 2:15 PM | 12 comments | Edit</div>
-                
-                <div class="post-mood">Current Mood: 😌 Contemplative</div>
-                <div class="post-music">Listening to: "Dashboard Confessional - Vindicated"</div>
-                
-                <div class="post-content">
-                    <p>It's raining today and I'm just sitting here listening to music and thinking about life...</p>
-                    <p>Sometimes I wonder where I'll be in 5 years. Will I still be friends with the same people? Will I remember these moments? It's crazy how fast time goes by...</p>
-                    <p>Anyway, enough of the deep thoughts lol. Just feeling a bit nostalgic today I guess. Hope everyone's having a good weekend! ☔</p>
-                </div>
-
-                <div class="post-actions">
-                    <span class="post-action" onclick="likePost(2)">❤️ Kudos (31)</span>
-                    <span class="post-action" onclick="commentPost(2)">💬 Comment</span>
-                    <span class="post-action" onclick="sharePost(2)">📤 Share</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="sidebar">
-            <div class="sidebar-title">Blogrings</div>
-            <div class="sidebar-section">
-                <ul class="link-list">
-                    <li><a href="#">Music Lovers United</a></li>
-                    <li><a href="#">Teen Life Chronicles</a></li>
-                    <li><a href="#">Creative Writers</a></li>
-                    <li><a href="#">Random Thoughts</a></li>
-                </ul>
-            </div>
-
-            <div class="subscribe-box">
-                <div class="subscribe-title">Go Premium!</div>
-                <div class="subscribe-text">Get more features and remove ads</div>
-                <button class="xanga-btn">Upgrade Now</button>
-            </div>
-
-            <div class="sidebar-section">
-                <div class="sidebar-title">Archives</div>
-                <ul class="link-list">
-                    <li><a href="#">March 2007 (15)</a></li>
-                    <li><a href="#">February 2007 (28)</a></li>
-                    <li><a href="#">January 2007 (22)</a></li>
-                    <li><a href="#">December 2006 (19)</a></li>
-                    <li><a href="#">November 2006 (24)</a></li>
-                </ul>
-            </div>
-
-            <div class="sidebar-section">
-                <div class="sidebar-title">My Favorites</div>
-                <div class="friend-item">
-                    <div class="friend-avatar">J</div>
-                    <div class="friend-name">Jessica</div>
-                </div>
-                <div class="friend-item">
-                    <div class="friend-avatar">M</div>
-                    <div class="friend-name">Mike</div>
-                </div>
-                <div class="friend-item">
-                    <div class="friend-avatar">S</div>
-                    <div class="friend-name">Sarah</div>
-                </div>
-                <div class="friend-item">
-                    <div class="friend-avatar">D</div>
-                    <div class="friend-name">David</div>
-                </div>
-            </div>
-        </div>
+      <div id="view-friends" style="display:none;padding:20px"></div>
+      <div id="view-archive" style="display:none;padding:20px"></div>
+      <div id="view-settings" style="display:none;padding:20px"></div>
     </div>
 
-    <script>
-        function navigate(section) {
-            alert(`Navigating to ${section}...`);
-        }
+    <div class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-title">Blogrings</div>
+        <ul class="link-list">
+          <li><a onclick="filterTag('Music')">Music Lovers United</a></li>
+          <li><a onclick="filterTag('Life')">Teen Life Chronicles</a></li>
+          <li><a onclick="filterTag('Writing')">Creative Writers</a></li>
+          <li><a onclick="filterTag('All')">Show All Posts</a></li>
+        </ul>
+      </div>
+      <div class="subscribe-box">
+        <div style="font-weight:bold;color:#856404;margin-bottom:8px;font-size:12px">Go Premium!</div>
+        <div style="font-size:10px;color:#856404;margin-bottom:10px">Get more themes, no ads, and extra photo space.</div>
+        <button class="btn" onclick="upgradePremium()">Upgrade Now</button>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-title">Archives</div>
+        <ul class="link-list" id="archiveList"></ul>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-title">My Favorites</div>
+        <div id="favorites"></div>
+      </div>
+    </div>
+  </div>
 
-        function viewBlog(name) {
-            alert(`Opening ${name}'s blog...`);
-        }
+<script>
+const $=id=>document.getElementById(id);
+let premium=false, currentTag='All', currentArchive='All';
+let profile={name:'MyXanga2007',tag:'Living life one blog post at a time...',pic:'📝',title:'My Xanga Blog',subtitle:'Random thoughts and daily adventures...'};
+let friends=[
+  {name:'Jessica',subscribed:true},{name:'Mike',subscribed:true},{name:'Sarah',subscribed:true},{name:'David',subscribed:false},{name:'Emily',subscribed:true}
+];
+let posts=[
+  {id:1,title:'Today was amazing! ⭐',date:'Monday, March 15, 2007 at 8:42 PM',mood:'😊 Excited',music:'Paramore - Misery Business',body:['OMG you guys, today was seriously the best day ever!!','We went to the mall after school and hung out at the food court for like 3 hours.','I found the cutest band tee at Hot Topic. Life is good right now! 💙'],kudos:47,tag:'Life',comments:[{a:'Jessica',d:'8:55 PM',t:'OMG I know right!! Today was SO much fun! 💕'},{a:'Mike',d:'9:12 PM',t:'Haha yeah it was awesome! See you tomorrow at the movies! 🎬'},{a:'Sarah',d:'9:34 PM',t:"I'm so jealous I had to miss it! 😭 Next time for sure!"}]},
+  {id:2,title:'Rainy Day Thoughts 🌧️',date:'Sunday, March 14, 2007 at 2:15 PM',mood:'😌 Contemplative',music:'Dashboard Confessional - Vindicated',body:["It's raining today and I'm just sitting here listening to music and thinking about life...","Sometimes I wonder where I'll be in 5 years. Will I still be friends with the same people?","Anyway, enough of the deep thoughts lol. Hope everyone's having a good weekend! ☔"],kudos:31,tag:'Writing',comments:[{a:'David',d:'2:44 PM',t:'This is so real. Rainy days hit different.'}]}
+];
+let nextId=3;
+function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+function saveNotice(msg){$('notice').textContent=msg;}
+function renderProfile(){$('profileName').textContent=profile.name;$('profileTag').textContent=profile.tag;$('profilePic').textContent=profile.pic;$('blogTitle').textContent=profile.title;$('blogSubtitle').textContent=profile.subtitle;$('statPosts').textContent=posts.length;$('statFriends').textContent=friends.length;}
+function renderSubs(){ $('subsList').innerHTML=friends.filter(f=>f.subscribed).map(f=>`<li><a onclick="openFriend('${f.name}')">${f.name}'s Blog</a></li>`).join('') || '<li><span style="font-size:11px;color:#777">No subscriptions yet</span></li>'; }
+function renderFootprints(){ const names=['Alex','Katie','Ryan','Maya']; $('footprints').innerHTML=names.map(n=>`<div class="friend-item" onclick="openFriend('${n}')"><div class="friend-avatar">${n[0]}</div><div class="friend-name">${n}</div></div>`).join(''); }
+function renderFavorites(){ $('favorites').innerHTML=friends.slice(0,4).map(f=>`<div class="friend-item" onclick="openFriend('${f.name}')"><div class="friend-avatar">${f.name[0]}</div><div class="friend-name">${f.name}</div></div>`).join(''); }
+function renderArchive(){ const months=['March 2007','February 2007','January 2007']; $('archiveList').innerHTML=`<li><a onclick="setArchive('All')">All Posts (${posts.length})</a></li>`+months.map(m=>`<li><a onclick="setArchive('${m}')">${m}</a></li>`).join(''); }
+function postVisible(p){ const tagOk=currentTag==='All'||p.tag===currentTag; const archOk=currentArchive==='All' || (currentArchive==='March 2007'); return tagOk && archOk; }
+function renderPosts(){
+  const list=posts.filter(postVisible);
+  $('posts').innerHTML=list.length?list.map(p=>`
+    <div class="blog-post">
+      <div class="post-title">${esc(p.title)}</div>
+      <div class="post-meta">${esc(p.date)} | ${p.comments.length} comments | Tag: ${esc(p.tag)}</div>
+      <div class="post-mood">Current Mood: ${esc(p.mood)}</div>
+      <div class="post-music">Listening to: ${esc(p.music)}</div>
+      <div class="post-content">${p.body.map(x=>`<p>${esc(x)}</p>`).join('')}</div>
+      <div class="post-actions">
+        <button class="post-action" onclick="giveKudos(${p.id})">❤️ Kudos (${p.kudos})</button>
+        <button class="post-action" onclick="focusComment(${p.id})">💬 Comment</button>
+        <button class="post-action" onclick="sharePost(${p.id})">📤 Share</button>
+      </div>
+      <div class="comments-section">
+        <h4 style="margin-bottom:10px;font-size:12px">Comments (${p.comments.length})</h4>
+        ${p.comments.map(c=>`<div class="comment"><div class="comment-header"><div class="comment-avatar">${esc(c.a[0])}</div><span class="comment-author">${esc(c.a)}</span><span class="comment-date">${esc(c.d)}</span></div><div class="comment-text">${esc(c.t)}</div></div>`).join('')}
+        <div class="comment-form"><input id="comment-${p.id}" placeholder="Write a comment..." onkeydown="if(event.key==='Enter'){addComment(${p.id});}"><button class="btn secondary" onclick="addComment(${p.id})">Post</button></div>
+      </div>
+    </div>`).join(''):'<div class="empty">No posts match this filter.</div>';
+}
+function publishPost(){
+  const title=$('postTitle').value.trim(); const body=$('postBody').value.trim();
+  if(!title||!body) return saveNotice('Add a title and some text before publishing.');
+  const p={id:nextId++,title,date:new Date().toLocaleString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'}),mood:$('postMood').value,music:$('postMusic').value,body:body.split(/\n+/).filter(Boolean),kudos:0,tag:'Life',comments:[]};
+  posts.unshift(p); $('postTitle').value=''; $('postBody').value=''; renderProfile(); renderArchive(); renderPosts(); saveNotice('Your post was published to your Xanga!');
+}
+function giveKudos(id){ const p=posts.find(x=>x.id===id); p.kudos++; renderPosts(); saveNotice('You gave kudos to "'+p.title+'".'); }
+function focusComment(id){ const el=$('comment-'+id); if(el){ el.focus(); el.scrollIntoView({block:'center',behavior:'smooth'}); } }
+function addComment(id){ const inp=$('comment-'+id); const txt=inp.value.trim(); if(!txt) return; const p=posts.find(x=>x.id===id); p.comments.push({a:'You',d:new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}),t:txt}); inp.value=''; renderPosts(); saveNotice('Comment posted.'); }
+function sharePost(id){ const p=posts.find(x=>x.id===id); navigator.clipboard && navigator.clipboard.writeText(p.title+' - My Xanga Blog').catch(()=>{}); saveNotice('Share link copied for "'+p.title+'".'); }
+function setView(view,el){ ['home','friends','archive','settings'].forEach(v=>{$('view-'+v).style.display=v===view?'block':'none';}); document.querySelectorAll('.xanga-nav a').forEach(a=>a.classList.toggle('active',a===el)); if(view==='friends') renderFriends(); if(view==='archive') renderArchiveView(); if(view==='settings') renderSettings(); }
+function renderFriends(){ $('view-friends').innerHTML=`<h3 style="color:#0066cc;margin-bottom:12px">Friends & Subscriptions</h3>`+friends.map((f,i)=>`<div class="comment" style="display:flex;justify-content:space-between;gap:10px;align-items:center"><div><b style="color:#0066cc">${f.name}</b><div style="font-size:11px;color:#666">${f.subscribed?'Subscribed':'Not subscribed'}</div></div><div style="display:flex;gap:8px"><button class="btn secondary" onclick="openFriend('${f.name}')">Visit</button><button class="btn" onclick="toggleSub(${i})">${f.subscribed?'Unsubscribe':'Subscribe'}</button></div></div>`).join(''); }
+function toggleSub(i){ friends[i].subscribed=!friends[i].subscribed; renderSubs(); renderFriends(); saveNotice((friends[i].subscribed?'Subscribed to ':'Unsubscribed from ')+friends[i].name+'.'); }
+function openFriend(name){ saveNotice('Opened '+name+'\'s blog (simulated). You left a footprint!'); $('footprints').insertAdjacentHTML('afterbegin', `<div class="friend-item"><div class="friend-avatar">${name[0]}</div><div class="friend-name">${name}</div></div>`); }
+function renderArchiveView(){ $('view-archive').innerHTML=`<h3 style="color:#0066cc;margin-bottom:12px">Archive</h3><p style="margin-bottom:12px">Browse your old posts by month.</p>`+['All','March 2007'].map(m=>`<div class="comment"><b>${m}</b><div style="margin-top:8px"><button class="btn secondary" onclick="setArchive('${m}');setView('home',document.querySelector('[data-view=home]'))">View ${m}</button></div></div>`).join(''); }
+function setArchive(m){ currentArchive=m; renderPosts(); saveNotice('Archive filter: '+m); }
+function filterTag(tag){ currentTag=tag; renderPosts(); saveNotice(tag==='All'?'Showing all posts.':'Filtered by blogring: '+tag); }
+function renderSettings(){ $('view-settings').innerHTML=`<h3 style="color:#0066cc;margin-bottom:12px">Blog Settings</h3>
+  <div class="composer" style="padding:0;border:none;background:none"><label>Display name</label><input id="setName" value="${esc(profile.name)}"><label>Tagline</label><input id="setTag" value="${esc(profile.tag)}"><label>Blog title</label><input id="setTitle" value="${esc(profile.title)}"><label>Subtitle</label><input id="setSub" value="${esc(profile.subtitle)}"><label>Profile emoji</label><select id="setPic"><option ${profile.pic==='📝'?'selected':''}>📝</option><option ${profile.pic==='🎧'?'selected':''}>🎧</option><option ${profile.pic==='🌟'?'selected':''}>🌟</option><option ${profile.pic==='💙'?'selected':''}>💙</option></select><button class="btn" onclick="saveSettings()">Save Settings</button> <button class="btn secondary" onclick="togglePremiumTheme()">${premium?'Disable':'Enable'} Premium Theme</button></div>`; }
+function saveSettings(){ profile.name=$('setName').value.trim()||profile.name; profile.tag=$('setTag').value.trim()||profile.tag; profile.title=$('setTitle').value.trim()||profile.title; profile.subtitle=$('setSub').value.trim()||profile.subtitle; profile.pic=$('setPic').value; renderProfile(); saveNotice('Settings saved.'); }
+function togglePremiumTheme(){ premium=!premium; document.body.style.background=premium?'linear-gradient(#f8fbff,#e0ecff)':'#e8f4f8'; saveNotice(premium?'Premium theme enabled.':'Premium theme disabled.'); renderSettings(); }
+function upgradePremium(){ premium=true; document.body.style.background='linear-gradient(#f8fbff,#e0ecff)'; saveNotice('Premium activated! Ads removed, extra theme unlocked.'); if($('view-settings').style.display!=='none') renderSettings(); }
 
-        function expandPost(id) {
-            alert(`Viewing full post #${id}...`);
-        }
+renderProfile(); renderSubs(); renderFootprints(); renderFavorites(); renderArchive(); renderPosts();
+</script>
 
-        function likePost(id) {
-            alert(`You gave kudos to post #${id}! ❤️`);
-        }
-
-        function commentPost(id) {
-            const comment = prompt('Enter your comment:');
-            if (comment) {
-                alert(`Comment added: "${comment}"`);
-            }
-        }
-
-        function sharePost(id) {
-            alert(`Post #${id} shared to your profile!`);
-        }
-
-        function addComment() {
-            const comment = prompt('Write your comment:');
-            if (comment) {
-                alert(`Your comment has been posted: "${comment}"`);
-            }
-        }
-    </script>
-
-<!-- back-to-museum -->
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
 </body>
 </html>

@@ -1,252 +1,236 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>LiveJournal - Dead Internet Museum</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: Verdana, Arial, sans-serif;
-      background: #f0e8d8;
-      padding: 20px;
-    }
-    .lj-container {
-      max-width: 800px;
-      margin: 0 auto;
-      background: white;
-      border: 1px solid #c0c0c0;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-    }
-    .lj-header {
-      background: linear-gradient(180deg, #6699cc 0%, #336699 100%);
-      color: white;
-      padding: 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .lj-logo { font-size: 32px; font-weight: bold; }
-    .lj-nav { display: flex; gap: 15px; font-size: 12px; }
-    .lj-nav a { color: white; text-decoration: none; }
-    .post-editor {
-      padding: 30px;
-      background: #fafafa;
-    }
-    .form-row {
-      margin-bottom: 20px;
-    }
-    .form-row label {
-      display: block;
-      font-weight: bold;
-      margin-bottom: 5px;
-      color: #333;
-    }
-    input[type="text"], textarea, select {
-      width: 100%;
-      padding: 8px;
-      border: 1px solid #ccc;
-      border-radius: 3px;
-      font-family: Verdana;
-    }
-    textarea {
-      min-height: 200px;
-      font-size: 13px;
-    }
-    .mood-selector {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-top: 10px;
-    }
-    .mood-btn {
-      padding: 10px;
-      border: 2px solid #ddd;
-      border-radius: 5px;
-      background: white;
-      cursor: pointer;
-      text-align: center;
-      transition: all 0.3s;
-    }
-    .mood-btn:hover, .mood-btn.selected {
-      border-color: #6699cc;
-      background: #e6f2ff;
-    }
-    .mood-icon { font-size: 24px; }
-    .mood-text { font-size: 11px; margin-top: 5px; }
-    .security-select {
-      padding: 10px;
-      border: 1px solid #ccc;
-      border-radius: 3px;
-    }
-    .post-btn {
-      background: #6699cc;
-      color: white;
-      padding: 12px 30px;
-      border: none;
-      border-radius: 5px;
-      font-size: 14px;
-      font-weight: bold;
-      cursor: pointer;
-      margin-right: 10px;
-    }
-    .post-btn:hover { background: #336699; }
-    .preview-btn {
-      background: #999;
-      color: white;
-      padding: 12px 30px;
-      border: none;
-      border-radius: 5px;
-      cursor: pointer;
-    }
-    .info-panel {
-      background: #fff9e6;
-      border: 3px solid #6699cc;
-      border-radius: 10px;
-      padding: 25px;
-      margin: 20px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LiveJournal - Dead Internet Museum</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--lj:#6699cc;--ljd:#336699;--paper:#f0e8d8;--ink:#333}
+body{font-family:Verdana,Arial,sans-serif;background:var(--paper);color:var(--ink);padding:16px;padding-bottom:70px}
+.lj-container{max-width:980px;margin:0 auto;background:#fff;border:1px solid #c0c0c0;box-shadow:0 10px 30px rgba(0,0,0,.18);overflow:hidden}
+.lj-header{background:linear-gradient(180deg,var(--lj),var(--ljd));color:#fff;padding:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.lj-logo{font-size:32px;font-weight:bold}.lj-logo small{font-size:12px;font-weight:normal;opacity:.9;display:block}
+.lj-nav{display:flex;gap:8px;flex-wrap:wrap}
+.lj-nav button{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);padding:7px 12px;border-radius:4px;cursor:pointer;font:inherit;font-size:12px}
+.lj-nav button.active,.lj-nav button:hover{background:rgba(255,255,255,.28)}
+.shell{display:grid;grid-template-columns:260px 1fr}
+.sidebar{background:#f7f4ee;border-right:1px solid #ddd;padding:16px}
+.main{padding:20px;background:#fafafa;min-height:520px}
+.panel{background:#fff;border:1px solid #ddd;border-radius:6px;padding:14px;margin-bottom:14px}
+.panel h3{color:var(--ljd);font-size:14px;margin-bottom:10px}
+.profile{display:flex;gap:10px;align-items:center}.avatar{width:52px;height:52px;border-radius:6px;background:linear-gradient(135deg,#8ab6e0,#336699);display:flex;align-items:center;justify-content:center;font-size:28px;color:#fff}
+.user{font-weight:bold;color:#234}.meta{font-size:11px;color:#666;line-height:1.5}
+.friend{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #eee;font-size:12px}.friend:last-child{border-bottom:0}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:6px;background:#8bc34a}.dot.away{background:#ffb300}
+.tiny-btn{font-size:11px;padding:4px 8px;border:1px solid #b9cee5;background:#eef5fb;color:#245;cursor:pointer;border-radius:3px}
+.tiny-btn:hover{background:#dcecfb}
+.form-row{margin-bottom:14px}
+.form-row label{display:block;font-weight:bold;margin-bottom:5px;color:#333;font-size:12px}
+input[type=text],textarea,select{width:100%;padding:8px;border:1px solid #ccc;border-radius:3px;font-family:Verdana,Arial,sans-serif;font-size:13px}
+textarea{min-height:170px;resize:vertical;line-height:1.5}
+.mood-selector{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
+.mood-btn{padding:8px;border:2px solid #ddd;border-radius:5px;background:#fff;cursor:pointer;text-align:center;transition:.2s}
+.mood-btn:hover,.mood-btn.selected{border-color:var(--lj);background:#e6f2ff}
+.mood-icon{font-size:22px}.mood-text{font-size:11px;margin-top:4px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.post-btn{background:var(--lj);color:#fff;padding:11px 20px;border:none;border-radius:5px;font-size:14px;font-weight:bold;cursor:pointer}
+.post-btn:hover{background:var(--ljd)}
+.preview-btn{background:#888;color:#fff;padding:11px 20px;border:none;border-radius:5px;cursor:pointer;font-size:14px}
+.preview-btn:hover{background:#666}
+.entry{background:#fff;border:1px solid #d8d8d8;border-radius:6px;padding:16px;margin-bottom:14px}
+.entry h4{color:var(--ljd);font-size:18px;margin-bottom:4px}
+.entry-meta{font-size:11px;color:#666;margin-bottom:10px;line-height:1.6}
+.entry-body{font-size:13px;line-height:1.7;white-space:pre-wrap}
+.entry-tags{margin-top:10px;font-size:11px;color:#557}
+.entry-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.comment-box{margin-top:12px;padding-top:10px;border-top:1px dashed #ccc}
+.comment{background:#f7fbff;border:1px solid #d7e6f5;padding:8px 10px;border-radius:4px;margin-bottom:8px;font-size:12px}
+.comment .who{font-weight:bold;color:#245}
+.comment-form{display:flex;gap:8px;margin-top:8px}.comment-form input{flex:1}
+.preview-card{background:#fffdf3;border:2px solid #ecd89a;padding:14px;border-radius:6px;margin-bottom:14px}
+.badge{display:inline-block;padding:2px 7px;border-radius:999px;background:#eef5fb;color:#245;font-size:11px;border:1px solid #cfe0f2}
+.tabs-note{font-size:12px;color:#666;margin-bottom:12px}
+.empty{padding:24px;text-align:center;color:#777;background:#fff;border:1px dashed #ccc;border-radius:6px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#f5f9ff;border:1px solid #d9e8f7;border-radius:5px;padding:8px;text-align:center}.stat b{display:block;color:#245;font-size:16px}.stat span{font-size:11px;color:#666}
+@media (max-width:820px){.shell{grid-template-columns:1fr}.sidebar{border-right:0;border-bottom:1px solid #ddd}}
+@media (max-width:520px){.mood-selector{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:1fr 1fr}.comment-form{flex-direction:column}}
+</style>
 </head>
 <body>
-  <div class="lj-container">
-    <div class="lj-header">
-      <div class="lj-logo">📔 LiveJournal</div>
-      <div class="lj-nav">
-        <a href="#">Update</a>
-        <a href="#">Friends</a>
-        <a href="#">Communities</a>
-        <a href="#">Memories</a>
-      </div>
-    </div>
-    
-    <div class="post-editor">
-      <h2 style="color: #336699; margin-bottom: 20px;">Update Journal</h2>
-      
-      <div class="form-row">
-        <label>Subject:</label>
-        <input type="text" placeholder="A day in the life..." />
-      </div>
-      
-      <div class="form-row">
-        <label>Current Mood:</label>
-        <div class="mood-selector">
-          <div class="mood-btn" onclick="selectMood(this, 'angsty')">
-            <div class="mood-icon">😔</div>
-            <div class="mood-text">angsty</div>
-          </div>
-          <div class="mood-btn" onclick="selectMood(this, 'ecstatic')">
-            <div class="mood-icon">😄</div>
-            <div class="mood-text">ecstatic</div>
-          </div>
-          <div class="mood-btn" onclick="selectMood(this, 'contemplative')">
-            <div class="mood-icon">🤔</div>
-            <div class="mood-text">contemplative</div>
-          </div>
-          <div class="mood-btn" onclick="selectMood(this, 'bored')">
-            <div class="mood-icon">😑</div>
-            <div class="mood-text">bored</div>
-          </div>
-          <div class="mood-btn" onclick="selectMood(this, 'accomplished')">
-            <div class="mood-icon">😊</div>
-            <div class="mood-text">accomplished</div>
-          </div>
-          <div class="mood-btn" onclick="selectMood(this, 'lonely')">
-            <div class="mood-icon">😢</div>
-            <div class="mood-text">lonely</div>
-          </div>
-          <div class="mood-btn" onclick="selectMood(this, 'artistic')">
-            <div class="mood-icon">🎨</div>
-            <div class="mood-text">artistic</div>
-          </div>
-          <div class="mood-btn" onclick="selectMood(this, 'confused')">
-            <div class="mood-icon">😵</div>
-            <div class="mood-text">confused</div>
-          </div>
-        </div>
-      </div>
-      
-      <div class="form-row">
-        <label>Current Music:</label>
-        <input type="text" placeholder="Dashboard Confessional - Screaming Infidelities" />
-      </div>
-      
-      <div class="form-row">
-        <label>Entry:</label>
-        <textarea placeholder="Dear journal,
-
-Today was... interesting. I can't stop thinking about...
-
-*sighs*
-
-Why is life so complicated?
-
-- Posted from school library computer"></textarea>
-      </div>
-      
-      <div class="form-row">
-        <label>Security Level:</label>
-        <select class="security-select">
-          <option>Public</option>
-          <option>Friends Only</option>
-          <option>Private</option>
-          <option>Custom Friends Group</option>
-        </select>
-      </div>
-      
-      <div style="margin-top: 30px;">
-        <button class="post-btn" onclick="postEntry()">Post to LiveJournal</button>
-        <button class="preview-btn" onclick="preview()">Preview</button>
-      </div>
-    </div>
-    
-    <div class="info-panel">
-      <h3 style="color: #336699; margin-bottom: 15px;">📔 LiveJournal (1999-2017)</h3>
-      
-      <p><strong>Peak Users:</strong> 20+ million active bloggers</p>
-      <p><strong>Peak Era:</strong> 2005-2008 (before Facebook/Twitter)</p>
-      
-      <p style="margin-top: 15px;"><strong>What made it special:</strong></p>
-      <ul style="margin-left: 25px; line-height: 1.8;">
-        <li>Mood indicators and current music</li>
-        <li>Friends-only posts (actual privacy!)</li>
-        <li>Communities for every interest</li>
-        <li>Comments with threading</li>
-        <li>Customizable themes</li>
-      </ul>
-      
-      <p style="margin-top: 15px;"><strong>Why it died:</strong> Facebook and Twitter offered easier, faster sharing. The long-form personal blog died out.</p>
-      
-      <p style="margin-top: 15px;"><strong>What replaced it:</strong> Tumblr (briefly), then Twitter, Instagram, TikTok for quick updates.</p>
-      
-      <p style="margin-top: 15px;"><strong>Nostalgia:</strong> Remember those dramatic, oversharing posts? The emo lyrics as "current music"? The friends-locked drama? Good times. 😅</p>
+<div class="lj-container">
+  <div class="lj-header">
+    <div class="lj-logo">📔 LiveJournal<small>your life, your friends, your oversharing</small></div>
+    <div class="lj-nav" id="nav">
+      <button data-view="journal" class="active">My Journal</button>
+      <button data-view="friends">Friends Feed</button>
+      <button data-view="update">Update Journal</button>
+      <button data-view="profile">Profile</button>
     </div>
   </div>
-  
-  <script>
-    let selectedMood = '';
-    
-    function selectMood(btn, mood) {
-      document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
-      btn.classList.add('selected');
-      selectedMood = mood;
-    }
-    
-    function postEntry() {
-      alert('📔 Posted to LiveJournal!\n\n' +
-            `Current Mood: ${selectedMood || 'contemplative'}\n` +
-            'Current Music: Dashboard Confessional\n\n' +
-            'Your deeply personal thoughts are now on the internet forever!\n\n' +
-            '3 friends commented:\n' +
-            '• xXDarkAngelXx: "omg same!"\n' +
-            '• sk8erboi420: "deep"\n' +
-            '• your_mom_lol: "u ok?"');
-    }
-    
-    function preview() {
-      alert('📖 Preview:\n\nThis would show how your post looks with your chosen theme.\n\n' +
-            'Remember spending hours customizing CSS for your journal? 😊');
-    }
-  </script>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="panel">
+        <div class="profile"><div class="avatar">🦋</div><div><div class="user" id="userName">xX_midnight_poet_Xx</div><div class="meta" id="userStatus">Current: contemplative<br>Listening: Dashboard Confessional</div></div></div>
+      </div>
+      <div class="panel">
+        <h3>Journal Stats</h3>
+        <div class="stats">
+          <div class="stat"><b id="statEntries">0</b><span>entries</span></div>
+          <div class="stat"><b id="statComments">0</b><span>comments</span></div>
+          <div class="stat"><b id="statFriends">4</b><span>friends</span></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Friends</h3>
+        <div id="friendList"></div>
+      </div>
+      <div class="panel">
+        <h3>Display Mood Theme</h3>
+        <select id="themeSel" aria-label="Theme">
+          <option value="classic">Classic Blue</option>
+          <option value="emo">Emo Dark</option>
+          <option value="pink">Bubblegum Pink</option>
+        </select>
+        <div class="meta" style="margin-top:8px">Changes your journal vibe instantly, like it's 2005.</div>
+      </div>
+    </aside>
+    <main class="main" id="main"></main>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const moods=[
+  {id:'angsty',icon:'😔',label:'angsty'},{id:'ecstatic',icon:'😄',label:'ecstatic'},{id:'contemplative',icon:'🤔',label:'contemplative'},{id:'bored',icon:'😑',label:'bored'},
+  {id:'accomplished',icon:'😊',label:'accomplished'},{id:'lonely',icon:'😢',label:'lonely'},{id:'artistic',icon:'🎨',label:'artistic'},{id:'confused',icon:'😵',label:'confused'}
+];
+const friends=[
+  {name:'xXDarkAngelXx',status:'online',mood:'angsty'}, {name:'sk8erboi420',status:'online',mood:'bored'}, {name:'your_mom_lol',status:'away',mood:'ecstatic'}, {name:'glitter_tears',status:'online',mood:'artistic'}
+];
+let state={
+  view:'journal', selectedMood:'contemplative', theme:'classic', filter:'all',
+  entries:[
+    {id:1,author:'xX_midnight_poet_Xx',subject:'why does everything feel so loud',mood:'contemplative',music:'Dashboard Confessional - Screaming Infidelities',security:'Friends Only',body:"Dear journal,\n\nToday was... interesting. I can't stop thinking about how everyone else seems to have it figured out.\n\n*sighs*\n\nWhy is life so complicated?\n\n- Posted from school library computer",time:Date.now()-3600000*5,comments:[{who:'xXDarkAngelXx',text:'omg same!!'},{who:'sk8erboi420',text:'deep'}],tags:['feelings','school']},
+    {id:2,author:'glitter_tears',subject:'new layout!!!',mood:'artistic',music:'The Postal Service - Such Great Heights',security:'Public',body:"I spent FOUR HOURS on my new CSS layout and it finally works in IE and Firefox.\n\nDo NOT view in Netscape. I am begging you.",time:Date.now()-3600000*26,comments:[{who:'your_mom_lol',text:'it looks so cute!!'}],tags:['css','layout'],friend:true},
+    {id:3,author:'sk8erboi420',subject:'band practice was sick',mood:'ecstatic',music:'Blink-182 - First Date',security:'Public',body:"We almost nailed the bridge today. My mom said we're too loud but she just doesn't get it.\n\nGarage band summer is ON.",time:Date.now()-3600000*50,comments:[],tags:['music'],friend:true}
+  ]
+};
+let nextId=4;
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function fmt(ts){const d=new Date(ts); return d.toLocaleString([], {month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'});}
+function moodById(id){return moods.find(m=>m.id===id)||moods[2];}
+function applyTheme(){
+  const t=state.theme;
+  const root=document.documentElement.style;
+  if(t==='emo'){root.setProperty('--paper','#1d1b22');root.setProperty('--lj','#5b4b8a');root.setProperty('--ljd','#352a52');document.body.style.color='#eee';}
+  else if(t==='pink'){root.setProperty('--paper','#fde8f2');root.setProperty('--lj','#e07aa8');root.setProperty('--ljd','#b44f80');document.body.style.color='#333';}
+  else {root.setProperty('--paper','#f0e8d8');root.setProperty('--lj','#6699cc');root.setProperty('--ljd','#336699');document.body.style.color='#333';}
+  document.querySelectorAll('.main').forEach(m=>m.style.background=t==='emo'?'#2a2731':'#fafafa');
+  document.querySelectorAll('.panel,.entry,.preview-card,.empty').forEach(el=>{el.style.background=t==='emo'?'#332f3d':'#fff'; el.style.color=t==='emo'?'#eee':'#333'; el.style.borderColor=t==='emo'?'#555':'#ddd';});
+}
+function renderFriends(){
+  $('friendList').innerHTML=friends.map(f=>`<div class="friend"><div><span class="dot ${f.status==='away'?'away':''}"></span>${esc(f.name)}<div class="meta">${moodById(f.mood).icon} ${f.mood}</div></div><button class="tiny-btn" data-filter-user="${esc(f.name)}">View</button></div>`).join('');
+  $('friendList').querySelectorAll('[data-filter-user]').forEach(b=>b.onclick=()=>{state.filter=b.dataset.filterUser; state.view='friends'; setNav(); render();});
+}
+function stats(){
+  const mine=state.entries.filter(e=>e.author==='xX_midnight_poet_Xx');
+  $('statEntries').textContent=mine.length;
+  $('statComments').textContent=mine.reduce((s,e)=>s+e.comments.length,0);
+}
+function setNav(){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===state.view));}
+function entryHtml(e,showAuthor=true){
+  const m=moodById(e.mood);
+  const canInteract = e.security!=='Private' || e.author==='xX_midnight_poet_Xx';
+  return `<article class="entry">
+    <h4>${esc(e.subject||'(no subject)')}</h4>
+    <div class="entry-meta">${showAuthor?`<b>${esc(e.author)}</b> • `:''}${fmt(e.time)}<br>
+      Mood: <span class="badge">${m.icon} ${esc(e.mood)}</span> &nbsp; Music: <span class="badge">🎵 ${esc(e.music||'Silence')}</span> &nbsp; Security: <span class="badge">🔒 ${esc(e.security)}</span></div>
+    <div class="entry-body">${esc(e.body)}</div>
+    ${e.tags&&e.tags.length?`<div class="entry-tags">Tags: ${e.tags.map(t=>'#'+esc(t)).join(' ')}</div>`:''}
+    <div class="entry-actions">
+      <button class="tiny-btn" data-like="${e.id}">💙 <span>${e.likes||0}</span></button>
+      <button class="tiny-btn" data-toggle-comments="${e.id}">Comments (${e.comments.length})</button>
+    </div>
+    <div class="comment-box" id="cbox-${e.id}" style="display:none">
+      ${(e.comments||[]).map(c=>`<div class="comment"><span class="who">${esc(c.who)}:</span> ${esc(c.text)}</div>`).join('') || '<div class="meta">No comments yet.</div>'}
+      ${canInteract?`<form class="comment-form" data-comment="${e.id}"><input type="text" maxlength="140" placeholder="Leave a comment..." aria-label="Comment"><button class="tiny-btn" type="submit">Reply</button></form>`:'<div class="meta">Private entry.</div>'}
+    </div>
+  </article>`;
+}
+function bindEntryActions(){
+  document.querySelectorAll('[data-like]').forEach(b=>b.onclick=()=>{const e=state.entries.find(x=>x.id==b.dataset.like); e.likes=(e.likes||0)+1; render();});
+  document.querySelectorAll('[data-toggle-comments]').forEach(b=>b.onclick=()=>{const box=$('cbox-'+b.dataset.toggleComments); box.style.display=box.style.display==='none'?'block':'none';});
+  document.querySelectorAll('form[data-comment]').forEach(f=>f.onsubmit=ev=>{ev.preventDefault(); const inp=f.querySelector('input'); const text=inp.value.trim(); if(!text) return; const e=state.entries.find(x=>x.id==f.dataset.comment); e.comments.push({who:'xX_midnight_poet_Xx',text}); inp.value=''; stats(); render(); const box=$('cbox-'+e.id); if(box) box.style.display='block';});
+}
+function renderJournal(){
+  const mine=state.entries.filter(e=>e.author==='xX_midnight_poet_Xx').sort((a,b)=>b.time-a.time);
+  $('main').innerHTML=`<div class="tabs-note">Your personal corner of the internet. Angst optional but encouraged.</div>${mine.map(e=>entryHtml(e,false)).join('')||'<div class="empty">No entries yet. Time to overshare.</div>'}`;
+  bindEntryActions();
+}
+function renderFriendsFeed(){
+  let feed=state.entries.filter(e=>e.author!=='xX_midnight_poet_Xx' || e.security==='Public').sort((a,b)=>b.time-a.time);
+  if(state.filter!=='all') feed=feed.filter(e=>e.author===state.filter);
+  $('main').innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:12px"><div class="tabs-note" style="margin:0">Friends feed ${state.filter!=='all'?`— filtered to <b>${esc(state.filter)}</b>`:''}</div><div class="row"><select id="feedFilter"><option value="all">All friends</option>${friends.map(f=>`<option value="${esc(f.name)}">${esc(f.name)}</option>`).join('')}</select><button class="tiny-btn" id="clearFilter">Clear</button></div></div>${feed.map(e=>entryHtml(e,true)).join('')||'<div class="empty">No posts in this filter.</div>'}`;
+  const ff=$('feedFilter'); ff.value=state.filter; ff.onchange=e=>{state.filter=e.target.value; render();};
+  $('clearFilter').onclick=()=>{state.filter='all'; render();};
+  bindEntryActions();
+}
+function renderUpdate(){
+  const m=moodById(state.selectedMood);
+  $('main').innerHTML=`<h2 style="color:var(--ljd);margin-bottom:14px">Update Journal</h2>
+    <div class="preview-card" id="previewCard" style="display:none"></div>
+    <div class="panel" style="padding:18px">
+      <div class="form-row"><label for="subject">Subject</label><input id="subject" type="text" maxlength="80" placeholder="A day in the life..."></div>
+      <div class="form-row"><label>Current Mood: <span class="badge" id="moodBadge">${m.icon} ${m.label}</span></label>
+        <div class="mood-selector" id="moodSel">${moods.map(x=>`<button type="button" class="mood-btn ${x.id===state.selectedMood?'selected':''}" data-mood="${x.id}"><div class="mood-icon">${x.icon}</div><div class="mood-text">${x.label}</div></button>`).join('')}</div>
+      </div>
+      <div class="form-row"><label for="music">Current Music</label><input id="music" type="text" maxlength="80" placeholder="Dashboard Confessional - Screaming Infidelities"></div>
+      <div class="form-row"><label for="tags">Tags (comma separated)</label><input id="tags" type="text" placeholder="emo, school, feelings"></div>
+      <div class="form-row"><label for="body">Entry</label><textarea id="body" placeholder="Dear journal,\n\nToday was..."></textarea></div>
+      <div class="form-row"><label for="security">Security Level</label><select id="security"><option>Public</option><option>Friends Only</option><option>Private</option><option>Custom Friends Group</option></select></div>
+      <div class="row"><button class="post-btn" id="postBtn">Post to LiveJournal</button><button class="preview-btn" id="previewBtn" type="button">Preview</button><span class="meta" id="draftMsg"></span></div>
+    </div>`;
+  document.querySelectorAll('[data-mood]').forEach(b=>b.onclick=()=>{state.selectedMood=b.dataset.mood; $('moodBadge').textContent=`${moodById(state.selectedMood).icon} ${state.selectedMood}`; document.querySelectorAll('.mood-btn').forEach(x=>x.classList.toggle('selected',x.dataset.mood===state.selectedMood)); $('userStatus').innerHTML=`Current: ${esc(state.selectedMood)}<br>Listening: ${esc($('music').value||'Dashboard Confessional')}`;});
+  $('music').addEventListener('input',e=>{$('userStatus').innerHTML=`Current: ${esc(state.selectedMood)}<br>Listening: ${esc(e.target.value||'Silence')}`;});
+  $('previewBtn').onclick=()=>{
+    const p=getForm(); const m=moodById(p.mood);
+    const card=$('previewCard'); card.style.display='block';
+    card.innerHTML=`<h3 style="color:var(--ljd);margin-bottom:8px">Preview</h3><div class="entry-meta"><b>xX_midnight_poet_Xx</b> • ${fmt(Date.now())}<br>Mood: <span class="badge">${m.icon} ${esc(p.mood)}</span> &nbsp; Music: <span class="badge">🎵 ${esc(p.music||'Silence')}</span> &nbsp; Security: <span class="badge">🔒 ${esc(p.security)}</span></div><h4 style="color:var(--ljd);margin-bottom:8px">${esc(p.subject||'(no subject)')}</h4><div class="entry-body">${esc(p.body||'(empty entry)')}</div>`;
+    card.scrollIntoView({behavior:'smooth',block:'nearest'});
+  };
+  $('postBtn').onclick=()=>{
+    const p=getForm();
+    if(!p.subject.trim() && !p.body.trim()) { $('draftMsg').textContent='Write something first.'; return; }
+    state.entries.unshift({id:nextId++,author:'xX_midnight_poet_Xx',subject:p.subject.trim()||'(no subject)',mood:p.mood,music:p.music.trim()||'Silence',security:p.security,body:p.body.trim(),time:Date.now(),comments:[],tags:p.tags,likes:0});
+    $('userStatus').innerHTML=`Current: ${esc(p.mood)}<br>Listening: ${esc(p.music||'Silence')}`;
+    stats(); state.view='journal'; setNav(); render();
+  };
+}
+function getForm(){
+  return {subject:$('subject').value,mood:state.selectedMood,music:$('music').value,security:$('security').value,body:$('body').value,tags:$('tags').value.split(',').map(t=>t.trim()).filter(Boolean).slice(0,6)};
+}
+function renderProfile(){
+  const mine=state.entries.filter(e=>e.author==='xX_midnight_poet_Xx');
+  const latest=mine[0];
+  $('main').innerHTML=`<h2 style="color:var(--ljd);margin-bottom:14px">Profile</h2>
+    <div class="panel"><div class="profile" style="margin-bottom:12px"><div class="avatar" style="width:72px;height:72px;font-size:36px">🦋</div><div><div class="user" style="font-size:20px">xX_midnight_poet_Xx</div><div class="meta">Name: Alex // 17 // "it's not a phase" // HTML is my passion</div></div></div>
+    <div class="row"><span class="badge">Mood: ${moodById(state.selectedMood).icon} ${esc(state.selectedMood)}</span><span class="badge">Entries: ${mine.length}</span><span class="badge">Friends: ${friends.length}</span></div></div>
+    <div class="panel"><h3>Bio</h3><div class="entry-body" style="font-size:13px">I write long posts, add too many lyrics, and customize my layout at 2 AM. Comment if you read this. Friends-only drama stays friends-only.</div></div>
+    <div class="panel"><h3>Latest Entry</h3>${latest?entryHtml(latest,false):'<div class="meta">No entries yet.</div>'}</div>`;
+  bindEntryActions();
+}
+function render(){
+  if(state.view==='journal') renderJournal();
+  else if(state.view==='friends') renderFriendsFeed();
+  else if(state.view==='update') renderUpdate();
+  else renderProfile();
+  stats(); applyTheme();
+}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{state.view=b.dataset.view; setNav(); render();});
+$('themeSel').onchange=e=>{state.theme=e.target.value; render();};
+renderFriends(); setNav(); render();
+</script>
 
 <!-- back-to-museum -->
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>

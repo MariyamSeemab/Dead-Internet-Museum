@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medium - Early Era (2012-2015)</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Charter, Georgia, serif; background: #fafafa; color: rgba(0,0,0,0.8); }
+        .progress { position:fixed; top:0; left:0; height:3px; background:#03a87c; width:0; z-index:200; }
+        .header { background: white; border-bottom: 1px solid rgba(0,0,0,0.05); padding: 18px 0; position: sticky; top: 0; z-index: 100; backdrop-filter: blur(8px); }
+        .header-content { max-width: 1040px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; gap:12px; }
+        .logo { font-size: 36px; font-weight: 700; letter-spacing: -2px; color: #000; cursor:pointer; font-family: Georgia, serif; }
+        .nav { display: flex; gap: 20px; font-size: 14px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; flex-wrap:wrap; justify-content:flex-end; }
+        .nav-item { color: rgba(0,0,0,0.6); cursor: pointer; transition: color 0.2s; background:none; border:none; font:inherit; padding:4px 0; }
+        .nav-item:hover, .nav-item.active { color: rgba(0,0,0,0.95); }
+        .container { max-width: 760px; margin: 40px auto; padding: 0 20px 80px; }
+        .article { background: white; padding: 52px; margin-bottom: 28px; box-shadow: 0 1px 4px rgba(0,0,0,0.04); }
+        .article-meta { display: flex; align-items: center; gap: 15px; margin-bottom: 30px; }
+        .author-avatar { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 18px; flex:0 0 48px; }
+        .author-info { flex: 1; min-width:0; }
+        .author-name { font-weight: 600; font-size: 14px; color: rgba(0,0,0,0.9); margin-bottom: 4px; font-family: -apple-system, sans-serif; }
+        .article-date { font-size: 13px; color: rgba(0,0,0,0.5); font-family: -apple-system, sans-serif; }
+        .follow-btn, .publish-btn { background: #03a87c; color: white; border: none; padding: 8px 16px; border-radius: 4px; font-weight: 600; font-size: 14px; cursor: pointer; font-family: -apple-system, sans-serif; }
+        .follow-btn:hover, .publish-btn:hover { background: #038968; }
+        .follow-btn.following { background:#fff; color:#03a87c; border:1px solid #03a87c; }
+        .article-title { font-size: clamp(32px,5vw,44px); font-weight: 700; line-height: 1.2; margin-bottom: 18px; color: rgba(0,0,0,0.92); letter-spacing: -0.5px; }
+        .article-subtitle { font-size: 24px; line-height: 1.45; color: rgba(0,0,0,0.58); margin-bottom: 34px; font-weight: 400; }
+        .article-image { width: calc(100% + 104px); height: 360px; margin: 0 -52px 36px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; font-size: 110px; }
+        .article-body { font-size: 21px; line-height: 1.8; color: rgba(0,0,0,0.82); }
+        .article-body p { margin-bottom: 30px; }
+        .article-body p:first-child:first-letter { font-size: 72px; line-height: 72px; float: left; margin-right: 10px; margin-top: 5px; font-weight: 700; }
+        .pullquote { font-size: 30px; line-height: 1.45; font-style: italic; color: rgba(0,0,0,0.58); border-left: 4px solid rgba(0,0,0,0.85); padding-left: 28px; margin: 36px 0; }
+        .article-actions { display: flex; align-items: center; gap: 22px; padding: 26px 0; border-top: 1px solid rgba(0,0,0,0.06); border-bottom: 1px solid rgba(0,0,0,0.06); margin-top: 34px; font-family: -apple-system, sans-serif; flex-wrap:wrap; }
+        .action-btn { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; color: rgba(0,0,0,0.6); transition: color 0.2s; font-size: 14px; background:none; border:none; font-family:inherit; }
+        .action-btn:hover { color: rgba(0,0,0,0.92); } .action-btn.active { color: #03a87c; }
+        .clap-count { font-weight: 600; min-width:18px; text-align:left; }
+        .tags { display: flex; gap: 10px; margin-top: 28px; flex-wrap: wrap; }
+        .tag { background: #f2f2f2; padding: 8px 14px; border-radius: 4px; font-size: 14px; color: rgba(0,0,0,0.62); font-family: -apple-system, sans-serif; cursor: pointer; border:none; }
+        .tag:hover, .tag.active { background: #e8e8e8; color: rgba(0,0,0,0.85); }
+        .responses, .related-stories { margin-top: 34px; }
+        .section-title { font-size: 24px; font-weight: 700; margin-bottom: 20px; font-family: -apple-system, sans-serif; }
+        .response-form { background:#fff; padding:22px; box-shadow:0 1px 4px rgba(0,0,0,.04); margin-bottom:20px; }
+        .response-form input, .response-form textarea { width:100%; padding:12px; border:1px solid #ddd; font:15px -apple-system,sans-serif; margin-bottom:10px; border-radius:4px; }
+        .response-form textarea { min-height:110px; resize:vertical; }
+        .response { background: white; padding: 22px; margin-bottom: 14px; border-radius: 4px; box-shadow: 0 1px 4px rgba(0,0,0,0.04); }
+        .response .who { font:600 14px -apple-system,sans-serif; color:rgba(0,0,0,.85); margin-bottom:4px; }
+        .response .when { font:12px -apple-system,sans-serif; color:rgba(0,0,0,.45); margin-bottom:10px; }
+        .response p { font:16px/1.7 Georgia,serif; color:rgba(0,0,0,.78); }
+        .story-card { background: white; padding: 28px; margin-bottom: 18px; border-radius: 4px; box-shadow: 0 1px 4px rgba(0,0,0,0.04); cursor: pointer; transition: all 0.2s; }
+        .story-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.08); transform:translateY(-1px); }
+        .story-title { font-size: 22px; font-weight: 700; margin-bottom: 8px; color: rgba(0,0,0,0.9); }
+        .story-preview { font-size: 16px; line-height: 1.6; color: rgba(0,0,0,0.6); margin-bottom: 14px; }
+        .story-meta { display: flex; align-items: center; gap: 10px; font-size: 13px; color: rgba(0,0,0,0.5); font-family: -apple-system, sans-serif; flex-wrap:wrap; }
+        .hidden { display:none !important; }
+        .toast { position: fixed; bottom: 24px; right: 20px; background: rgba(0,0,0,0.9); color: white; padding: 12px 18px; border-radius: 4px; font-size: 14px; font-family: -apple-system, sans-serif; z-index: 10000; opacity:0; transform:translateY(10px); transition:.2s; }
+        .toast.show { opacity:1; transform:none; }
+        .beta-badge { position: fixed; bottom: 20px; left: 20px; background: #03a87c; color: white; padding: 9px 16px; border-radius: 4px; font-size: 12px; font-weight: 600; font-family: -apple-system, sans-serif; box-shadow: 0 4px 12px rgba(3, 168, 124, 0.25); z-index:50; }
+        @media (max-width: 760px) { .article { padding:28px 20px; } .article-image { width: calc(100% + 40px); margin:0 -20px 28px; height:240px; font-size:72px; } .article-body { font-size:19px; } .pullquote { font-size:24px; } .beta-badge{display:none;} }
+    </style>
+</head>
+<body>
+    <div class="progress" id="progress"></div>
+    <div class="header">
+        <div class="header-content">
+            <div class="logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">M</div>
+            <div class="nav">
+                <button class="nav-item active" data-nav="home" onclick="setNav('home')">Home</button>
+                <button class="nav-item" data-nav="top" onclick="setNav('top')">Top Stories</button>
+                <button class="nav-item" data-nav="responses" onclick="scrollToResponses()">Responses</button>
+                <button class="nav-item" data-nav="bookmark" onclick="toggleBookmark()">Reading List</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <article class="article" id="article">
+            <div class="article-meta">
+                <div class="author-avatar">SE</div>
+                <div class="author-info">
+                    <div class="author-name">Sarah Evans</div>
+                    <div class="article-date">Dec 1, 2026 · 8 min read · <span id="readState">In progress</span></div>
+                </div>
+                <button class="follow-btn" id="followBtn" onclick="toggleFollow()">Follow</button>
+            </div>
+
+            <h1 class="article-title" id="articleTitle">The Art of Mindful Living in a Digital Age</h1>
+            <h2 class="article-subtitle" id="articleSubtitle">How to find balance and presence when technology demands our constant attention</h2>
+            <div class="article-image" id="articleImage">🧘</div>
+            <div class="article-body" id="articleBody">
+                <p>We live in an era of unprecedented connectivity, yet many of us feel more disconnected than ever. The constant buzz of notifications, the endless scroll of social media feeds, and the pressure to be perpetually available have created a paradox: we're always online, but rarely present.</p>
+                <p>This isn't just anecdotal observation—research shows that the average person checks their phone over 150 times per day. That's once every six minutes during waking hours. Each interruption pulls us away from the moment we're in, fragmenting our attention and diminishing our capacity for deep thought and genuine connection.</p>
+                <div class="pullquote">"The quality of our attention determines the quality of our lives."</div>
+                <p>But it doesn't have to be this way. Mindfulness—the practice of being fully present in the current moment—offers a powerful antidote to digital distraction. By cultivating awareness of our technology use and implementing intentional boundaries, we can reclaim our attention and, with it, our lives.</p>
+                <p>The first step is awareness. Notice when you reach for your phone automatically. What triggers that impulse? Boredom? Anxiety? The fear of missing out? Understanding your patterns is the foundation of change.</p>
+                <p>Next, create technology-free zones in your life. Perhaps it's the dinner table, or the first hour after waking up, or the last hour before bed. These sacred spaces allow your mind to rest and reset, free from the constant stimulation of screens.</p>
+            </div>
+
+            <div class="article-actions">
+                <button class="action-btn" id="clapBtn" onclick="clap()"><span id="clapIcon">👏</span> <span class="clap-count" id="clapCount">247</span></button>
+                <button class="action-btn" id="bookmarkBtn" onclick="toggleBookmark()"><span id="bookmarkIcon">🔖</span> <span id="bookmarkText">Bookmark</span></button>
+                <button class="action-btn" onclick="scrollToResponses()"><span>💬</span> <span id="responseCountLabel">2 responses</span></button>
+                <button class="action-btn" onclick="shareArticle()"><span>📤</span> <span>Share</span></button>
+            </div>
+
+            <div class="tags" id="tags">
+                <button class="tag active" data-tag="all" onclick="filterTag('all')">All</button>
+                <button class="tag" data-tag="Mindfulness" onclick="filterTag('Mindfulness')">Mindfulness</button>
+                <button class="tag" data-tag="Technology" onclick="filterTag('Technology')">Technology</button>
+                <button class="tag" data-tag="Self Improvement" onclick="filterTag('Self Improvement')">Self Improvement</button>
+                <button class="tag" data-tag="Digital Wellness" onclick="filterTag('Digital Wellness')">Digital Wellness</button>
+            </div>
+        </article>
+
+        <section class="responses" id="responsesSection">
+            <div class="section-title">Responses</div>
+            <div class="response-form">
+                <input id="respName" type="text" placeholder="Your name" maxlength="40">
+                <textarea id="respText" placeholder="Write a response..." maxlength="500"></textarea>
+                <button class="publish-btn" onclick="publishResponse()">Publish response</button>
+            </div>
+            <div id="responseList"></div>
+        </section>
+
+        <section class="related-stories">
+            <div class="section-title" id="relatedTitle">Related Stories</div>
+            <div id="storyList"></div>
+        </section>
+    </div>
+
+    <div class="beta-badge">Public Beta</div>
+    <div class="toast" id="toast"></div>
+
+    <script>
+        const state = {
+            claps: 247, userClaps: 0, bookmarked: false, following: false, nav: 'home', tag: 'all',
+            responses: [
+                {name:'Maya R.', when:'2 hours ago', text:'The part about technology-free zones hit hard. I started leaving my phone in another room at dinner and it changed the whole vibe.'},
+                {name:'Jonah P.', when:'Yesterday', text:'Beautifully written. The pull quote is going in my notebook.'}
+            ],
+            stories: [
+                {id:'s1', title:'How I Quit Social Media for 30 Days', preview:'What I learned from disconnecting completely and why I\'m not going back...', author:'Mike Johnson', read:'5 min read', claps:156, tags:['Technology','Digital Wellness'], image:'📵', body:['I deleted every social app for 30 days. The first week was twitchy. The second week was quiet. By week four, I noticed how much more room I had for actual thought.','The biggest surprise was not productivity. It was boredom. Boredom turned out to be useful.']},
+                {id:'s2', title:'The Science of Digital Distraction', preview:'New research reveals how notifications rewire our brains and what we can do about it...', author:'Dr. Emily Chen', read:'12 min read', claps:892, tags:['Technology','Mindfulness'], image:'🔬', body:['Notifications exploit the same reward loops that make slot machines compelling. Variable rewards keep us checking.','The answer is not willpower alone; it is environment design. Turn off defaults that were never chosen by you.']},
+                {id:'s3', title:'My Morning Routine Changed Everything', preview:'Starting the day without screens transformed my productivity and mental health...', author:'Alex Rivera', read:'7 min read', claps:423, tags:['Self Improvement','Digital Wellness'], image:'🌅', body:['For years my first act was checking email. Now I drink water, stretch, and write three lines in a notebook before touching a screen.','It sounds small because it is. Small habits are how the day gets its shape back.']}
+            ],
+            currentArticle: 'main'
+        };
+        const mainArticle = {
+            title:'The Art of Mindful Living in a Digital Age',
+            subtitle:'How to find balance and presence when technology demands our constant attention',
+            image:'🧘',
+            body: document.getElementById('articleBody').innerHTML
+        };
+        const $ = id => document.getElementById(id);
+        function esc(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+        function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('show'),1800); }
+
+        function renderResponses(){
+            $('responseList').innerHTML = state.responses.map(r=>`<div class="response"><div class="who">${esc(r.name)}</div><div class="when">${esc(r.when)}</div><p>${esc(r.text)}</p></div>`).join('');
+            $('responseCountLabel').textContent = state.responses.length + ' response' + (state.responses.length!==1?'s':'');
+        }
+        function renderStories(){
+            const list = state.stories.filter(s => state.tag==='all' || s.tags.includes(state.tag));
+            $('storyList').innerHTML = list.map(s=>`
+                <div class="story-card" onclick="openStory('${s.id}')">
+                    <div class="story-title">${esc(s.title)}</div>
+                    <div class="story-preview">${esc(s.preview)}</div>
+                    <div class="story-meta"><span>${esc(s.author)}</span><span>·</span><span>${esc(s.read)}</span><span>·</span><span>${s.claps} 👏</span><span>·</span><span>${esc(s.tags.join(', '))}</span></div>
+                </div>`).join('') || '<div class="response"><p>No stories for this tag yet.</p></div>';
+            $('relatedTitle').textContent = state.nav==='top' ? 'Top Stories' : 'Related Stories';
+        }
+
+        window.clap = function(){
+            if(state.userClaps >= 20){ toast('You\'ve clapped 20 times. That\'s plenty of applause.'); return; }
+            state.userClaps++; state.claps++;
+            $('clapCount').textContent = state.claps;
+            $('clapBtn').classList.add('active');
+            const icon = $('clapIcon'); icon.style.transform='scale(1.4)'; setTimeout(()=>icon.style.transform='scale(1)',150);
+        };
+        window.toggleFollow = function(){
+            state.following = !state.following;
+            $('followBtn').textContent = state.following ? 'Following' : 'Follow';
+            $('followBtn').classList.toggle('following', state.following);
+            toast(state.following ? 'Following Sarah Evans' : 'Unfollowed');
+        };
+        window.toggleBookmark = function(){
+            state.bookmarked = !state.bookmarked;
+            $('bookmarkBtn').classList.toggle('active', state.bookmarked);
+            $('bookmarkText').textContent = state.bookmarked ? 'Saved' : 'Bookmark';
+            toast(state.bookmarked ? 'Saved to your Reading List' : 'Removed from Reading List');
+        };
+        window.shareArticle = function(){
+            const text = document.title + ' — ' + $('articleTitle').textContent;
+            if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(()=>toast('Link copied')).catch(()=>toast('Share: ' + text));
+            else toast('Share: ' + text);
+        };
+        window.publishResponse = function(){
+            const name = $('respName').value.trim() || 'Anonymous Reader';
+            const text = $('respText').value.trim();
+            if(!text){ toast('Write a response first.'); return; }
+            state.responses.unshift({name, when:'Just now', text});
+            $('respName').value=''; $('respText').value='';
+            renderResponses(); toast('Response published');
+        };
+        window.scrollToResponses = function(){ $('responsesSection').scrollIntoView({behavior:'smooth', block:'start'}); };
+        window.filterTag = function(tag){
+            state.tag = tag;
+            document.querySelectorAll('.tag').forEach(t=>t.classList.toggle('active', t.dataset.tag===tag));
+            renderStories();
+            if(tag!=='all') toast('Filtering by '+tag);
+        };
+        window.setNav = function(nav){
+            state.nav = nav;
+            document.querySelectorAll('.nav-item[data-nav]').forEach(n=>n.classList.toggle('active', n.dataset.nav===nav));
+            if(nav==='top'){ state.tag='all'; document.querySelectorAll('.tag').forEach(t=>t.classList.toggle('active', t.dataset.tag==='all')); renderStories(); document.querySelector('.related-stories').scrollIntoView({behavior:'smooth'}); }
+            if(nav==='home'){ window.scrollTo({top:0,behavior:'smooth'}); }
+        };
+        window.openStory = function(id){
+            const s = state.stories.find(x=>x.id===id); if(!s) return;
+            state.currentArticle = id;
+            $('articleTitle').textContent = s.title;
+            $('articleSubtitle').textContent = s.preview;
+            $('articleImage').textContent = s.image;
+            $('articleBody').innerHTML = s.body.map(p=>`<p>${esc(p)}</p>`).join('') + `<div class="pullquote">"Good writing on the early web felt personal, thoughtful, and unhurried."</div><p><button class="publish-btn" onclick="restoreMain()">Back to main article</button></p>`;
+            $('readState').textContent = 'Story view';
+            window.scrollTo({top:0,behavior:'smooth'});
+            toast('Opened: '+s.title);
+        };
+        window.restoreMain = function(){
+            state.currentArticle='main';
+            $('articleTitle').textContent = mainArticle.title;
+            $('articleSubtitle').textContent = mainArticle.subtitle;
+            $('articleImage').textContent = mainArticle.image;
+            $('articleBody').innerHTML = mainArticle.body;
+            $('readState').textContent = 'In progress';
+            window.scrollTo({top:0,behavior:'smooth'});
+        };
+
+        function onScroll(){
+            const h = document.documentElement;
+            const max = h.scrollHeight - h.clientHeight;
+            const pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
+            $('progress').style.width = pct + '%';
+            $('readState').textContent = pct > 92 ? 'Finished' : 'In progress';
+        }
+        document.addEventListener('scroll', onScroll, {passive:true});
+        renderResponses(); renderStories(); onScroll();
+    </script>
+
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

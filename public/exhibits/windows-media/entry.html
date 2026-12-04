@@ -1,593 +1,163 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Windows Media Player</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #0078d7 0%, #005a9e 100%);
-            color: #fff;
-            overflow: hidden;
-            height: 100vh;
-        }
-
-        .wmp-window {
-            background: linear-gradient(to bottom, #2a2a2a, #1a1a1a);
-            border: 1px solid #000;
-            border-radius: 8px 8px 0 0;
-            overflow: hidden;
-            max-width: 900px;
-            margin: 30px auto;
-            box-shadow: 0 10px 50px rgba(0,0,0,0.5);
-        }
-
-        .title-bar {
-            background: linear-gradient(to bottom, #4a90e2, #357abd);
-            padding: 8px 12px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            border-bottom: 1px solid #2a5a8a;
-        }
-
-        .title-text {
-            font-size: 12px;
-            font-weight: bold;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .window-controls {
-            display: flex;
-            gap: 5px;
-        }
-
-        .window-btn {
-            width: 20px;
-            height: 20px;
-            border-radius: 2px;
-            border: 1px solid rgba(255,255,255,0.3);
-            background: rgba(255,255,255,0.1);
-            color: white;
-            font-size: 10px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .menu-bar {
-            background: #2a2a2a;
-            padding: 8px 12px;
-            display: flex;
-            gap: 15px;
-            border-bottom: 1px solid #000;
-        }
-
-        .menu-item {
-            color: #fff;
-            font-size: 11px;
-            cursor: pointer;
-            padding: 3px 8px;
-            border-radius: 2px;
-        }
-
-        .menu-item:hover {
-            background: #357abd;
-        }
-
-        .toolbar {
-            background: #2a2a2a;
-            padding: 8px 12px;
-            display: flex;
-            gap: 5px;
-            border-bottom: 1px solid #000;
-        }
-
-        .toolbar-btn {
-            background: #3a3a3a;
-            border: 1px solid #555;
-            color: white;
-            padding: 6px 12px;
-            border-radius: 3px;
-            font-size: 11px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .toolbar-btn:hover {
-            background: #4a4a4a;
-        }
-
-        .content-area {
-            display: grid;
-            grid-template-columns: 200px 1fr;
-            height: 500px;
-        }
-
-        .sidebar {
-            background: #2a2a2a;
-            border-right: 1px solid #000;
-            overflow-y: auto;
-        }
-
-        .sidebar-section {
-            padding: 15px;
-            border-bottom: 1px solid #1a1a1a;
-        }
-
-        .sidebar-title {
-            font-size: 11px;
-            font-weight: bold;
-            color: #4a90e2;
-            margin-bottom: 10px;
-            text-transform: uppercase;
-        }
-
-        .sidebar-menu {
-            list-style: none;
-        }
-
-        .sidebar-item {
-            padding: 8px;
-            font-size: 12px;
-            cursor: pointer;
-            border-radius: 3px;
-            margin-bottom: 3px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .sidebar-item:hover {
-            background: #3a3a3a;
-        }
-
-        .sidebar-item.active {
-            background: #357abd;
-        }
-
-        .main-content {
-            background: #1a1a1a;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .visualization {
-            flex: 1;
-            background: #000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-bottom: 1px solid #2a2a2a;
-            position: relative;
-        }
-
-        .vis-display {
-            width: 100%;
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 128px;
-        }
-
-        .vis-bars {
-            display: flex;
-            align-items: flex-end;
-            gap: 5px;
-            height: 150px;
-        }
-
-        .vis-bar {
-            width: 15px;
-            background: linear-gradient(to top, #4a90e2, #357abd);
-            border-radius: 2px 2px 0 0;
-            animation: bounce 0.8s ease-in-out infinite;
-        }
-
-        .vis-bar:nth-child(1) { height: 60%; animation-delay: 0s; }
-        .vis-bar:nth-child(2) { height: 80%; animation-delay: 0.1s; }
-        .vis-bar:nth-child(3) { height: 100%; animation-delay: 0.2s; }
-        .vis-bar:nth-child(4) { height: 70%; animation-delay: 0.3s; }
-        .vis-bar:nth-child(5) { height: 90%; animation-delay: 0.4s; }
-        .vis-bar:nth-child(6) { height: 85%; animation-delay: 0.5s; }
-        .vis-bar:nth-child(7) { height: 65%; animation-delay: 0.6s; }
-        .vis-bar:nth-child(8) { height: 75%; animation-delay: 0.7s; }
-
-        @keyframes bounce {
-            0%, 100% { transform: scaleY(1); }
-            50% { transform: scaleY(0.6); }
-        }
-
-        .now-playing-info {
-            position: absolute;
-            bottom: 20px;
-            left: 20px;
-            background: rgba(0,0,0,0.7);
-            padding: 15px;
-            border-radius: 5px;
-        }
-
-        .np-title {
-            font-size: 18px;
-            font-weight: bold;
-            margin-bottom: 5px;
-        }
-
-        .np-artist {
-            font-size: 14px;
-            color: #4a90e2;
-        }
-
-        .playlist-area {
-            height: 200px;
-            overflow-y: auto;
-            background: #1a1a1a;
-        }
-
-        .playlist-header {
-            background: #2a2a2a;
-            padding: 8px 12px;
-            display: grid;
-            grid-template-columns: 40px 1fr 150px 80px;
-            gap: 10px;
-            font-size: 11px;
-            font-weight: bold;
-            border-bottom: 1px solid #000;
-        }
-
-        .playlist-item {
-            padding: 8px 12px;
-            display: grid;
-            grid-template-columns: 40px 1fr 150px 80px;
-            gap: 10px;
-            font-size: 12px;
-            border-bottom: 1px solid #2a2a2a;
-            cursor: pointer;
-        }
-
-        .playlist-item:hover {
-            background: #2a2a2a;
-        }
-
-        .playlist-item.playing {
-            background: #357abd;
-        }
-
-        .player-controls-bar {
-            background: linear-gradient(to bottom, #2a2a2a, #1a1a1a);
-            padding: 15px;
-            border-top: 1px solid #000;
-        }
-
-        .controls {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            margin-bottom: 15px;
-        }
-
-        .control-btn {
-            background: #3a3a3a;
-            border: 1px solid #555;
-            color: white;
-            width: 40px;
-            height: 40px;
-            border-radius: 5px;
-            font-size: 18px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .control-btn:hover {
-            background: #4a4a4a;
-        }
-
-        .control-btn.play {
-            width: 50px;
-            height: 50px;
-            background: #4a90e2;
-            border-color: #357abd;
-            font-size: 24px;
-        }
-
-        .control-btn.play:hover {
-            background: #357abd;
-        }
-
-        .seek-bar {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 10px;
-        }
-
-        .time {
-            font-size: 11px;
-            color: #999;
-            min-width: 50px;
-        }
-
-        .seek-track {
-            flex: 1;
-            height: 8px;
-            background: #3a3a3a;
-            border-radius: 4px;
-            cursor: pointer;
-            position: relative;
-        }
-
-        .seek-fill {
-            height: 100%;
-            background: #4a90e2;
-            width: 35%;
-            border-radius: 4px;
-        }
-
-        .bottom-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .volume-control {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .volume-btn {
-            background: transparent;
-            border: none;
-            color: white;
-            cursor: pointer;
-            font-size: 16px;
-        }
-
-        .volume-track {
-            width: 100px;
-            height: 6px;
-            background: #3a3a3a;
-            border-radius: 3px;
-            cursor: pointer;
-        }
-
-        .volume-fill {
-            height: 100%;
-            background: #4a90e2;
-            width: 70%;
-            border-radius: 3px;
-        }
-
-        .status-text {
-            font-size: 11px;
-            color: #999;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Windows Media Player</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:linear-gradient(135deg,#0078d7 0%,#005a9e 100%);color:#fff;min-height:100vh;padding:20px}
+.wmp-window{background:linear-gradient(to bottom,#2a2a2a,#1a1a1a);border:1px solid #000;border-radius:8px 8px 0 0;overflow:hidden;max-width:980px;margin:0 auto;box-shadow:0 10px 50px rgba(0,0,0,.5)}
+.title-bar{background:linear-gradient(to bottom,#4a90e2,#357abd);padding:8px 12px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #2a5a8a}
+.title-text{font-size:12px;font-weight:700;display:flex;align-items:center;gap:8px}
+.window-controls{display:flex;gap:5px}.window-btn{width:20px;height:20px;border-radius:2px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-size:10px;cursor:pointer}
+.menu-bar{background:#2a2a2a;padding:8px 12px;display:flex;gap:12px;border-bottom:1px solid #000;flex-wrap:wrap}
+.menu-item{color:#fff;font-size:11px;cursor:pointer;padding:3px 8px;border-radius:2px}.menu-item:hover{background:#357abd}
+.toolbar{background:#2a2a2a;padding:8px 12px;display:flex;gap:5px;border-bottom:1px solid #000;flex-wrap:wrap}
+.toolbar-btn{background:#3a3a3a;border:1px solid #555;color:#fff;padding:6px 12px;border-radius:3px;font-size:11px;cursor:pointer}.toolbar-btn:hover{background:#4a4a4a}
+.content-area{display:grid;grid-template-columns:210px 1fr;min-height:500px}
+.sidebar{background:#2a2a2a;border-right:1px solid #000;overflow-y:auto}
+.sidebar-section{padding:14px;border-bottom:1px solid #1a1a1a}
+.sidebar-title{font-size:11px;font-weight:700;color:#4a90e2;margin-bottom:10px;text-transform:uppercase}
+.sidebar-item{padding:8px;font-size:12px;cursor:pointer;border-radius:3px;margin-bottom:3px;display:flex;align-items:center;gap:8px}.sidebar-item:hover{background:#3a3a3a}.sidebar-item.active{background:#357abd}
+.main-content{background:#1a1a1a;display:flex;flex-direction:column;min-width:0}
+.visualization{flex:1;min-height:260px;background:#000;display:flex;align-items:center;justify-content:center;border-bottom:1px solid #2a2a2a;position:relative;overflow:hidden}
+.vis-bars{display:flex;align-items:flex-end;gap:5px;height:150px}
+.vis-bar{width:14px;background:linear-gradient(to top,#4a90e2,#357abd);border-radius:2px 2px 0 0;height:20px;transition:height .08s linear}
+.album{width:170px;height:170px;border-radius:8px;background:linear-gradient(135deg,#4a90e2,#1d4f7a);display:flex;align-items:center;justify-content:center;font-size:72px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.now-playing-info{position:absolute;bottom:16px;left:16px;background:rgba(0,0,0,.65);padding:14px;border-radius:5px;max-width:calc(100% - 32px)}
+.np-title{font-size:18px;font-weight:700;margin-bottom:4px}.np-artist{font-size:13px;color:#4a90e2}
+.playlist-area{height:210px;overflow-y:auto;background:#1a1a1a}
+.playlist-header,.playlist-item{padding:8px 12px;display:grid;grid-template-columns:40px 1fr 150px 70px;gap:10px;font-size:12px}
+.playlist-header{background:#2a2a2a;font-size:11px;font-weight:700;border-bottom:1px solid #000;position:sticky;top:0}
+.playlist-item{border-bottom:1px solid #2a2a2a;cursor:pointer}.playlist-item:hover{background:#2a2a2a}.playlist-item.playing{background:#357abd}
+.player-controls-bar{background:linear-gradient(to bottom,#2a2a2a,#1a1a1a);padding:14px;border-top:1px solid #000}
+.controls{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.control-btn{background:#3a3a3a;border:1px solid #555;color:#fff;width:40px;height:40px;border-radius:5px;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center}.control-btn:hover{background:#4a4a4a}.control-btn.active{border-color:#4a90e2;color:#4a90e2}
+.control-btn.play{width:50px;height:50px;background:#4a90e2;border-color:#357abd;font-size:24px}.control-btn.play:hover{background:#357abd}
+.seek-bar{display:flex;align-items:center;gap:10px;margin-bottom:10px}.time{font-size:11px;color:#bbb;min-width:44px}.seek-track{flex:1}
+.seek-track input,.volume-track input{width:100%;accent-color:#4a90e2;cursor:pointer}
+.bottom-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.volume-control{display:flex;align-items:center;gap:10px}.volume-btn{background:transparent;border:0;color:#fff;cursor:pointer;font-size:16px}.volume-track{width:120px}
+.status-text{font-size:11px;color:#999}
+.toast{position:fixed;bottom:18px;right:18px;background:#111;color:#fff;padding:10px 14px;border-radius:6px;font-size:13px;opacity:0;transform:translateY(8px);transition:.2s;z-index:9999}.toast.show{opacity:1;transform:none}
+@media (max-width:860px){.content-area{grid-template-columns:1fr}.sidebar{border-right:0;border-bottom:1px solid #000}.playlist-header,.playlist-item{grid-template-columns:34px 1fr 70px}.playlist-header :nth-child(3),.playlist-item :nth-child(3){display:none}}
+@media (max-width:520px){body{padding:8px}.np-title{font-size:16px}.album{width:130px;height:130px;font-size:52px}.volume-track{width:90px}}
+</style>
 </head>
 <body>
-    <div class="wmp-window">
-        <div class="title-bar">
-            <div class="title-text">
-                <span>▶️</span>
-                <span>Windows Media Player</span>
-            </div>
-            <div class="window-controls">
-                <button class="window-btn">_</button>
-                <button class="window-btn">□</button>
-                <button class="window-btn">×</button>
-            </div>
-        </div>
-
-        <div class="menu-bar">
-            <div class="menu-item" onclick="openMenu('file')">File</div>
-            <div class="menu-item" onclick="openMenu('view')">View</div>
-            <div class="menu-item" onclick="openMenu('play')">Play</div>
-            <div class="menu-item" onclick="openMenu('tools')">Tools</div>
-            <div class="menu-item" onclick="openMenu('help')">Help</div>
-        </div>
-
-        <div class="toolbar">
-            <button class="toolbar-btn" onclick="addFiles()">📁 Add</button>
-            <button class="toolbar-btn" onclick="sync()">🔄 Sync</button>
-            <button class="toolbar-btn" onclick="burn()">💿 Burn</button>
-            <button class="toolbar-btn" onclick="visualize()">🎨 Visualizations</button>
-        </div>
-
-        <div class="content-area">
-            <div class="sidebar">
-                <div class="sidebar-section">
-                    <div class="sidebar-title">Library</div>
-                    <ul class="sidebar-menu">
-                        <li class="sidebar-item active" onclick="selectLib('music')">🎵 Music</li>
-                        <li class="sidebar-item" onclick="selectLib('videos')">🎬 Videos</li>
-                        <li class="sidebar-item" onclick="selectLib('pictures')">🖼️ Pictures</li>
-                        <li class="sidebar-item" onclick="selectLib('recorded')">📺 Recorded TV</li>
-                    </ul>
-                </div>
-
-                <div class="sidebar-section">
-                    <div class="sidebar-title">Playlists</div>
-                    <ul class="sidebar-menu">
-                        <li class="sidebar-item" onclick="selectPlaylist('favorites')">⭐ Favorites</li>
-                        <li class="sidebar-item" onclick="selectPlaylist('recently')">🕐 Recently Added</li>
-                        <li class="sidebar-item" onclick="selectPlaylist('rock')">🎸 Rock Classics</li>
-                        <li class="sidebar-item" onclick="selectPlaylist('workout')">💪 Workout Mix</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="main-content">
-                <div class="visualization">
-                    <div class="vis-bars">
-                        <div class="vis-bar"></div>
-                        <div class="vis-bar"></div>
-                        <div class="vis-bar"></div>
-                        <div class="vis-bar"></div>
-                        <div class="vis-bar"></div>
-                        <div class="vis-bar"></div>
-                        <div class="vis-bar"></div>
-                        <div class="vis-bar"></div>
-                    </div>
-                    <div class="now-playing-info">
-                        <div class="np-title">Bohemian Rhapsody</div>
-                        <div class="np-artist">Queen</div>
-                    </div>
-                </div>
-
-                <div class="playlist-area">
-                    <div class="playlist-header">
-                        <div>#</div>
-                        <div>Title</div>
-                        <div>Artist</div>
-                        <div>Duration</div>
-                    </div>
-                    <div class="playlist-item playing" onclick="playTrack(1)">
-                        <div>♪</div>
-                        <div>Bohemian Rhapsody</div>
-                        <div>Queen</div>
-                        <div>5:55</div>
-                    </div>
-                    <div class="playlist-item" onclick="playTrack(2)">
-                        <div>2</div>
-                        <div>Stairway to Heaven</div>
-                        <div>Led Zeppelin</div>
-                        <div>8:02</div>
-                    </div>
-                    <div class="playlist-item" onclick="playTrack(3)">
-                        <div>3</div>
-                        <div>Hotel California</div>
-                        <div>Eagles</div>
-                        <div>6:30</div>
-                    </div>
-                    <div class="playlist-item" onclick="playTrack(4)">
-                        <div>4</div>
-                        <div>Comfortably Numb</div>
-                        <div>Pink Floyd</div>
-                        <div>6:23</div>
-                    </div>
-                    <div class="playlist-item" onclick="playTrack(5)">
-                        <div>5</div>
-                        <div>Sweet Child O' Mine</div>
-                        <div>Guns N' Roses</div>
-                        <div>5:56</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="player-controls-bar">
-            <div class="controls">
-                <button class="control-btn" onclick="shuffle()">🔀</button>
-                <button class="control-btn" onclick="previous()">⏮️</button>
-                <button class="control-btn play" onclick="togglePlay()">⏸️</button>
-                <button class="control-btn" onclick="next()">⏭️</button>
-                <button class="control-btn" onclick="repeat()">🔁</button>
-            </div>
-
-            <div class="seek-bar">
-                <span class="time">2:08</span>
-                <div class="seek-track" onclick="seek()">
-                    <div class="seek-fill"></div>
-                </div>
-                <span class="time">5:55</span>
-            </div>
-
-            <div class="bottom-bar">
-                <div class="volume-control">
-                    <button class="volume-btn" onclick="toggleMute()">🔊</button>
-                    <div class="volume-track" onclick="adjustVolume()">
-                        <div class="volume-fill"></div>
-                    </div>
-                </div>
-                <div class="status-text">Playing from: My Music Library</div>
-                <div class="status-text">Bit rate: 320 kbps</div>
-            </div>
-        </div>
+<div class="wmp-window">
+  <div class="title-bar">
+    <div class="title-text"><span>▶️</span><span id="windowTitle">Windows Media Player</span></div>
+    <div class="window-controls"><button class="window-btn" onclick="uiAction('minimize')">_</button><button class="window-btn" onclick="uiAction('maximize')">□</button><button class="window-btn" onclick="uiAction('close')">×</button></div>
+  </div>
+  <div class="menu-bar">
+    <div class="menu-item" onclick="uiAction('File menu: add local files to library')">File</div>
+    <div class="menu-item" onclick="uiAction('View menu: switched visualization mode')">View</div>
+    <div class="menu-item" onclick="togglePlay()">Play</div>
+    <div class="menu-item" onclick="uiAction('Tools menu: options and enhancements')">Tools</div>
+    <div class="menu-item" onclick="uiAction('Help menu: Windows Media Player help')">Help</div>
+  </div>
+  <div class="toolbar">
+    <button class="toolbar-btn" onclick="addTrackPrompt()">📁 Add</button>
+    <button class="toolbar-btn" onclick="uiAction('Sync: device ready (simulated)')">🔄 Sync</button>
+    <button class="toolbar-btn" onclick="uiAction('Burn: insert blank disc (simulated)')">💿 Burn</button>
+    <button class="toolbar-btn" onclick="toggleViz()">🎨 Visualizations</button>
+  </div>
+  <div class="content-area">
+    <div class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-title">Library</div>
+        <div class="sidebar-item active" data-lib="Music" onclick="selectLib('Music',this)">🎵 Music</div>
+        <div class="sidebar-item" data-lib="Videos" onclick="selectLib('Videos',this)">🎬 Videos</div>
+        <div class="sidebar-item" data-lib="Pictures" onclick="selectLib('Pictures',this)">🖼️ Pictures</div>
+        <div class="sidebar-item" data-lib="Recorded TV" onclick="selectLib('Recorded TV',this)">📺 Recorded TV</div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-title">Playlists</div>
+        <div class="sidebar-item" data-pl="Favorites" onclick="selectPlaylist('Favorites',this)">⭐ Favorites</div>
+        <div class="sidebar-item" data-pl="Recently Added" onclick="selectPlaylist('Recently Added',this)">🕐 Recently Added</div>
+        <div class="sidebar-item" data-pl="Rock Classics" onclick="selectPlaylist('Rock Classics',this)">🎸 Rock Classics</div>
+        <div class="sidebar-item" data-pl="Workout Mix" onclick="selectPlaylist('Workout Mix',this)">💪 Workout Mix</div>
+      </div>
     </div>
-
-    <script>
-        function openMenu(menu) {
-            alert(`Opening ${menu} menu...`);
-        }
-
-        function addFiles() {
-            alert('Add files to library...');
-        }
-
-        function sync() {
-            alert('Sync to device...');
-        }
-
-        function burn() {
-            alert('Burn CD/DVD...');
-        }
-
-        function visualize() {
-            alert('Select visualization...');
-        }
-
-        function selectLib(lib) {
-            alert(`Loading ${lib}...`);
-        }
-
-        function selectPlaylist(pl) {
-            alert(`Loading playlist: ${pl}`);
-        }
-
-        function playTrack(id) {
-            document.querySelectorAll('.playlist-item').forEach(item => item.classList.remove('playing'));
-            event.target.closest('.playlist-item').classList.add('playing');
-            alert(`Playing track #${id}`);
-        }
-
-        function togglePlay() {
-            alert('Play/Pause toggled');
-        }
-
-        function previous() {
-            alert('Previous track');
-        }
-
-        function next() {
-            alert('Next track');
-        }
-
-        function shuffle() {
-            alert('Shuffle toggled');
-        }
-
-        function repeat() {
-            alert('Repeat toggled');
-        }
-
-        function seek() {
-            alert('Seeking...');
-        }
-
-        function toggleMute() {
-            alert('Mute toggled');
-        }
-
-        function adjustVolume() {
-            alert('Volume adjusted');
-        }
-    </script>
+    <div class="main-content">
+      <div class="visualization" id="vizArea">
+        <div class="vis-bars" id="bars"></div>
+        <div class="now-playing-info"><div class="np-title" id="npTitle"></div><div class="np-artist" id="npArtist"></div></div>
+      </div>
+      <div class="playlist-area">
+        <div class="playlist-header"><div>#</div><div>Title</div><div>Artist</div><div>Time</div></div>
+        <div id="playlist"></div>
+      </div>
+    </div>
+  </div>
+  <div class="player-controls-bar">
+    <div class="controls">
+      <button class="control-btn" id="shuffleBtn" onclick="toggleShuffle()">🔀</button>
+      <button class="control-btn" onclick="prev()">⏮️</button>
+      <button class="control-btn play" id="playBtn" onclick="togglePlay()">▶️</button>
+      <button class="control-btn" onclick="next()">⏭️</button>
+      <button class="control-btn" id="repeatBtn" onclick="toggleRepeat()">🔁</button>
+    </div>
+    <div class="seek-bar">
+      <span class="time" id="curTime">0:00</span>
+      <div class="seek-track"><input type="range" id="seek" min="0" max="1000" value="0"></div>
+      <span class="time" id="durTime">0:00</span>
+    </div>
+    <div class="bottom-bar">
+      <div class="volume-control">
+        <button class="volume-btn" id="muteBtn" onclick="toggleMute()">🔊</button>
+        <div class="volume-track"><input type="range" id="volume" min="0" max="100" value="70"></div>
+      </div>
+      <div class="status-text" id="status">Playing from: My Music Library</div>
+      <div class="status-text" id="bitrate">Bit rate: 320 kbps</div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const library={
+  Music:[
+    {title:'Bohemian Rhapsody',artist:'Queen',dur:355,icon:'👑'},
+    {title:'Stairway to Heaven',artist:'Led Zeppelin',dur:482,icon:'🎸'},
+    {title:'Hotel California',artist:'Eagles',dur:390,icon:'🦅'},
+    {title:'Comfortably Numb',artist:'Pink Floyd',dur:383,icon:'🌙'},
+    {title:"Sweet Child O' Mine",artist:"Guns N' Roses",dur:356,icon:'🌹'}
+  ],
+  Videos:[{title:'Band Interview',artist:'WMP Studios',dur:214,icon:'🎬'},{title:'Live Concert Clip',artist:'Rock Archive',dur:301,icon:'📹'}],
+  Pictures:[{title:'Vacation Slideshow',artist:'Photo Library',dur:180,icon:'🖼️'},{title:'Family Album',artist:'Photo Library',dur:240,icon:'📷'}],
+  'Recorded TV':[{title:'Late Night Show',artist:'Channel 4',dur:1320,icon:'📺'},{title:'Music Countdown',artist:'MTV Classic',dur:1800,icon:'📼'}]
+};
+const playlists={'Favorites':['Bohemian Rhapsody','Hotel California'],'Recently Added':['Comfortably Numb',"Sweet Child O' Mine"],'Rock Classics':['Bohemian Rhapsody','Stairway to Heaven','Hotel California'],'Workout Mix':["Sweet Child O' Mine",'Live Concert Clip']};
+let currentLib='Music', queue=[...library.Music], index=0, playing=false, elapsed=0, timer=null, shuffle=false, repeat=false, volume=70, muted=false, viz='bars';
+const $=id=>document.getElementById(id);
+function fmt(s){s=Math.max(0,Math.floor(s)); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2000);}
+function uiAction(msg){toast(msg);} 
+function current(){return queue[index];}
+function renderBars(){ $('bars').innerHTML=Array.from({length:10}).map(()=>'<div class="vis-bar"></div>').join(''); }
+function renderViz(){ const area=$('vizArea'); const track=current(); if(viz==='album'){ area.innerHTML=`<div class="album">${track?track.icon:'🎵'}</div><div class="now-playing-info"><div class="np-title" id="npTitle">${track?esc(track.title):''}</div><div class="np-artist" id="npArtist">${track?esc(track.artist):''}</div></div>`; } else { area.innerHTML=`<div class="vis-bars" id="bars"></div><div class="now-playing-info"><div class="np-title" id="npTitle">${track?esc(track.title):''}</div><div class="np-artist" id="npArtist">${track?esc(track.artist):''}</div></div>`; renderBars(); } }
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function renderPlaylist(){ $('playlist').innerHTML=queue.map((t,i)=>`<div class="playlist-item ${i===index?'playing':''}" onclick="playIndex(${i})"><div>${i===index && playing?'♪':i+1}</div><div>${esc(t.title)}</div><div>${esc(t.artist)}</div><div>${fmt(t.dur)}</div></div>`).join('')||'<div style="padding:12px;color:#999">No items in this view.</div>'; }
+function updateNow(){ const t=current(); if(!t) return; $('npTitle').textContent=t.title; $('npArtist').textContent=t.artist; $('durTime').textContent=fmt(t.dur); $('curTime').textContent=fmt(elapsed); $('seek').value=Math.floor((elapsed/t.dur)*1000); $('windowTitle')='Windows Media Player - '+t.title; document.title=(playing?'▶ ':'')+t.title+' - Windows Media Player'; renderPlaylist(); }
+function playIndex(i){ index=i; elapsed=0; playing=true; startTimer(); renderViz(); updateNow(); $('playBtn').textContent='⏸️'; toast('Now playing: '+current().title); }
+function startTimer(){ clearInterval(timer); timer=setInterval(()=>{ if(!playing) return; elapsed++; if(elapsed>=current().dur){ if(repeat){ elapsed=0; } else { next(); return; } } updateNow(); animate(); },1000); }
+function togglePlay(){ if(!current()) return; playing=!playing; $('playBtn').textContent=playing?'⏸️':'▶️'; if(playing){ startTimer(); toast('Playing'); } else { toast('Paused'); } updateNow(); }
+function next(){ if(!queue.length) return; if(shuffle && queue.length>1){ let n; do{n=Math.floor(Math.random()*queue.length);}while(n===index); index=n; } else index=(index+1)%queue.length; elapsed=0; playing=true; $('playBtn').textContent='⏸️'; renderViz(); updateNow(); startTimer(); }
+function prev(){ if(elapsed>3){ elapsed=0; updateNow(); return; } index=(index-1+queue.length)%queue.length; elapsed=0; playing=true; $('playBtn').textContent='⏸️'; renderViz(); updateNow(); startTimer(); }
+function toggleShuffle(){ shuffle=!shuffle; $('shuffleBtn').classList.toggle('active',shuffle); toast(shuffle?'Shuffle on':'Shuffle off'); }
+function toggleRepeat(){ repeat=!repeat; $('repeatBtn').classList.toggle('active',repeat); toast(repeat?'Repeat on':'Repeat off'); }
+function toggleMute(){ muted=!muted; $('muteBtn').textContent=muted?'🔇':'🔊'; $('volume').value=muted?0:volume; toast(muted?'Muted':'Sound on'); }
+function toggleViz(){ viz=viz==='bars'?'album':'bars'; renderViz(); updateNow(); toast('Visualization: '+viz); }
+function selectLib(name,el){ currentLib=name; queue=[...library[name]]; index=0; elapsed=0; playing=false; $('playBtn').textContent='▶️'; document.querySelectorAll('[data-lib]').forEach(n=>n.classList.remove('active')); document.querySelectorAll('[data-pl]').forEach(n=>n.classList.remove('active')); el.classList.add('active'); $('status').textContent='Browsing: '+name; renderViz(); updateNow(); toast('Library: '+name); }
+function selectPlaylist(name,el){ const names=playlists[name]||[]; const all=Object.values(library).flat(); queue=names.map(n=>all.find(t=>t.title===n)).filter(Boolean); index=0; elapsed=0; playing=false; $('playBtn').textContent='▶️'; document.querySelectorAll('[data-lib]').forEach(n=>n.classList.remove('active')); document.querySelectorAll('[data-pl]').forEach(n=>n.classList.remove('active')); el.classList.add('active'); $('status').textContent='Playlist: '+name; renderViz(); updateNow(); toast('Playlist: '+name); }
+function addTrackPrompt(){ const title=prompt('Track title:','New Track'); if(!title) return; const artist=prompt('Artist:','Unknown Artist')||'Unknown Artist'; const t={title,artist,dur:180+Math.floor(Math.random()*240),icon:'🎵'}; library.Music.push(t); if(currentLib==='Music'){ queue=[...library.Music]; renderPlaylist(); } toast('Added "'+title+'" to Music library'); }
+function animate(){ if(viz!=='bars') return; const bars=document.querySelectorAll('.vis-bar'); bars.forEach(b=>{ b.style.height=(playing?20+Math.random()*120*(volume/100):8)+'px'; }); }
+$('seek').addEventListener('input',e=>{ const t=current(); if(!t) return; elapsed=Math.floor((+e.target.value/1000)*t.dur); updateNow(); });
+$('volume').addEventListener('input',e=>{ volume=+e.target.value; muted=volume===0; $('muteBtn').textContent=muted?'🔇':'🔊'; if(!muted && volume===0) muted=true; });
+renderBars(); renderViz(); updateNow(); setInterval(animate,120);
+</script>
 
 <!-- back-to-museum -->
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>

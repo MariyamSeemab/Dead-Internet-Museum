@@ -1,248 +1,289 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Microsoft Office Assistant - Clippy</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #c0c0c0; overflow: hidden; }
-        .office-window { width: 100%; height: 100vh; background: #fff; display: flex; flex-direction: column; }
-        .title-bar { background: linear-gradient(to bottom, #000080, #1084d0); color: white; padding: 3px 5px; display: flex; justify-content: space-between; align-items: center; }
-        .title-text { font-size: 11px; font-weight: bold; }
-        .title-buttons { display: flex; gap: 2px; }
-        .title-btn { width: 16px; height: 14px; background: #c0c0c0; border: 1px solid white; font-size: 9px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-        .menu-bar { background: #f0f0f0; padding: 2px; border-bottom: 1px solid #808080; display: flex; gap: 5px; font-size: 11px; }
-        .menu-item { padding: 2px 8px; cursor: pointer; }
-        .menu-item:hover { background: #0066cc; color: white; }
-        .toolbar { background: #f0f0f0; padding: 5px; border-bottom: 1px solid #808080; display: flex; gap: 3px; }
-        .toolbar-btn { background: #f0f0f0; border: 1px outset #fff; padding: 3px 5px; cursor: pointer; font-size: 10px; }
-        .toolbar-btn:active { border-style: inset; }
-        .main-content { flex: 1; display: flex; }
-        .document-area { flex: 1; padding: 60px 80px; background: white; position: relative; overflow-y: auto; }
-        .document-text { font-family: 'Times New Roman', serif; font-size: 12pt; line-height: 1.5; }
-        .clippy-container { position: absolute; bottom: 100px; right: 100px; z-index: 1000; }
-        .clippy-assistant { width: 200px; background: #ffffcc; border: 2px solid #000; border-radius: 10px; box-shadow: 3px 3px 10px rgba(0,0,0,0.3); display: flex; flex-direction: column; }
-        .clippy-header { background: linear-gradient(to bottom, #0066cc, #0052a3); color: white; padding: 5px 10px; display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: bold; border-radius: 8px 8px 0 0; }
-        .clippy-close { cursor: pointer; font-size: 14px; }
-        .clippy-body { padding: 15px; display: flex; gap: 15px; }
-        .clippy-character { width: 60px; height: 80px; display: flex; align-items: center; justify-content: center; font-size: 48px; animation: bounce 2s ease-in-out infinite; position: relative; }
-        @keyframes bounce { 0%, 100% { transform: translateY(0px) rotate(-5deg); } 50% { transform: translateY(-10px) rotate(5deg); } }
-        .clippy-eye { position: absolute; width: 8px; height: 10px; background: #000; border-radius: 50%; animation: blink 3s infinite; }
-        .clippy-eye-left { top: 15px; left: 12px; }
-        .clippy-eye-right { top: 15px; right: 12px; }
-        @keyframes blink { 0%, 95%, 100% { height: 10px; } 97.5% { height: 2px; } }
-        .clippy-message { flex: 1; font-size: 11px; line-height: 1.4; }
-        .clippy-actions { padding: 10px 15px; border-top: 1px solid #ccc; }
-        .clippy-btn { background: #f0f0f0; border: 1px outset #fff; padding: 5px 10px; margin-right: 5px; cursor: pointer; font-size: 10px; }
-        .clippy-btn:hover { background: #e0e0e0; }
-        .clippy-btn:active { border-style: inset; }
-        .speech-bubble { position: absolute; background: white; border: 2px solid #000; padding: 10px 15px; border-radius: 15px; bottom: 100%; left: 50%; transform: translateX(-50%); margin-bottom: 10px; white-space: nowrap; font-size: 12px; box-shadow: 2px 2px 5px rgba(0,0,0,0.2); }
-        .speech-bubble::after { content: ''; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); border: 10px solid transparent; border-top-color: #000; }
-        .status-bar { background: #f0f0f0; padding: 2px 5px; border-top: 1px solid #808080; font-size: 10px; display: flex; justify-content: space-between; }
-        .animations { margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
-        .anim-btn { background: #0066cc; color: white; border: none; padding: 8px 12px; border-radius: 5px; cursor: pointer; font-size: 10px; }
-        .anim-btn:hover { background: #0052a3; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Microsoft Office Assistant - Clippy</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,sans-serif;background:#c0c0c0;overflow:hidden}
+.office-window{width:100%;height:100vh;background:#fff;display:flex;flex-direction:column}
+.title-bar{background:linear-gradient(to bottom,#000080,#1084d0);color:#fff;padding:3px 5px;display:flex;justify-content:space-between;align-items:center}
+.title-text{font-size:11px;font-weight:bold}
+.title-buttons{display:flex;gap:2px}
+.title-btn{width:16px;height:14px;background:#c0c0c0;border:1px solid #fff;font-size:9px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#000}
+.menu-bar{background:#f0f0f0;padding:2px;border-bottom:1px solid #808080;display:flex;gap:5px;font-size:11px;flex-wrap:wrap}
+.menu-item{padding:2px 8px;cursor:pointer;position:relative}.menu-item:hover,.menu-item.open{background:#0066cc;color:#fff}
+.menu-drop{display:none;position:absolute;top:100%;left:0;background:#f0f0f0;color:#000;border:1px solid #808080;min-width:170px;z-index:50;box-shadow:2px 2px 4px rgba(0,0,0,.2)}
+.menu-item.open .menu-drop{display:block}
+.menu-drop button{display:block;width:100%;text-align:left;padding:5px 10px;border:0;background:none;font:11px Tahoma;cursor:pointer}
+.menu-drop button:hover{background:#0066cc;color:#fff}
+.toolbar{background:#f0f0f0;padding:5px;border-bottom:1px solid #808080;display:flex;gap:3px;flex-wrap:wrap;align-items:center}
+.toolbar-btn,.toolbar select{background:#f0f0f0;border:1px outset #fff;padding:3px 5px;cursor:pointer;font-size:10px;font-family:Tahoma}
+.toolbar-btn:active,.toolbar-btn.active{border-style:inset;background:#ddd}
+.toolbar select{padding:2px}
+.main-content{flex:1;display:flex;min-height:0}
+.document-area{flex:1;padding:30px 24px 120px;background:#808080;position:relative;overflow:auto}
+.page{max-width:760px;margin:0 auto;background:#fff;min-height:900px;padding:60px 70px;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+.document-text{font-family:'Times New Roman',serif;font-size:12pt;line-height:1.6;min-height:700px;outline:none}
+.document-text h1{font-size:24pt;margin-bottom:12px}.document-text h2{font-size:16pt;margin:12px 0}
+.clippy-container{position:fixed;bottom:48px;right:20px;z-index:1000;width:min(320px,calc(100vw - 24px))}
+.clippy-assistant{background:#ffffcc;border:2px solid #000;border-radius:10px;box-shadow:3px 3px 10px rgba(0,0,0,.3)}
+.clippy-header{background:linear-gradient(to bottom,#0066cc,#0052a3);color:#fff;padding:5px 10px;display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:bold;border-radius:8px 8px 0 0}
+.clippy-close{cursor:pointer;font-size:14px}
+.clippy-body{padding:15px;display:flex;gap:15px}
+.clippy-character{width:60px;height:80px;display:flex;align-items:center;justify-content:center;font-size:48px;animation:bounce 2s ease-in-out infinite;position:relative;flex-shrink:0}
+@keyframes bounce{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-10px) rotate(5deg)}}
+.clippy-eye{position:absolute;width:8px;height:10px;background:#000;border-radius:50%;animation:blink 3s infinite}
+.clippy-eye-left{top:15px;left:12px}.clippy-eye-right{top:15px;right:12px}
+@keyframes blink{0%,95%,100%{height:10px}97.5%{height:2px}}
+.clippy-message{flex:1;font-size:11px;line-height:1.45;min-width:0}
+.clippy-actions{padding:10px 15px;border-top:1px solid #ccc;display:flex;flex-wrap:wrap;gap:6px}
+.clippy-btn,.btn{background:#f0f0f0;border:1px outset #fff;padding:5px 10px;cursor:pointer;font-size:10px}.clippy-btn:hover,.btn:hover{background:#e0e0e0}.clippy-btn:active,.btn:active{border-style:inset}
+.task-pane{width:280px;border-left:1px solid #808080;background:#f7f7f7;overflow:auto;padding:10px;font-size:11px}
+.task-pane h3{font-size:12px;color:#003399;margin-bottom:8px}
+.task-card{background:#fff;border:1px solid #ccc;padding:8px;margin-bottom:10px}
+.task-card label{display:block;margin:4px 0 2px;font-weight:bold}
+.task-card input,.task-card select,.task-card textarea{width:100%;font:11px Tahoma;padding:4px;border:1px solid #999}
+.task-card textarea{min-height:60px;resize:vertical}
+.status-bar{background:#f0f0f0;padding:2px 5px;border-top:1px solid #808080;font-size:10px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.panel-overlay{position:fixed;inset:0;background:rgba(0,0,0,.25);display:none;align-items:center;justify-content:center;z-index:1200}
+.panel-overlay.show{display:flex}
+.modal{background:#f0f0f0;border:2px solid #0066cc;width:min(520px,calc(100vw - 24px));box-shadow:4px 4px 12px rgba(0,0,0,.35)}
+.modal-h{background:linear-gradient(#0066cc,#0052a3);color:#fff;padding:6px 10px;font-size:12px;font-weight:bold;display:flex;justify-content:space-between}
+.modal-b{padding:12px;font-size:12px;line-height:1.5}.modal-b .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.assist{border:1px solid #999;background:#fff;padding:10px;text-align:center;cursor:pointer}.assist.selected{border-color:#0066cc;background:#e8f2ff}
+.modal-f{padding:10px 12px;border-top:1px solid #ccc;display:flex;justify-content:flex-end;gap:8px}
+.small{color:#555;font-size:11px}
+@media (max-width:980px){.task-pane{display:none}.page{padding:40px 28px}}
+@media (max-width:640px){.document-area{padding:14px 10px 140px}.page{padding:24px 16px;min-height:500px}.clippy-container{right:10px;bottom:42px}}
+</style>
 </head>
 <body>
-    <div class="office-window">
-        <div class="title-bar">
-            <span class="title-text">📄 Microsoft Word - Document1</span>
-            <div class="title-buttons">
-                <div class="title-btn">_</div>
-                <div class="title-btn">□</div>
-                <div class="title-btn">×</div>
-            </div>
-        </div>
-        
-        <div class="menu-bar">
-            <div class="menu-item">File</div>
-            <div class="menu-item">Edit</div>
-            <div class="menu-item">View</div>
-            <div class="menu-item">Insert</div>
-            <div class="menu-item">Format</div>
-            <div class="menu-item">Tools</div>
-            <div class="menu-item">Table</div>
-            <div class="menu-item">Window</div>
-            <div class="menu-item">Help</div>
-        </div>
-
-        <div class="toolbar">
-            <div class="toolbar-btn">📁</div>
-            <div class="toolbar-btn">💾</div>
-            <div class="toolbar-btn">🖨️</div>
-            <div class="toolbar-btn">|</div>
-            <div class="toolbar-btn">✂️</div>
-            <div class="toolbar-btn">📋</div>
-            <div class="toolbar-btn">📌</div>
-            <div class="toolbar-btn">|</div>
-            <div class="toolbar-btn"><strong>B</strong></div>
-            <div class="toolbar-btn"><em>I</em></div>
-            <div class="toolbar-btn"><u>U</u></div>
-        </div>
-
-        <div class="main-content">
-            <div class="document-area">
-                <div class="document-text" id="documentText" contenteditable="true" onfocus="showClippy()">
-                    Click here to start typing...
-                </div>
-
-                <div class="clippy-container" id="clippyContainer" style="display: none;">
-                    <div class="clippy-assistant" id="clippyAssistant">
-                        <div class="clippy-header">
-                            <span>📎 Office Assistant</span>
-                            <span class="clippy-close" onclick="hideClippy()">×</span>
-                        </div>
-                        <div class="clippy-body">
-                            <div class="clippy-character" id="clippyChar">
-                                📎
-                                <div class="clippy-eye clippy-eye-left"></div>
-                                <div class="clippy-eye clippy-eye-right"></div>
-                            </div>
-                            <div class="clippy-message" id="clippyMessage">
-                                It looks like you're writing a letter. Would you like help?
-                            </div>
-                        </div>
-                        <div class="clippy-actions">
-                            <button class="clippy-btn" onclick="clippyHelp('letter')">Get help with letter</button>
-                            <button class="clippy-btn" onclick="clippyHelp('none')">Just type</button>
-                            <button class="clippy-btn" onclick="showOptions()">Options</button>
-                        </div>
-                    </div>
-
-                    <div class="animations">
-                        <button class="anim-btn" onclick="clippyAnim('wave')">👋 Wave</button>
-                        <button class="anim-btn" onclick="clippyAnim('thinking')">🤔 Think</button>
-                        <button class="anim-btn" onclick="clippyAnim('celebrate')">🎉 Celebrate</button>
-                        <button class="anim-btn" onclick="clippyAnim('search')">🔍 Search</button>
-                        <button class="anim-btn" onclick="clippyAnim('write')">✍️ Write</button>
-                        <button class="anim-btn" onclick="clippyAnim('sleep')">😴 Sleep</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="status-bar">
-            <span>Page 1</span>
-            <span>Ln 1, Col 1</span>
-            <span>EN-US</span>
-        </div>
+<div class="office-window">
+  <div class="title-bar">
+    <span class="title-text">📄 Microsoft Word - <span id="docTitle">Document1</span></span>
+    <div class="title-buttons"><div class="title-btn" onclick="minimizeDoc()">_</div><div class="title-btn" onclick="togglePane()">□</div><div class="title-btn" onclick="closeDoc()">×</div></div>
+  </div>
+  <div class="menu-bar" id="menuBar">
+    <div class="menu-item" onclick="toggleMenu(this,event)">File<div class="menu-drop">
+      <button onclick="newDoc()">New</button><button onclick="saveDoc()">Save</button><button onclick="printDoc()">Print Preview</button></div></div>
+    <div class="menu-item" onclick="toggleMenu(this,event)">Edit<div class="menu-drop">
+      <button onclick="cmd('undo')">Undo</button><button onclick="cmd('redo')">Redo</button><button onclick="cmd('selectAll')">Select All</button></div></div>
+    <div class="menu-item" onclick="toggleMenu(this,event)">Insert<div class="menu-drop">
+      <button onclick="insertDate()">Date & Time</button><button onclick="insertTable()">Table</button><button onclick="insertSignature()">Signature Line</button></div></div>
+    <div class="menu-item" onclick="toggleMenu(this,event)">Format<div class="menu-drop">
+      <button onclick="cmd('bold')">Bold</button><button onclick="cmd('italic')">Italic</button><button onclick="cmd('underline')">Underline</button></div></div>
+    <div class="menu-item" onclick="toggleMenu(this,event)">Tools<div class="menu-drop">
+      <button onclick="wordCount()">Word Count</button><button onclick="openOptions()">Options</button></div></div>
+    <div class="menu-item" onclick="toggleMenu(this,event)">Help<div class="menu-drop">
+      <button onclick="showClippy(true)">Show Clippy</button><button onclick="clippyAsk('help')">What can you do?</button></div></div>
+  </div>
+  <div class="toolbar">
+    <button class="toolbar-btn" onclick="newDoc()">📄</button>
+    <button class="toolbar-btn" onclick="saveDoc()">💾</button>
+    <button class="toolbar-btn" onclick="printDoc()">🖨️</button>
+    <span style="width:1px;height:20px;background:#999"></span>
+    <button class="toolbar-btn" onclick="cmd('bold')"><b>B</b></button>
+    <button class="toolbar-btn" onclick="cmd('italic')"><i>I</i></button>
+    <button class="toolbar-btn" onclick="cmd('underline')"><u>U</u></button>
+    <button class="toolbar-btn" onclick="cmd('insertUnorderedList')">• List</button>
+    <button class="toolbar-btn" onclick="cmd('insertOrderedList')">1. List</button>
+    <select id="fontSize" onchange="applyFontSize(this.value)"><option value="3">12pt</option><option value="2">10pt</option><option value="4">14pt</option><option value="5">18pt</option><option value="6">24pt</option></select>
+    <select id="styleSel" onchange="applyStyle(this.value)"><option value="p">Normal</option><option value="h1">Title</option><option value="h2">Heading</option></select>
+    <button class="toolbar-btn" onclick="cmd('justifyLeft')">Left</button>
+    <button class="toolbar-btn" onclick="cmd('justifyCenter')">Center</button>
+    <button class="toolbar-btn" onclick="openWizard('letter')">Letter Wizard</button>
+  </div>
+  <div class="main-content">
+    <div class="document-area" onclick="closeMenus()">
+      <div class="page"><div class="document-text" id="documentText" contenteditable="true" spellcheck="false">Click here to start typing...</div></div>
     </div>
+    <aside class="task-pane" id="taskPane">
+      <h3>📎 Clippy Task Pane</h3>
+      <div class="task-card">
+        <strong>Quick Wizards</strong>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+          <button class="btn" onclick="openWizard('letter')">Letter</button>
+          <button class="btn" onclick="openWizard('resume')">Resume</button>
+          <button class="btn" onclick="openWizard('list')">List</button>
+        </div>
+      </div>
+      <div class="task-card">
+        <strong>Ask Clippy</strong>
+        <label for="ask">What are you trying to do?</label>
+        <input id="ask" placeholder="e.g. write a letter" onkeydown="if(event.key==='Enter'){clippyAsk(this.value);this.value='';}">
+        <div style="margin-top:8px;display:flex;gap:6px"><button class="btn" onclick="clippyAsk(document.getElementById('ask').value)">Ask</button><button class="btn" onclick="openOptions()">Options</button></div>
+      </div>
+      <div class="task-card">
+        <strong>Document Stats</strong>
+        <div id="stats">Words: 0<br>Characters: 0</div>
+      </div>
+      <div class="task-card">
+        <strong>Recent Tips</strong>
+        <div id="tipsLog" class="small">Clippy will leave tips here.</div>
+      </div>
+    </aside>
+  </div>
+  <div class="status-bar">
+    <span id="statusLeft">Page 1</span>
+    <span id="statusMid">Ln 1, Col 1</span>
+    <span id="statusRight">EN-US | Saved</span>
+  </div>
+</div>
 
-    <script>
-        const messages = [
-            "It looks like you're writing a letter. Would you like help?",
-            "It looks like you're writing a resume. Would you like help?",
-            "It looks like you're creating a table. Would you like help?",
-            "Need help formatting your document?",
-            "Would you like to save your document?",
-            "Tip: Press F7 to check spelling!",
-            "Did you know? You can insert clip art!",
-            "Having trouble? I'm here to help!",
-            "Would you like to create a template?",
-            "It looks like you're making a list. Would you like help?",
-            "Tip: Use Ctrl+B to bold text!",
-            "Would you like help with page numbers?",
-            "Need help creating a table of contents?",
-            "Tip: Double-click to open the thesaurus!",
-            "Would you like to insert a picture?"
-        ];
+<div class="clippy-container" id="clippyContainer">
+  <div class="clippy-assistant">
+    <div class="clippy-header"><span>📎 Office Assistant</span><span class="clippy-close" onclick="hideClippy()">×</span></div>
+    <div class="clippy-body">
+      <div class="clippy-character" id="clippyChar">📎<div class="clippy-eye clippy-eye-left"></div><div class="clippy-eye clippy-eye-right"></div></div>
+      <div class="clippy-message" id="clippyMessage">It looks like you're writing a document. Would you like help?</div>
+    </div>
+    <div class="clippy-actions" id="clippyActions">
+      <button class="clippy-btn" onclick="openWizard('letter')">Letter wizard</button>
+      <button class="clippy-btn" onclick="openWizard('resume')">Resume wizard</button>
+      <button class="clippy-btn" onclick="openOptions()">Options</button>
+    </div>
+  </div>
+</div>
 
-        let messageIndex = 0;
-        let isVisible = false;
+<div class="panel-overlay" id="overlay"><div class="modal">
+  <div class="modal-h"><span id="modalTitle">Wizard</span><span style="cursor:pointer" onclick="closeModal()">×</span></div>
+  <div class="modal-b" id="modalBody"></div>
+  <div class="modal-f" id="modalFoot"></div>
+</div></div>
 
-        function showClippy() {
-            if (!isVisible) {
-                document.getElementById('clippyContainer').style.display = 'block';
-                isVisible = true;
-                cycleMessages();
-            }
-        }
-
-        function hideClippy() {
-            document.getElementById('clippyContainer').style.display = 'none';
-            isVisible = false;
-        }
-
-        function cycleMessages() {
-            if (isVisible) {
-                messageIndex = (messageIndex + 1) % messages.length;
-                document.getElementById('clippyMessage').textContent = messages[messageIndex];
-                setTimeout(cycleMessages, 10000);
-            }
-        }
-
-        function clippyHelp(type) {
-            const helps = {
-                letter: "Letter Wizard will help you:\n\n1. Choose a letter template\n2. Add your address\n3. Add recipient address\n4. Format properly\n\nShall I start the wizard?",
-                none: "Okay! I'll be here if you need me. Just click on me anytime!"
-            };
-            alert(helps[type] || helps.none);
-        }
-
-        function showOptions() {
-            alert('Office Assistant Options:\n\n✓ Use the Office Assistant\n□ Make sounds\n✓ Show tips at startup\n✓ Display alerts\n□ Search for help topics\n\nGallery:\n📎 Clippy (current)\n🐕 Rover\n🧙 Merlin\n🐱 Cat\n🤡 F1\n\nSelect a different assistant!');
-        }
-
-        function clippyAnim(anim) {
-            const char = document.getElementById('clippyChar');
-            const msg = document.getElementById('clippyMessage');
-            
-            const animations = {
-                wave: { char: '📎', msg: '*waves enthusiastically*', emoji: '👋' },
-                thinking: { char: '📎', msg: 'Hmm, let me think about that...', emoji: '🤔' },
-                celebrate: { char: '📎', msg: 'Hooray! Great job!', emoji: '🎉' },
-                search: { char: '📎', msg: 'Searching for answers...', emoji: '🔍' },
-                write: { char: '📎', msg: 'Let me help you write!', emoji: '✍️' },
-                sleep: { char: '📎', msg: 'Zzz... Wake me if you need help!', emoji: '😴' }
-            };
-
-            const aData = animations[anim];
-            char.textContent = aData.emoji;
-            msg.textContent = aData.msg;
-
-            char.style.transform = 'scale(1.3) rotate(360deg)';
-            setTimeout(() => {
-                char.style.transform = 'scale(1) rotate(0deg)';
-                char.textContent = '📎';
-            }, 1000);
-
-            setTimeout(() => {
-                msg.textContent = messages[messageIndex];
-            }, 3000);
-        }
-
-        // Auto-show Clippy on page load
-        setTimeout(showClippy, 2000);
-
-        // Random animations
-        setInterval(() => {
-            if (isVisible && Math.random() < 0.3) {
-                const anims = ['wave', 'thinking', 'celebrate'];
-                clippyAnim(anims[Math.floor(Math.random() * anims.length)]);
-            }
-        }, 15000);
-
-        // Show nostalgia message
-        setTimeout(() => {
-            if (confirm('📎 Clippy Facts:\n\n• Introduced in Office 97\n• Most loved & hated assistant\n• Killed in Office 2007\n• Became an internet meme\n• Microsoft brought him back as emoji and stickers!\n\nRemember when Clippy helped (or annoyed) you?\n\nClick OK for more Clippy wisdom!')) {
-                alert('💡 Famous Clippy Quotes:\n\n"It looks like you\'re writing a letter..."\n"It looks like you\'re writing a resume..."\n"Would you like help with that?"\n"I see you\'re making a list..."\n\n📎 Clippy: The assistant nobody asked for, but everyone remembers!\n\n1997-2007 • RIP (Rest in Paperclips)');
-            }
-        }, 10000);
-
-        // Track typing
-        let typingTimer;
-        document.getElementById('documentText').addEventListener('input', function() {
-            clearTimeout(typingTimer);
-            typingTimer = setTimeout(() => {
-                if (this.textContent.length > 20 && isVisible) {
-                    messageIndex = Math.floor(Math.random() * messages.length);
-                    document.getElementById('clippyMessage').textContent = messages[messageIndex];
-                }
-            }, 2000);
-        });
-    </script>
+<script>
+const doc=document.getElementById('documentText');
+const tips=[
+  'Tip: Press Ctrl+B to bold text.', 'It looks like you\'re writing a letter. Want the wizard?', 'You can use the Task Pane for quick wizards.',
+  'Need help formatting? Try the toolbar styles.', 'Saving often prevents heartbreak.', 'I can insert a table if you\'re feeling organized.'
+];
+let tipIndex=0, visible=true, assistant={name:'Clippy',emoji:'📎',tips:true,sound:false};
+function closeMenus(){document.querySelectorAll('.menu-item').forEach(m=>m.classList.remove('open'));}
+function toggleMenu(el,e){e.stopPropagation(); const open=el.classList.contains('open'); closeMenus(); if(!open) el.classList.add('open');}
+document.addEventListener('click',closeMenus);
+function cmd(c,v=null){doc.focus(); document.execCommand(c,false,v); updateStats(); }
+function applyFontSize(v){cmd('fontSize',v);}
+function applyStyle(tag){
+  doc.focus();
+  document.execCommand('formatBlock',false,tag==='p'?'P':tag.toUpperCase());
+  updateStats();
+}
+function insertDate(){cmd('insertText',new Date().toLocaleDateString());}
+function insertSignature(){cmd('insertHTML','<p><br>__________________________<br>Signature</p>');}
+function insertTable(){
+  const rows=prompt('Rows (1-6):','3'); const cols=prompt('Columns (1-6):','3');
+  const r=Math.min(6,Math.max(1,+rows||0)), c=Math.min(6,Math.max(1,+cols||0));
+  let html='<table style="border-collapse:collapse;margin:10px 0;width:100%">';
+  for(let i=0;i<r;i++){html+='<tr>'; for(let j=0;j<c;j++){html+=`<td style="border:1px solid #999;padding:6px">${i===0?'<b>Header '+(j+1)+'</b>':'Cell'}</td>`;} html+='</tr>';}
+  html+='</table><p></p>'; cmd('insertHTML',html); setClippy('I inserted a table. Look at us being productive.',[{label:'Another table',fn:'insertTable()'},{label:'Options',fn:'openOptions()'}]);
+}
+function newDoc(){if(confirmLike('Create a new document? Unsaved text will be replaced.')){doc.innerHTML='<p>Start typing your new masterpiece...</p>'; document.getElementById('docTitle').textContent='Document'+Math.floor(Math.random()*90+2); updateStats(); setClippy('A fresh blank page. Terrifying and full of potential.');}}
+function saveDoc(){document.getElementById('statusRight').textContent='EN-US | Saved '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}); setClippy('Document saved. I feel safer already.');}
+function printDoc(){openModal('Print Preview','<div style="background:#fff;border:1px solid #999;padding:20px;max-height:50vh;overflow:auto">'+doc.innerHTML+'</div><p class="small" style="margin-top:8px">This is a simulated print preview. No paper was harmed.</p>','<button class="btn" onclick="closeModal()">Close</button><button class="btn" onclick="closeModal();saveDoc()">Pretend to Print</button>');}
+function wordCount(){
+  const t=doc.innerText||''; const words=(t.trim().match(/\S+/g)||[]).length;
+  openModal('Word Count',`<p><b>Words:</b> ${words}<br><b>Characters:</b> ${t.length}<br><b>Characters (no spaces):</b> ${t.replace(/\s/g,'').length}</p>`,'<button class="btn" onclick="closeModal()">OK</button>');
+}
+function updateStats(){
+  const t=doc.innerText||''; const words=(t.trim().match(/\S+/g)||[]).length;
+  document.getElementById('stats').innerHTML=`Words: ${words}<br>Characters: ${t.length}`;
+  document.getElementById('statusMid').textContent=`Words: ${words}`;
+}
+doc.addEventListener('input',updateStats);
+doc.addEventListener('focus',()=>{if(visible) maybeTip();});
+function setClippy(msg,actions=[]){
+  document.getElementById('clippyMessage').textContent=msg;
+  const a=document.getElementById('clippyActions');
+  const base=actions.length?actions:[{label:'Letter wizard',fn:"openWizard('letter')"},{label:'Resume wizard',fn:"openWizard('resume')"},{label:'Options',fn:'openOptions()'}];
+  a.innerHTML=base.map(b=>`<button class="clippy-btn" onclick="${b.fn}">${b.label}</button>`).join('');
+  logTip(msg);
+}
+function logTip(msg){
+  const log=document.getElementById('tipsLog');
+  const item=document.createElement('div'); item.style.marginBottom='4px'; item.textContent='• '+msg;
+  log.prepend(item); while(log.children.length>4) log.lastChild.remove();
+}
+function maybeTip(){if(!assistant.tips) return; tipIndex=(tipIndex+1)%tips.length; setClippy(tips[tipIndex],[{label:'Thanks, Clippy',fn:"setClippy('Anytime. I live in the corner now.')"} ,{label:'Options',fn:'openOptions()'}]);}
+function clippyAnim(kind){
+  const char=document.getElementById('clippyChar');
+  const map={wave:'👋',thinking:'🤔',celebrate:'🎉',search:'🔍',write:'✍️',sleep:'😴'};
+  char.firstChild.textContent=map[kind]||assistant.emoji;
+  char.style.transform='scale(1.3) rotate(360deg)';
+  setTimeout(()=>{char.style.transform=''; char.firstChild.textContent=assistant.emoji;},900);
+}
+function showClippy(force){visible=true; document.getElementById('clippyContainer').style.display='block'; if(force) setClippy('Hi! I am here. Unfortunately.');}
+function hideClippy(){visible=false; document.getElementById('clippyContainer').style.display='none';}
+function minimizeDoc(){setClippy('You minimized the document in spirit. I am still watching.');}
+function togglePane(){const p=document.getElementById('taskPane'); p.style.display=p.style.display==='none'?'block':'none';}
+function closeDoc(){openModal('Close Document','<p>Would you like to save changes before closing?</p>','<button class="btn" onclick="closeModal()">Cancel</button><button class="btn" onclick="saveDoc();closeModal();setClippy(\'Saved before closing. Very responsible.\')">Save</button>');}
+function openModal(title,body,foot){document.getElementById('modalTitle').textContent=title; document.getElementById('modalBody').innerHTML=body; document.getElementById('modalFoot').innerHTML=foot; document.getElementById('overlay').classList.add('show');}
+function closeModal(){document.getElementById('overlay').classList.remove('show');}
+function confirmLike(msg){return window.confirm(msg);} // used sparingly for destructive action
+function openWizard(type){
+  clippyAnim('write');
+  if(type==='letter'){
+    openModal('Letter Wizard',`<label>Recipient</label><input id="wTo" value="Hiring Manager"><label style="display:block;margin-top:8px">Subject</label><input id="wSub" value="Application for Assistant Position"><label style="display:block;margin-top:8px">Tone</label><select id="wTone"><option>Professional</option><option>Friendly</option><option>Dramatic</option></select>`,
+    `<button class="btn" onclick="closeModal()">Cancel</button><button class="btn" onclick="applyLetter()">Insert Letter</button>`);
+  } else if(type==='resume'){
+    openModal('Resume Wizard',`<label>Name</label><input id="rName" value="Alex Smith"><label style="display:block;margin-top:8px">Role</label><input id="rRole" value="Office Assistant"><label style="display:block;margin-top:8px">Skill highlight</label><input id="rSkill" value="Organizing paperclips and preventing chaos">`,
+    `<button class="btn" onclick="closeModal()">Cancel</button><button class="btn" onclick="applyResume()">Insert Resume</button>`);
+  } else {
+    openModal('List Wizard',`<label>List title</label><input id="lTitle" value="Things To Do Today"><label style="display:block;margin-top:8px">Items (one per line)</label><textarea id="lItems">Write document\nAsk Clippy for help\nRegret asking Clippy for help</textarea>`,
+    `<button class="btn" onclick="closeModal()">Cancel</button><button class="btn" onclick="applyList()">Insert List</button>`);
+  }
+}
+function applyLetter(){
+  const to=document.getElementById('wTo').value||'Recipient', sub=document.getElementById('wSub').value||'Subject', tone=document.getElementById('wTone').value;
+  const opener=tone==='Friendly'?'Hope you\'re doing well!':'I hope this message finds you well.';
+  const closer=tone==='Dramatic'?'With unwavering determination,':'Sincerely,';
+  doc.innerHTML=`<p>${new Date().toLocaleDateString()}</p><p>${esc(to)}<br>Company Name<br>123 Main Street</p><p><b>Subject:</b> ${esc(sub)}</p><p>Dear ${esc(to)},</p><p>${opener} I am writing regarding ${esc(sub.toLowerCase())}. I believe my skills and enthusiasm would make me a strong fit.</p><p>Thank you for your time and consideration.</p><p>${closer}<br><br>${esc(document.getElementById('userName')?document.getElementById('userName').textContent:'Your Name')}</p>`;
+  closeModal(); updateStats(); setClippy('I drafted a letter. You can edit every word, because it is your document now.');
+}
+function applyResume(){
+  const n=esc(document.getElementById('rName').value||'Name'); const role=esc(document.getElementById('rRole').value||'Role'); const skill=esc(document.getElementById('rSkill').value||'Skill');
+  doc.innerHTML=`<h1>${n}</h1><p><b>${role}</b><br>Email: ${n.toLowerCase().replace(/[^a-z]/g,'.')}@example.com | Phone: (555) 0100</p><h2>Summary</h2><p>Motivated ${role.toLowerCase()} with a talent for ${skill.toLowerCase()}.</p><h2>Experience</h2><p><b>Acme Corp</b> — ${role}<br>• Improved workflows<br>• Collaborated with teams<br>• Used Microsoft Office responsibly</p><h2>Skills</h2><ul><li>${skill}</li><li>Communication</li><li>Time management</li></ul>`;
+  closeModal(); updateStats(); setClippy('Resume inserted. I resisted adding "proficient in Clippy" under skills.');
+}
+function applyList(){
+  const title=esc(document.getElementById('lTitle').value||'List');
+  const items=document.getElementById('lItems').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  doc.innerHTML=`<h2>${title}</h2><ul>${items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul><p></p>`;
+  closeModal(); updateStats(); setClippy('I made a list. Checking things off is emotionally rewarding.');
+}
+function openOptions(){
+  openModal('Office Assistant Options',`
+    <p>Choose your assistant and behavior.</p>
+    <div class="grid" id="assistGrid">
+      ${[['Clippy','📎'],['Rover','🐕'],['Merlin','🧙'],['Dot','🔴'],['Cat','🐱'],['F1','🤖']].map(([n,e])=>`<div class="assist ${assistant.name===n?'selected':''}" onclick="pickAssistant('${n}','${e}',this)"><div style="font-size:28px">${e}</div><div><b>${n}</b></div></div>`).join('')}
+    </div>
+    <div style="margin-top:10px"><label><input type="checkbox" id="optTips" ${assistant.tips?'checked':''}> Show tips</label><br><label><input type="checkbox" id="optSound" ${assistant.sound?'checked':''}> Make sounds</label></div>
+  `,`<button class="btn" onclick="closeModal()">Cancel</button><button class="btn" onclick="saveOptions()">Save</button>`);
+}
+function pickAssistant(name,emoji,el){assistant.name=name; assistant.emoji=emoji; document.querySelectorAll('.assist').forEach(a=>a.classList.remove('selected')); el.classList.add('selected');}
+function saveOptions(){
+  assistant.tips=document.getElementById('optTips').checked;
+  assistant.sound=document.getElementById('optSound').checked;
+  document.getElementById('clippyChar').firstChild.textContent=assistant.emoji;
+  document.querySelector('.clippy-header span').textContent=assistant.emoji+' Office Assistant';
+  closeModal(); setClippy(`Settings saved. ${assistant.name} is now on duty. ${assistant.tips?'Tips enabled.':'Tips disabled; I will try to contain myself.'}`);
+}
+function clippyAsk(q){
+  const s=(q||'').toLowerCase();
+  if(!s.trim()) return setClippy('Ask me something like "letter", "resume", "table", or "word count".');
+  if(s.includes('letter')) {setClippy('I can help with a letter. Want me to open the wizard?',[{label:'Open letter wizard',fn:"openWizard('letter')"},{label:'No thanks',fn:"setClippy('Okay. I will hover nearby.')"}]);}
+  else if(s.includes('resume')||s.includes('cv')) {setClippy('Resume time. I can insert a clean template.',[{label:'Open resume wizard',fn:"openWizard('resume')"}]);}
+  else if(s.includes('table')) {setClippy('Tables are my spreadsheet-adjacent passion.',[{label:'Insert table',fn:'insertTable()'}]);}
+  else if(s.includes('count')) {wordCount();}
+  else if(s.includes('save')) {saveDoc();}
+  else {setClippy('I am not sure, but I can offer a wizard, a tip, or moral support.',[{label:'Letter',fn:"openWizard('letter')"},{label:'Resume',fn:"openWizard('resume')"},{label:'Word count',fn:'wordCount()'}]);}
+}
+function esc(s){return String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m]));}
+setInterval(()=>{if(visible && assistant.tips) maybeTip();},18000);
+updateStats();
+setClippy('It looks like you\'re writing a document. Would you like help?',[{label:'Letter wizard',fn:"openWizard('letter')"},{label:'Resume wizard',fn:"openWizard('resume')"},{label:'Just type',fn:"setClippy('Okay! I will be here if you need me.')"},{label:'Options',fn:'openOptions()'}]);
+</script>
 
 <!-- back-to-museum -->
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>

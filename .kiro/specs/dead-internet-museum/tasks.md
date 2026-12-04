@@ -15,9 +15,9 @@ This plan tracks the Dead Internet Museum build against the Kiroween 2026 **Resu
 - Core 3D museum, intro, movement, minimap, plaques, haunted decor, and day/night blending are implemented.
 - 100 paintings are loaded from `public/metadata.json`; 5 procedural tech objects are interactive.
 - Exhibit pages exist under `public/exhibits/` and are opened through the Explore prompt.
-- TypeScript typecheck script exists (`npm run typecheck`), but build pipeline validation/chaining is incomplete.
-- Legacy statue exhibit folders still exist in `public/exhibits/`; statue runtime code has been removed.
-- `scripts/validate-exhibits.mjs` and `npm run validate:exhibits` are not present yet.
+- TypeScript typechecking, exhibit validation, and Vite build are chained in `npm run build`.
+- Legacy statue exhibit pages have been removed from `public/exhibits/`; statue runtime code is also absent.
+- `npm run validate:exhibits` currently reports 0 errors and warnings for unreferenced exhibit folders. Embedded tech manifests still contain placeholder text and are not inspected by this validator.
 
 ---
 
@@ -181,15 +181,14 @@ This plan tracks the Dead Internet Museum build against the Kiroween 2026 **Resu
   - **Verification:** Distant frames show placeholders/titles; approaching loads full image; failures do not crash app.
   - _Requirements: 4.3_
 
-- [ ] **4.4 Internet-technology-only exhibit policy (no statues)**
+- [x] **4.4 Internet-technology-only exhibit policy (no statues)**
   - **Goal:** Ensure every museum exhibit represents dead/obsolete internet technology.
   - **Implementation details / status:**
     - [x] **4.4.1** Runtime statue loading/placement/pedestals/labels removed from gallery code (`src/gallery.ts` has no statue placement path).
     - [x] **4.4.2** `ProximityPoint.kind` is `'artwork' | 'tech'`; no `statueLights`/`statueMeshes` in `buildGallery`; minimap/plaque logic uses tech/artwork kinds (`src/gallery.ts`, `src/controls.ts`).
     - [x] **4.4.3** No `statueExhibitMap`, statue click/hover handling, or `statueInt` in `src/main.ts`.
-    - [ ] **4.4.4** Delete legacy statue exhibit folders still present in `public/exhibits/`: `classical-figure`, `david`, `draped-figure`, `egyptian-pharaoh`, `nataraja-shiva`, `seated-buddha`, `the-thinker`.
   - **Files:** `src/gallery.ts`, `src/controls.ts`, `src/main.ts`, `public/exhibits/*`
-  - **Verification:** Code search shows no statue runtime handling; exhibit folders contain no statue-only content after 4.4.4.
+  - **Verification:** Code search shows no statue runtime handling, and the seven statue-only exhibit pages have been removed.
   - _Requirements: 4.4_
 
 ---
@@ -255,48 +254,47 @@ This plan tracks the Dead Internet Museum build against the Kiroween 2026 **Resu
   - **Verification:** Inspect manifest objects for required fields and plausible dates/causes.
   - _Requirements: 6.1_
 
-- [ ] **6.2 Manifest-folder key alignment for dial-up and LiveJournal**
+- [x] **6.2 Manifest-folder key alignment for dial-up and LiveJournal**
   - **Goal:** Ensure hand-written manifests map to the folders/paintings they describe.
   - **Implementation details / status:**
-    - Task requires dial-up (`10.jpeg`) and LiveJournal (`11.jpeg`) manifest keys to match their exhibit folders.
-    - Needs verification/fix in `src/main.ts` mapping tables and any exhibit-local manifests.
+    - Corrected the shifted source manifests: `10.jpeg` is dial-up, `11.jpeg` is LiveJournal, and `12.jpeg` is Friendster, matching `customExhibitFolders`.
   - **Files:** `src/main.ts`, `public/exhibits/dial-up-modem/*`, `public/exhibits/livejournal/*`
-  - **Verification:** `exhibitMap` keys and manifest IDs resolve to the correct folders for 10/11; validator passes once implemented.
+  - **Verification:** `exhibitMap` IDs and entry paths match `customExhibitFolders` for keys 10–12; the TypeScript check passes.
   - _Requirements: 6.2_
 
-- [ ] **6.3 Complete tech manifest summaries/content quality**
+- [x] **6.3 Complete tech manifest summaries/content quality**
   - **Goal:** Remove incomplete/placeholder historical text and ensure clarity.
   - **Implementation details / status:**
-    - `wifi-router` has a manifest file, but `desktop-pc` and `floppy-disk` currently lack `manifest.json` in their exhibit folders (entry pages exist).
-    - Task calls for full summaries for desktop PC, WiFi router, and floppy disk manifests.
-    - Need to confirm no "Coming soon" placeholders across manifests.
-  - **Files:** `public/exhibits/desktop-pc/`, `public/exhibits/wifi-router/`, `public/exhibits/floppy-disk/`, `src/main.ts`
-  - **Verification:** Manifests present and complete; no placeholder text; dates valid.
+    - Tech manifests are defined in `src/main.ts`; standalone `manifest.json` files are not required for these entries.
+    - Replaced "Coming soon!" placeholders in desktop PC, WiFi router, and floppy disk summaries in `src/main.ts`.
+    - Extended `scripts/validate-exhibits.mjs` to scan `techExhibitMap` and `exhibitMap` in `src/main.ts` for placeholder text and invalid `yearsActive` ranges.
+  - **Files:** `src/main.ts`, `scripts/validate-exhibits.mjs`
+  - **Verification:** `npm run validate:exhibits` passes; no placeholder text matches in `src/main.ts`.
   - _Requirements: 6.1, 6.3, 6.4_
 
 ---
 
 ## 7. Exhibit Integrity Check
 
-- [ ] **7.1 Implement `scripts/validate-exhibits.mjs`**
+- [x] **7.1 Implement `scripts/validate-exhibits.mjs`**
   - **Goal:** Add automated exhibit/manifest integrity validation.
   - **Implementation details (planned by design):**
     - Node script with no external dependencies.
     - Parse `src/main.ts` mappings/manifests and read `public/metadata.json`.
     - Apply same legacy-key resolution rule as app.
     - Validate referenced folders have `entry.html`.
-    - Validate manifest ID/folder match for hand-written painting manifests.
-    - Validate `yearsActive` ranges and no "Coming soon" placeholders.
+    - Validate `entry.html` exists for explicitly mapped folders; unmapped paintings use the auto-exhibit fallback and produce warnings.
+    - Validate `yearsActive` ranges and placeholder text in standalone exhibit `manifest.json` files, and scan source-defined `techExhibitMap`/`exhibitMap` manifests in `src/main.ts`.
     - Warn on unreferenced exhibit folders; exit 1 on errors, 0 on success.
   - **Files:** `scripts/validate-exhibits.mjs` (to create), `src/main.ts`, `public/metadata.json`, `public/exhibits/**`
   - **Verification:** Script runs in Node, reports clear errors/warnings, correct exit code.
   - _Requirements: 7.1, 7.2, 7.3, 7.4, 7.5, 7.6_
 
-- [ ] **7.2 Wire npm script and fix validation failures**
+- [x] **7.2 Wire npm script and fix validation failures**
   - **Goal:** Make integrity check part of normal developer workflow.
   - **Implementation details / status:**
-    - Add `"validate:exhibits": "node scripts/validate-exhibits.mjs"` to `package.json`.
-    - Run validator and fix all reported errors (mapping, missing entry, manifest issues).
+    - `package.json` defines `validate:exhibits` and includes it in the build script.
+    - The current validation run exits successfully with 0 errors; unreferenced exhibit folders are reported as warnings.
   - **Files:** `package.json`, `scripts/validate-exhibits.mjs`, affected exhibits/manifests
   - **Verification:** `npm run validate:exhibits` passes.
   - _Requirements: 7.1, 7.6_
@@ -314,12 +312,11 @@ This plan tracks the Dead Internet Museum build against the Kiroween 2026 **Resu
   - **Verification:** `npm run typecheck` passes.
   - _Requirements: 8.1_
 
-- [ ] **8.2 Enforced build pipeline (typecheck + validate + vite build)**
+- [x] **8.2 Enforced build pipeline (typecheck + validate + vite build)**
   - **Goal:** Prevent broken exhibits/code from shipping.
   - **Implementation details / status:**
-    - Current `build` script is only `"vite build"`.
-    - Target per design: `npm run typecheck && npm run validate:exhibits && vite build` (or equivalent script composition).
-    - Depends on Task 7.1/7.2 for validate script availability.
+    - `package.json` runs `tsc --noEmit && npm run validate:exhibits && vite build` for `build`.
+    - The shell chain stops on the first failing command.
   - **Files:** `package.json`
   - **Verification:** `npm run build` fails on typecheck/validation errors and stops before Vite build.
   - _Requirements: 8.2_
@@ -374,8 +371,5 @@ This plan tracks the Dead Internet Museum build against the Kiroween 2026 **Resu
 
 ## Suggested Next Actions (Priority Order)
 
-1. **Complete 4.4.4**: remove the 7 legacy statue exhibit folders after confirming no references remain.
-2. **Complete 7.1/7.2**: add `scripts/validate-exhibits.mjs`, wire `validate:exhibits`, and fix all validator errors.
-3. **Complete 8.2**: chain build to `typecheck && validate:exhibits && vite build`.
-4. **Complete 6.2/6.3**: align dial-up/LiveJournal manifest mapping and fill missing tech manifest summaries.
-5. **Run final verification**: `npm run typecheck`, `npm run validate:exhibits` (once added), `npm run build`, and manual smoke test in browser.
+1. **Run browser smoke tests**: verify representative exhibits and the museum entry flow; record results in `docs/verification.md` with screenshots/GIFs in `docs/media/`.
+2. **Run final release verification**: `npm run typecheck`, `npm run validate:exhibits`, `npm run build`, and manual smoke test in browser before submission.

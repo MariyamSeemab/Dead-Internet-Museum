@@ -113,7 +113,7 @@ const techExhibitMap: Record<string, ExhibitManifest> = {
     wing: 'communities',
     yearsActive: [1980, 2015],
     era: '1980s-2010s',
-    summary: 'The beige box that powered a generation. Coming soon!',
+    summary: 'The beige tower PC that ran home internet, office software, and early multimedia, anchoring the dial-up and early broadband era.',
     whyItDied: 'Laptops, tablets, and smartphones took over',
     whatReplacedIt: 'Mobile devices',
     mode: 'reconstructed',
@@ -125,7 +125,7 @@ const techExhibitMap: Record<string, ExhibitManifest> = {
     wing: 'communities',
     yearsActive: [1997, 2020],
     era: '1990s-2020s',
-    summary: 'The blinking box that brought wireless internet to your home. Coming soon!',
+    summary: 'The home Wi-Fi router that replaced Ethernet cables with wireless networking, letting multiple devices share one internet connection.',
     whyItDied: 'Still exists but modern mesh systems replaced single routers',
     whatReplacedIt: 'Mesh WiFi systems',
     mode: 'reconstructed',
@@ -137,7 +137,7 @@ const techExhibitMap: Record<string, ExhibitManifest> = {
     wing: 'communities',
     yearsActive: [1980, 2010],
     era: '1980s-2000s',
-    summary: '1.44 MB of portable storage in a not-so-floppy disk. Coming soon!',
+    summary: 'The 3.5-inch floppy disk stored 1.44 MB of files, making it a staple for software, schoolwork, and saves before USB drives.',
     whyItDied: 'USB drives offered 1000x more storage in smaller form',
     whatReplacedIt: 'USB flash drives, cloud storage',
     mode: 'reconstructed',
@@ -256,28 +256,28 @@ const exhibitMap: Record<string, ExhibitManifest> = {
     entry: `${import.meta.env.BASE_URL}exhibits/adobe-flash/entry.html`,
   },
   '10.jpeg': {
+    id: 'dial-up-modem',
+    title: '56K Dial-Up Modem',
+    wing: 'communities',
+    yearsActive: [1980, 2010],
+    era: '1980s-2000s',
+    summary: 'The iconic screeching sound of connecting to the internet through your phone line at a blazing 56 Kbps.',
+    whyItDied: 'Broadband (DSL, cable) offered much faster speeds without tying up phone lines.',
+    whatReplacedIt: 'DSL, cable internet, fiber optic, 4G/5G',
+    mode: 'reconstructed',
+    entry: `${import.meta.env.BASE_URL}exhibits/dial-up-modem/entry.html`,
+  },
+  '11.jpeg': {
     id: 'livejournal',
     title: 'LiveJournal',
     wing: 'communities',
     yearsActive: [1999, 2017],
     era: '2000s',
-    summary: 'The original blogging platform where millennials shared their deepest feelings with custom moods and music.',
-    whyItDied: 'Blogger, WordPress, and social media offered better tools. Russian ownership killed Western userbase.',
-    whatReplacedIt: 'WordPress, Medium, Tumblr, and Twitter',
+    summary: 'The original blogging platform where users shared personal journals with custom moods and music.',
+    whyItDied: 'Competition from newer blogging and social platforms eroded its Western user base; ownership shifted to Russia.',
+    whatReplacedIt: 'WordPress, Tumblr, and later social media platforms',
     mode: 'reconstructed',
     entry: `${import.meta.env.BASE_URL}exhibits/livejournal/entry.html`,
-  },
-  '11.jpeg': {
-    id: 'friendster',
-    title: 'Friendster',
-    wing: 'communities',
-    yearsActive: [2002, 2015],
-    era: '2000s',
-    summary: 'The first major social network with 115 million users. Paved the way for MySpace and Facebook.',
-    whyItDied: 'Technical problems and slow load times drove users to MySpace, then Facebook crushed both.',
-    whatReplacedIt: 'MySpace, then Facebook',
-    mode: 'reconstructed',
-    entry: `${import.meta.env.BASE_URL}exhibits/friendster/entry.html`,
   },
   '12.jpeg': {
     id: 'friendster',
@@ -390,15 +390,15 @@ const customExhibitFolders: Record<string, string> = {
   '65.jpeg': 'snapchat-stories', '66.jpeg': 'instagram-chronological', '67.jpeg': 'twitter-fail-whale',
   '68.jpeg': 'facebook-poke', '69.jpeg': 'farmville',
   '70.jpeg': 'zynga-era', '71.jpeg': 'flash-game-portals', '72.jpeg': 'miniclip',
-  '73.jpeg': 'newgrounds', '74.jpeg': 'addicting-games', '75.jpeg': 'kongregate',
-  '76.jpeg': 'armor-games', '77.jpeg': 'ebaumsworld', '78.jpeg': 'ytmnd',
-  '79.jpeg': 'something-awful', '80.jpeg': '4chan-classic', '81.jpeg': 'fark',
-  '82.jpeg': 'slashdot', '83.jpeg': 'digg-v4', '84.jpeg': 'reddit-old',
-  '85.jpeg': 'stumbleupon-toolbar', '86.jpeg': 'imgur-classic', '87.jpeg': '9gag-old',
-  '88.jpeg': 'cheezburger', '89.jpeg': 'know-your-meme', '90.jpeg': 'memebase',
-  '91.jpeg': 'cracked', '92.jpeg': 'collegehumor', '93.jpeg': 'funny-or-die',
-  '94.jpeg': 'break-com', '95.jpeg': 'metacafe', '96.jpeg': 'vimeo-classic',
-  '97.jpeg': 'dailymotion', '98.jpeg': 'blip-tv', '99.jpeg': 'justin-tv',
+  '73.jpeg': 'newgrounds', '74.jpeg': 'addicting-games', '75.jpeg': 'google-plus-circles',
+  '76.jpeg': 'path-app', '77.jpeg': 'draw-something', '78.jpeg': 'instagram-filters',
+  '79.jpeg': 'vine-6-second', '80.jpeg': 'pinterest-boards', '81.jpeg': 'spotify-social',
+  '82.jpeg': 'yik-yak', '83.jpeg': 'secret-app', '84.jpeg': 'ask-fm',
+  '85.jpeg': 'snapchat-stories-origin', '86.jpeg': 'tinder-swipe', '87.jpeg': 'slack-launch',
+  '88.jpeg': 'product-hunt', '89.jpeg': 'medium-early', '90.jpeg': 'periscope-live',
+  '91.jpeg': 'pokemon-go', '92.jpeg': 'clubhouse-audio', '93.jpeg': 'instagram-reels',
+  '94.jpeg': 'discord-servers', '95.jpeg': 'zoom-gallery', '96.jpeg': 'twitter-spaces',
+  '97.jpeg': 'bereal', '98.jpeg': 'threads-launch', '99.jpeg': 'bluesky-federation',
   '100.jpeg': 'ustream',
 };
 
@@ -429,7 +429,7 @@ function ensureAllExhibitsMapped(artworks: ArtworkMeta[]) {
   artworks.forEach(artwork => {
     const legacyKey = legacyArtworkKey(artwork.file);
     const folder = customExhibitFolders[artwork.file] ?? (legacyKey ? customExhibitFolders[legacyKey] : undefined);
-    const displayName = humanizeImageName(artwork.file) || artwork.title?.trim() || artwork.file;
+    const displayName = artwork.title?.trim() || humanizeImageName(artwork.file) || artwork.file;
 
     if (folder) {
       const existing = exhibitMap[artwork.file] ?? (legacyKey ? exhibitMap[legacyKey] : undefined);
@@ -446,7 +446,7 @@ function ensureAllExhibitsMapped(artworks: ArtworkMeta[]) {
           whatReplacedIt: 'Modern alternatives with improved features and capabilities.',
           mode: 'reconstructed' as const,
         }),
-        title: humanizeImageName(artwork.file),
+        title: displayName,
         entry: `${import.meta.env.BASE_URL}exhibits/${folder}/entry.html`,
       };
       exhibitMap[artwork.file] = mapped;
@@ -855,6 +855,54 @@ async function start() {
     camera.updateProjectionMatrix();
   });
 
+  // Ghost proximity messages (different per ghost)
+  const ghostLines = [
+    '👻 I kept dial-up hidden from everyone... the screech was my lullaby.',
+    '👻 They buried Flash, but I still remember every click-to-play plugin.',
+    '👻 I cached your old GeoCities page... under construction, forever.',
+    '👻 I was the last friend online on AIM... BRB never came back.',
+    '👻 I haunt the floppy disk... 1.44MB of secrets, still unread.',
+    '👻 I saw the Blue Screen once... and it stared back.',
+  ];
+  const ghostMessage = document.createElement('div');
+  Object.assign(ghostMessage.style, {
+    position: 'fixed',
+    left: '50%',
+    top: '18%',
+    transform: 'translateX(-50%) translateY(-8px)',
+    background: 'rgba(20, 10, 30, 0.92)',
+    color: '#f3e8ff',
+    padding: '14px 18px',
+    borderRadius: '12px',
+    border: '1px solid rgba(255, 120, 0, 0.45)',
+    boxShadow: '0 0 24px rgba(255, 80, 0, 0.18)',
+    fontFamily: 'Inter, system-ui, Arial',
+    fontSize: '14px',
+    fontWeight: '600',
+    zIndex: '650',
+    opacity: '0',
+    pointerEvents: 'none',
+    transition: 'opacity 0.25s ease, transform 0.25s ease',
+    textAlign: 'center',
+    maxWidth: 'min(90vw, 420px)',
+  });
+  document.body.appendChild(ghostMessage);
+  let ghostMsgTimer: number | null = null;
+  let lastGhostMsgAt = 0;
+  const showGhostMessage = (text: string) => {
+    const nowMs = performance.now();
+    if (nowMs - lastGhostMsgAt < 6000) return;
+    lastGhostMsgAt = nowMs;
+    ghostMessage.textContent = text;
+    ghostMessage.style.opacity = '1';
+    ghostMessage.style.transform = 'translateX(-50%) translateY(0)';
+    if (ghostMsgTimer) window.clearTimeout(ghostMsgTimer);
+    ghostMsgTimer = window.setTimeout(() => {
+      ghostMessage.style.opacity = '0';
+      ghostMessage.style.transform = 'translateX(-50%) translateY(-8px)';
+    }, 3200);
+  };
+
   let last = performance.now();
 
   const loop = (now: number) => {
@@ -871,12 +919,20 @@ async function start() {
       });
     }
 
-    // Animate Halloween ghosts
+    // Animate Halloween ghosts + proximity message
     if (ghosts && ghosts.length > 0) {
-      ghosts.forEach((g: any) => {
+      let nearest: any = null;
+      let nearestD2 = 9; // within 3m
+      ghosts.forEach((g: any, i: number) => {
         g.position.y = 0.25 + Math.sin(now * 0.0012 + (g.userData.floatOffset || 0)) * 0.12;
         g.rotation.y += dt * 0.25;
+        if (g.userData.ghostLineIndex == null) g.userData.ghostLineIndex = i % ghostLines.length;
+        const dx = g.position.x - camera.position.x;
+        const dz = g.position.z - camera.position.z;
+        const d2 = dx * dx + dz * dz;
+        if (d2 < nearestD2) { nearestD2 = d2; nearest = g; }
       });
+      if (nearest) showGhostMessage(ghostLines[nearest.userData.ghostLineIndex % ghostLines.length]);
     }
 
     // Animate scary decor (flicker lights, glitch panels, haze, drips)

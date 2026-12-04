@@ -1,409 +1,273 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <meta charset="UTF-8">
-  <title>MySpace Profile</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect fill="%23000066" width="100" height="100"/></svg>');
-      font-family: Arial, Verdana, sans-serif;
-      font-size: 12px;
-      color: #000;
-      padding: 20px;
-    }
-    .myspace-container {
-      max-width: 1000px;
-      margin: 0 auto;
-      background: white;
-      border: 1px solid #ccc;
-    }
-    .header {
-      background: linear-gradient(to bottom, #6699cc, #336699);
-      padding: 10px;
-      color: white;
-      font-weight: bold;
-      font-size: 14px;
-    }
-    .profile-header {
-      background: #fff;
-      padding: 20px;
-      border-bottom: 2px solid #000066;
-    }
-    .profile-name {
-      font-size: 24px;
-      font-weight: bold;
-      color: #000066;
-      margin-bottom: 10px;
-    }
-    .profile-pic {
-      float: left;
-      width: 150px;
-      height: 150px;
-      background: linear-gradient(135deg, #667eea, #764ba2);
-      border: 3px solid #000066;
-      margin-right: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: white;
-      font-size: 60px;
-    }
-    .profile-info {
-      overflow: hidden;
-    }
-    .info-row {
-      margin: 5px 0;
-    }
-    .info-label {
-      font-weight: bold;
-      color: #000066;
-    }
-    .nav-tabs {
-      background: #f0f0f0;
-      border-bottom: 1px solid #ccc;
-      padding: 0;
-      display: flex;
-    }
-    .nav-tab {
-      padding: 10px 20px;
-      cursor: pointer;
-      border-right: 1px solid #ccc;
-      background: #e0e0e0;
-    }
-    .nav-tab.active {
-      background: white;
-      font-weight: bold;
-    }
-    .content-area {
-      padding: 20px;
-    }
-    .section {
-      background: #f9f9f9;
-      border: 1px solid #ccc;
-      padding: 15px;
-      margin-bottom: 20px;
-    }
-    .section-title {
-      background: #000066;
-      color: white;
-      padding: 5px 10px;
-      margin: -15px -15px 15px -15px;
-      font-weight: bold;
-    }
-    .top8 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-    }
-    .friend-box {
-      text-align: center;
-      padding: 10px;
-      background: white;
-      border: 1px solid #ccc;
-    }
-    .friend-pic {
-      width: 80px;
-      height: 80px;
-      background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
-      margin: 0 auto 5px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: white;
-      font-size: 30px;
-      font-weight: bold;
-    }
-    .comment-box {
-      background: white;
-      border: 1px solid #ccc;
-      padding: 10px;
-      margin-bottom: 10px;
-    }
-    .comment-author {
-      font-weight: bold;
-      color: #000066;
-      margin-bottom: 5px;
-    }
-    .comment-date {
-      font-size: 10px;
-      color: #666;
-      margin-bottom: 5px;
-    }
-    .music-player {
-      background: #000;
-      color: #0f0;
-      padding: 15px;
-      font-family: 'Courier New', monospace;
-      border: 2px solid #0f0;
-      margin: 10px 0;
-    }
-    .player-controls {
-      display: flex;
-      gap: 10px;
-      margin-top: 10px;
-    }
-    .player-btn {
-      background: #0f0;
-      color: #000;
-      border: none;
-      padding: 5px 15px;
-      cursor: pointer;
-      font-weight: bold;
-    }
-    .mood {
-      display: inline-block;
-      background: #ffeb3b;
-      padding: 3px 10px;
-      border-radius: 10px;
-      margin-left: 10px;
-    }
-    textarea {
-      width: 100%;
-      height: 60px;
-      margin: 10px 0;
-      padding: 5px;
-      font-family: Arial;
-    }
-    .post-btn {
-      background: #000066;
-      color: white;
-      border: none;
-      padding: 8px 20px;
-      cursor: pointer;
-      font-weight: bold;
-    }
-    .clearfix::after {
-      content: "";
-      display: table;
-      clear: both;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MySpace Profile</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0b1a66 url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"><rect fill="%23000066" width="40" height="40"/><circle cx="20" cy="20" r="1" fill="%23113399"/></svg>');font-family:Arial,Verdana,sans-serif;font-size:12px;color:#000;padding:18px}
+.myspace-container{max-width:1040px;margin:0 auto;background:#fff;border:1px solid #9aa7c7;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.header{background:linear-gradient(to bottom,#6699cc,#336699);padding:10px 14px;color:#fff;font-weight:bold;font-size:14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.profile-header{background:#fff;padding:20px;border-bottom:2px solid #000066}
+.profile-name{font-size:28px;font-weight:bold;color:#000066;margin-bottom:8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.profile-pic{float:left;width:150px;height:150px;background:linear-gradient(135deg,#667eea,#764ba2);border:3px solid #000066;margin:0 20px 10px 0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:64px}
+.profile-info{overflow:hidden}
+.info-row{margin:5px 0;line-height:1.5}.info-label{font-weight:bold;color:#000066}
+.mood{display:inline-block;background:#ffeb3b;padding:4px 10px;border-radius:10px;font-size:12px;color:#333}
+.nav-tabs{background:#f0f0f0;border-bottom:1px solid #ccc;display:flex;flex-wrap:wrap}
+.nav-tab{padding:10px 16px;cursor:pointer;border-right:1px solid #ccc;background:#e0e0e0;font-weight:bold;color:#224}
+.nav-tab.active{background:#fff;color:#000066}
+.content-area{padding:20px}.section{background:#f9f9f9;border:1px solid #ccc;padding:15px;margin-bottom:20px}
+.section-title{background:#000066;color:#fff;padding:6px 10px;margin:-15px -15px 15px -15px;font-weight:bold;font-size:13px}
+.top8{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.friend-box{text-align:center;padding:10px;background:#fff;border:1px solid #ccc;position:relative}
+.friend-pic{width:76px;height:76px;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:28px;font-weight:bold;border:1px solid #999}
+.friend-box button{margin-top:6px;font-size:10px;padding:3px 6px;cursor:pointer}
+.comment-box{background:#fff;border:1px solid #ccc;padding:10px;margin-bottom:10px}
+.comment-author{font-weight:bold;color:#000066;margin-bottom:4px}.comment-date{font-size:10px;color:#666;margin-bottom:5px}
+.music-player{background:#000;color:#0f0;padding:15px;font-family:'Courier New',monospace;border:2px solid #0f0;margin:10px 0}
+.player-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.player-btn,.post-btn,.small-btn{background:#000066;color:#fff;border:none;padding:8px 14px;cursor:pointer;font-weight:bold;font-size:12px}
+.player-btn{background:#0f0;color:#000}.small-btn{padding:5px 10px;font-size:11px}
+.post-btn.alt,.small-btn.alt{background:#6699cc}
+textarea,input[type=text],select{width:100%;padding:7px;font-family:Arial;font-size:12px;border:1px solid #bbb}
+textarea{min-height:60px;margin:10px 0}
+.clearfix::after{content:"";display:table;clear:both}
+.hidden{display:none}
+.mail-item,.blog-item{padding:10px;background:#fff;border:1px solid #ccc;margin-bottom:8px;cursor:pointer}
+.mail-item.unread .subject{font-weight:bold;color:#000066}
+.blog-item h4{color:#000066;margin-bottom:4px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}
+.notice{padding:8px;background:#fff7c2;border:1px solid #e0c65a;margin-top:10px;font-size:11px}
+.progress{height:10px;background:#113;border:1px solid #0f0;margin-top:8px}.progress span{display:block;height:100%;width:0;background:#0f0}
+@media (max-width:800px){.top8{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){body{padding:10px;padding-top:64px}.profile-pic{float:none;margin:0 auto 14px}.profile-name{font-size:24px}.content-area,.profile-header{padding:14px}}
+</style>
 </head>
 <body>
-  <div class="myspace-container">
-    <div class="header">
-      MySpace.com | Hello, Tom! | Logout
-    </div>
-    
-    <div class="profile-header clearfix">
-      <div class="profile-pic">🎸</div>
-      <div class="profile-info">
-        <div class="profile-name">
-          Tom Anderson
-          <span class="mood">Mood: 😎 Chillin'</span>
-        </div>
-        <div class="info-row">
-          <span class="info-label">Male</span> • 
-          <span class="info-label">27 years old</span> • 
-          <span class="info-label">Los Angeles, CA</span>
-        </div>
-        <div class="info-row">
-          <span class="info-label">Last Login:</span> 12/01/2006
-        </div>
-        <div class="info-row">
-          <span class="info-label">Member Since:</span> 11/15/2003
-        </div>
-        <div class="info-row" style="margin-top: 10px;">
-          <button class="post-btn">Add to Friends</button>
-          <button class="post-btn">Send Message</button>
-          <button class="post-btn">Add to Favorites</button>
-        </div>
+<div class="myspace-container">
+  <div class="header"><span>MySpace.com | a place for friends</span><span id="headerStatus">Hello, Tom! | Online Now</span></div>
+  <div class="profile-header clearfix">
+    <div class="profile-pic" id="avatar">🎸</div>
+    <div class="profile-info">
+      <div class="profile-name">Tom Anderson <span class="mood" id="moodBadge">Mood: 😎 Chillin'</span></div>
+      <div class="info-row"><span class="info-label">Male</span> • <span class="info-label">27 years old</span> • <span class="info-label">Los Angeles, CA</span></div>
+      <div class="info-row"><span class="info-label">Last Login:</span> <span id="lastLogin">12/01/2006</span></div>
+      <div class="info-row"><span class="info-label">Headline:</span> <span id="headline">"Welcome to your friend space!"</span></div>
+      <div class="info-row" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="post-btn" id="addFriendBtn">Add to Friends</button>
+        <button class="post-btn alt" id="msgBtn">Send Message</button>
+        <button class="post-btn alt" id="editProfileBtn">Edit Profile</button>
       </div>
-    </div>
-    
-    <div class="nav-tabs">
-      <div class="nav-tab active">Home</div>
-      <div class="nav-tab">Browse</div>
-      <div class="nav-tab">Search</div>
-      <div class="nav-tab">Invite</div>
-      <div class="nav-tab">Mail</div>
-      <div class="nav-tab">Blog</div>
-      <div class="nav-tab">Favorites</div>
-    </div>
-    
-    <div class="content-area">
-      <!-- About Me -->
-      <div class="section">
-        <div class="section-title">About Me:</div>
-        <p><strong>Hey! I'm Tom, and I created MySpace!</strong></p>
-        <p style="margin-top: 10px;">
-          Welcome to your friend everyone on MySpace! I love music, photography, and connecting with people. 
-          This is MY space where I can be myself and share what I love with my friends!
-        </p>
-        <p style="margin-top: 10px;">
-          <strong>Interests:</strong> Music, indie bands, HTML/CSS customization, photography, surfing
-        </p>
-      </div>
-      
-      <!-- Music Player -->
-      <div class="section">
-        <div class="section-title">🎵 My Profile Song</div>
-        <div class="music-player">
-          <div>♪ Now Playing: Dashboard Confessional - Hands Down ♪</div>
-          <div style="margin-top: 5px;">
-            <span id="time">0:00</span> ▓▓▓▓▓▓▓▓▓▓░░░░░░░░░░ <span>3:32</span>
-          </div>
-          <div class="player-controls">
-            <button class="player-btn" onclick="togglePlay()">▶ PLAY</button>
-            <button class="player-btn">⏸ PAUSE</button>
-            <button class="player-btn">⏭ SKIP</button>
-          </div>
+      <div class="notice hidden" id="profileEditor">
+        <div class="row">
+          <div><label><b>Mood</b></label><select id="moodSelect"><option>😎 Chillin'</option><option>🎶 Musical</option><option>💻 Coding</option><option>😤 Dramatic</option><option>✨ Sparkly</option></select></div>
+          <div><label><b>Avatar</b></label><select id="avatarSelect"><option value="🎸">🎸 Guitar</option><option value="📷">📷 Camera</option><option value="😎">😎 Cool</option><option value="💿">💿 Music</option></select></div>
         </div>
-        <p style="margin-top: 10px; font-size: 10px; color: #666;">
-          Auto-plays when someone visits your profile (whether they like it or not!)
-        </p>
-      </div>
-      
-      <!-- Top 8 Friends -->
-      <div class="section">
-        <div class="section-title">Tom's Top 8</div>
-        <p style="margin-bottom: 15px; font-style: italic;">
-          The most stressful social decision of the 2000s... Who makes the cut?
-        </p>
-        <div class="top8">
-          <div class="friend-box">
-            <div class="friend-pic">👤</div>
-            <strong>Sarah</strong><br>
-            <small>BFF</small>
-          </div>
-          <div class="friend-box">
-            <div class="friend-pic">🎨</div>
-            <strong>Mike</strong><br>
-            <small>Art Guy</small>
-          </div>
-          <div class="friend-box">
-            <div class="friend-pic">🎸</div>
-            <strong>Band Name</strong><br>
-            <small>Local Band</small>
-          </div>
-          <div class="friend-box">
-            <div class="friend-pic">💃</div>
-            <strong>Jessica</strong><br>
-            <small>Party Girl</small>
-          </div>
-          <div class="friend-box">
-            <div class="friend-pic">🏀</div>
-            <strong>Josh</strong><br>
-            <small>Sports Dude</small>
-          </div>
-          <div class="friend-box">
-            <div class="friend-pic">📷</div>
-            <strong>Amanda</strong><br>
-            <small>Photography</small>
-          </div>
-          <div class="friend-box">
-            <div class="friend-pic">🎮</div>
-            <strong>Chris</strong><br>
-            <small>Gamer</small>
-          </div>
-          <div class="friend-box">
-            <div class="friend-pic">🌟</div>
-            <strong>YOU!</strong><br>
-            <small>New Friend</small>
-          </div>
-        </div>
-      </div>
-      
-      <!-- Comments -->
-      <div class="section">
-        <div class="section-title">Comments (Displaying 3 of 142)</div>
-        
-        <div class="comment-box">
-          <div class="comment-author">Sarah wrote...</div>
-          <div class="comment-date">Dec 1, 2006 11:23 PM</div>
-          <p>OMG THNX 4 DA ADD!!! ur top 8 is soooo cool! check out my new pics!! &lt;33333</p>
-        </div>
-        
-        <div class="comment-box">
-          <div class="comment-author">Band Name wrote...</div>
-          <div class="comment-date">Dec 1, 2006 9:15 PM</div>
-          <p>Hey Tom! We're playing at The Whisky this Friday night! Hope you can make it! 
-             Check out our new songs on our profile! PC4PC?</p>
-        </div>
-        
-        <div class="comment-box">
-          <div class="comment-author">Jessica wrote...</div>
-          <div class="comment-date">Nov 30, 2006 10:47 PM</div>
-          <p>PARTY AT MY HOUSE SATURDAY!!! Everyone's invited! Bring friends! 
-             COMMENT THIS TO YOUR TOP 8!!! ♥♥♥</p>
-        </div>
-        
-        <div style="margin-top: 15px;">
-          <strong>Add Comment:</strong>
-          <textarea id="comment-text" placeholder="Type your comment here..."></textarea>
-          <button class="post-btn" onclick="postComment()">Post Comment</button>
-        </div>
-      </div>
-      
-      <!-- Customization Info -->
-      <div class="section" style="background: #ffe6e6;">
-        <div class="section-title" style="background: #cc0000;">💀 Why MySpace Died</div>
-        <p><strong>Peak Years:</strong> 2005-2008 (100+ million users)</p>
-        <p style="margin-top: 10px;"><strong>What Killed It:</strong></p>
-        <ul style="margin-left: 20px; margin-top: 5px;">
-          <li>Facebook's cleaner, simpler design won over users</li>
-          <li>Too much customization = cluttered, slow profiles</li>
-          <li>Security issues and spam</li>
-          <li>Lost the "cool" factor as parents joined</li>
-          <li>News Corp acquisition led to poor management</li>
-        </ul>
-        <p style="margin-top: 10px;"><strong>Legacy:</strong> Pioneered social networking, launched music careers, 
-        gave us HTML/CSS skills, and traumatized us with Top 8 decisions!</p>
+        <div style="margin-top:8px"><label><b>Headline</b></label><input type="text" id="headlineInput" maxlength="60"></div>
+        <div style="margin-top:8px"><button class="small-btn" id="saveProfile">Save</button> <button class="small-btn alt" id="cancelProfile">Cancel</button></div>
       </div>
     </div>
   </div>
-  
-  <script>
-    let playing = false;
-    let time = 0;
-    
-    function togglePlay() {
-      playing = !playing;
-      if (playing) {
-        const interval = setInterval(() => {
-          if (!playing) {
-            clearInterval(interval);
-            return;
-          }
-          time++;
-          const mins = Math.floor(time / 60);
-          const secs = time % 60;
-          document.getElementById('time').textContent = 
-            mins + ':' + secs.toString().padStart(2, '0');
-          if (time >= 212) {
-            time = 0;
-            playing = false;
-            clearInterval(interval);
-          }
-        }, 1000);
-      }
-    }
-    
-    function postComment() {
-      const text = document.getElementById('comment-text').value;
-      if (!text.trim()) {
-        alert('Please type a comment!');
-        return;
-      }
-      
-      const commentBox = document.createElement('div');
-      commentBox.className = 'comment-box';
-      commentBox.innerHTML = `
-        <div class="comment-author">You wrote...</div>
-        <div class="comment-date">Just now</div>
-        <p>${text}</p>
-      `;
-      
-      const container = document.querySelector('.section:last-child');
-      container.insertBefore(commentBox, container.querySelector('div[style*="margin-top: 15px"]'));
-      
-      document.getElementById('comment-text').value = '';
-      alert('Comment posted! Tom will see this on his profile! <3');
-    }
-  </script>
 
-<!-- back-to-museum -->
+  <div class="nav-tabs" id="tabs">
+    <div class="nav-tab active" data-tab="home">Home</div>
+    <div class="nav-tab" data-tab="mail">Mail</div>
+    <div class="nav-tab" data-tab="blog">Blog</div>
+    <div class="nav-tab" data-tab="browse">Browse</div>
+  </div>
+
+  <div class="content-area">
+    <div class="tab-panel" id="tab-home">
+      <div class="section">
+        <div class="section-title">About Me:</div>
+        <p><strong>Hey! I'm Tom, and I created MySpace!</strong></p>
+        <p style="margin-top:10px">Welcome to your friend space. I love music, photography, and connecting with people. Customize your vibe, pick a song, and leave a comment.</p>
+        <p style="margin-top:10px"><strong>Interests:</strong> Music, indie bands, HTML/CSS customization, photography, surfing</p>
+      </div>
+
+      <div class="section">
+        <div class="section-title">🎵 My Profile Song</div>
+        <div class="music-player">
+          <div>♪ Now Playing: <span id="songTitle">Dashboard Confessional - Hands Down</span> ♪</div>
+          <div style="margin-top:5px;display:flex;justify-content:space-between"><span id="time">0:00</span><span id="dur">3:32</span></div>
+          <div class="progress"><span id="songBar"></span></div>
+          <div class="player-controls">
+            <button class="player-btn" id="playBtn">▶ PLAY</button>
+            <button class="player-btn" id="pauseBtn">⏸ PAUSE</button>
+            <button class="player-btn" id="skipBtn">⏭ SKIP</button>
+          </div>
+        </div>
+        <div class="row">
+          <div><label><b>Choose song</b></label><select id="songSelect"></select></div>
+          <div><label><b>Autoplay</b></label><select id="autoplay"><option value="on">On (annoy everyone)</option><option value="off">Off</option></select></div>
+        </div>
+        <p style="margin-top:10px;font-size:10px;color:#666" id="playerNote">Auto-plays when someone visits your profile (whether they like it or not!)</p>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Tom's Top 8</div>
+        <p style="margin-bottom:12px;font-style:italic">The most stressful social decision of the 2000s... manage your Top 8.</p>
+        <div class="row" style="margin-bottom:10px">
+          <input type="text" id="friendName" placeholder="Add a friend name">
+          <button class="small-btn" id="addTopFriend">Add Friend</button>
+        </div>
+        <div class="top8" id="top8"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Comments (<span id="commentCount">3</span>)</div>
+        <div id="comments"></div>
+        <div style="margin-top:15px">
+          <strong>Add Comment:</strong>
+          <textarea id="comment-text" placeholder="Type your comment here..."></textarea>
+          <button class="post-btn" id="postCommentBtn">Post Comment</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel hidden" id="tab-mail">
+      <div class="section">
+        <div class="section-title">Inbox</div>
+        <div id="mailList"></div>
+        <div class="notice" id="mailPreview">Select a message to read it.</div>
+        <div style="margin-top:10px" class="row">
+          <input type="text" id="replyText" placeholder="Write a quick reply...">
+          <button class="small-btn" id="replyBtn">Send Reply</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel hidden" id="tab-blog">
+      <div class="section">
+        <div class="section-title">My Blog</div>
+        <div class="blog-item"><h4>Why profile songs matter</h4><p class="small">Posted 11/28/2006 · 142 comments</p><p style="margin-top:6px">If your profile doesn't autoplay emotion, is it even a profile?</p><button class="small-btn alt" data-like="blog1">Like (<span id="blog1">24</span>)</button></div>
+        <div class="blog-item"><h4>Top 8 politics: a survival guide</h4><p class="small">Posted 11/20/2006 · 89 comments</p><p style="margin-top:6px">Rotate carefully. Screenshot everything. Never explain.</p><button class="small-btn alt" data-like="blog2">Like (<span id="blog2">17</span>)</button></div>
+        <div class="notice" id="blogNotice">Tip: like a post to boost your MySpace cred.</div>
+      </div>
+    </div>
+
+    <div class="tab-panel hidden" id="tab-browse">
+      <div class="section">
+        <div class="section-title">Browse Profiles</div>
+        <div class="row">
+          <input type="text" id="browseInput" placeholder="Search by name or vibe (music, art, gamer)">
+          <button class="small-btn" id="browseBtn">Search</button>
+        </div>
+        <div id="browseResults" style="margin-top:12px"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  // Tabs
+  document.querySelectorAll('.nav-tab').forEach(t=>t.addEventListener('click',()=>{
+    document.querySelectorAll('.nav-tab').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p=>p.classList.add('hidden'));
+    t.classList.add('active'); $('tab-'+t.dataset.tab).classList.remove('hidden');
+  }));
+
+  // Profile editor
+  $('editProfileBtn').onclick=()=>{ $('profileEditor').classList.remove('hidden'); $('headlineInput').value=$('headline').textContent.replace(/^"|"$/g,''); };
+  $('cancelProfile').onclick=()=>$('profileEditor').classList.add('hidden');
+  $('saveProfile').onclick=()=>{ $('moodBadge').textContent='Mood: '+$('moodSelect').value; $('avatar').textContent=$('avatarSelect').value; const h=$('headlineInput').value.trim()||'Welcome to your friend space!'; $('headline').textContent='"'+h+'"'; $('profileEditor').classList.add('hidden'); };
+  $('addFriendBtn').onclick=function(){ this.textContent=this.textContent==='Add to Friends'?'Friend Request Sent':'Add to Friends'; };
+  $('msgBtn').onclick=()=>{ showTab('mail'); $('mailPreview').textContent='New message draft: "hey tom!! thx 4 the add :)"'; $('replyText').value='hey tom!! thx 4 the add :)'; };
+  function showTab(name){ document.querySelector('.nav-tab[data-tab="'+name+'"]').click(); }
+  window.showTab=showTab;
+
+  // Music player
+  const songs=[
+    {t:'Dashboard Confessional - Hands Down',d:212},
+    {t:'My Chemical Romance - I\'m Not Okay',d:188},
+    {t:'The Killers - Mr. Brightside',d:222},
+    {t:'Fall Out Boy - Sugar, We\'re Goin Down',d:229}
+  ];
+  let songIdx=0, playing=false, time=0, timer=null;
+  const songSelect=$('songSelect');
+  songs.forEach((s,i)=>{const o=document.createElement('option');o.value=i;o.textContent=s.t;songSelect.appendChild(o);});
+  function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+  function renderSong(){const s=songs[songIdx]; $('songTitle').textContent=s.t; $('dur').textContent=fmt(s.d); $('time').textContent=fmt(time); $('songBar').style.width=(time/s.d*100)+'%'; songSelect.value=songIdx;}
+  function stopTimer(){clearInterval(timer); timer=null;}
+  function tick(){ if(!playing) return; time++; if(time>=songs[songIdx].d){ time=0; songIdx=(songIdx+1)%songs.length; renderSong(); } else { renderSong(); } }
+  $('playBtn').onclick=()=>{ if(playing) return; playing=true; stopTimer(); timer=setInterval(tick,1000); $('playerNote').textContent='Now playing on your profile. Visitors hear it immediately.'; };
+  $('pauseBtn').onclick=()=>{ playing=false; stopTimer(); $('playerNote').textContent='Paused. Silence on MySpace is rare.'; };
+  $('skipBtn').onclick=()=>{ time=0; songIdx=(songIdx+1)%songs.length; renderSong(); };
+  songSelect.onchange=e=>{ songIdx=+e.target.value; time=0; renderSong(); };
+  $('autoplay').onchange=e=>{ $('playerNote').textContent=e.target.value==='on'?'Auto-plays when someone visits your profile (whether they like it or not!)':'Autoplay off. Surprisingly respectful.'; };
+  renderSong();
+
+  // Top 8
+  const friends=[
+    {name:'Sarah',tag:'BFF',emoji:'👤',c:'#ff6b6b'},{name:'Mike',tag:'Art Guy',emoji:'🎨',c:'#4ecdc4'},
+    {name:'Band Name',tag:'Local Band',emoji:'🎸',c:'#ffa726'},{name:'Jessica',tag:'Party Girl',emoji:'💃',c:'#ec407a'},
+    {name:'Josh',tag:'Sports Dude',emoji:'🏀',c:'#42a5f5'},{name:'Amanda',tag:'Photography',emoji:'📷',c:'#7e57c2'},
+    {name:'Chris',tag:'Gamer',emoji:'🎮',c:'#66bb6a'},{name:'YOU!',tag:'New Friend',emoji:'🌟',c:'#fbc02d'}
+  ];
+  function renderTop8(){
+    $('top8').innerHTML=friends.map((f,i)=>`<div class="friend-box"><div class="friend-pic" style="background:linear-gradient(45deg,${f.c},#333)">${f.emoji}</div><strong>${escapeHtml(f.name)}</strong><br><small>${escapeHtml(f.tag)}</small><div><button class="small-btn alt" data-up="${i}">↑</button> <button class="small-btn alt" data-down="${i}">↓</button> <button class="small-btn" style="background:#cc3333" data-remove="${i}">x</button></div></div>`).join('');
+    $('top8').querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{friends.splice(+b.dataset.remove,1); renderTop8();});
+    $('top8').querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{const i=+b.dataset.up; if(i===0) return; [friends[i-1],friends[i]]=[friends[i],friends[i-1]]; renderTop8();});
+    $('top8').querySelectorAll('[data-down]').forEach(b=>b.onclick=()=>{const i=+b.dataset.down; if(i===friends.length-1) return; [friends[i+1],friends[i]]=[friends[i],friends[i+1]]; renderTop8();});
+  }
+  $('addTopFriend').onclick=()=>{ const name=$('friendName').value.trim(); if(!name) return; friends.unshift({name,tag:'New Add',emoji:'🙂',c:'#8d6e63'}); if(friends.length>8) friends.pop(); $('friendName').value=''; renderTop8(); };
+  function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  renderTop8();
+
+  // Comments
+  const comments=[
+    {author:'Sarah',date:'Dec 1, 2006 11:23 PM',text:'OMG THNX 4 DA ADD!!! ur top 8 is soooo cool! check out my new pics!! <33333',likes:2},
+    {author:'Band Name',date:'Dec 1, 2006 9:15 PM',text:"Hey Tom! We're playing at The Whisky this Friday night! Hope you can make it!",likes:1},
+    {author:'Jessica',date:'Nov 30, 2006 10:47 PM',text:"PARTY AT MY HOUSE SATURDAY!!! Everyone's invited! COMMENT THIS TO YOUR TOP 8!!! ♥♥♥",likes:4}
+  ];
+  function renderComments(){
+    $('comments').innerHTML=comments.map((c,i)=>`<div class="comment-box"><div class="comment-author">${escapeHtml(c.author)} wrote...</div><div class="comment-date">${escapeHtml(c.date)}</div><p>${escapeHtml(c.text)}</p><div style="margin-top:8px;display:flex;gap:8px"><button class="small-btn alt" data-like-comment="${i}">Like (${c.likes})</button>${c.author==='You'?`<button class="small-btn" style="background:#cc3333" data-del-comment="${i}">Delete</button>`:''}</div></div>`).join('');
+    $('commentCount').textContent=comments.length;
+    $('comments').querySelectorAll('[data-like-comment]').forEach(b=>b.onclick=()=>{comments[+b.dataset.likeComment].likes++; renderComments();});
+    $('comments').querySelectorAll('[data-del-comment]').forEach(b=>b.onclick=()=>{comments.splice(+b.dataset.delComment,1); renderComments();});
+  }
+  $('postCommentBtn').onclick=()=>{ const text=$('comment-text').value.trim(); if(!text) return alert('Please type a comment!'); comments.unshift({author:'You',date:'Just now',text,likes:0}); $('comment-text').value=''; renderComments(); };
+  renderComments();
+
+  // Mail
+  const mails=[
+    {from:'Sarah',subject:'NEW PICS!!',body:'i uploaded new pics from the mall!!! comment them plz <3',unread:true},
+    {from:'MySpace',subject:'You have friend requests',body:'3 people want to be in your extended Top 8 universe.',unread:true},
+    {from:'Band Name',subject:'Show Friday',body:'Doors at 8. Guest list? maybe. Bring friends.',unread:false}
+  ];
+  let selectedMail=0;
+  function renderMail(){
+    $('mailList').innerHTML=mails.map((m,i)=>`<div class="mail-item ${m.unread?'unread':''}" data-mail="${i}"><div class="subject">${escapeHtml(m.subject)}</div><div class="small">From: ${escapeHtml(m.from)}</div></div>`).join('');
+    $('mailList').querySelectorAll('[data-mail]').forEach(el=>el.onclick=()=>{selectedMail=+el.dataset.mail; mails[selectedMail].unread=false; renderMail(); $('mailPreview').textContent='From '+mails[selectedMail].from+': '+mails[selectedMail].body;});
+  }
+  $('replyBtn').onclick=()=>{ const t=$('replyText').value.trim(); if(!t) return; $('mailPreview').textContent='Reply sent: '+t; $('replyText').value=''; $('headerStatus').textContent='Hello, Tom! | Reply sent'; };
+  renderMail(); $('mailPreview').textContent='From '+mails[0].from+': '+mails[0].body;
+
+  // Blog likes
+  document.querySelectorAll('[data-like]').forEach(btn=>btn.onclick=()=>{ const id=btn.dataset.like; const span=$(id); span.textContent=+span.textContent+1; $('blogNotice').textContent='You liked that post. +1 social capital.'; });
+
+  // Browse
+  const profiles=[
+    {name:'xXDarkAngelXx',vibe:'music / emo',line:'PC4PC?'},
+    {name:'PixelPainter',vibe:'art / design',line:'Custom layouts 4 u'},
+    {name:'LanPartyKing',vibe:'gamer',line:'BRB fragging'},
+    {name:'SceneQueen',vibe:'music / fashion',line:'rawr xd'}
+  ];
+  function renderBrowse(q=''){
+    q=q.toLowerCase().trim();
+    const res=profiles.filter(p=>!q||p.name.toLowerCase().includes(q)||p.vibe.includes(q));
+    $('browseResults').innerHTML=res.length?res.map(p=>`<div class="mail-item"><div class="subject">${p.name}</div><div class="small">${p.vibe} — "${p.line}"</div><button class="small-btn" style="margin-top:6px" data-addbrowse="${escapeHtml(p.name)}">Add Friend</button></div>`).join(''):'<div class="notice">No profiles found. Try "music", "art", or "gamer".</div>';
+    $('browseResults').querySelectorAll('[data-addbrowse]').forEach(b=>b.onclick=()=>{ friends.unshift({name:b.dataset.addbrowse,tag:'Browse Add',emoji:'🙂',c:'#90a4ae'}); if(friends.length>8) friends.pop(); renderTop8(); showTab('home'); });
+  }
+  $('browseBtn').onclick=()=>renderBrowse($('browseInput').value);
+  $('browseInput').addEventListener('keydown',e=>{if(e.key==='Enter') renderBrowse($('browseInput').value);});
+  renderBrowse();
+})();
+</script>
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
 </body>
 </html>

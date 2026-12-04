@@ -1,394 +1,177 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Winamp - It really whips the llama's ass!</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-    body {
-      background: #000;
-      font-family: "Arial", sans-serif;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      padding: 20px;
-    }
-    .winamp {
-      width: 275px;
-      background: #000;
-      border: 2px solid #666;
-      box-shadow: 0 4px 20px rgba(0,255,0,0.3);
-    }
-    .title-bar {
-      background: linear-gradient(to bottom, #4a4a4a, #2a2a2a);
-      padding: 2px 4px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 10px;
-      color: #ccc;
-      border-bottom: 1px solid #666;
-    }
-    .display {
-      background: #000;
-      padding: 8px;
-      border: 2px inset #333;
-    }
-    .lcd {
-      background: #0f0;
-      color: #000;
-      font-family: "Courier New", monospace;
-      font-size: 14px;
-      font-weight: bold;
-      padding: 4px 6px;
-      height: 24px;
-      overflow: hidden;
-      white-space: nowrap;
-      text-shadow: 0 0 3px #0f0;
-      animation: glow 2s infinite;
-    }
-    @keyframes glow {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.95; }
-    }
-    .time {
-      color: #0f0;
-      font-family: "Courier New", monospace;
-      font-size: 32px;
-      font-weight: bold;
-      text-align: center;
-      padding: 10px 0;
-      text-shadow: 0 0 5px #0f0;
-    }
-    .visualizer {
-      height: 60px;
-      background: #000;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-around;
-      padding: 2px;
-      gap: 2px;
-    }
-    .vis-bar {
-      flex: 1;
-      background: linear-gradient(to top, #0f0, #0a0);
-      transition: height 0.1s;
-      animation: pulse 0.5s infinite;
-    }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.7; }
-    }
-    .controls {
-      background: #1a1a1a;
-      padding: 8px;
-      display: flex;
-      gap: 4px;
-      justify-content: center;
-      border-top: 1px solid #666;
-    }
-    .btn {
-      background: linear-gradient(to bottom, #555, #333);
-      border: 1px outset #666;
-      width: 32px;
-      height: 32px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      font-size: 16px;
-      color: #ccc;
-      user-select: none;
-    }
-    .btn:active {
-      border-style: inset;
-      background: linear-gradient(to bottom, #333, #555);
-    }
-    .btn:hover {
-      background: linear-gradient(to bottom, #666, #444);
-    }
-    .volume-container {
-      background: #1a1a1a;
-      padding: 8px;
-      border-top: 1px solid #666;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .volume-label {
-      color: #0f0;
-      font-size: 10px;
-      font-weight: bold;
-    }
-    .volume-slider {
-      flex: 1;
-      height: 4px;
-      background: #333;
-      border: 1px inset #666;
-      position: relative;
-      cursor: pointer;
-    }
-    .volume-fill {
-      height: 100%;
-      background: linear-gradient(to right, #0f0, #0a0);
-      width: 70%;
-      transition: width 0.1s;
-    }
-    .playlist {
-      background: #000;
-      border-top: 1px solid #666;
-      max-height: 200px;
-      overflow-y: auto;
-    }
-    .playlist-item {
-      padding: 4px 8px;
-      color: #0f0;
-      font-size: 11px;
-      font-family: "Arial", sans-serif;
-      cursor: pointer;
-      border-bottom: 1px solid #111;
-    }
-    .playlist-item:hover {
-      background: #1a1a1a;
-    }
-    .playlist-item.active {
-      background: #0a0;
-      color: #000;
-      font-weight: bold;
-    }
-    .eq-container {
-      background: #000;
-      border-top: 1px solid #666;
-      padding: 8px;
-      display: none;
-    }
-    .eq-band {
-      display: inline-block;
-      width: 20px;
-      height: 60px;
-      background: #333;
-      margin: 0 2px;
-      position: relative;
-      border: 1px inset #666;
-    }
-    .eq-slider {
-      position: absolute;
-      bottom: 50%;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: #0f0;
-      cursor: ns-resize;
-    }
-    .footer {
-      background: #2a2a2a;
-      padding: 4px;
-      text-align: center;
-      font-size: 9px;
-      color: #888;
-      border-top: 1px solid #666;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Winamp - It really whips the llama's ass!</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#111;font-family:Arial,sans-serif;display:flex;justify-content:center;align-items:flex-start;min-height:100vh;padding:24px 12px 60px;color:#ccc}
+.winamp{width:100%;max-width:320px;background:#000;border:2px solid #666;box-shadow:0 4px 24px rgba(0,255,0,.22)}
+.title-bar{background:linear-gradient(to bottom,#4a4a4a,#2a2a2a);padding:3px 6px;display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#ccc;border-bottom:1px solid #666}
+.title-bar .dots{letter-spacing:2px}
+.display{background:#000;padding:8px;border:2px inset #333}
+.lcd{background:#0c1a0c;color:#0f0;font-family:"Courier New",monospace;font-size:12px;font-weight:bold;padding:5px 6px;height:26px;overflow:hidden;white-space:nowrap;text-shadow:0 0 4px #0f0}
+.time-row{display:flex;align-items:center;gap:8px;padding:8px 0 4px}
+.time{color:#0f0;font-family:"Courier New",monospace;font-size:34px;font-weight:bold;text-shadow:0 0 5px #0f0;min-width:92px}
+.kbps{font-size:10px;color:#0b0;font-family:"Courier New",monospace;line-height:1.4}
+.seek{padding:0 0 6px}.seek input{width:100%;accent-color:#0f0;height:4px;cursor:pointer}
+.visualizer{height:62px;background:#000;display:flex;align-items:flex-end;justify-content:space-around;padding:2px;gap:2px;border:1px solid #1a1a1a}
+.vis-bar{flex:1;background:linear-gradient(to top,#0f0,#0a0);min-height:2px;transition:height .08s linear}
+.controls{background:#1a1a1a;padding:8px;display:flex;gap:4px;justify-content:center;border-top:1px solid #666;flex-wrap:wrap}
+.btn{background:linear-gradient(to bottom,#555,#333);border:1px outset #666;min-width:34px;height:32px;padding:0 8px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;color:#ccc;user-select:none}
+.btn:active{border-style:inset;background:linear-gradient(to bottom,#333,#555)}
+.btn.active{color:#0f0;border-color:#0f0;text-shadow:0 0 4px #0f0}
+.btn.small{font-size:11px;font-weight:bold}
+.volume-container{background:#1a1a1a;padding:8px;border-top:1px solid #666;display:flex;align-items:center;gap:8px}
+.volume-label{color:#0f0;font-size:10px;font-weight:bold;width:28px}
+.volume-slider{flex:1;height:6px;background:#333;border:1px inset #666;position:relative;cursor:pointer}
+.volume-fill{height:100%;background:linear-gradient(to right,#0f0,#0a0);width:70%}
+.section-head{background:#222;color:#0f0;font:700 10px Arial;padding:4px 8px;border-top:1px solid #666;display:flex;justify-content:space-between;align-items:center}
+.eq-container{background:#050505;border-top:1px solid #333;padding:10px 8px;display:none}
+.eq-row{display:flex;justify-content:space-between;gap:4px}
+.eq-band{width:24px;text-align:center;font-size:9px;color:#8a8}
+.eq-band input[type=range]{writing-mode:vertical-lr;direction:rtl;width:20px;height:90px;accent-color:#0f0;cursor:ns-resize}
+.eq-band span{display:block;margin-top:4px}
+.eq-presets{display:flex;gap:4px;margin-top:8px;flex-wrap:wrap}.eq-presets button{background:#222;border:1px solid #555;color:#0f0;font-size:10px;padding:3px 6px;cursor:pointer}.eq-presets button.active{background:#0a0;color:#000}
+.playlist{background:#000;border-top:1px solid #666;max-height:210px;overflow-y:auto}
+.playlist-item{padding:5px 8px;color:#0f0;font-size:11px;font-family:Arial,sans-serif;cursor:pointer;border-bottom:1px solid #111;display:flex;justify-content:space-between;gap:8px}
+.playlist-item:hover{background:#1a1a1a}
+.playlist-item.active{background:#0a0;color:#000;font-weight:bold}
+.playlist-item .dur{opacity:.8;flex-shrink:0}
+.pl-add{display:flex;gap:4px;padding:6px;background:#111;border-top:1px solid #333}.pl-add input{flex:1;background:#000;color:#0f0;border:1px inset #444;padding:4px;font-size:11px}.pl-add button{background:#333;color:#0f0;border:1px solid #555;padding:4px 8px;cursor:pointer;font-size:11px}
+.footer{background:#2a2a2a;padding:5px;text-align:center;font-size:10px;color:#888;border-top:1px solid #666}
+.status{font-size:10px;color:#0b0;padding:2px 8px;background:#0a0a0a;border-top:1px solid #222;min-height:18px}
+@media (max-width:360px){.time{font-size:28px;min-width:78px}.eq-band{width:20px}.eq-band input[type=range]{width:16px;height:76px}}
+</style>
 </head>
 <body>
-  <div class="winamp">
-    <div class="title-bar">
-      <span>⚡ Winamp v2.91</span>
-      <span>_ □ ✕</span>
-    </div>
-    
-    <div class="display">
-      <div class="lcd" id="track-title">1. Sandstorm - Darude (03:46)</div>
+<div class="winamp">
+  <div class="title-bar"><span>⚡ WINAMP</span><span id="titleMode">v2.91 - PLAYLIST</span><span class="dots">_ □ ✕</span></div>
+  <div class="display">
+    <div class="lcd" id="track-title">1. Sandstorm - Darude (03:46)</div>
+    <div class="time-row">
       <div class="time" id="time-display">03:46</div>
-      
-      <div class="visualizer">
-        <div class="vis-bar" style="height: 20px;"></div>
-        <div class="vis-bar" style="height: 35px;"></div>
-        <div class="vis-bar" style="height: 50px;"></div>
-        <div class="vis-bar" style="height: 40px;"></div>
-        <div class="vis-bar" style="height: 25px;"></div>
-        <div class="vis-bar" style="height: 45px;"></div>
-        <div class="vis-bar" style="height: 30px;"></div>
-        <div class="vis-bar" style="height: 20px;"></div>
-        <div class="vis-bar" style="height: 35px;"></div>
-        <div class="vis-bar" style="height: 50px;"></div>
-        <div class="vis-bar" style="height: 40px;"></div>
-        <div class="vis-bar" style="height: 25px;"></div>
-      </div>
+      <div class="kbps"><div id="kbps">128 kbps</div><div id="khz">44 kHz</div><div id="modeLabel">STEREO</div></div>
     </div>
-    
-    <div class="controls">
-      <div class="btn" onclick="previousTrack()" title="Previous">⏮</div>
-      <div class="btn" id="play-btn" onclick="togglePlay()" title="Play/Pause">▶</div>
-      <div class="btn" onclick="stopTrack()" title="Stop">⏹</div>
-      <div class="btn" onclick="nextTrack()" title="Next">⏭</div>
-      <div class="btn" onclick="toggleEQ()" title="Equalizer">≡</div>
-    </div>
-    
-    <div class="volume-container">
-      <span class="volume-label">VOL</span>
-      <div class="volume-slider" onclick="setVolume(event)">
-        <div class="volume-fill" id="volume-fill"></div>
-      </div>
-      <span class="volume-label" id="volume-percent">70%</span>
-    </div>
-    
-    <div class="eq-container" id="equalizer">
-      <div class="eq-band"><div class="eq-slider"></div></div>
-      <div class="eq-band"><div class="eq-slider"></div></div>
-      <div class="eq-band"><div class="eq-slider"></div></div>
-      <div class="eq-band"><div class="eq-slider"></div></div>
-      <div class="eq-band"><div class="eq-slider"></div></div>
-      <div class="eq-band"><div class="eq-slider"></div></div>
-      <div class="eq-band"><div class="eq-slider"></div></div>
-      <div class="eq-band"><div class="eq-slider"></div></div>
-    </div>
-    
-    <div class="playlist">
-      <div class="playlist-item active" data-time="3:46">1. Sandstorm - Darude</div>
-      <div class="playlist-item" data-time="4:12">2. Blue (Da Ba Dee) - Eiffel 65</div>
-      <div class="playlist-item" data-time="3:35">3. Around The World - Daft Punk</div>
-      <div class="playlist-item" data-time="4:03">4. Butterfly - Crazy Town</div>
-      <div class="playlist-item" data-time="3:28">5. Mambo No. 5 - Lou Bega</div>
-      <div class="playlist-item" data-time="3:55">6. What Is Love - Haddaway</div>
-      <div class="playlist-item" data-time="4:22">7. Barbie Girl - Aqua</div>
-      <div class="playlist-item" data-time="3:40">8. All Star - Smash Mouth</div>
-      <div class="playlist-item" data-time="4:15">9. Dragostea Din Tei - O-Zone</div>
-      <div class="playlist-item" data-time="3:50">10. Everytime We Touch - Cascada</div>
-    </div>
-    
-    <div class="footer">
-      🎵 It really whips the llama's ass! 🎵
+    <div class="seek"><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Seek"></div>
+    <div class="visualizer" id="viz">
+      <div class="vis-bar"></div><div class="vis-bar"></div><div class="vis-bar"></div><div class="vis-bar"></div><div class="vis-bar"></div><div class="vis-bar"></div><div class="vis-bar"></div><div class="vis-bar"></div><div class="vis-bar"></div><div class="vis-bar"></div><div class="vis-bar"></div><div class="vis-bar"></div>
     </div>
   </div>
-  
-  <script>
-    let isPlaying = false;
-    let currentTrack = 0;
-    let timeRemaining = 226; // 3:46
-    let interval = null;
-    
-    const tracks = [
-      { name: 'Sandstorm - Darude', duration: 226 },
-      { name: 'Blue (Da Ba Dee) - Eiffel 65', duration: 252 },
-      { name: 'Around The World - Daft Punk', duration: 215 },
-      { name: 'Butterfly - Crazy Town', duration: 243 },
-      { name: 'Mambo No. 5 - Lou Bega', duration: 208 },
-      { name: 'What Is Love - Haddaway', duration: 235 },
-      { name: 'Barbie Girl - Aqua', duration: 262 },
-      { name: 'All Star - Smash Mouth', duration: 220 },
-      { name: 'Dragostea Din Tei - O-Zone', duration: 255 },
-      { name: 'Everytime We Touch - Cascada', duration: 230 },
-    ];
-    
-    function formatTime(seconds) {
-      const mins = Math.floor(seconds / 60);
-      const secs = seconds % 60;
-      return `${mins}:${secs.toString().padStart(2, '0')}`;
-    }
-    
-    function updateDisplay() {
-      const track = tracks[currentTrack];
-      document.getElementById('track-title').textContent = `${currentTrack + 1}. ${track.name} (${formatTime(track.duration)})`;
-      document.getElementById('time-display').textContent = formatTime(timeRemaining);
-    }
-    
-    function togglePlay() {
-      isPlaying = !isPlaying;
-      const btn = document.getElementById('play-btn');
-      btn.textContent = isPlaying ? '⏸' : '▶';
-      
-      if (isPlaying) {
-        interval = setInterval(() => {
-          timeRemaining--;
-          if (timeRemaining <= 0) {
-            nextTrack();
-          } else {
-            updateDisplay();
-          }
-        }, 1000);
-      } else {
-        clearInterval(interval);
-      }
-    }
-    
-    function stopTrack() {
-      isPlaying = false;
-      clearInterval(interval);
-      document.getElementById('play-btn').textContent = '▶';
-      timeRemaining = tracks[currentTrack].duration;
-      updateDisplay();
-    }
-    
-    function nextTrack() {
-      currentTrack = (currentTrack + 1) % tracks.length;
-      loadTrack();
-    }
-    
-    function previousTrack() {
-      currentTrack = (currentTrack - 1 + tracks.length) % tracks.length;
-      loadTrack();
-    }
-    
-    function loadTrack() {
-      stopTrack();
-      timeRemaining = tracks[currentTrack].duration;
-      updateDisplay();
-      
-      // Update playlist highlight
-      document.querySelectorAll('.playlist-item').forEach((item, idx) => {
-        item.classList.toggle('active', idx === currentTrack);
-      });
-    }
-    
-    // Playlist clicks
-    document.querySelectorAll('.playlist-item').forEach((item, idx) => {
-      item.addEventListener('click', () => {
-        currentTrack = idx;
-        loadTrack();
-        if (isPlaying) {
-          togglePlay();
-          togglePlay();
-        }
-      });
-    });
-    
-    // Volume control
-    function setVolume(event) {
-      const slider = event.currentTarget;
-      const rect = slider.getBoundingClientRect();
-      const percent = Math.round(((event.clientX - rect.left) / rect.width) * 100);
-      
-      document.getElementById('volume-fill').style.width = percent + '%';
-      document.getElementById('volume-percent').textContent = percent + '%';
-    }
-    
-    // EQ toggle
-    function toggleEQ() {
-      const eq = document.getElementById('equalizer');
-      eq.style.display = eq.style.display === 'none' ? 'block' : 'none';
-    }
-    
-    // Visualizer animation
-    function animateVisualizer() {
-      if (!isPlaying) return;
-      
-      document.querySelectorAll('.vis-bar').forEach(bar => {
-        const height = Math.random() * 50 + 10;
-        bar.style.height = height + 'px';
-      });
-    }
-    
-    setInterval(animateVisualizer, 100);
-    
-    // Initial state
-    updateDisplay();
-  </script>
+  <div class="controls">
+    <div class="btn" onclick="previousTrack()" title="Previous">⏮</div>
+    <div class="btn" id="play-btn" onclick="togglePlay()" title="Play/Pause">▶</div>
+    <div class="btn" onclick="stopTrack()" title="Stop">⏹</div>
+    <div class="btn" onclick="nextTrack()" title="Next">⏭</div>
+    <div class="btn small" id="shuffleBtn" onclick="toggleShuffle()" title="Shuffle">SHUF</div>
+    <div class="btn small" id="repeatBtn" onclick="toggleRepeat()" title="Repeat">REP</div>
+    <div class="btn" onclick="toggleEQ()" title="Equalizer">≡</div>
+  </div>
+  <div class="volume-container">
+    <span class="volume-label">VOL</span>
+    <div class="volume-slider" id="volSlider"><div class="volume-fill" id="volume-fill"></div></div>
+    <span class="volume-label" id="volume-percent" style="width:36px;text-align:right">70%</span>
+  </div>
+  <div class="section-head"><span>EQUALIZER</span><span id="eqStatus">OFF</span></div>
+  <div class="eq-container" id="equalizer">
+    <div class="eq-row" id="eqRow"></div>
+    <div class="eq-presets">
+      <button data-preset="flat">Flat</button><button data-preset="rock">Rock</button><button data-preset="dance">Dance</button><button data-preset="bass">Bass+</button>
+    </div>
+  </div>
+  <div class="section-head"><span>PLAYLIST</span><span id="plCount"></span></div>
+  <div class="playlist" id="playlist"></div>
+  <div class="pl-add"><input id="newTrack" placeholder="Add track: Artist - Title"><button onclick="addTrack()">Add</button></div>
+  <div class="status" id="status">Ready. It really whips the llama's ass!</div>
+  <div class="footer">🎵 It really whips the llama's ass! 🎵</div>
+</div>
+
+<script>
+let isPlaying=false, currentTrack=0, elapsed=0, interval=null, volume=70, shuffle=false, repeat=false;
+const eqBands=[60,170,310,600,'1K','3K','6K','12K'];
+let eqValues=[0,0,0,0,0,0,0,0];
+const presets={flat:[0,0,0,0,0,0,0,0],rock:[4,3,1,-1,-1,1,3,4],dance:[5,4,1,0,0,2,4,4],bass:[6,5,4,1,0,0,0,0]};
+const tracks=[
+  {name:'Sandstorm - Darude',duration:226},
+  {name:'Blue (Da Ba Dee) - Eiffel 65',duration:252},
+  {name:'Around The World - Daft Punk',duration:215},
+  {name:'Butterfly - Crazy Town',duration:243},
+  {name:'Mambo No. 5 - Lou Bega',duration:208},
+  {name:'What Is Love - Haddaway',duration:235},
+  {name:'Barbie Girl - Aqua',duration:262},
+  {name:'All Star - Smash Mouth',duration:220},
+  {name:'Dragostea Din Tei - O-Zone',duration:255},
+  {name:'Everytime We Touch - Cascada',duration:230}
+];
+const $=id=>document.getElementById(id);
+function fmt(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+function setStatus(msg){$('status').textContent=msg;}
+function renderPlaylist(){
+  $('playlist').innerHTML=tracks.map((t,i)=>`<div class="playlist-item ${i===currentTrack?'active':''}" onclick="selectTrack(${i})"><span>${i+1}. ${escapeHtml(t.name)}</span><span class="dur">${fmt(t.duration)}</span></div>`).join('');
+  $('plCount').textContent=tracks.length+' tracks';
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));}
+function updateDisplay(){
+  const t=tracks[currentTrack]; if(!t) return;
+  const remaining=t.duration-elapsed;
+  $('track-title').textContent=`${currentTrack+1}. ${t.name} (${fmt(t.duration)})`;
+  $('time-display').textContent=fmt(remaining);
+  $('seek').value=Math.floor((elapsed/t.duration)*1000);
+  document.title = (isPlaying?'▶ ':'') + t.name + ' - Winamp';
+}
+function tick(){
+  elapsed++;
+  if(elapsed>=tracks[currentTrack].duration){
+    if(repeat){ elapsed=0; updateDisplay(); setStatus('Repeating track'); }
+    else { nextTrack(); }
+    return;
+  }
+  updateDisplay();
+}
+function togglePlay(){
+  if(!tracks.length) return;
+  isPlaying=!isPlaying;
+  $('play-btn').textContent=isPlaying?'⏸':'▶';
+  $('play-btn').classList.toggle('active',isPlaying);
+  clearInterval(interval);
+  if(isPlaying){ interval=setInterval(tick,1000); setStatus('Playing: '+tracks[currentTrack].name); }
+  else setStatus('Paused');
+  updateDisplay();
+}
+function stopTrack(){ isPlaying=false; clearInterval(interval); $('play-btn').textContent='▶'; $('play-btn').classList.remove('active'); elapsed=0; updateDisplay(); animateVisualizer(true); setStatus('Stopped'); }
+function nextTrack(){ if(!tracks.length) return; if(shuffle && tracks.length>1){ let n; do{ n=Math.floor(Math.random()*tracks.length);}while(n===currentTrack); currentTrack=n; } else currentTrack=(currentTrack+1)%tracks.length; loadTrack(true); }
+function previousTrack(){ if(!tracks.length) return; if(elapsed>3){ elapsed=0; updateDisplay(); return; } currentTrack=(currentTrack-1+tracks.length)%tracks.length; loadTrack(true); }
+function loadTrack(keepPlaying){ const was=isPlaying; stopTrack(); elapsed=0; renderPlaylist(); updateDisplay(); if(keepPlaying||was){ togglePlay(); } }
+function selectTrack(i){ currentTrack=i; loadTrack(true); }
+function toggleShuffle(){ shuffle=!shuffle; $('shuffleBtn').classList.toggle('active',shuffle); setStatus(shuffle?'Shuffle on':'Shuffle off'); }
+function toggleRepeat(){ repeat=!repeat; $('repeatBtn').classList.toggle('active',repeat); setStatus(repeat?'Repeat on':'Repeat off'); }
+function toggleEQ(){ const eq=$('equalizer'); const on=eq.style.display!=='block'; eq.style.display=on?'block':'none'; $('eqStatus').textContent=on?'ON':'OFF'; }
+
+$('seek').addEventListener('input',e=>{ const t=tracks[currentTrack]; if(!t) return; elapsed=Math.floor((+e.target.value/1000)*t.duration); updateDisplay(); });
+
+function setVolumeFromEvent(e){ const r=$('volSlider').getBoundingClientRect(); volume=Math.round(Math.min(1,Math.max(0,(e.clientX-r.left)/r.width))*100); $('volume-fill').style.width=volume+'%'; $('volume-percent').textContent=volume+'%'; setStatus('Volume: '+volume+'%'); }
+$('volSlider').addEventListener('click',setVolumeFromEvent);
+let volDrag=false; $('volSlider').addEventListener('mousedown',e=>{volDrag=true; setVolumeFromEvent(e);}); window.addEventListener('mousemove',e=>{if(volDrag) setVolumeFromEvent(e);}); window.addEventListener('mouseup',()=>volDrag=false);
+
+function renderEQ(){ $('eqRow').innerHTML=eqBands.map((b,i)=>`<div class="eq-band"><input type="range" min="-12" max="12" value="${eqValues[i]}" data-i="${i}" aria-label="${b} Hz"><span>${b}</span></div>`).join(''); $('eqRow').querySelectorAll('input').forEach(inp=>inp.addEventListener('input',e=>{ eqValues[+e.target.dataset.i]=+e.target.value; $('eqStatus').textContent='CUSTOM'; setStatus('EQ adjusted'); document.querySelectorAll('.eq-presets button').forEach(b=>b.classList.remove('active')); })); }
+document.querySelectorAll('.eq-presets button').forEach(btn=>btn.addEventListener('click',()=>{ eqValues=[...presets[btn.dataset.preset]]; document.querySelectorAll('.eq-presets button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); renderEQ(); $('eqStatus').textContent=btn.textContent.toUpperCase(); setStatus('EQ preset: '+btn.textContent); }));
+
+function addTrack(){ const name=$('newTrack').value.trim(); if(!name) return; tracks.push({name,duration:180+Math.floor(Math.random()*180)}); $('newTrack').value=''; renderPlaylist(); setStatus('Added to playlist: '+name); }
+$('newTrack').addEventListener('keydown',e=>{ if(e.key==='Enter') addTrack(); });
+
+function animateVisualizer(reset){
+  const bars=document.querySelectorAll('.vis-bar');
+  bars.forEach((bar,i)=>{
+    if(reset||!isPlaying){ bar.style.height='4px'; return; }
+    const eqBoost = 1 + (eqValues[i%eqValues.length] / 24);
+    const h=Math.max(4, (Math.random()*50+8) * eqBoost * (volume/100));
+    bar.style.height=h+'px';
+  });
+}
+setInterval(()=>animateVisualizer(false),100);
+renderEQ(); renderPlaylist(); updateDisplay(); animateVisualizer(true);
+</script>
 
 <!-- back-to-museum -->
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>

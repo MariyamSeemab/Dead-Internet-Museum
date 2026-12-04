@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bluesky - Decentralized Social</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--blue:#0085ff;--bg:#eef6ff;--line:#dbe7f3;--muted:#607082;--ink:#102030}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:linear-gradient(180deg,#0b87ff,#66c2ff);min-height:100vh;padding:16px;color:var(--ink)}
+.app{max-width:980px;margin:0 auto;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.2);display:grid;grid-template-columns:240px 1fr;min-height:calc(100vh - 32px)}
+.sidebar{background:#f8fbff;border-right:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-size:28px;font-weight:800;color:var(--blue)}
+.beta{font-size:11px;background:#dff0ff;color:var(--blue);padding:4px 8px;border-radius:999px;font-weight:700;width:max-content}
+.nav{display:flex;flex-direction:column;gap:6px}
+.nav button,.chip,.btn,.mini-btn{font:inherit}
+.nav button{border:none;background:transparent;text-align:left;padding:11px 12px;border-radius:12px;font-weight:700;color:#284055;cursor:pointer}
+.nav button.active,.nav button:hover{background:#e8f4ff;color:var(--blue)}
+.server{margin-top:auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;font-size:13px;line-height:1.5;color:#365066}
+.server b{color:var(--blue)}
+.main{display:flex;flex-direction:column;min-width:0}
+.top{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center;position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);z-index:2}
+.top h1{font-size:24px}
+.top p{font-size:13px;color:var(--muted)}
+.tabs{display:flex;gap:8px;padding:12px 20px;border-bottom:1px solid var(--line);overflow:auto}
+.chip{border:1px solid var(--line);background:#fff;color:#35516a;padding:8px 12px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.chip.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.composer{padding:16px 20px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:48px 1fr;gap:12px}
+.avatar{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:linear-gradient(135deg,#6aa8ff,#7be0ff)}
+.composer textarea{width:100%;min-height:74px;border:1px solid var(--line);border-radius:14px;padding:12px;resize:vertical;font:15px/1.5 inherit;outline:none}
+.composer textarea:focus{border-color:#8fc7ff;box-shadow:0 0 0 3px rgba(0,133,255,.12)}
+.composer-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}
+.small{font-size:12px;color:var(--muted)}
+.btn{border:none;background:var(--blue);color:#fff;padding:10px 16px;border-radius:999px;font-weight:700;cursor:pointer}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.feed{padding:8px 12px 90px}
+.post{padding:14px 8px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:52px 1fr;gap:10px}
+.post:hover{background:#fbfdff}
+.meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:14px}
+.name{font-weight:800}.handle,.time{color:var(--muted)}
+.text{margin-top:4px;font-size:15px;line-height:1.55;white-space:pre-wrap}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.badge{font-size:11px;font-weight:700;color:var(--blue);background:#eaf5ff;padding:5px 9px;border-radius:999px}
+.actions{display:flex;gap:18px;margin-top:12px;flex-wrap:wrap}
+.mini-btn{border:none;background:none;color:#53687a;font-weight:700;cursor:pointer;padding:4px 0}
+.mini-btn.on{color:var(--blue)}
+.reply-box{margin-top:10px;display:none;gap:8px}
+.reply-box.show{display:flex}
+.reply-box input{flex:1;border:1px solid var(--line);border-radius:999px;padding:9px 12px;font:inherit}
+.reply{margin-top:10px;padding:10px 12px;background:#f5faff;border-radius:12px;font-size:14px;color:#294357}
+.panel{padding:20px}
+.card{border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;background:#fbfdff}
+.card h3{margin-bottom:8px;font-size:16px}.card p,.card li{font-size:14px;line-height:1.55;color:#375267}
+.card ul{padding-left:18px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;color:var(--blue);font-size:20px}
+.toast{position:fixed;right:16px;bottom:16px;background:#102030;color:#fff;padding:12px 14px;border-radius:12px;opacity:0;transform:translateY(8px);transition:.2s;z-index:20}
+.toast.show{opacity:1;transform:none}
+.fab{display:none;position:fixed;right:18px;bottom:82px;width:54px;height:54px;border-radius:50%;border:none;background:var(--blue);color:#fff;font-size:28px;box-shadow:0 10px 24px rgba(0,133,255,.4);z-index:5}
+@media (max-width:860px){.app{grid-template-columns:1fr}.sidebar{border-right:none;border-bottom:1px solid var(--line)}.server{margin-top:0}.fab{display:block}}
+@media (max-width:560px){body{padding:8px}.top,.tabs,.composer,.panel{padding-left:14px;padding-right:14px}.post{grid-template-columns:44px 1fr}.avatar{width:44px;height:44px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">☁️ Bluesky</div>
+    <div class="beta">OPEN FEDERATION</div>
+    <div class="nav" id="nav">
+      <button data-view="feed" class="active">🏠 Home</button>
+      <button data-view="discover">🔎 Discover</button>
+      <button data-view="notifications">🔔 Notifications <span id="notifBadge" style="color:#0085ff"></span></button>
+      <button data-view="profile">👤 Profile</button>
+    </div>
+    <div class="server">
+      <div><b>Handle</b> @you.bsky.social</div>
+      <div><b>PDS</b> bsky.social</div>
+      <div><b>Protocol</b> AT Protocol</div>
+      <div style="margin-top:8px">Pick your server, keep your identity, and move your social graph.</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="top">
+      <div>
+        <h1 id="viewTitle">Home</h1>
+        <p id="viewDesc">A chronological, decentralized feed you control.</p>
+      </div>
+      <button class="btn" id="composeJump">New Post</button>
+    </div>
+
+    <div id="feedView">
+      <div class="tabs" id="tabs">
+        <button class="chip active" data-feed="following">Following</button>
+        <button class="chip" data-feed="discover">Discover</button>
+        <button class="chip" data-feed="hot">What's Hot</button>
+      </div>
+      <div class="composer">
+        <div class="avatar">🙂</div>
+        <div>
+          <textarea id="composerInput" maxlength="300" placeholder="What's happening on the open social web?"></textarea>
+          <div class="composer-row">
+            <span class="small"><span id="charCount">0</span>/300 · your post can federate across servers</span>
+            <button class="btn" id="postBtn" disabled>Post</button>
+          </div>
+        </div>
+      </div>
+      <div class="feed" id="feed"></div>
+    </div>
+
+    <div id="sideView" style="display:none" class="panel"></div>
+  </main>
+</div>
+<button class="fab" id="fab">+</button>
+<div class="toast" id="toast"></div>
+
+<script>
+const feeds = {
+  following: [
+    mk('Jay Graber','jay.bsky.social','🦋','Welcome to the AT Protocol! Social media is better when it is decentralized and open.',{badge:'Federated Network',likes:124,reposts:38,replies:['This is the future.'],time:'2m'}),
+    mk('Tech Enthusiast','tech.bsky.social','💻','No black-box algorithm deciding what you see. Just posts from people you choose to follow.',{likes:89,reposts:14,replies:[],time:'18m'}),
+    mk('Creator Network','creators.bsky.social','🌟','Own your identity, choose your algorithm, build your feed. That is what open social looks like.',{badge:'Open Protocol',likes:201,reposts:52,replies:['Custom feeds are underrated.'],time:'1h'})
+  ],
+  discover: [
+    mk('Protocol Dev','dev.atproto','🛠️','Built a custom feed that only shows posts about photography and zines. Took 10 minutes.',{badge:'Custom Feed',likes:64,reposts:22,replies:[],time:'8m'}),
+    mk('City Gardener','plants.bsky.social','🪴','Anyone else moving their community off walled gardens? The vibe here is refreshingly calm.',{likes:55,reposts:9,replies:['Yep, same.'],time:'42m'}),
+    mk('Newsroom','opennews.social','📰','Federation means no single company owns the whole conversation. Moderation and hosting can be plural.',{badge:'Self-Hosted PDS',likes:143,reposts:61,replies:[],time:'2h'})
+  ],
+  hot: [
+    mk('Sky Watch','skywatch.bsky.social','🔥','Trending: people are building their own feeds instead of waiting for one algorithm.',{likes:402,reposts:120,replies:['Finally.'],time:'5m'}),
+    mk('Art Bot','art.example.com','🎨','Posted from a different server, visible everywhere. Interoperability in action.',{badge:'Bridged Server',likes:230,reposts:77,replies:[],time:'25m'}),
+    mk('Open Web','web.bsky.social','🌐','The old social web felt like plazas. Federated social tries to bring that back.',{likes:188,reposts:44,replies:[],time:'1h'})
+  ]
+};
+let currentFeed = 'following';
+let currentView = 'feed';
+const notifications = [
+  '🦋 Jay Graber liked your post',
+  '🔁 @dev.atproto reposted your reply',
+  '💬 @plants.bsky.social replied: "Welcome to the open web!"'
+];
+
+function mk(name,handle,avatar,text,opts={}){
+  return {id:Math.random().toString(36).slice(2),name,handle,avatar,text,badge:opts.badge||'',likes:opts.likes||0,reposts:opts.reposts||0,time:opts.time||'now',liked:false,reposted:false,replies:(opts.replies||[]).map(t=>({name:'you?',text:t}))};
+}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),1500)}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]))}
+
+function renderFeed(){
+  const list = feeds[currentFeed];
+  document.getElementById('feed').innerHTML = list.map(p=>`
+    <article class="post">
+      <div class="avatar">${p.avatar}</div>
+      <div>
+        <div class="meta"><span class="name">${p.name}</span><span class="handle">@${p.handle}</span><span class="time">· ${p.time}</span></div>
+        <div class="text">${escapeHtml(p.text)}</div>
+        ${p.badge?`<div class="badges"><span class="badge">🌐 ${p.badge}</span></div>`:''}
+        <div class="actions">
+          <button class="mini-btn" onclick="toggleReply('${p.id}')">💬 ${p.replies.length}</button>
+          <button class="mini-btn ${p.reposted?'on':''}" onclick="toggleRepost('${p.id}')">🔁 ${p.reposts}</button>
+          <button class="mini-btn ${p.liked?'on':''}" onclick="toggleLike('${p.id}')">❤️ ${p.likes}</button>
+          <button class="mini-btn" onclick="sharePost('${p.handle}')">↗️ Share</button>
+        </div>
+        <div class="reply-box" id="reply-${p.id}">
+          <input id="reply-input-${p.id}" placeholder="Reply to @${p.handle}" maxlength="200">
+          <button class="btn" style="padding:8px 12px" onclick="sendReply('${p.id}')">Reply</button>
+        </div>
+        ${p.replies.map(r=>`<div class="reply"><b>@you.bsky.social</b> · ${escapeHtml(r.text)}</div>`).join('')}
+      </div>
+    </article>
+  `).join('');
+}
+
+function findPost(id){ for(const k of Object.keys(feeds)){ const p=feeds[k].find(x=>x.id===id); if(p) return p; } }
+window.toggleLike=id=>{const p=findPost(id); p.liked=!p.liked; p.likes+=p.liked?1:-1; renderFeed(); toast(p.liked?'Liked':'Like removed');};
+window.toggleRepost=id=>{const p=findPost(id); p.reposted=!p.reposted; p.reposts+=p.reposted?1:-1; renderFeed(); toast(p.reposted?'Reposted to your followers':'Repost removed');};
+window.toggleReply=id=>{document.getElementById('reply-'+id).classList.toggle('show'); const inp=document.getElementById('reply-input-'+id); if(inp) inp.focus();};
+window.sendReply=id=>{const p=findPost(id); const inp=document.getElementById('reply-input-'+id); const v=inp.value.trim(); if(!v) return; p.replies.push({name:'you',text:v}); inp.value=''; renderFeed(); document.getElementById('reply-'+id).classList.add('show'); toast('Reply posted');};
+window.sharePost=handle=>{const text=`https://bsky.app/profile/${handle}`; navigator.clipboard?.writeText(text).catch(()=>{}); toast('Profile link copied');};
+
+function renderSide(view){
+  const box=document.getElementById('sideView');
+  if(view==='notifications'){
+    box.innerHTML=`<div class="card"><h3>Notifications</h3><ul>${notifications.map(n=>`<li>${n}</li>`).join('')}</ul></div><div class="card"><h3>What changed?</h3><p>Notifications come from people you follow and interact with, without a centralized ad algorithm deciding which ones matter.</p></div>`;
+  } else if(view==='profile'){
+    const totalPosts = feeds.following.filter(p=>p.handle==='you.bsky.social').length;
+    box.innerHTML=`<div class="card"><h3>@you.bsky.social</h3><p>Early Bluesky user exploring decentralized social. Building a feed, not feeding an algorithm.</p><div class="stats"><div class="stat"><b>${totalPosts}</b>Posts</div><div class="stat"><b>128</b>Followers</div><div class="stat"><b>84</b>Following</div></div></div><div class="card"><h3>Your server</h3><p>You are on <b>bsky.social</b> today, but AT Protocol is designed so your identity can move between providers.</p></div><div class="card"><h3>Recent posts</h3>${feeds.following.filter(p=>p.handle==='you.bsky.social').map(p=>`<p style="margin-bottom:8px">• ${escapeHtml(p.text)}</p>`).join('') || '<p>No posts yet. Write your first post from Home.</p>'}</div>`;
+  } else if(view==='discover'){
+    box.innerHTML=`<div class="card"><h3>Discover</h3><p>Find custom feeds, communities, and people across the federated network.</p></div><div class="card"><h3>Suggested feeds</h3><ul><li>🌿 Quiet Posters</li><li>📷 Photography</li><li>🧪 AT Protocol Builders</li><li>📰 News Without Ragebait</li></ul></div><div class="card"><h3>Try it</h3><p>Use the Discover and What's Hot tabs on Home to switch feeds instantly.</p></div>`;
+  }
+}
+
+function setView(view){
+  currentView=view;
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
+  const feedView=document.getElementById('feedView');
+  const sideView=document.getElementById('sideView');
+  if(view==='feed'){ feedView.style.display='block'; sideView.style.display='none'; document.getElementById('viewTitle').textContent='Home'; document.getElementById('viewDesc').textContent='A chronological, decentralized feed you control.'; }
+  else { feedView.style.display='none'; sideView.style.display='block'; renderSide(view); const titles={discover:['Discover','Find feeds and people across servers.'],notifications:['Notifications','Activity from your federated network.'],profile:['Profile','Your identity on the AT Protocol.']}; document.getElementById('viewTitle').textContent=titles[view][0]; document.getElementById('viewDesc').textContent=titles[view][1]; if(view==='notifications'){ document.getElementById('notifBadge').textContent=''; } }
+}
+
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>setView(b.dataset.view));
+document.querySelectorAll('#tabs .chip').forEach(ch=>ch.onclick=()=>{document.querySelectorAll('#tabs .chip').forEach(c=>c.classList.remove('active')); ch.classList.add('active'); currentFeed=ch.dataset.feed; renderFeed(); toast('Switched to '+ch.textContent);});
+
+const input=document.getElementById('composerInput');
+input.addEventListener('input',()=>{document.getElementById('charCount').textContent=input.value.length; document.getElementById('postBtn').disabled=!input.value.trim();});
+function publish(){
+  const v=input.value.trim(); if(!v) return;
+  feeds.following.unshift(mk('You','you.bsky.social','🙂',v,{likes:0,reposts:0,replies:[],time:'now'}));
+  input.value=''; document.getElementById('charCount').textContent='0'; document.getElementById('postBtn').disabled=true;
+  currentFeed='following'; document.querySelectorAll('#tabs .chip').forEach(c=>c.classList.toggle('active',c.dataset.feed==='following'));
+  setView('feed'); renderFeed(); toast('Posted to the federation');
+}
+document.getElementById('postBtn').onclick=publish;
+document.getElementById('composeJump').onclick=()=>{setView('feed'); input.focus();};
+document.getElementById('fab').onclick=()=>{setView('feed'); input.focus();};
+document.getElementById('notifBadge').textContent='('+notifications.length+')';
+renderFeed();
+</script>
+
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

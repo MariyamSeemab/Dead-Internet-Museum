@@ -7,33 +7,34 @@
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { background: #d9d9d9; font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: #222; }
-  .wrap { width: 980px; margin: 0 auto; background: #fff; min-height: 100vh; box-shadow: 0 0 12px rgba(0,0,0,0.3); }
-  .top { background: #111; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; }
-  .logo { font-family: Impact, 'Arial Black', sans-serif; font-size: 40px; color: #fff; letter-spacing: 1px; text-shadow: 3px 3px 0 #b40000; transform: skew(-6deg); }
+  .wrap { max-width: 980px; margin: 0 auto; background: #fff; min-height: 100vh; box-shadow: 0 0 12px rgba(0,0,0,0.3); }
+  .top { background: #111; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap:12px; flex-wrap:wrap; }
+  .logo { font-family: Impact, 'Arial Black', sans-serif; font-size: 40px; color: #fff; letter-spacing: 1px; text-shadow: 3px 3px 0 #b40000; transform: skew(-6deg); cursor:pointer; }
   .logo small { font-family: Arial; font-size: 11px; color: #ffcc00; text-shadow: none; display: block; letter-spacing: 0; margin-top: -4px; }
-  .search input { padding: 4px 6px; border: 1px solid #555; width: 180px; }
-  .search button { background: #b40000; color: #fff; border: none; padding: 5px 10px; font-weight: bold; cursor: pointer; }
-  .nav { background: #b40000; display: flex; border-bottom: 3px solid #ffcc00; }
-  .nav a { color: #fff; padding: 8px 16px; font-weight: bold; font-size: 12px; text-transform: uppercase; cursor: pointer; text-decoration: none; }
+  .search { display:flex; gap:4px; } .search input { padding: 5px 6px; border: 1px solid #555; width: 190px; }
+  .search button, .btn { background: #b40000; color: #fff; border: none; padding: 6px 10px; font-weight: bold; cursor: pointer; }
+  .btn.y { background:#ffcc00;color:#111; } .btn.gray{background:#eee;color:#222;border:1px solid #bbb;}
+  .nav { background: #b40000; display: flex; border-bottom: 3px solid #ffcc00; flex-wrap:wrap; }
+  .nav a { color: #fff; padding: 8px 14px; font-weight: bold; font-size: 12px; text-transform: uppercase; cursor: pointer; text-decoration: none; }
   .nav a:hover, .nav a.on { background: #7a0000; }
   .cols { display: flex; gap: 16px; padding: 14px 16px; }
   .main { flex: 1; min-width: 0; }
-  .side { width: 280px; }
+  .side { width: 290px; }
   h2.sec { font-family: 'Arial Black', Arial; font-size: 15px; color: #b40000; border-bottom: 2px solid #b40000; padding-bottom: 3px; margin-bottom: 10px; text-transform: uppercase; }
   .art { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px dotted #bbb; cursor: pointer; }
   .art:hover .ttl { text-decoration: underline; }
   .thumb { width: 120px; height: 80px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 40px; border: 1px solid #999; position: relative; }
   .thumb .num { position: absolute; top: 0; left: 0; background: #b40000; color: #fff; font-family: Impact; font-size: 20px; padding: 0 6px; }
   .ttl { font-weight: bold; font-size: 16px; color: #0a3d8f; }
-  .meta { font-size: 11px; color: #777; margin-top: 3px; }
-  .blurb { margin-top: 4px; color: #444; }
+  .meta { font-size: 11px; color: #777; margin-top: 3px; line-height:1.4; }
+  .blurb { margin-top: 4px; color: #444; line-height:1.4; }
   .entry { margin: 14px 0; }
-  .entry h3 { font-family: Impact, 'Arial Black'; font-size: 26px; font-weight: normal; color: #111; }
+  .entry h3 { font-family: Impact, 'Arial Black'; font-size: 26px; font-weight: normal; color: #111; line-height:1.1; }
   .entry h3 span { color: #b40000; margin-right: 8px; }
   .entry .pic { height: 170px; display: flex; align-items: center; justify-content: center; font-size: 80px; border: 1px solid #aaa; margin: 8px 0; position: relative; }
-  .entry .pic i { position: absolute; bottom: 4px; right: 8px; font-size: 10px; color: #555; font-style: normal; }
+  .entry .pic i { position: absolute; bottom: 4px; right: 8px; font-size: 10px; color: #555; font-style: normal; background:rgba(255,255,255,.6); padding:1px 4px; }
   .entry p { line-height: 1.6; font-size: 14px; margin-bottom: 8px; }
-  .pager { display: flex; gap: 4px; align-items: center; justify-content: center; margin: 16px 0; }
+  .pager { display: flex; gap: 4px; align-items: center; justify-content: center; margin: 16px 0; flex-wrap:wrap; }
   .pager button { border: 1px solid #999; background: #f2f2f2; padding: 5px 10px; cursor: pointer; font-weight: bold; }
   .pager button.on { background: #b40000; color: #fff; border-color: #b40000; }
   .pager .next { background: #ffcc00; font-size: 15px; padding: 8px 18px; }
@@ -43,14 +44,12 @@
   .comment { border-top: 1px solid #ddd; padding: 8px 0; display: flex; gap: 8px; }
   .comment .av { width: 32px; height: 32px; background: #ddd; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
   .comment b { color: #0a3d8f; }
-  .comment .up { font-size: 11px; color: #777; cursor: pointer; margin-left: 6px; }
-  textarea, input[type=text], select { width: 100%; border: 1px solid #aaa; padding: 5px; font-family: inherit; font-size: 13px; margin-bottom: 6px; }
-  .btn { background: #b40000; color: #fff; border: none; padding: 6px 14px; font-weight: bold; cursor: pointer; }
-  .btn.y { background: #ffcc00; color: #111; }
+  .comment .up { font-size: 11px; color: #777; cursor: pointer; margin-left: 6px; user-select:none; }
+  textarea, input[type=text], select { width: 100%; border: 1px solid #aaa; padding: 6px; font-family: inherit; font-size: 13px; margin-bottom: 6px; }
   .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
   .pp { border: 1px solid #aaa; background: #fafafa; text-align: center; padding: 6px; }
   .pp .img { height: 110px; display: flex; align-items: center; justify-content: center; font-size: 50px; margin-bottom: 4px; }
-  .pp .cap { font-size: 12px; font-weight: bold; min-height: 30px; }
+  .pp .cap { font-size: 12px; font-weight: bold; min-height: 30px; line-height:1.3; }
   .pp .votes { font-size: 11px; color: #777; margin: 4px 0; }
   .pp.voted { border-color: #b40000; box-shadow: 0 0 0 2px #ffcc00; }
   .gen { font-family: Impact, 'Arial Black'; font-size: 24px; color: #111; background: #fff8d6; border: 2px dashed #b40000; padding: 14px; text-align: center; margin: 10px 0; min-height: 70px; }
@@ -58,12 +57,17 @@
   .about p { line-height: 1.5; margin-bottom: 6px; font-size: 12px; }
   .foot { background: #111; color: #888; text-align: center; padding: 10px; font-size: 11px; }
   .tag { display: inline-block; background: #ffcc00; color: #111; font-size: 10px; font-weight: bold; padding: 1px 4px; margin-right: 4px; }
+  .toolbar { display:flex; gap:8px; flex-wrap:wrap; margin:8px 0 12px; }
+  .note { font-size:12px; color:#555; background:#f8f8f8; border:1px solid #ddd; padding:8px; margin:8px 0; }
+  @media (max-width:900px){ .cols{flex-direction:column;} .side{width:auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px;} .box{margin-bottom:0;} }
+  @media (max-width:560px){ .logo{font-size:34px;} .search{width:100%;} .search input{width:100%;} .art{flex-direction:column;} .thumb{width:100%;height:120px;} .grid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:420px){ .grid{grid-template-columns:1fr;} }
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top">
-    <div class="logo">CRACKED<small>America's Only Humor Site · Since 1958</small></div>
+    <div class="logo" onclick="go('home')">CRACKED<small>America's Only Humor Site · Since 1958</small></div>
     <div class="search"><input id="q" placeholder="Search Cracked" onkeydown="if(event.key==='Enter')search()"><button onclick="search()">GO</button></div>
   </div>
   <div class="nav">
@@ -71,6 +75,7 @@
     <a id="n-photoplasty" onclick="go('photoplasty')">Photoplasty</a>
     <a id="n-generator" onclick="go('generator')">Write For Us</a>
     <a onclick="randomArticle()">Random Article</a>
+    <a id="n-bookmarks" onclick="go('bookmarks')">Bookmarks</a>
     <a id="n-about" onclick="go('about')">About</a>
   </div>
   <div class="cols">
@@ -78,167 +83,103 @@
     <div class="side">
       <div class="box"><h4>🔥 Most Popular This Week</h4><div id="popular"></div></div>
       <div class="box"><h4>📸 Photoplasty Contest</h4><div id="ppSide"></div><button class="btn y" style="margin-top:6px" onclick="go('photoplasty')">Vote Now »</button></div>
+      <div class="box"><h4>📬 Newsletter</h4><p style="font-size:12px;margin-bottom:8px;line-height:1.4">Get 5 hilarious facts in your inbox every morning. Probably.</p><input type="text" id="newsletter" placeholder="you@example.com"><button class="btn" onclick="subscribe()">Subscribe</button><div id="subMsg" class="meta"></div></div>
       <div class="box about"><h4>About this exhibit</h4>
-        <p><b>Cracked</b> started as a MAD-style print magazine in 1958. Cracked.com became famous around 2007–2012 for numbered listicles ("5 Ways...", "6 Reasons...") that mixed jokes with real research, plus Photoplasty image contests.</p>
-        <p>Articles were split over several pages to raise ad impressions. After a run of ownership changes (Demand Media, then E.W. Scripps in 2016), big layoffs in 2017 drove out most of the well-known writers. The site still runs, but its golden era ended.</p>
+        <p><b>Cracked</b> started as a MAD-style print magazine in 1958. Cracked.com became famous around 2007–2012 for numbered listicles that mixed jokes with real research, plus Photoplasty image contests.</p>
+        <p>Articles were split over several pages to raise ad impressions. After ownership changes and big 2017 layoffs, the golden era faded, but the format influenced the whole web.</p>
       </div>
     </div>
   </div>
   <div class="foot">© 2010 Cracked.com (museum recreation, all content fictional) · Privacy · Advertise · Write For Cracked</div>
 </div>
-
 <script>
-const $ = id => document.getElementById(id);
-function esc(t) { return String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
-const bgs = ['#ffe0b3', '#cde7ff', '#d9f5d0', '#f6d0e8', '#fff2a8', '#e0d6ff', '#ffd2cc'];
-const articles = [
-  { t: '6 Reasons Your Houseplants Are Secretly Judging You', by: 'Seanbaby Jr.', em: '🪴', views: 1840221, blurb: 'Science says they can sense stuff. We say they are smug about it.',
-    e: [['They Know When You Forget to Water Them', '🥀', 'Plants lean toward light. They also lean away from you on the third straight week of "I will do it tomorrow." Coincidence? We asked a botanist. He hung up.'],
-        ['Ferns Are Older Than Dinosaurs', '🦕', 'Ferns watched the T. rex rise and fall. Your inability to fold a fitted sheet is not impressing them.'],
-        ['Cacti Evolved Spikes Specifically for You', '🌵', 'Okay, not specifically. But try telling that to your thumb.'],
-        ['They Breathe Out While You Breathe In', '💨', 'You are literally living off their exhaust. Plants know this. Plants have leverage.'],
-        ['Your Succulent Is Faking It', '🎭', 'Many store succulents are glued-on decorative rocks. Some are just plastic. You have been talking to a plastic plant for two years.'],
-        ['They Will Outlive Your Blog', '📉', 'A healthy jade plant can live for decades. Your LiveJournal could not make it to 2009.']] },
-  { t: '5 Video Game Logic Rules That Would Ruin Real Life', by: 'D. O\'Brien (fictional)', em: '🎮', views: 2210988, blurb: 'Eating a whole turkey found inside a wall is not a health plan.',
-    e: [['Wall Turkey Heals All Wounds', '🍗', 'In games, a roast chicken found inside a brick wall restores full health. In reality it restores you to the emergency room.'],
-        ['Shopkeepers Never Ask Questions', '🛒', 'You walk in with 40 swords and a bag of glowing skulls. "Welcome!" says the shopkeeper. Real store clerks call security for less.'],
-        ['Breaking Every Pot Is Fine', '🏺', 'Smash an old lady\'s pottery for 3 coins? Hero behavior. Do this at your aunt\'s house and see how Thanksgiving goes.'],
-        ['Save Points', '💾', 'Real life has no quicksave. Every bad haircut is permanent canon.'],
-        ['Henchmen Attack One at a Time', '🥷', 'Politely queueing to be punched is the most British thing a villain\'s army can do.']] },
-  { t: '7 Inventions That Were Way Ahead of Their Time (And Failed)', by: 'C. Bucholz (fictional)', em: '💡', views: 980112, blurb: 'Being right too early is just being wrong with extra steps.',
-    e: [['The Pet Rock Subscription Box', '🪨', 'A new rock every month. Same rock, actually. Nobody noticed.'],
-        ['Umbrella Hat With Wi-Fi', '☂️', 'It picked up exactly one network: its own.'],
-        ['Self-Stirring Soup Spoon', '🥄', 'Tested well with soup. Tested badly with cereal. Tested horribly with gravy.'],
-        ['The Dial-Up Toaster', '🍞', 'Toasting began after a 45-second screech. Bread arrived at 56k.'],
-        ['Cat Translator', '🐈', 'Every translation came out as "feed me" or "no." The device was, technically, 100% accurate.'],
-        ['Inflatable Office Chair', '🎈', 'Revolutionary right up until the first staple.'],
-        ['Glow-in-the-Dark Sunglasses', '🕶️', 'We have no idea who this was for.']] }
+const $=id=>document.getElementById(id);
+function esc(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+const bgs=['#ffe0b3','#cde7ff','#d9f5d0','#f6d0e8','#fff2a8','#e0d6ff','#ffd2cc'];
+const articles=[
+  {id:1,t:'6 Reasons Your Houseplants Are Secretly Judging You',by:'Seanbaby Jr.',em:'🪴',views:1840221,blurb:'Science says they can sense stuff. We say they are smug about it.',e:[
+    ['They Know When You Forget to Water Them','🥀','Plants lean toward light. They also lean away from you on the third straight week of "I will do it tomorrow."'],
+    ['Ferns Are Older Than Dinosaurs','🦕','Ferns watched the T. rex rise and fall. Your inability to fold a fitted sheet is not impressing them.'],
+    ['Cacti Evolved Spikes Specifically for You','🌵','Okay, not specifically. But try telling that to your thumb.'],
+    ['They Breathe Out While You Breathe In','💨','You are literally living off their exhaust. Plants know this. Plants have leverage.'],
+    ['Your Succulent Is Faking It','🎭','Many store succulents are decorative. Some are plastic. You have been talking to a plastic plant for two years.'],
+    ['They Will Outlive Your Blog','📉','A healthy jade plant can live for decades. Your LiveJournal could not make it to 2009.']]},
+  {id:2,t:'5 Video Game Logic Rules That Would Ruin Real Life',by:'D. O\'Brien (fictional)',em:'🎮',views:2210988,blurb:'Eating a whole turkey found inside a wall is not a health plan.',e:[
+    ['Wall Turkey Heals All Wounds','🍗','In games, a roast chicken found inside a brick wall restores full health. In reality it restores you to the ER.'],
+    ['Shopkeepers Never Ask Questions','🛒','You walk in with 40 swords and a bag of glowing skulls. "Welcome!" says the shopkeeper.'],
+    ['Breaking Every Pot Is Fine','🏺','Smash an old lady\'s pottery for 3 coins? Hero behavior. Try that at your aunt\'s house.'],
+    ['Save Points','💾','Real life has no quicksave. Every bad haircut is permanent canon.'],
+    ['Henchmen Attack One at a Time','🥷','Politely queueing to be punched is the most considerate villain army behavior.']]},
+  {id:3,t:'7 Inventions That Were Way Ahead of Their Time (And Failed)',by:'C. Bucholz (fictional)',em:'💡',views:980112,blurb:'Being right too early is just being wrong with extra steps.',e:[
+    ['The Pet Rock Subscription Box','🪨','A new rock every month. Same rock, actually. Nobody noticed.'],
+    ['Umbrella Hat With Wi-Fi','☂️','It picked up exactly one network: its own.'],
+    ['Self-Stirring Soup Spoon','🥄','Tested well with soup. Tested badly with cereal. Tested horribly with gravy.'],
+    ['The Dial-Up Toaster','🍞','Toasting began after a 45-second screech. Bread arrived at 56k.'],
+    ['Cat Translator','🐈','Every translation came out as "feed me" or "no." Technically, 100% accurate.'],
+    ['Inflatable Office Chair','🎈','Revolutionary right up until the first staple.'],
+    ['Glow-in-the-Dark Sunglasses','🕶️','We have no idea who this was for.']]}
 ];
-const photo = [
-  { em: '🐻💼', cap: 'Bears as middle managers: "Let\'s circle back to hibernation."', v: 412 },
-  { em: '🦆🚕', cap: 'Ducks drive taxis now. They only accept bread.', v: 377 },
-  { em: '🐙🎹', cap: 'Octopus piano teacher, finally a reasonable hourly rate', v: 520 },
-  { em: '🐢📦', cap: 'Turtle courier service: your package arrives in 2031', v: 298 },
-  { em: '🦒☕', cap: 'Giraffe barista can reach the top shelf syrups', v: 333 },
-  { em: '🐧👔', cap: 'Penguins: already dressed for the job they want', v: 461 }
+const photo=[
+  {em:'🐻💼',cap:'Bears as middle managers: "Let\'s circle back to hibernation."',v:412},
+  {em:'🦆🚕',cap:'Ducks drive taxis now. They only accept bread.',v:377},
+  {em:'🐙🎹',cap:'Octopus piano teacher, finally a reasonable hourly rate',v:520},
+  {em:'🐢📦',cap:'Turtle courier service: your package arrives in 2031',v:298},
+  {em:'🦒☕',cap:'Giraffe barista can reach the top shelf syrups',v:333},
+  {em:'🐧👔',cap:'Penguins: already dressed for the job they want',v:461}
 ];
-let comments = [
-  { u: 'ListicleLover88', av: '🤓', t: 'I came here for #4 and stayed for the captions. Ten out of six.', up: 41 },
-  { u: 'FirstPostGuy', av: '😎', t: 'FIRST. Also, this is technically my second time reading this.', up: 3 },
-  { u: 'Grammar_Hammer', av: '🧐', t: 'Number 2 has a typo. Just kidding. Or am I. (I am.)', up: 17 }
+let comments=[
+  {u:'ListicleLover88',av:'🤓',t:'I came here for #4 and stayed for the captions. Ten out of six.',up:41},
+  {u:'FirstPostGuy',av:'😎',t:'FIRST. Also, this is technically my second time reading this.',up:3},
+  {u:'Grammar_Hammer',av:'🧐',t:'Number 2 has a typo. Just kidding. Or am I. (I am.)',up:17}
 ];
-let view = 'home', cur = 0, page = 0, myVote = -1, perPage = 2, lastGen = null;
-
-function go(v) {
-  view = v;
-  ['home', 'photoplasty', 'generator', 'about'].forEach(k => $('n-' + k).classList.toggle('on', k === v));
-  const m = $('main');
-  if (v === 'home') {
-    m.innerHTML = '<h2 class="sec">Latest Articles</h2>' + articles.map((a, i) => artRow(a, i)).join('');
-  } else if (v === 'article') {
-    renderArticle();
-  } else if (v === 'photoplasty') {
-    m.innerHTML = `<h2 class="sec">Photoplasty #214: If Animals Had Day Jobs</h2><p style="margin-bottom:10px">Readers photoshopped animals into jobs. Vote for <b>one</b> favorite. Winner gets $100 and eternal internet glory. You can change your vote.</p>
-      <div style="margin-bottom:8px">Sort: <a href="#" onclick="sortPP('v');return false">Most votes</a> · <a href="#" onclick="sortPP('r');return false">Shuffle</a></div>
-      <div class="grid">${photo.map((p, i) => `<div class="pp ${myVote === i ? 'voted' : ''}"><div class="img" style="background:${bgs[i % bgs.length]}">${p.em}</div><div class="cap">${esc(p.cap)}</div><div class="votes">${p.v} votes ${leader() === i ? '🏆 leading' : ''}</div><button class="btn ${myVote === i ? 'y' : ''}" onclick="vote(${i})">${myVote === i ? '✔ Voted' : 'Vote'}</button></div>`).join('')}</div>`;
-  } else if (v === 'generator') {
-    m.innerHTML = `<h2 class="sec">Write For Cracked: Headline Generator</h2><p>Every Cracked pitch on the forums started with a number. Pick your ingredients:</p><br>
-      <label>Number</label><select id="gN">${[4, 5, 6, 7, 8, 10, 11, 23].map(n => `<option ${n === 6 ? 'selected' : ''}>${n}</option>`).join('')}</select>
-      <label>Topic (or leave blank for random)</label><input type="text" id="gT" maxlength="40" placeholder="e.g. Cats, Pirates, Breakfast">
-      <label>Angle</label><select id="gA"><option value="r">Random</option><option value="0">Reasons ... Is Secretly ...</option><option value="1">Ways ... Ruined ...</option><option value="2">Things Movies Taught Us About ...</option><option value="3">Horrifying Facts About ...</option></select>
-      <button class="btn" onclick="generate()">Generate Headline</button>
-      <div class="gen" id="genOut">Your headline goes here.</div>
-      <button class="btn y" id="pubBtn" onclick="publish()" disabled>Submit to Editors &amp; Publish »</button>`;
-  } else if (v === 'about') {
-    m.innerHTML = `<h2 class="sec">About Cracked</h2><div class="entry"><p>Cracked was a humor magazine from 1958 that spent decades as the "other" MAD. The website, Cracked.com, relaunched in 2005 and found a huge audience with list articles that were funny but also well sourced.</p><p>Writers pitched ideas in a public forum. Regular features included Photoplasty and Pictofacts image contests, columns, and a video series. Long lists were split over 2–4 pages so each page view showed more ads.</p><p>The listicle format was copied all over the web. Cracked changed owners several times. After E.W. Scripps bought it in 2016, layoffs in 2017 removed most of the video team and many editors. Cracked.com still exists today, but it is much smaller.</p></div>`;
-  }
-  side();
-}
-function artRow(a, i) {
-  return `<div class="art" onclick="openArt(${i})"><div class="thumb" style="background:${bgs[i % bgs.length]}"><span class="num">${a.e.length}</span>${a.em}</div><div><div class="ttl">${esc(a.t)}</div><div class="meta">By ${esc(a.by)} · ${a.views.toLocaleString()} views · ${a.e.length} entries / ${Math.ceil(a.e.length / perPage)} pages</div><div class="blurb">${esc(a.blurb)}</div></div></div>`;
-}
-function openArt(i) { cur = i; page = 0; articles[i].views++; go('article'); scrollTo(0, 0); }
-function renderArticle() {
-  const a = articles[cur], pages = Math.ceil(a.e.length / perPage), n = a.e.length;
-  const slice = a.e.slice(page * perPage, page * perPage + perPage);
-  let h = `<div class="meta"><a href="#" onclick="go('home');return false">« Back to Home</a></div><h1 style="font-family:Impact;font-weight:normal;font-size:32px;margin:6px 0">${esc(a.t)}</h1><div class="meta">By ${esc(a.by)} · ${a.views.toLocaleString()} views · Page ${page + 1} of ${pages}</div>`;
-  slice.forEach((e, k) => {
-    const num = n - (page * perPage + k);
-    h += `<div class="entry"><h3><span>#${num}.</span>${esc(e[0])}</h3><div class="pic" style="background:${bgs[(num + cur) % bgs.length]}">${e[1]}<i>Photo: Cracked Photoshop Dept.</i></div><p>${esc(e[2])}</p></div>`;
-  });
-  h += `<div class="pager"><button onclick="setPage(${page - 1})" ${page === 0 ? 'disabled' : ''}>« Prev</button>`;
-  for (let p = 0; p < pages; p++) h += `<button class="${p === page ? 'on' : ''}" onclick="setPage(${p})">${p + 1}</button>`;
-  h += page < pages - 1 ? `<button class="next" onclick="setPage(${page + 1})">Next Page »</button>` : `<button class="next" onclick="randomArticle()">Read Another »</button>`;
-  h += `</div><h2 class="sec">Comments (${comments.length})</h2><textarea id="cIn" rows="3" maxlength="400" placeholder="Leave a witty comment..."></textarea><input type="text" id="cName" maxlength="24" placeholder="Username (optional)"><button class="btn" onclick="postComment()">Post Comment</button><div id="clist" style="margin-top:8px"></div>`;
-  $('main').innerHTML = h;
-  renderComments();
-}
-function setPage(p) { const pages = Math.ceil(articles[cur].e.length / perPage); if (p < 0 || p >= pages) return; page = p; articles[cur].views++; renderArticle(); scrollTo(0, 0); }
-function renderComments() {
-  const sorted = comments.map((c, i) => ({ c, i })).sort((a, b) => b.c.up - a.c.up);
-  $('clist').innerHTML = sorted.map(({ c, i }) => `<div class="comment"><div class="av">${c.av}</div><div><b>${esc(c.u)}</b> <span class="meta">${c.mine ? 'just now' : 'posted 2010'}</span><span class="up" onclick="upvote(${i})">▲ ${c.up}</span><div>${esc(c.t)}</div></div></div>`).join('');
-}
-function postComment() {
-  const t = $('cIn').value.trim(); if (!t) return;
-  const u = $('cName').value.trim() || 'Anonymous Coward';
-  comments.push({ u, av: '🙂', t, up: 0, mine: true });
-  $('cIn').value = ''; renderComments();
-  setTimeout(() => { comments.push({ u: 'Grammar_Hammer', av: '🧐', t: '@' + u + ' this is the best comment in the thread and I hate that.', up: 1 }); if (view === 'article') renderComments(); }, 1800);
-}
-function upvote(i) { comments[i].up++; renderComments(); }
-function leader() { let b = 0; photo.forEach((p, i) => { if (p.v > photo[b].v) b = i; }); return b; }
-function vote(i) {
-  if (myVote === i) { photo[i].v--; myVote = -1; }
-  else { if (myVote >= 0) photo[myVote].v--; photo[i].v++; myVote = i; }
-  go('photoplasty');
-}
-function sortPP(k) {
-  const mine = myVote >= 0 ? photo[myVote] : null;
-  if (k === 'v') photo.sort((a, b) => b.v - a.v); else photo.sort(() => Math.random() - 0.5);
-  myVote = mine ? photo.indexOf(mine) : -1; go('photoplasty');
-}
-const topics = ['Cats', 'Pirates', 'Breakfast Cereal', 'Your Dentist', 'Dinosaurs', 'Mall Santas', 'The Moon', 'Office Printers', 'Grandparents', 'Ninjas'];
-const secretly = ['Secretly Evil', 'Secretly Geniuses', 'Lying to You', 'Older Than You Think', 'Basically Wizards'];
-const ruined = ['Your Childhood', 'Thanksgiving', 'the Economy', 'Science', 'the Entire 90s'];
-const entryBits = ['Nobody Talks About This', 'The History Books Left Out the Best Part', 'It Gets Weirder', 'Science Has Been Quietly Panicking', 'There Is a Photo, and It Is Upsetting', 'Experts Simply Shrugged', 'It Happened Twice', 'The Sequel Was Worse', 'It Involves a Goat', 'This Is Somehow Legal', 'Everyone Was Wearing a Hat'];
-const pick = a => a[Math.floor(Math.random() * a.length)];
-function generate() {
-  const n = +$('gN').value, topic = $('gT').value.trim() || pick(topics);
-  let a = $('gA').value; a = a === 'r' ? Math.floor(Math.random() * 4) : +a;
-  const T = esc(topic);
-  const heads = [`${n} Reasons ${T} Are ${pick(secretly)}`, `${n} Ways ${T} Ruined ${pick(ruined)}`, `${n} Things Movies Taught Us About ${T} (That Are Wrong)`, `${n} Horrifying Facts About ${T} You Can't Unlearn`];
-  lastGen = { n, topic, html: heads[a] };
-  $('genOut').innerHTML = heads[a];
-  $('pubBtn').disabled = false;
-}
-function publish() {
-  if (!lastGen) return;
-  const ems = ['🤯', '😱', '🧪', '📜', '🐐', '🎩', '🔍', '💥', '🦴', '🗿', '🧠'];
-  const used = entryBits.slice().sort(() => Math.random() - 0.5);
-  const title = $('genOut').textContent;
-  const e = [];
-  for (let k = 0; k < lastGen.n; k++) e.push([used[k % used.length], ems[k % ems.length], `An entry about ${lastGen.topic}. The editors trimmed 2,000 words from this part and added a photoshop of a sad pirate. Sources: three Wikipedia pages and a 1987 encyclopedia.`]);
-  articles.unshift({ t: title, by: 'You (New Columnist)', em: '✍️', views: 0, blurb: 'Fresh from the Writer\'s Workshop forum.', e });
-  lastGen = null; openArt(0);
-}
-function randomArticle() { openArt(Math.floor(Math.random() * articles.length)); }
-function search() {
-  const q = $('q').value.trim().toLowerCase(); if (!q) return go('home');
-  const hits = articles.map((a, i) => ({ a, i })).filter(x => x.a.t.toLowerCase().includes(q) || x.a.e.some(e => e[0].toLowerCase().includes(q)));
-  view = 'search';
-  $('main').innerHTML = `<h2 class="sec">Search: "${esc(q)}"</h2>` + (hits.length ? hits.map(x => artRow(x.a, x.i)).join('') : '<p>No articles found. Try "plants" or "game". Or write one yourself in <a href="#" onclick="go(\'generator\');return false">Write For Us</a>.</p>');
-}
-function side() {
-  const top = articles.map((a, i) => ({ a, i })).sort((x, y) => y.a.views - x.a.views).slice(0, 4);
-  $('popular').innerHTML = top.map((x, k) => `<div style="padding:4px 0;border-bottom:1px dotted #ccc;cursor:pointer" onclick="openArt(${x.i})"><span class="tag">${k + 1}</span><b style="color:#0a3d8f">${esc(x.a.t)}</b></div>`).join('');
-  const l = photo[leader()];
-  $('ppSide').innerHTML = `<div style="text-align:center;font-size:40px">${l.em}</div><div style="font-size:11px;text-align:center"><b>Leading:</b> ${esc(l.cap)} (${l.v} votes)</div>`;
-}
-setInterval(() => { const i = Math.floor(Math.random() * photo.length); if (i !== myVote) photo[i].v++; if (view === 'photoplasty') go('photoplasty'); else side(); }, 4000);
+let view='home', cur=0, page=0, myVote=-1, perPage=2, lastGen=null, bookmarks=[];
+function navActive(v){['home','photoplasty','generator','bookmarks','about'].forEach(k=>{const n=$('n-'+k); if(n) n.classList.toggle('on',k===v);});}
+function go(v){ view=v; navActive(v); const m=$('main');
+  if(v==='home'){ m.innerHTML='<h2 class="sec">Latest Articles</h2>'+articles.map((a,i)=>artRow(a,i)).join(''); }
+  else if(v==='article'){ renderArticle(); }
+  else if(v==='photoplasty'){ renderPhoto(); }
+  else if(v==='generator'){ renderGenerator(); }
+  else if(v==='bookmarks'){ renderBookmarks(); }
+  else if(v==='about'){ m.innerHTML=`<h2 class="sec">About Cracked</h2><div class="entry"><p>Cracked was a humor magazine from 1958 that spent decades as the "other" MAD. Cracked.com relaunched in 2005 and found a huge audience with list articles that were funny but also well sourced.</p><p>Writers pitched ideas in a public forum. Regular features included Photoplasty and Pictofacts image contests, columns, and a video series. Long lists were split over 2–4 pages so each page view showed more ads.</p><p>The listicle format was copied all over the web. After E.W. Scripps bought it in 2016, layoffs in 2017 removed most of the video team and many editors. Cracked.com still exists, but it is much smaller.</p><div class="note"><b>Interactive in this exhibit:</b> browse articles, paginate entries, comment/upvote, vote in Photoplasty, generate and publish your own headline, search, and bookmark articles.</div></div>`; }
+  side(); }
+function artRow(a,i){ return `<div class="art" onclick="openArt(${i})"><div class="thumb" style="background:${bgs[i%bgs.length]}"><span class="num">${a.e.length}</span>${a.em}</div><div><div class="ttl">${esc(a.t)}</div><div class="meta">By ${esc(a.by)} · ${a.views.toLocaleString()} views · ${a.e.length} entries / ${Math.ceil(a.e.length/perPage)} pages</div><div class="blurb">${esc(a.blurb)}</div></div></div>`; }
+function openArt(i){cur=i;page=0;articles[i].views++;go('article');window.scrollTo({top:0,behavior:'smooth'});}
+function renderArticle(){ const a=articles[cur], pages=Math.ceil(a.e.length/perPage), n=a.e.length; const slice=a.e.slice(page*perPage,page*perPage+perPage); let h=`<div class="meta"><a href="#" onclick="go('home');return false">« Back to Home</a></div><h1 style="font-family:Impact;font-weight:normal;font-size:32px;margin:6px 0;line-height:1.1">${esc(a.t)}</h1><div class="meta">By ${esc(a.by)} · ${a.views.toLocaleString()} views · Page ${page+1} of ${pages}</div><div class="toolbar"><button class="btn gray" onclick="toggleBookmark(${a.id})">${bookmarks.includes(a.id)?'★ Bookmarked':'☆ Bookmark'}</button><button class="btn gray" onclick="shareArticle()">Share</button><button class="btn gray" onclick="randomArticle()">Random</button></div>`;
+  slice.forEach((e,k)=>{const num=n-(page*perPage+k); h+=`<div class="entry"><h3><span>#${num}.</span>${esc(e[0])}</h3><div class="pic" style="background:${bgs[(num+cur)%bgs.length]}">${e[1]}<i>Photo: Cracked Photoshop Dept.</i></div><p>${esc(e[2])}</p></div>`;});
+  h+=`<div class="pager"><button onclick="setPage(${page-1})" ${page===0?'disabled':''}>« Prev</button>`; for(let p=0;p<pages;p++) h+=`<button class="${p===page?'on':''}" onclick="setPage(${p})">${p+1}</button>`; h+= page<pages-1?`<button class="next" onclick="setPage(${page+1})">Next Page »</button>`:`<button class="next" onclick="randomArticle()">Read Another »</button>`; h+=`</div>`;
+  h+=`<h2 class="sec">Comments (${comments.length})</h2><textarea id="cIn" rows="3" maxlength="400" placeholder="Leave a witty comment..."></textarea><input type="text" id="cName" maxlength="24" placeholder="Username (optional)"><button class="btn" onclick="postComment()">Post Comment</button><div id="clist" style="margin-top:8px"></div>`; $('main').innerHTML=h; renderComments(); }
+function setPage(p){const pages=Math.ceil(articles[cur].e.length/perPage); if(p<0||p>=pages) return; page=p; articles[cur].views++; renderArticle(); window.scrollTo({top:0,behavior:'smooth'}); }
+function renderComments(){ const sorted=comments.map((c,i)=>({c,i})).sort((a,b)=>b.c.up-a.c.up); $('clist').innerHTML=sorted.map(({c,i})=>`<div class="comment"><div class="av">${c.av}</div><div><b>${esc(c.u)}</b> <span class="meta">${c.mine?'just now':'posted 2010'}</span><span class="up" onclick="upvote(${i})">▲ ${c.up}</span><div>${esc(c.t)}</div></div></div>`).join(''); }
+function postComment(){ const t=$('cIn').value.trim(); if(!t) return; const u=$('cName').value.trim()||'Anonymous Coward'; comments.push({u,av:'🙂',t,up:0,mine:true}); $('cIn').value=''; renderComments(); setTimeout(()=>{comments.push({u:'Grammar_Hammer',av:'🧐',t:'@'+u+' this is the best comment in the thread and I hate that.',up:1}); if(view==='article') renderComments();},1500); }
+function upvote(i){comments[i].up++; renderComments();}
+function renderPhoto(){ $('main').innerHTML=`<h2 class="sec">Photoplasty #214: If Animals Had Day Jobs</h2><p style="margin-bottom:10px">Readers photoshopped animals into jobs. Vote for <b>one</b> favorite. Winner gets $100 and eternal internet glory.</p><div class="toolbar"><button class="btn gray" onclick="sortPP('v')">Sort by votes</button><button class="btn gray" onclick="sortPP('r')">Shuffle</button></div><div class="grid">${photo.map((p,i)=>`<div class="pp ${myVote===i?'voted':''}"><div class="img" style="background:${bgs[i%bgs.length]}">${p.em}</div><div class="cap">${esc(p.cap)}</div><div class="votes">${p.v} votes ${leader()===i?'🏆 leading':''}</div><button class="btn ${myVote===i?'y':''}" onclick="vote(${i})">${myVote===i?'✔ Voted':'Vote'}</button></div>`).join('')}</div>`; }
+function leader(){let b=0; photo.forEach((p,i)=>{if(p.v>photo[b].v)b=i;}); return b;}
+function vote(i){ if(myVote===i){photo[i].v--; myVote=-1;} else { if(myVote>=0) photo[myVote].v--; photo[i].v++; myVote=i; } go('photoplasty'); }
+function sortPP(k){ const mine=myVote>=0?photo[myVote]:null; if(k==='v') photo.sort((a,b)=>b.v-a.v); else photo.sort(()=>Math.random()-0.5); myVote=mine?photo.indexOf(mine):-1; go('photoplasty'); }
+const topics=['Cats','Pirates','Breakfast Cereal','Your Dentist','Dinosaurs','Mall Santas','The Moon','Office Printers','Grandparents','Ninjas'];
+const secretly=['Secretly Evil','Secretly Geniuses','Lying to You','Older Than You Think','Basically Wizards'];
+const ruined=['Your Childhood','Thanksgiving','the Economy','Science','the Entire 90s'];
+const entryBits=['Nobody Talks About This','The History Books Left Out the Best Part','It Gets Weirder','Science Has Been Quietly Panicking','There Is a Photo, and It Is Upsetting','Experts Simply Shrugged','It Happened Twice','The Sequel Was Worse','It Involves a Goat','This Is Somehow Legal','Everyone Was Wearing a Hat'];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function renderGenerator(){ $('main').innerHTML=`<h2 class="sec">Write For Cracked: Headline Generator</h2><p>Every Cracked pitch on the forums started with a number. Pick your ingredients:</p><br>
+  <label>Number</label><select id="gN">${[4,5,6,7,8,10,11,23].map(n=>`<option ${n===6?'selected':''}>${n}</option>`).join('')}</select>
+  <label>Topic (or leave blank for random)</label><input type="text" id="gT" maxlength="40" placeholder="e.g. Cats, Pirates, Breakfast">
+  <label>Angle</label><select id="gA"><option value="r">Random</option><option value="0">Reasons ... Is Secretly ...</option><option value="1">Ways ... Ruined ...</option><option value="2">Things Movies Taught Us About ...</option><option value="3">Horrifying Facts About ...</option></select>
+  <button class="btn" onclick="generate()">Generate Headline</button>
+  <div class="gen" id="genOut">Your headline goes here.</div>
+  <button class="btn y" id="pubBtn" onclick="publish()" disabled>Submit to Editors &amp; Publish »</button>`; }
+function generate(){ const n=+$('gN').value; const topic=$('gT').value.trim()||pick(topics); let a=$('gA').value; a=a==='r'?Math.floor(Math.random()*4):+a; const T=esc(topic); const heads=[`${n} Reasons ${T} Are ${pick(secretly)}`,`${n} Ways ${T} Ruined ${pick(ruined)}`,`${n} Things Movies Taught Us About ${T} (That Are Wrong)`,`${n} Horrifying Facts About ${T} You Can't Unlearn`]; lastGen={n,topic,html:heads[a]}; $('genOut').innerHTML=heads[a]; $('pubBtn').disabled=false; }
+function publish(){ if(!lastGen) return; const ems=['🤯','😱','🧪','📜','🐐','🎩','🔍','💥','🦴','🗿','🧠']; const used=entryBits.slice().sort(()=>Math.random()-0.5); const title=$('genOut').textContent; const e=[]; for(let k=0;k<lastGen.n;k++) e.push([used[k%used.length],ems[k%ems.length],`An entry about ${lastGen.topic}. The editors trimmed 2,000 words and added a photoshop of a sad pirate. Sources: three Wikipedia pages and a 1987 encyclopedia.`]); articles.unshift({id:Date.now(),t:title,by:'You (New Columnist)',em:'✍️',views:0,blurb:'Fresh from the Writer\'s Workshop forum.',e}); lastGen=null; openArt(0); }
+function randomArticle(){ openArt(Math.floor(Math.random()*articles.length)); }
+function search(){ const q=$('q').value.trim().toLowerCase(); if(!q){go('home');return;} const hits=articles.map((a,i)=>({a,i})).filter(x=>x.a.t.toLowerCase().includes(q)||x.a.e.some(e=>e[0].toLowerCase().includes(q)||e[2].toLowerCase().includes(q))); view='search'; navActive('home'); $('main').innerHTML=`<h2 class="sec">Search: "${esc(q)}"</h2>`+(hits.length?hits.map(x=>artRow(x.a,x.i)).join(''):`<p>No articles found. Try "plants" or "game", or write one yourself in <a href="#" onclick="go('generator');return false">Write For Us</a>.</p>`); side(); }
+function toggleBookmark(id){ const i=bookmarks.indexOf(id); if(i>-1) bookmarks.splice(i,1); else bookmarks.push(id); if(view==='article') renderArticle(); if(view==='bookmarks') renderBookmarks(); side(); }
+function renderBookmarks(){ const list=articles.filter(a=>bookmarks.includes(a.id)); $('main').innerHTML=`<h2 class="sec">Your Bookmarks</h2>`+(list.length?list.map(a=>artRow(a,articles.indexOf(a))).join(''):'<p class="note">No bookmarks yet. Open an article and hit ☆ Bookmark.</p>'); }
+function shareArticle(){ const a=articles[cur]; const url='https://cracked.com/article_'+a.id+'.html'; navigator.clipboard?.writeText(url); alert('Share link copied: '+url); }
+function subscribe(){ const email=$('newsletter').value.trim(); if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ $('subMsg').textContent='Enter a valid email.'; return; } $('subMsg').textContent='Subscribed! Expect 5 facts and 1 questionable photoshop.'; $('newsletter').value=''; }
+function side(){ const top=articles.map((a,i)=>({a,i})).sort((x,y)=>y.a.views-x.a.views).slice(0,4); $('popular').innerHTML=top.map((x,k)=>`<div style="padding:4px 0;border-bottom:1px dotted #ccc;cursor:pointer" onclick="openArt(${x.i})"><span class="tag">${k+1}</span><b style="color:#0a3d8f">${esc(x.a.t)}</b></div>`).join(''); const l=photo[leader()]; $('ppSide').innerHTML=`<div style="text-align:center;font-size:40px">${l.em}</div><div style="font-size:11px;text-align:center"><b>Leading:</b> ${esc(l.cap)} (${l.v} votes)</div>`; }
+setInterval(()=>{ const i=Math.floor(Math.random()*photo.length); if(i!==myVote) photo[i].v++; if(view==='photoplasty') renderPhoto(); side(); },4500);
 go('home');
 </script>
-
-<!-- back-to-museum -->
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
 </body>
 </html>

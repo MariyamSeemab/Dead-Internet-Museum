@@ -1,797 +1,214 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Photobucket - Image Hosting & Sharing</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: #f5f5f5;
-            color: #333;
-            font-size: 12px;
-        }
-
-        .pb-header {
-            background: linear-gradient(to bottom, #ff6600, #cc5200);
-            padding: 12px 0;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
-        }
-
-        .header-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 20px;
-        }
-
-        .pb-logo {
-            font-size: 28px;
-            font-weight: bold;
-            color: white;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-        }
-
-        .header-nav {
-            display: flex;
-            gap: 15px;
-        }
-
-        .header-nav a {
-            color: white;
-            text-decoration: none;
-            font-size: 13px;
-            font-weight: bold;
-            padding: 8px 15px;
-            border-radius: 4px;
-            transition: all 0.3s;
-        }
-
-        .header-nav a:hover {
-            background: rgba(255,255,255,0.2);
-        }
-
-        .upload-btn {
-            background: white;
-            color: #ff6600;
-            padding: 10px 25px;
-            border: none;
-            border-radius: 5px;
-            font-weight: bold;
-            cursor: pointer;
-            font-size: 13px;
-            transition: all 0.3s;
-        }
-
-        .upload-btn:hover {
-            background: #fff3e6;
-            transform: scale(1.05);
-        }
-
-        .main-container {
-            max-width: 1200px;
-            margin: 20px auto;
-            display: grid;
-            grid-template-columns: 220px 1fr;
-            gap: 20px;
-            padding: 0 20px;
-        }
-
-        .sidebar {
-            background: white;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            padding: 15px;
-            height: fit-content;
-        }
-
-        .sidebar-section {
-            margin-bottom: 20px;
-            padding-bottom: 20px;
-            border-bottom: 1px solid #e0e0e0;
-        }
-
-        .sidebar-section:last-child {
-            border-bottom: none;
-        }
-
-        .sidebar-title {
-            font-size: 14px;
-            font-weight: bold;
-            color: #ff6600;
-            margin-bottom: 12px;
-        }
-
-        .storage-meter {
-            background: #e0e0e0;
-            height: 20px;
-            border-radius: 10px;
-            overflow: hidden;
-            margin-bottom: 8px;
-        }
-
-        .storage-fill {
-            background: linear-gradient(to right, #4caf50, #8bc34a);
-            height: 100%;
-            width: 45%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 10px;
-            font-weight: bold;
-        }
-
-        .storage-info {
-            font-size: 11px;
-            color: #666;
-            text-align: center;
-        }
-
-        .folder-list {
-            list-style: none;
-        }
-
-        .folder-item {
-            padding: 8px 10px;
-            margin-bottom: 5px;
-            background: #f9f9f9;
-            border-radius: 5px;
-            cursor: pointer;
-            transition: all 0.3s;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .folder-item:hover {
-            background: #fff3e6;
-            border-left: 3px solid #ff6600;
-        }
-
-        .folder-item.active {
-            background: #fff3e6;
-            border-left: 3px solid #ff6600;
-            font-weight: bold;
-        }
-
-        .folder-icon {
-            font-size: 16px;
-        }
-
-        .folder-count {
-            margin-left: auto;
-            font-size: 10px;
-            color: #999;
-        }
-
-        .content-area {
-            background: white;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            padding: 20px;
-        }
-
-        .content-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-            padding-bottom: 15px;
-            border-bottom: 2px solid #ff6600;
-        }
-
-        .content-title {
-            font-size: 24px;
-            font-weight: bold;
-            color: #333;
-        }
-
-        .view-controls {
-            display: flex;
-            gap: 10px;
-        }
-
-        .view-btn {
-            padding: 6px 12px;
-            border: 1px solid #ddd;
-            background: white;
-            cursor: pointer;
-            border-radius: 4px;
-            font-size: 11px;
-            transition: all 0.3s;
-        }
-
-        .view-btn.active {
-            background: #ff6600;
-            color: white;
-            border-color: #ff6600;
-        }
-
-        .view-btn:hover {
-            border-color: #ff6600;
-        }
-
-        .toolbar {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 20px;
-            padding: 10px;
-            background: #f9f9f9;
-            border-radius: 5px;
-        }
-
-        .toolbar-btn {
-            padding: 8px 15px;
-            border: 1px solid #ddd;
-            background: white;
-            cursor: pointer;
-            border-radius: 4px;
-            font-size: 12px;
-            font-weight: bold;
-            transition: all 0.3s;
-        }
-
-        .toolbar-btn:hover {
-            background: #ff6600;
-            color: white;
-            border-color: #ff6600;
-        }
-
-        .image-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-            gap: 15px;
-        }
-
-        .image-card {
-            background: white;
-            border: 2px solid #e0e0e0;
-            border-radius: 8px;
-            overflow: hidden;
-            cursor: pointer;
-            transition: all 0.3s;
-            position: relative;
-        }
-
-        .image-card:hover {
-            border-color: #ff6600;
-            transform: translateY(-3px);
-            box-shadow: 0 5px 15px rgba(255, 102, 0, 0.2);
-        }
-
-        .image-card:hover .image-overlay {
-            opacity: 1;
-        }
-
-        .image-thumbnail {
-            width: 100%;
-            height: 180px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 56px;
-            color: white;
-        }
-
-        .image-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(255, 102, 0, 0.9);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            opacity: 0;
-            transition: all 0.3s;
-        }
-
-        .overlay-btn {
-            padding: 8px 20px;
-            border: 2px solid white;
-            background: transparent;
-            color: white;
-            cursor: pointer;
-            border-radius: 5px;
-            font-weight: bold;
-            font-size: 11px;
-            transition: all 0.3s;
-        }
-
-        .overlay-btn:hover {
-            background: white;
-            color: #ff6600;
-        }
-
-        .image-info {
-            padding: 10px;
-            background: white;
-        }
-
-        .image-name {
-            font-size: 12px;
-            font-weight: bold;
-            color: #333;
-            margin-bottom: 5px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .image-meta {
-            display: flex;
-            justify-content: space-between;
-            font-size: 10px;
-            color: #999;
-        }
-
-        .link-code-box {
-            background: #f9f9f9;
-            border: 2px dashed #ff6600;
-            border-radius: 8px;
-            padding: 20px;
-            margin-top: 20px;
-            display: none;
-        }
-
-        .link-code-box.show {
-            display: block;
-        }
-
-        .link-code-title {
-            font-size: 16px;
-            font-weight: bold;
-            color: #ff6600;
-            margin-bottom: 15px;
-        }
-
-        .link-code-item {
-            margin-bottom: 15px;
-        }
-
-        .link-code-label {
-            font-size: 11px;
-            font-weight: bold;
-            color: #666;
-            margin-bottom: 5px;
-        }
-
-        .link-code-input {
-            width: 100%;
-            padding: 8px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            font-size: 11px;
-            font-family: 'Courier New', monospace;
-            background: white;
-        }
-
-        .copy-btn {
-            background: #ff6600;
-            color: white;
-            border: none;
-            padding: 6px 15px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 11px;
-            font-weight: bold;
-            margin-top: 5px;
-            transition: all 0.3s;
-        }
-
-        .copy-btn:hover {
-            background: #cc5200;
-        }
-
-        .upgrade-banner {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 20px;
-            border-radius: 8px;
-            text-align: center;
-            margin-bottom: 20px;
-        }
-
-        .upgrade-title {
-            font-size: 18px;
-            font-weight: bold;
-            margin-bottom: 10px;
-        }
-
-        .upgrade-text {
-            font-size: 13px;
-            margin-bottom: 15px;
-            opacity: 0.9;
-        }
-
-        .upgrade-btn {
-            background: white;
-            color: #667eea;
-            padding: 10px 25px;
-            border: none;
-            border-radius: 5px;
-            font-weight: bold;
-            cursor: pointer;
-            font-size: 13px;
-            transition: all 0.3s;
-        }
-
-        .upgrade-btn:hover {
-            transform: scale(1.05);
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: scale(0.9); }
-            to { opacity: 1; transform: scale(1); }
-        }
-
-        .image-card {
-            animation: fadeIn 0.3s ease-out;
-        }
-
-        .image-card:nth-child(1) { animation-delay: 0.05s; }
-        .image-card:nth-child(2) { animation-delay: 0.1s; }
-        .image-card:nth-child(3) { animation-delay: 0.15s; }
-        .image-card:nth-child(4) { animation-delay: 0.2s; }
-        .image-card:nth-child(5) { animation-delay: 0.25s; }
-        .image-card:nth-child(6) { animation-delay: 0.3s; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Photobucket - Image Hosting & Sharing</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#f5f5f5;color:#333;font-size:12px}
+.pb-header{background:linear-gradient(to bottom,#ff6600,#cc5200);padding:12px 0;box-shadow:0 2px 5px rgba(0,0,0,.3)}
+.header-content{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 20px;gap:12px;flex-wrap:wrap}
+.pb-logo{font-size:28px;font-weight:bold;color:#fff;text-shadow:2px 2px 4px rgba(0,0,0,.3);cursor:pointer}
+.header-nav{display:flex;gap:10px;flex-wrap:wrap}
+.header-nav a{color:#fff;text-decoration:none;font-size:13px;font-weight:bold;padding:8px 12px;border-radius:4px;cursor:pointer}
+.header-nav a:hover,.header-nav a.active{background:rgba(255,255,255,.2)}
+.upload-btn{background:#fff;color:#ff6600;padding:10px 20px;border:none;border-radius:5px;font-weight:bold;cursor:pointer;font-size:13px}
+.main-container{max-width:1200px;margin:20px auto;display:grid;grid-template-columns:220px 1fr;gap:20px;padding:0 20px 90px}
+.sidebar,.content-area{background:#fff;border:1px solid #ddd;border-radius:8px}
+.sidebar{padding:15px;height:fit-content}
+.sidebar-section{margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid #e0e0e0}.sidebar-section:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.sidebar-title{font-size:14px;font-weight:bold;color:#ff6600;margin-bottom:12px}
+.storage-meter{background:#e0e0e0;height:20px;border-radius:10px;overflow:hidden;margin-bottom:8px}
+.storage-fill{background:linear-gradient(to right,#4caf50,#8bc34a);height:100%;width:45%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px;font-weight:bold}
+.storage-info{font-size:11px;color:#666;text-align:center}
+.folder-list{list-style:none}
+.folder-item{padding:8px 10px;margin-bottom:5px;background:#f9f9f9;border-radius:5px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.folder-item:hover,.folder-item.active{background:#fff3e6;border-left:3px solid #ff6600}
+.folder-count{margin-left:auto;font-size:10px;color:#999}
+.content-area{padding:20px}
+.content-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding-bottom:12px;border-bottom:2px solid #ff6600;gap:10px;flex-wrap:wrap}
+.content-title{font-size:24px;font-weight:bold;color:#333}
+.view-controls,.toolbar{display:flex;gap:8px;flex-wrap:wrap}
+.view-btn,.toolbar-btn,.copy-btn,.upgrade-btn{padding:7px 12px;border:1px solid #ddd;background:#fff;cursor:pointer;border-radius:4px;font-size:11px;font-weight:bold}
+.view-btn.active,.toolbar-btn:hover,.copy-btn{background:#ff6600;color:#fff;border-color:#ff6600}
+.toolbar{margin-bottom:16px;padding:10px;background:#f9f9f9;border-radius:5px}
+.toolbar input{padding:8px;border:1px solid #ddd;border-radius:4px;font:12px Arial;flex:1;min-width:160px}
+.image-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.image-grid.list{grid-template-columns:1fr}
+.image-card{background:#fff;border:2px solid #e0e0e0;border-radius:8px;overflow:hidden;cursor:pointer;position:relative}
+.image-card.selected{border-color:#ff6600;box-shadow:0 0 0 2px rgba(255,102,0,.2)}
+.image-card:hover .image-overlay{opacity:1}
+.image-thumbnail{width:100%;height:160px;display:flex;align-items:center;justify-content:center;font-size:54px;color:#fff}
+.image-grid.list .image-card{display:grid;grid-template-columns:120px 1fr;align-items:center}
+.image-grid.list .image-thumbnail{height:100px;font-size:40px}
+.image-overlay{position:absolute;inset:0;background:rgba(255,102,0,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;opacity:0;transition:.2s}
+.image-grid.list .image-overlay{left:0;width:120px;right:auto}
+.overlay-btn{padding:7px 14px;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer;border-radius:5px;font-weight:bold;font-size:11px}
+.overlay-btn:hover{background:#fff;color:#ff6600}
+.image-info{padding:10px;background:#fff}
+.image-name{font-size:12px;font-weight:bold;color:#333;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.image-meta{display:flex;justify-content:space-between;font-size:10px;color:#999;gap:8px}
+.select-mark{position:absolute;top:8px;left:8px;width:22px;height:22px;border-radius:4px;background:rgba(255,255,255,.95);border:2px solid #ff6600;color:#ff6600;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:12px;z-index:2}
+.link-code-box{background:#f9f9f9;border:2px dashed #ff6600;border-radius:8px;padding:18px;margin-top:20px;display:none}
+.link-code-box.show{display:block}
+.link-code-title{font-size:16px;font-weight:bold;color:#ff6600;margin-bottom:12px}
+.link-code-item{margin-bottom:12px}.link-code-label{font-size:11px;font-weight:bold;color:#666;margin-bottom:5px}
+.link-code-input{width:100%;padding:8px;border:1px solid #ddd;border-radius:4px;font-size:11px;font-family:'Courier New',monospace;background:#fff}
+.copy-btn{margin-top:5px}
+.notice{display:none;margin-bottom:12px;padding:10px;background:#fff3e6;border:1px solid #ffd0a8;color:#8a3d00;border-radius:5px}
+.notice.show{display:block}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:30;padding:16px}
+.modal.open{display:flex}.modal-card{background:#fff;border-radius:10px;max-width:560px;width:100%;padding:18px}
+.modal-preview{height:260px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:90px;color:#fff;margin-bottom:12px}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px}
+@media (max-width:900px){.main-container{grid-template-columns:1fr}}
+@media (max-width:560px){.image-grid.list .image-card{grid-template-columns:90px 1fr}.image-grid.list .image-overlay{width:90px}}
+</style>
 </head>
 <body>
-    <div class="pb-header">
-        <div class="header-content">
-            <div class="pb-logo">Photobucket</div>
-            <div class="header-nav">
-                <a href="#" onclick="navigate('home')">Home</a>
-                <a href="#" onclick="navigate('albums')">Albums</a>
-                <a href="#" onclick="navigate('prints')">Prints</a>
-                <a href="#" onclick="navigate('shop')">Shop</a>
-            </div>
-            <button class="upload-btn" onclick="uploadPhotos()">📤 Upload</button>
-        </div>
+<div class="pb-header">
+  <div class="header-content">
+    <div class="pb-logo" onclick="setAlbum('all')">Photobucket</div>
+    <div class="header-nav">
+      <a class="active" onclick="navNote(this,'Home')">Home</a>
+      <a onclick="navNote(this,'Albums')">Albums</a>
+      <a onclick="navNote(this,'Prints')">Prints</a>
+      <a onclick="navNote(this,'Shop')">Shop</a>
     </div>
+    <button class="upload-btn" onclick="uploadPhotos()">📤 Upload</button>
+  </div>
+</div>
 
-    <div class="main-container">
-        <div class="sidebar">
-            <div class="sidebar-section">
-                <div class="sidebar-title">Storage</div>
-                <div class="storage-meter">
-                    <div class="storage-fill">45%</div>
-                </div>
-                <div class="storage-info">450 MB of 1 GB used</div>
-            </div>
-
-            <div class="sidebar-section">
-                <div class="sidebar-title">My Albums</div>
-                <ul class="folder-list">
-                    <li class="folder-item active" onclick="selectFolder('all')">
-                        <span class="folder-icon">📁</span>
-                        <span>All Images</span>
-                        <span class="folder-count">247</span>
-                    </li>
-                    <li class="folder-item" onclick="selectFolder('vacation')">
-                        <span class="folder-icon">🏖️</span>
-                        <span>Vacation 2007</span>
-                        <span class="folder-count">89</span>
-                    </li>
-                    <li class="folder-item" onclick="selectFolder('family')">
-                        <span class="folder-icon">👨‍👩‍👧‍👦</span>
-                        <span>Family</span>
-                        <span class="folder-count">156</span>
-                    </li>
-                    <li class="folder-item" onclick="selectFolder('friends')">
-                        <span class="folder-icon">👥</span>
-                        <span>Friends</span>
-                        <span class="folder-count">203</span>
-                    </li>
-                    <li class="folder-item" onclick="selectFolder('events')">
-                        <span class="folder-icon">🎉</span>
-                        <span>Events</span>
-                        <span class="folder-count">67</span>
-                    </li>
-                    <li class="folder-item" onclick="selectFolder('random')">
-                        <span class="folder-icon">🎲</span>
-                        <span>Random</span>
-                        <span class="folder-count">124</span>
-                    </li>
-                </ul>
-            </div>
-
-            <div class="upgrade-banner" style="margin-top: 20px;">
-                <div class="upgrade-title">Go Pro!</div>
-                <div class="upgrade-text">Get unlimited storage and no ads</div>
-                <button class="upgrade-btn" onclick="upgrade()">Upgrade Now</button>
-            </div>
-        </div>
-
-        <div class="content-area">
-            <div class="content-header">
-                <div class="content-title">My Images</div>
-                <div class="view-controls">
-                    <button class="view-btn active" onclick="setView('grid')">🔲 Grid</button>
-                    <button class="view-btn" onclick="setView('list')">📋 List</button>
-                </div>
-            </div>
-
-            <div class="toolbar">
-                <button class="toolbar-btn" onclick="selectAll()">✓ Select All</button>
-                <button class="toolbar-btn" onclick="deleteSelected()">🗑️ Delete</button>
-                <button class="toolbar-btn" onclick="moveSelected()">📁 Move</button>
-                <button class="toolbar-btn" onclick="shareSelected()">📤 Share</button>
-                <button class="toolbar-btn" onclick="createSlideshow()">▶️ Slideshow</button>
-            </div>
-
-            <div class="image-grid" id="imageGrid">
-                <div class="image-card" onclick="viewImage(1)">
-                    <div class="image-thumbnail">🌅</div>
-                    <div class="image-overlay">
-                        <button class="overlay-btn" onclick="event.stopPropagation(); getLinks(1)">Get Links</button>
-                        <button class="overlay-btn" onclick="event.stopPropagation(); shareImage(1)">Share</button>
-                        <button class="overlay-btn" onclick="event.stopPropagation(); editImage(1)">Edit</button>
-                    </div>
-                    <div class="image-info">
-                        <div class="image-name">sunset_beach.jpg</div>
-                        <div class="image-meta">
-                            <span>2.4 MB</span>
-                            <span>1024x768</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="image-card" onclick="viewImage(2)">
-                    <div class="image-thumbnail">🏔️</div>
-                    <div class="image-overlay">
-                        <button class="overlay-btn" onclick="event.stopPropagation(); getLinks(2)">Get Links</button>
-                        <button class="overlay-btn" onclick="event.stopPropagation(); shareImage(2)">Share</button>
-                        <button class="overlay-btn" onclick="event.stopPropagation(); editImage(2)">Edit</button>
-                    </div>
-                    <div class="image-info">
-                        <div class="image-name">mountain_view.jpg</div>
-                        <div class="image-meta">
-                            <span>3.1 MB</span>
-                            <span>1280x960</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="image-card" onclick="viewImage(3)">
-                    <div class="image-thumbnail">🎉</div>
-                    <div class="image-overlay">
-                        <button class="overlay-btn" onclick="event.stopPropagation(); getLinks(3)">Get Links</button>
-                        <button class="overlay-btn" onclick="event.stopPropagation(); shareImage(3)">Share</button>
-                        <button class="overlay-btn" onclick="event.stopPropagation(); editImage(3)">Edit</button>
-                    </div>
-                    <div class="image-info">
-                        <div class="image-name">birthday_party.jpg</div>
-                        <div class="image-meta">
-                            <span>1.8 MB</span>
-                            <span>800x600</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="image-card" onclick="viewImage(4)">
-                    <div class="image-thumbnail">🌸</div>
-                    <div class="image-overlay">
-                        <button class="overlay-btn" onclick="event.stopPropagation(); getLinks(4)">Get Links</button>
-                        <button class="overlay-btn" onclick="event.stopPropagation(); shareImage(4)">Share</button>
-                        <button class="overlay-btn" onclick="event.stopPropagation(); editImage(4)">Edit</button>
-                    </div>
-                    <div class="image-info">
-                        <div class="image-name">spring_flowers.jpg</div>
-                        <div class="image-meta">
-                            <span>2.2 MB</span>
-                            <span>1024x768</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="image-card" onclick="viewImage(5)">
-                    <div class="image-thumbnail">🏖️</div>
-                    <div class="image-overlay">
-                        <button class="overlay-btn" onclick="event.stopPropagation(); getLinks(5)">Get Links</button>
-                        <button class="overlay-btn" onclick="event.stopPropagation(); shareImage(5)">Share</button>
-                        <button class="overlay-btn" onclick="event.stopPropagation(); editImage(5)">Edit</button>
-                    </div>
-                    <div class="image-info">
-                        <div class="image-name">beach_vacation.jpg</div>
-                        <div class="image-meta">
-                            <span>2.7 MB</span>
-                            <span>1280x1024</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="image-card" onclick="viewImage(6)">
-                    <div class="image-thumbnail">🎸</div>
-                    <div class="image-overlay">
-                        <button class="overlay-btn" onclick="event.stopPropagation(); getLinks(6)">Get Links</button>
-                        <button class="overlay-btn" onclick="event.stopPropagation(); shareImage(6)">Share</button>
-                        <button class="overlay-btn" onclick="event.stopPropagation(); editImage(6)">Edit</button>
-                    </div>
-                    <div class="image-info">
-                        <div class="image-name">concert_night.jpg</div>
-                        <div class="image-meta">
-                            <span>1.9 MB</span>
-                            <span>1024x768</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="image-card" onclick="viewImage(7)">
-                    <div class="image-thumbnail">🐶</div>
-                    <div class="image-overlay">
-                        <button class="overlay-btn" onclick="event.stopPropagation(); getLinks(7)">Get Links</button>
-                        <button class="overlay-btn" onclick="event.stopPropagation(); shareImage(7)">Share</button>
-                        <button class="overlay-btn" onclick="event.stopPropagation(); editImage(7)">Edit</button>
-                    </div>
-                    <div class="image-info">
-                        <div class="image-name">my_dog_max.jpg</div>
-                        <div class="image-meta">
-                            <span>2.1 MB</span>
-                            <span>800x600</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="image-card" onclick="viewImage(8)">
-                    <div class="image-thumbnail">🎓</div>
-                    <div class="image-overlay">
-                        <button class="overlay-btn" onclick="event.stopPropagation(); getLinks(8)">Get Links</button>
-                        <button class="overlay-btn" onclick="event.stopPropagation(); shareImage(8)">Share</button>
-                        <button class="overlay-btn" onclick="event.stopPropagation(); editImage(8)">Edit</button>
-                    </div>
-                    <div class="image-info">
-                        <div class="image-name">graduation_day.jpg</div>
-                        <div class="image-meta">
-                            <span>2.5 MB</span>
-                            <span>1024x768</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="image-card" onclick="viewImage(9)">
-                    <div class="image-thumbnail">🍕</div>
-                    <div class="image-overlay">
-                        <button class="overlay-btn" onclick="event.stopPropagation(); getLinks(9)">Get Links</button>
-                        <button class="overlay-btn" onclick="event.stopPropagation(); shareImage(9)">Share</button>
-                        <button class="overlay-btn" onclick="event.stopPropagation(); editImage(9)">Edit</button>
-                    </div>
-                    <div class="image-info">
-                        <div class="image-name">pizza_night.jpg</div>
-                        <div class="image-meta">
-                            <span>1.6 MB</span>
-                            <span>800x600</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="image-card" onclick="viewImage(10)">
-                    <div class="image-thumbnail">🌙</div>
-                    <div class="image-overlay">
-                        <button class="overlay-btn" onclick="event.stopPropagation(); getLinks(10)">Get Links</button>
-                        <button class="overlay-btn" onclick="event.stopPropagation(); shareImage(10)">Share</button>
-                        <button class="overlay-btn" onclick="event.stopPropagation(); editImage(10)">Edit</button>
-                    </div>
-                    <div class="image-info">
-                        <div class="image-name">moonlight.jpg</div>
-                        <div class="image-meta">
-                            <span>1.4 MB</span>
-                            <span>1024x768</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="link-code-box" id="linkCodeBox">
-                <div class="link-code-title">Share Your Image</div>
-                <div class="link-code-item">
-                    <div class="link-code-label">Direct Link:</div>
-                    <input type="text" class="link-code-input" value="http://i247.photobucket.com/albums/gg123/user/sunset_beach.jpg" readonly>
-                    <button class="copy-btn" onclick="copyLink('direct')">Copy</button>
-                </div>
-                <div class="link-code-item">
-                    <div class="link-code-label">HTML Code:</div>
-                    <input type="text" class="link-code-input" value='<img src="http://i247.photobucket.com/albums/gg123/user/sunset_beach.jpg" />' readonly>
-                    <button class="copy-btn" onclick="copyLink('html')">Copy</button>
-                </div>
-                <div class="link-code-item">
-                    <div class="link-code-label">IMG Code (for forums):</div>
-                    <input type="text" class="link-code-input" value="[IMG]http://i247.photobucket.com/albums/gg123/user/sunset_beach.jpg[/IMG]" readonly>
-                    <button class="copy-btn" onclick="copyLink('img')">Copy</button>
-                </div>
-                <div class="link-code-item">
-                    <div class="link-code-label">Thumbnail for MySpace:</div>
-                    <input type="text" class="link-code-input" value='<a href="http://photobucket.com"><img src="http://i247.photobucket.com/albums/gg123/user/th_sunset_beach.jpg" /></a>' readonly>
-                    <button class="copy-btn" onclick="copyLink('myspace')">Copy</button>
-                </div>
-            </div>
-        </div>
+<div class="main-container">
+  <div class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-title">Storage</div>
+      <div class="storage-meter"><div class="storage-fill" id="storageFill">45%</div></div>
+      <div class="storage-info" id="storageInfo">450 MB of 1 GB used</div>
     </div>
+    <div class="sidebar-section">
+      <div class="sidebar-title">My Albums</div>
+      <ul class="folder-list" id="albumList"></ul>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-title">Pro</div>
+      <div style="font-size:11px;color:#666;line-height:1.5;margin-bottom:8px">Unlimited storage, no ads, advanced sharing.</div>
+      <button class="toolbar-btn" onclick="upgrade()">Upgrade Now</button>
+    </div>
+  </div>
 
-    <script>
-        function navigate(section) {
-            alert(`Navigating to ${section}...`);
-        }
+  <div class="content-area">
+    <div class="notice" id="notice"></div>
+    <div class="content-header">
+      <div class="content-title" id="contentTitle">My Images</div>
+      <div class="view-controls">
+        <button class="view-btn active" id="gridBtn" onclick="setView('grid')">🔲 Grid</button>
+        <button class="view-btn" id="listBtn" onclick="setView('list')">📋 List</button>
+      </div>
+    </div>
+    <div class="toolbar">
+      <input id="search" placeholder="Search images..." oninput="render()">
+      <button class="toolbar-btn" onclick="selectAll()">✓ Select All</button>
+      <button class="toolbar-btn" onclick="clearSelection()">Clear</button>
+      <button class="toolbar-btn" onclick="deleteSelected()">🗑️ Delete</button>
+      <button class="toolbar-btn" onclick="moveSelected()">📁 Move</button>
+      <button class="toolbar-btn" onclick="startSlideshow()">▶️ Slideshow</button>
+    </div>
+    <div class="image-grid" id="imageGrid"></div>
 
-        function uploadPhotos() {
-            alert('Opening upload dialog...\n\nSelect images from your computer to upload to Photobucket!');
-        }
+    <div class="link-code-box" id="linkCodeBox">
+      <div class="link-code-title">Share Your Image</div>
+      <div id="linkCodeContent"></div>
+    </div>
+  </div>
+</div>
 
-        function selectFolder(folder) {
-            document.querySelectorAll('.folder-item').forEach(item => item.classList.remove('active'));
-            event.target.closest('.folder-item').classList.add('active');
-            alert(`Loading ${folder} images...`);
-        }
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="modal-card">
+  <div class="modal-preview" id="modalPreview"></div>
+  <h3 id="modalName" style="color:#333;margin-bottom:4px"></h3>
+  <div id="modalMeta" style="color:#777;font-size:12px"></div>
+  <div class="modal-actions">
+    <button class="toolbar-btn" onclick="prevModal()">Prev</button>
+    <button class="toolbar-btn" onclick="nextModal()">Next</button>
+    <button class="toolbar-btn" onclick="getLinks(currentModalId)">Get Links</button>
+    <button class="toolbar-btn" onclick="closeModal()">Close</button>
+  </div>
+</div></div>
 
-        function setView(view) {
-            document.querySelectorAll('.view-btn').forEach(btn => btn.classList.remove('active'));
-            event.target.classList.add('active');
-            alert(`Switched to ${view} view`);
-        }
+<script>
+const albums=[
+  {id:'all',name:'All Images',icon:'📁'},
+  {id:'vacation',name:'Vacation 2007',icon:'🏖️'},
+  {id:'family',name:'Family',icon:'👨‍👩‍👧‍👦'},
+  {id:'friends',name:'Friends',icon:'👥'},
+  {id:'events',name:'Events',icon:'🎉'},
+  {id:'random',name:'Random',icon:'🎲'}
+];
+let images=[
+  {id:1,name:'sunset_beach.jpg',emoji:'🌅',size:2.4,dim:'1024x768',album:'vacation',bg:'linear-gradient(135deg,#ff9966,#ff5e62)'},
+  {id:2,name:'mountain_view.jpg',emoji:'🏔️',size:3.1,dim:'1280x960',album:'vacation',bg:'linear-gradient(135deg,#56ccf2,#2f80ed)'},
+  {id:3,name:'birthday_party.jpg',emoji:'🎉',size:1.8,dim:'800x600',album:'events',bg:'linear-gradient(135deg,#f7971e,#ffd200)'},
+  {id:4,name:'spring_flowers.jpg',emoji:'🌸',size:2.2,dim:'1024x768',album:'family',bg:'linear-gradient(135deg,#f953c6,#b91d73)'},
+  {id:5,name:'beach_vacation.jpg',emoji:'🏖️',size:2.7,dim:'1280x1024',album:'vacation',bg:'linear-gradient(135deg,#43cea2,#185a9d)'},
+  {id:6,name:'concert_night.jpg',emoji:'🎸',size:1.9,dim:'1024x768',album:'friends',bg:'linear-gradient(135deg,#8360c3,#2ebf91)'},
+  {id:7,name:'my_dog_max.jpg',emoji:'🐶',size:2.1,dim:'800x600',album:'family',bg:'linear-gradient(135deg,#f2994a,#f2c94c)'},
+  {id:8,name:'graduation_day.jpg',emoji:'🎓',size:2.5,dim:'1024x768',album:'events',bg:'linear-gradient(135deg,#667eea,#764ba2)'},
+  {id:9,name:'pizza_night.jpg',emoji:'🍕',size:1.6,dim:'800x600',album:'friends',bg:'linear-gradient(135deg,#ff512f,#dd2476)'},
+  {id:10,name:'moonlight.jpg',emoji:'🌙',size:1.4,dim:'1024x768',album:'random',bg:'linear-gradient(135deg,#141e30,#243b55)'}
+];
+let currentAlbum='all', view='grid', selected=new Set(), currentModalId=null, slideTimer=null;
+const $=s=>document.querySelector(s);
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function notice(msg){const n=$('#notice');n.textContent=msg;n.classList.add('show');clearTimeout(notice.t);notice.t=setTimeout(()=>n.classList.remove('show'),2400);}
+function filtered(){const q=$('#search').value.toLowerCase().trim(); return images.filter(i=>(currentAlbum==='all'||i.album===currentAlbum) && (!q || i.name.toLowerCase().includes(q) || i.album.includes(q)));}
+function storageUsedMB(){return images.reduce((a,b)=>a+b.size,0)*100/1024;} // fake-ish
+function renderAlbums(){
+  $('#albumList').innerHTML=albums.map(a=>{const count=a.id==='all'?images.length:images.filter(i=>i.album===a.id).length; return `<li class="folder-item ${currentAlbum===a.id?'active':''}" onclick="setAlbum('${a.id}')"><span>${a.icon}</span><span>${a.name}</span><span class="folder-count">${count}</span></li>`;}).join('');
+}
+function renderStorage(){const used=images.reduce((a,b)=>a+b.size,0); const pct=Math.min(100,Math.round((used/1024)*100)); $('#storageFill').style.width=pct+'%'; $('#storageFill').textContent=pct+'%'; $('#storageInfo').textContent=`${Math.round(used)} MB of 1 GB used`;}
+function render(){
+  renderAlbums(); renderStorage();
+  const list=filtered(); $('#contentTitle').textContent=currentAlbum==='all'?'My Images':albums.find(a=>a.id===currentAlbum).name;
+  const grid=$('#imageGrid'); grid.className='image-grid'+(view==='list'?' list':'');
+  grid.innerHTML=list.map(i=>`<div class="image-card ${selected.has(i.id)?'selected':''}" onclick="toggleSelect(${i.id}, event)">
+    ${selected.has(i.id)?'<div class="select-mark">✓</div>':''}
+    <div class="image-thumbnail" style="background:${i.bg}">${i.emoji}</div>
+    <div class="image-overlay">
+      <button class="overlay-btn" onclick="event.stopPropagation();viewImage(${i.id})">View</button>
+      <button class="overlay-btn" onclick="event.stopPropagation();getLinks(${i.id})">Get Links</button>
+      <button class="overlay-btn" onclick="event.stopPropagation();shareImage(${i.id})">Share</button>
+    </div>
+    <div class="image-info"><div class="image-name">${esc(i.name)}</div><div class="image-meta"><span>${i.size.toFixed(1)} MB</span><span>${i.dim}</span><span>${esc(i.album)}</span></div></div>
+  </div>`).join('') || '<div style="padding:20px;color:#777">No images found.</div>';
+}
+function setAlbum(id){currentAlbum=id; selected.clear(); render();}
+function setView(v){view=v; $('#gridBtn').classList.toggle('active',v==='grid'); $('#listBtn').classList.toggle('active',v==='list'); render();}
+function toggleSelect(id,e){ if(e.target.closest('.overlay-btn')) return; if(selected.has(id)) selected.delete(id); else selected.add(id); render(); }
+function selectAll(){ filtered().forEach(i=>selected.add(i.id)); render(); notice('Selected '+selected.size+' image(s).'); }
+function clearSelection(){ selected.clear(); render(); }
+function deleteSelected(){ if(!selected.size) return notice('Select images to delete.'); if(!confirm('Delete '+selected.size+' selected image(s)?')) return; images=images.filter(i=>!selected.has(i.id)); selected.clear(); $('#linkCodeBox').classList.remove('show'); render(); notice('Images deleted.'); }
+function moveSelected(){ if(!selected.size) return notice('Select images to move.'); const dest=prompt('Move to album: vacation, family, friends, events, random','random'); if(!dest) return; const album=dest.trim().toLowerCase(); if(!albums.some(a=>a.id===album)||album==='all') return notice('Unknown album.'); images.forEach(i=>{ if(selected.has(i.id)) i.album=album; }); selected.clear(); render(); notice('Images moved to '+album+'.'); }
+function uploadPhotos(){ const name=prompt('File name to upload:','new_photo.jpg'); if(!name) return; const ext=name.includes('.')?name.split('.').pop().toLowerCase():'jpg'; const emojis={jpg:'📷',png:'🖼️',gif:'🎞️'}; const e=emojis[ext]||'📷'; const album=currentAlbum==='all'?'random':currentAlbum; const id=Math.max(0,...images.map(i=>i.id))+1; images.unshift({id,name:name.trim(),emoji:e,size:+(1+Math.random()*2.5).toFixed(1),dim:'1024x768',album,bg:`linear-gradient(135deg,hsl(${Math.random()*360},70%,55%),hsl(${Math.random()*360},70%,35%))`}); render(); notice('Uploaded '+name.trim()); }
+function viewImage(id){ currentModalId=id; const i=images.find(x=>x.id===id); if(!i) return; $('#modalPreview').style.background=i.bg; $('#modalPreview').textContent=i.emoji; $('#modalName').textContent=i.name; $('#modalMeta').textContent=`${i.size.toFixed(1)} MB · ${i.dim} · Album: ${i.album}`; $('#modal').classList.add('open'); }
+function closeModal(){ $('#modal').classList.remove('open'); stopSlideshow(); }
+function modalNav(dir){ const list=filtered(); const idx=list.findIndex(i=>i.id===currentModalId); if(idx<0) return; const next=list[(idx+dir+list.length)%list.length]; viewImage(next.id); }
+function nextModal(){ modalNav(1); } function prevModal(){ modalNav(-1); }
+function getLinks(id){ const i=images.find(x=>x.id===id); if(!i) return; currentModalId=id; const base=`http://i247.photobucket.com/albums/gg123/user/${i.name}`; const html=`<img src="${base}" alt="${i.name}">`; const img=`[IMG]${base}[/IMG]`;
+  $('#linkCodeContent').innerHTML=[
+    ['Direct Link',base],['HTML Code',html],['IMG Code (forums)',img],['Email & IM',`Check out my photo: ${base}`]
+  ].map(([label,val],idx)=>`<div class="link-code-item"><div class="link-code-label">${label}:</div><input class="link-code-input" id="lc-${idx}" value="${esc(val)}" readonly><button class="copy-btn" onclick="copyLink('lc-${idx}')">Copy</button></div>`).join('');
+  $('#linkCodeBox').classList.add('show'); $('#linkCodeBox').scrollIntoView({behavior:'smooth',block:'nearest'}); closeModal(); notice('Link codes ready for '+i.name); }
+async function copyLink(id){ const el=document.getElementById(id); el.select(); try{ await navigator.clipboard.writeText(el.value); notice('Copied to clipboard.'); } catch(e){ document.execCommand('copy'); notice('Copied to clipboard.'); } }
+function shareImage(id){ const i=images.find(x=>x.id===id); notice('Share link created for '+i.name); getLinks(id); }
+function startSlideshow(){ const list=filtered(); if(!list.length) return notice('No images to show.'); viewImage(list[0].id); stopSlideshow(); slideTimer=setInterval(()=>{ if($('#modal').classList.contains('open')) nextModal(); }, 1800); notice('Slideshow started.'); }
+function stopSlideshow(){ if(slideTimer){ clearInterval(slideTimer); slideTimer=null; } }
+function navNote(el, name){ document.querySelectorAll('.header-nav a').forEach(a=>a.classList.remove('active')); el.classList.add('active'); notice(name+' section (simulated).'); }
+function upgrade(){ notice('Photobucket Pro: unlimited storage, no ads, $24.99/year (simulation).'); }
 
-        function selectAll() {
-            alert('All images selected!');
-        }
+render();
+</script>
 
-        function deleteSelected() {
-            if (confirm('Delete selected images?')) {
-                alert('Images deleted!');
-            }
-        }
-
-        function moveSelected() {
-            alert('Select destination album...');
-        }
-
-        function shareSelected() {
-            alert('Opening share options...');
-        }
-
-        function createSlideshow() {
-            alert('Creating slideshow from selected images...');
-        }
-
-        function viewImage(id) {
-            alert(`Opening image #${id} in full view...`);
-        }
-
-        function getLinks(id) {
-            document.getElementById('linkCodeBox').classList.add('show');
-            document.getElementById('linkCodeBox').scrollIntoView({ behavior: 'smooth' });
-        }
-
-        function shareImage(id) {
-            alert(`Sharing image #${id}...`);
-        }
-
-        function editImage(id) {
-            alert(`Opening image #${id} in editor...`);
-        }
-
-        function copyLink(type) {
-            alert(`${type} link copied to clipboard!`);
-        }
-
-        function upgrade() {
-            alert('Upgrade to Photobucket Pro:\n\n✓ Unlimited storage\n✓ No ads\n✓ Advanced sharing options\n✓ Photo editing tools\n\nOnly $24.99/year!');
-        }
-    </script>
-
-<!-- back-to-museum -->
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
 </body>
 </html>

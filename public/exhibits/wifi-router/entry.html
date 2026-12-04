@@ -1,502 +1,195 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WiFi Router - Dead Internet Museum</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: 'Arial', sans-serif;
-      background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
-      color: #fff;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 100vh;
-      padding: 20px;
-    }
-    
-    .container {
-      max-width: 1200px;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 30px;
-    }
-    
-    .router-3d {
-      width: 100%;
-      max-width: 600px;
-      height: 300px;
-      perspective: 1000px;
-      position: relative;
-    }
-    
-    .router-body {
-      width: 400px;
-      height: 100px;
-      background: linear-gradient(145deg, #2a2a2a, #1a1a1a);
-      border-radius: 15px;
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%) rotateX(10deg);
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8),
-                  inset 0 2px 5px rgba(255, 255, 255, 0.1);
-      transition: transform 0.3s;
-    }
-    
-    .router-body:hover {
-      transform: translate(-50%, -50%) rotateX(0deg) scale(1.05);
-    }
-    
-    .antenna {
-      position: absolute;
-      width: 8px;
-      height: 120px;
-      background: linear-gradient(to top, #111, #333);
-      border-radius: 4px;
-      bottom: 100%;
-      box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
-    }
-    
-    .antenna::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 12px;
-      height: 20px;
-      background: #444;
-      border-radius: 6px;
-    }
-    
-    .antenna:nth-child(1) { left: 60px; transform: rotate(-15deg); }
-    .antenna:nth-child(2) { left: 180px; transform: rotate(5deg); }
-    .antenna:nth-child(3) { right: 60px; transform: rotate(15deg); }
-    
-    .led-panel {
-      display: flex;
-      gap: 12px;
-      position: absolute;
-      top: 20px;
-      left: 30px;
-    }
-    
-    .led {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      position: relative;
-      animation: blink 2s infinite;
-    }
-    
-    .led::after {
-      content: '';
-      position: absolute;
-      inset: -4px;
-      border-radius: 50%;
-      opacity: 0.3;
-      animation: pulse 2s infinite;
-    }
-    
-    .led.power { 
-      background: #0f0; 
-      box-shadow: 0 0 15px #0f0, inset 0 0 5px #0f0;
-    }
-    .led.power::after { background: #0f0; }
-    
-    .led.internet { 
-      background: #0ff; 
-      box-shadow: 0 0 15px #0ff, inset 0 0 5px #0ff;
-      animation-delay: 0.3s;
-    }
-    .led.internet::after { background: #0ff; }
-    
-    .led.wifi { 
-      background: #ff0; 
-      box-shadow: 0 0 15px #ff0, inset 0 0 5px #ff0;
-      animation-delay: 0.6s;
-    }
-    .led.wifi::after { background: #ff0; }
-    
-    .led.wps { 
-      background: #f80; 
-      box-shadow: 0 0 15px #f80, inset 0 0 5px #f80;
-      animation-delay: 0.9s;
-    }
-    .led.wps::after { background: #f80; }
-    
-    @keyframes blink {
-      0%, 40%, 100% { opacity: 1; }
-      20%, 60% { opacity: 0.3; }
-    }
-    
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); opacity: 0.3; }
-      50% { transform: scale(1.5); opacity: 0; }
-    }
-    
-    .signal-waves {
-      position: absolute;
-      top: 50%;
-      right: -100px;
-      transform: translateY(-50%);
-    }
-    
-    .wave {
-      width: 40px;
-      height: 40px;
-      border: 3px solid;
-      border-radius: 50%;
-      position: absolute;
-      opacity: 0;
-      animation: wave 2s infinite;
-    }
-    
-    .wave:nth-child(1) { 
-      border-color: #0ff;
-      animation-delay: 0s; 
-    }
-    .wave:nth-child(2) { 
-      border-color: #0ff;
-      animation-delay: 0.5s; 
-    }
-    .wave:nth-child(3) { 
-      border-color: #0ff;
-      animation-delay: 1s; 
-    }
-    
-    @keyframes wave {
-      0% { transform: scale(0.5); opacity: 1; }
-      100% { transform: scale(3); opacity: 0; }
-    }
-    
-    .control-panel {
-      background: rgba(30, 30, 30, 0.9);
-      border: 2px solid rgba(255, 255, 255, 0.1);
-      border-radius: 20px;
-      padding: 30px;
-      width: 100%;
-      max-width: 800px;
-      backdrop-filter: blur(10px);
-    }
-    
-    h1 {
-      text-align: center;
-      font-size: 32px;
-      margin-bottom: 20px;
-      color: #0ff;
-      text-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
-    }
-    
-    .device-list {
-      margin: 20px 0;
-      max-height: 200px;
-      overflow-y: auto;
-    }
-    
-    .device {
-      background: rgba(0, 255, 255, 0.1);
-      border: 1px solid rgba(0, 255, 255, 0.3);
-      border-radius: 8px;
-      padding: 15px;
-      margin: 10px 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      transition: all 0.3s;
-    }
-    
-    .device:hover {
-      background: rgba(0, 255, 255, 0.2);
-      border-color: #0ff;
-    }
-    
-    .device-icon {
-      font-size: 24px;
-    }
-    
-    .device-info {
-      flex: 1;
-      margin: 0 15px;
-    }
-    
-    .device-name {
-      font-weight: bold;
-      color: #0ff;
-    }
-    
-    .device-ip {
-      font-size: 12px;
-      color: #888;
-    }
-    
-    .signal-strength {
-      display: flex;
-      gap: 3px;
-    }
-    
-    .signal-bar {
-      width: 4px;
-      background: #0ff;
-      border-radius: 2px;
-      transition: height 0.3s;
-    }
-    
-    .stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 15px;
-      margin: 20px 0;
-    }
-    
-    .stat {
-      background: rgba(0, 0, 0, 0.5);
-      padding: 15px;
-      border-radius: 10px;
-      text-align: center;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-    
-    .stat-value {
-      font-size: 28px;
-      font-weight: bold;
-      color: #0ff;
-    }
-    
-    .stat-label {
-      font-size: 12px;
-      color: #888;
-      margin-top: 5px;
-    }
-    
-    .buttons {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      margin-top: 20px;
-    }
-    
-    .btn {
-      padding: 12px 24px;
-      border: 2px solid #0ff;
-      background: rgba(0, 255, 255, 0.1);
-      color: #0ff;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 14px;
-      font-weight: bold;
-      transition: all 0.3s;
-    }
-    
-    .btn:hover {
-      background: #0ff;
-      color: #000;
-      box-shadow: 0 0 20px #0ff;
-    }
-    
-    .info-text {
-      text-align: center;
-      color: #888;
-      font-size: 14px;
-      margin-top: 20px;
-      line-height: 1.6;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WiFi Router - Control Panel Exhibit</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0b1014;--panel:#151d24;--panel2:#1b2630;--line:#29404f;--cyan:#35e0ff;--green:#63f5a2;--warn:#ffbf47;--bad:#ff6b6b;--text:#e8f7fb;--muted:#93aeb8}
+body{font-family:Arial,sans-serif;background:radial-gradient(circle at top,#182733,#090d11 65%);color:var(--text);min-height:100vh;padding:16px}
+.shell{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:360px 1fr;gap:16px}
+.card{background:rgba(21,29,36,.94);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 30px rgba(0,0,0,.35);overflow:hidden}
+.router-hero{padding:22px}
+.router{position:relative;height:220px;display:flex;align-items:center;justify-content:center}
+.body{width:min(320px,90%);height:96px;background:linear-gradient(145deg,#313a42,#171d23);border-radius:16px;position:relative;box-shadow:0 18px 35px rgba(0,0,0,.45),inset 0 2px 4px rgba(255,255,255,.08)}
+.antenna{position:absolute;bottom:92px;width:8px;height:100px;background:linear-gradient(#5f6972,#20272e);border-radius:4px;transform-origin:bottom center}
+.antenna::after{content:"";position:absolute;top:-8px;left:-4px;width:16px;height:18px;background:#58626b;border-radius:8px}
+.a1{left:60px;transform:rotate(-16deg)}.a2{left:50%;margin-left:-4px;height:115px}.a3{right:60px;transform:rotate(16deg)}
+.leds{position:absolute;top:18px;left:20px;display:flex;gap:10px}
+.led{width:10px;height:10px;border-radius:50%;background:#355;box-shadow:inset 0 0 2px #000}
+.led.on{box-shadow:0 0 10px currentColor}
+.led.power.on{background:var(--green);color:var(--green)}.led.internet.on{background:var(--cyan);color:var(--cyan)}.led.wifi.on{background:#ffe95c;color:#ffe95c}.led.wps.on{background:var(--warn);color:var(--warn)}
+.waves{position:absolute;right:16px;top:8px;width:80px;height:80px}
+.wave{position:absolute;inset:0;border:2px solid rgba(53,224,255,.55);border-radius:50%;opacity:0;animation:pulse 2.2s infinite}
+.wave:nth-child(2){animation-delay:.5s}.wave:nth-child(3){animation-delay:1s}
+.offline .wave{display:none}
+@keyframes pulse{0%{transform:scale(.2);opacity:.9}100%{transform:scale(1.2);opacity:0}}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.stat{background:#0f171d;border:1px solid #253845;border-radius:12px;padding:12px;text-align:center}
+.stat .v{font:700 24px Arial;color:var(--cyan)} .stat .l{font-size:12px;color:var(--muted);margin-top:4px}
+.status-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;font:700 12px Arial;background:#10222b;border:1px solid #284756;margin-bottom:12px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+.offline .dot{background:var(--bad);box-shadow:0 0 8px var(--bad)}
+.main{padding:18px}
+h1{font-size:28px;color:var(--cyan);margin-bottom:4px} .sub{color:var(--muted);font-size:13px;margin-bottom:14px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{padding:10px 12px;border-radius:10px;border:1px solid #335263;background:#12212a;color:var(--text);font:700 13px Arial;cursor:pointer}
+.tabs button.active{background:var(--cyan);color:#001018;border-color:var(--cyan)}
+.panel{display:none}.panel.active{display:block}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.btn,input,select{font:13px Arial}
+.btn{padding:9px 12px;border-radius:10px;border:1px solid #386276;background:#132732;color:var(--text);cursor:pointer}
+.btn.primary{background:var(--cyan);color:#001018;border-color:var(--cyan);font-weight:700}
+.btn.warn{border-color:#7a5a1f;color:#ffd27f}
+.btn.bad{border-color:#7a3030;color:#ff9c9c}
+.btn:hover{filter:brightness(1.08)}
+.list{display:grid;gap:10px}
+.device{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px;background:#101a21;border:1px solid #294352;border-radius:12px}
+.icon{font-size:24px;width:34px;text-align:center}
+.name{font-weight:700}.meta{font-size:12px;color:var(--muted);margin-top:2px}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;margin-left:6px;background:#17323d;color:#9fd;}.badge.blocked{background:#3a1d1d;color:#ffb0b0}
+.controls{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.controls button{padding:6px 8px;border-radius:8px;border:1px solid #35586a;background:#142733;color:#dff;cursor:pointer;font-size:12px}
+.controls button.danger{border-color:#704040;color:#ffb3b3}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{background:#101a21;border:1px solid #294352;border-radius:12px;padding:12px}
+.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+.field input,.field select{width:100%;padding:10px;border-radius:8px;border:1px solid #35586a;background:#0b141a;color:var(--text)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;background:#101a21;border:1px solid #294352;border-radius:12px;margin-bottom:10px}
+.switch{appearance:none;width:46px;height:26px;border-radius:999px;background:#41545f;position:relative;cursor:pointer;outline:none}
+.switch::after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s}
+.switch:checked{background:#1ea97a}.switch:checked::after{left:23px}
+.log{background:#091217;border:1px solid #294352;border-radius:12px;padding:12px;height:280px;overflow:auto;font:12px/1.6 "Courier New",monospace;color:#b8d7e1}
+.log .warn{color:#ffd37d}.log .bad{color:#ff9b9b}.log .good{color:#8cf0bf}
+.bargraph{display:flex;align-items:flex-end;gap:8px;height:160px;padding:12px;background:#101a21;border:1px solid #294352;border-radius:12px;margin-bottom:12px}
+.bar{flex:1;background:linear-gradient(180deg,var(--cyan),#19788c);border-radius:8px 8px 0 0;min-height:10px;position:relative}
+.bar span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:11px;color:#bfefff;padding-bottom:4px}
+.note{font-size:12px;color:var(--muted);margin-top:10px}
+@media (max-width:980px){.shell{grid-template-columns:1fr}.router{height:190px}}
+@media (max-width:640px){body{padding:10px}.main,.router-hero{padding:14px}.hero-stats{grid-template-columns:1fr 1fr 1fr}.device{grid-template-columns:auto 1fr}.controls{grid-column:1/-1;justify-content:flex-start}.grid2{grid-template-columns:1fr}.stat .v{font-size:20px}}
+</style>
 </head>
 <body>
-  <div class="container">
-    <div class="router-3d">
-      <div class="router-body">
-        <div class="antenna"></div>
-        <div class="antenna"></div>
-        <div class="antenna"></div>
-        
-        <div class="led-panel">
-          <div class="led power"></div>
-          <div class="led internet"></div>
-          <div class="led wifi"></div>
-          <div class="led wps"></div>
+<div class="shell" id="app">
+  <aside class="card router-hero">
+    <div class="status-pill" id="statusPill"><span class="dot"></span><span id="statusText">Online · 2.4GHz + 5GHz</span></div>
+    <div class="router offline-off" id="routerVisual">
+      <div class="body">
+        <div class="antenna a1"></div><div class="antenna a2"></div><div class="antenna a3"></div>
+        <div class="leds">
+          <div class="led power on" id="ledPower"></div>
+          <div class="led internet on" id="ledInternet"></div>
+          <div class="led wifi on" id="ledWifi"></div>
+          <div class="led wps" id="ledWps"></div>
         </div>
-        
-        <div class="signal-waves">
-          <div class="wave"></div>
-          <div class="wave"></div>
-          <div class="wave"></div>
-        </div>
+        <div class="waves"><div class="wave"></div><div class="wave"></div><div class="wave"></div></div>
       </div>
     </div>
-    
-    <div class="control-panel">
-      <h1>📡 WiFi Router Control Panel</h1>
-      
-      <div class="stats">
-        <div class="stat">
-          <div class="stat-value" id="speed">54</div>
-          <div class="stat-label">Mbps</div>
-        </div>
-        <div class="stat">
-          <div class="stat-value" id="devices">5</div>
-          <div class="stat-label">Connected Devices</div>
-        </div>
-        <div class="stat">
-          <div class="stat-value" id="uptime">72</div>
-          <div class="stat-label">Hours Uptime</div>
-        </div>
-      </div>
-      
-      <div class="device-list" id="deviceList"></div>
-      
-      <div class="buttons">
-        <button class="btn" onclick="addDevice()">🔗 Connect Device</button>
-        <button class="btn" onclick="speedTest()">⚡ Speed Test</button>
-        <button class="btn" onclick="reboot()">🔄 Reboot Router</button>
-      </div>
-      
-      <div class="info-text">
-        <strong style="color: #0ff;">WiFi Router Era: 1990s-2020s</strong><br>
-        Brought wireless internet to homes everywhere. Replaced by mesh systems and WiFi 6/7 routers.
-        Click buttons above to interact!
-      </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="v" id="speed">54</div><div class="l">Mbps</div></div>
+      <div class="stat"><div class="v" id="deviceCount">0</div><div class="l">Devices</div></div>
+      <div class="stat"><div class="v" id="uptime">72h</div><div class="l">Uptime</div></div>
     </div>
-  </div>
-  
-  <script>
-    const deviceNames = [
-      { name: "Dad's Laptop", icon: "💻", ip: "192.168.1.101" },
-      { name: "Mom's iPhone", icon: "📱", ip: "192.168.1.102" },
-      { name: "Gaming Console", icon: "🎮", ip: "192.168.1.103" },
-      { name: "Smart TV", icon: "📺", ip: "192.168.1.104" },
-      { name: "Tablet", icon: "📱", ip: "192.168.1.105" },
-      { name: "Brother's PC", icon: "🖥️", ip: "192.168.1.106" },
-      { name: "Printer", icon: "🖨️", ip: "192.168.1.107" },
-    ];
-    
-    let connectedDevices = deviceNames.slice(0, 5);
-    
-    function renderDevices() {
-      const list = document.getElementById('deviceList');
-      list.innerHTML = '';
-      
-      connectedDevices.forEach((device, i) => {
-        const div = document.createElement('div');
-        div.className = 'device';
-        
-        const bars = Math.floor(Math.random() * 3) + 3; // 3-5 bars
-        const signalHTML = Array(5).fill(0).map((_, j) => 
-          `<div class="signal-bar" style="height: ${(j + 1) * 5}px; opacity: ${j < bars ? 1 : 0.2}"></div>`
-        ).join('');
-        
-        div.innerHTML = `
-          <div class="device-icon">${device.icon}</div>
-          <div class="device-info">
-            <div class="device-name">${device.name}</div>
-            <div class="device-ip">${device.ip}</div>
-          </div>
-          <div class="signal-strength">${signalHTML}</div>
-        `;
-        
-        list.appendChild(div);
-      });
-      
-      document.getElementById('devices').textContent = connectedDevices.length;
-    }
-    
-    function addDevice() {
-      if (connectedDevices.length >= deviceNames.length) {
-        alert('All devices are already connected!');
-        return;
-      }
-      
-      const nextDevice = deviceNames[connectedDevices.length];
-      connectedDevices.push(nextDevice);
-      
-      const list = document.getElementById('deviceList');
-      const div = document.createElement('div');
-      div.className = 'device';
-      div.style.opacity = '0';
-      div.style.transform = 'translateY(-20px)';
-      
-      div.innerHTML = `
-        <div class="device-icon">${nextDevice.icon}</div>
-        <div class="device-info">
-          <div class="device-name">${nextDevice.name}</div>
-          <div class="device-ip">Connecting...</div>
-        </div>
-        <div class="signal-strength">
-          <div class="signal-bar" style="height: 5px"></div>
-          <div class="signal-bar" style="height: 10px"></div>
-          <div class="signal-bar" style="height: 15px"></div>
-          <div class="signal-bar" style="height: 20px"></div>
-          <div class="signal-bar" style="height: 25px"></div>
-        </div>
-      `;
-      
-      list.appendChild(div);
-      
-      setTimeout(() => {
-        div.style.transition = 'all 0.5s';
-        div.style.opacity = '1';
-        div.style.transform = 'translateY(0)';
-        div.querySelector('.device-ip').textContent = nextDevice.ip;
-      }, 100);
-      
-      document.getElementById('devices').textContent = connectedDevices.length;
-    }
-    
-    function speedTest() {
-      const speedEl = document.getElementById('speed');
-      speedEl.textContent = '...';
-      
-      let speed = 0;
-      const target = Math.floor(Math.random() * 30) + 40; // 40-70 Mbps
-      
-      const interval = setInterval(() => {
-        speed += Math.floor(Math.random() * 10) + 5;
-        if (speed >= target) {
-          speed = target;
-          clearInterval(interval);
-        }
-        speedEl.textContent = speed;
-      }, 100);
-    }
-    
-    function reboot() {
-      const router = document.querySelector('.router-body');
-      const leds = document.querySelectorAll('.led');
-      
-      // Turn off LEDs
-      leds.forEach(led => led.style.opacity = '0');
-      
-      setTimeout(() => {
-        // Blink LEDs back on
-        leds.forEach((led, i) => {
-          setTimeout(() => {
-            led.style.opacity = '1';
-          }, i * 200);
-        });
-      }, 1000);
-      
-      // Show reboot message
-      alert('🔄 Router rebooting...\n\nAll devices will reconnect in 30 seconds.\n\n(In 1999, this took 2 minutes and you had to unplug it!)');
-    }
-    
-    // Initial render
-    renderDevices();
-    
-    // Animate stats randomly
-    setInterval(() => {
-      const uptime = document.getElementById('uptime');
-      uptime.textContent = parseInt(uptime.textContent) + Math.floor(Math.random() * 2);
-    }, 5000);
-  </script>
+    <div class="note" id="heroNote">Router humming along. The blinking LEDs meant everything was probably fine.</div>
+  </aside>
 
-<!-- back-to-museum -->
+  <section class="card main">
+    <h1>📡 WiFi Router Control Panel</h1>
+    <div class="sub">A home-network command center from the era of blinking LEDs, WPS buttons, and "have you tried rebooting it?"</div>
+    <div class="tabs">
+      <button class="active" data-tab="devices">Devices</button>
+      <button data-tab="settings">WiFi Settings</button>
+      <button data-tab="diagnostics">Diagnostics</button>
+    </div>
+
+    <div class="panel active" id="devices">
+      <div class="toolbar">
+        <button class="btn primary" id="addDevice">🔗 Connect Device</button>
+        <button class="btn" id="randomize">↻ Refresh Signal</button>
+        <button class="btn warn" id="kickAll">Disconnect Guests</button>
+      </div>
+      <div class="list" id="deviceList"></div>
+      <div class="note">Manage connected clients: rename, pause, block, or disconnect them. Blocked devices stay in the list like a tiny network hall of shame.</div>
+    </div>
+
+    <div class="panel" id="settings">
+      <div class="grid2">
+        <div class="field"><label for="ssid">Network Name (SSID)</label><input id="ssid" value="DeadInternet_2G"></div>
+        <div class="field"><label for="pass">WiFi Password</label><input id="pass" value="dialupforever"></div>
+        <div class="field"><label for="channel">Channel</label><select id="channel"><option>1</option><option selected>6</option><option>11</option><option>Auto</option></select></div>
+        <div class="field"><label for="security">Security</label><select id="security"><option>WEP (yikes)</option><option selected>WPA2-PSK</option><option>WPA3</option></select></div>
+      </div>
+      <div style="height:12px"></div>
+      <div class="row"><div><b>Guest Network</b><div class="meta">Isolate visitors from your family's printer wars.</div></div><input type="checkbox" class="switch" id="guest" checked></div>
+      <div class="row"><div><b>Parental Controls</b><div class="meta">Block suspiciously fun websites after bedtime.</div></div><input type="checkbox" class="switch" id="parental"></div>
+      <div class="row"><div><b>WPS</b><div class="meta">Convenient, mysterious, and slightly cursed.</div></div><input type="checkbox" class="switch" id="wps"></div>
+      <div class="toolbar"><button class="btn primary" id="saveSettings">Save Settings</button><button class="btn" id="wpsBtn">Press WPS Button</button></div>
+      <div class="note" id="settingsNote">Unsaved changes are the natural enemy of home networking.</div>
+    </div>
+
+    <div class="panel" id="diagnostics">
+      <div class="toolbar">
+        <button class="btn primary" id="speedTest">⚡ Run Speed Test</button>
+        <button class="btn bad" id="reboot">🔄 Reboot Router</button>
+        <button class="btn" id="clearLog">Clear Log</button>
+      </div>
+      <div class="bargraph" id="graph"></div>
+      <div class="log" id="log"></div>
+      <div class="note">Diagnostics include signal checks, speed tests, and the sacred reboot ritual.</div>
+    </div>
+  </section>
+</div>
+
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+
+<script>
+const devicePool=[
+  {name:"Dad's Laptop",icon:"💻",ip:"192.168.1.101",type:"laptop"},
+  {name:"Mom's iPhone",icon:"📱",ip:"192.168.1.102",type:"phone"},
+  {name:"Gaming Console",icon:"🎮",ip:"192.168.1.103",type:"console"},
+  {name:"Smart TV",icon:"📺",ip:"192.168.1.104",type:"tv"},
+  {name:"Tablet",icon:"📱",ip:"192.168.1.105",type:"tablet"},
+  {name:"Brother's PC",icon:"🖥️",ip:"192.168.1.106",type:"pc"},
+  {name:"Printer",icon:"🖨️",ip:"192.168.1.107",type:"printer"},
+  {name:"Smart Speaker",icon:"🔊",ip:"192.168.1.108",type:"guest"}
+];
+let devices=devicePool.slice(0,5).map(d=>({...d,signal:rand(3,5),blocked:false,guest:d.type==='guest'}));
+let uptimeHours=72, speed=54, online=true, graph=[42,48,54,39,61,57];
+const logEl=document.getElementById('log');
+function rand(min,max){return Math.floor(Math.random()*(max-min+1))+min;}
+function log(msg,cls=''){const t=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'});const d=document.createElement('div');if(cls)d.className=cls;d.textContent=`[${t}] ${msg}`;logEl.prepend(d);}
+function renderDevices(){const list=document.getElementById('deviceList');list.innerHTML='';
+  devices.forEach((d,i)=>{const el=document.createElement('div');el.className='device';el.innerHTML=`<div class="icon">${d.icon}</div><div><div class="name">${d.name}${d.blocked?'<span class="badge blocked">Blocked</span>':''}${d.guest?'<span class="badge">Guest</span>':''}</div><div class="meta">${d.ip} · ${d.blocked?'No access':'Connected'} · Signal ${'▮'.repeat(d.signal)}${'▯'.repeat(5-d.signal)}</div></div><div class="controls"><button data-a="rename" data-i="${i}">Rename</button><button data-a="toggle" data-i="${i}">${d.blocked?'Unblock':'Block'}</button><button class="danger" data-a="remove" data-i="${i}">Disconnect</button></div>`;list.appendChild(el);});
+  document.getElementById('deviceCount').textContent=devices.filter(d=>!d.blocked).length;
+  list.querySelectorAll('button').forEach(b=>b.onclick=()=>handleDeviceAction(b.dataset.a,+b.dataset.i));
+}
+function handleDeviceAction(a,i){const d=devices[i]; if(!d) return;
+  if(a==='rename'){const n=prompt('Rename device:',d.name); if(n){d.name=n.trim().slice(0,28)||d.name; log(`Renamed device to "${d.name}".`); renderDevices();}}
+  if(a==='toggle'){d.blocked=!d.blocked; log(`${d.blocked?'Blocked':'Unblocked'} ${d.name}.`, d.blocked?'warn':'good'); renderDevices();}
+  if(a==='remove'){devices.splice(i,1); log(`Disconnected ${d.name} from network.`,'warn'); renderDevices();}
+}
+function addDevice(){const next=devicePool.find(p=>!devices.some(d=>d.ip===p.ip)); if(!next){log('No more devices nearby. Even the toaster refused.','warn'); return;} devices.push({...next,signal:rand(2,5),blocked:false,guest:next.type==='guest'}); log(`${next.name} joined the network.`,'good'); renderDevices();}
+function refreshSignals(){devices=devices.map(d=>({...d,signal:d.blocked?d.signal:rand(2,5)})); log('Signal strengths refreshed.'); renderDevices();}
+function kickGuests(){const before=devices.length; devices=devices.filter(d=>!d.guest); log(`Disconnected ${before-devices.length} guest device(s).`,'warn'); renderDevices();}
+function renderGraph(){const g=document.getElementById('graph'); g.innerHTML=''; const max=Math.max(...graph,100); graph.forEach(v=>{const b=document.createElement('div'); b.className='bar'; b.style.height=Math.max(10,v/max*100)+'%'; b.innerHTML=`<span>${v}</span>`; g.appendChild(b);});}
+function setOnline(state){online=state; document.getElementById('app').classList.toggle('offline',!online); document.getElementById('ledPower').classList.toggle('on',online); document.getElementById('ledInternet').classList.toggle('on',online); document.getElementById('ledWifi').classList.toggle('on',online); document.getElementById('statusText').textContent=online?'Online · '+document.getElementById('channel').value+' / '+document.getElementById('security').value:'Rebooting · please wait'; document.getElementById('heroNote').textContent=online?'Router humming along. The blinking LEDs meant everything was probably fine.':'All devices temporarily lost connection. Someone yelled "MOM THE WIFI!"';}
+function speedTest(){if(!online){log('Cannot run speed test while router is rebooting.','bad'); return;} const btn=document.getElementById('speedTest'); btn.disabled=true; btn.textContent='Testing...'; let ticks=0; const target=rand(35,95); const timer=setInterval(()=>{ticks++; speed=Math.min(target,speed+rand(3,12)); document.getElementById('speed').textContent=speed; if(ticks>8){clearInterval(timer); speed=target; document.getElementById('speed').textContent=speed; graph.push(speed); if(graph.length>7) graph.shift(); renderGraph(); log(`Speed test complete: ${speed} Mbps down / ${Math.max(5,Math.floor(speed/4))} Mbps up.`,'good'); btn.disabled=false; btn.textContent='⚡ Run Speed Test';}},180);}
+function reboot(){if(!online) return; log('Router reboot initiated.','warn'); setOnline(false); document.getElementById('ledWps').classList.remove('on'); let secs=5; const old=document.getElementById('speed').textContent; document.getElementById('speed').textContent='...'; const t=setInterval(()=>{log(`Rebooting... ${secs}s`); secs--; if(secs<0){clearInterval(t); setOnline(true); document.getElementById('speed').textContent=old; uptimeHours=0; document.getElementById('uptime').textContent='0h'; log('Router back online. All devices reconnecting.','good');}},700);}
+function saveSettings(){const ssid=document.getElementById('ssid').value.trim()||'Unnamed_Network'; const sec=document.getElementById('security').value; document.getElementById('settingsNote').textContent=`Saved: "${ssid}" on channel ${document.getElementById('channel').value} with ${sec}.`; document.getElementById('statusText').textContent=online?`Online · ${ssid}`:document.getElementById('statusText').textContent; log(`Settings saved for SSID "${ssid}" (${sec}).`,'good');}
+function pressWps(){if(!online){log('WPS unavailable during reboot.','bad'); return;} const led=document.getElementById('ledWps'); led.classList.add('on'); log('WPS pairing window open for 30 seconds...','warn'); setTimeout(()=>{led.classList.remove('on'); if(Math.random()>.4){addDevice(); log('WPS pairing succeeded. This felt like magic.','good');} else {log('WPS pairing timed out. Nobody pressed the other button.','warn');}},1800);}
+
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active')); b.classList.add('active'); document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===b.dataset.tab));});
+document.getElementById('addDevice').onclick=addDevice;
+document.getElementById('randomize').onclick=refreshSignals;
+document.getElementById('kickAll').onclick=kickGuests;
+document.getElementById('speedTest').onclick=speedTest;
+document.getElementById('reboot').onclick=reboot;
+document.getElementById('clearLog').onclick=()=>{logEl.innerHTML=''; log('Log cleared.');};
+document.getElementById('saveSettings').onclick=saveSettings;
+document.getElementById('wpsBtn').onclick=pressWps;
+setInterval(()=>{if(online){uptimeHours++; document.getElementById('uptime').textContent=uptimeHours+'h'; if(Math.random()>.72){const d=devices.filter(x=>!x.blocked)[rand(0,Math.max(0,devices.filter(x=>!x.blocked).length-1))]; if(d) log(`Heartbeat OK from ${d.name}.`);}}},5000);
+renderDevices(); renderGraph(); setOnline(true); log('Router admin panel loaded.','good'); log('5 devices connected on 2.4GHz.'); log('Firmware: v1.0.3-museum (no updates available).');
+</script>
 </body>
 </html>

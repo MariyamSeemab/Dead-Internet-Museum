@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Draw Something (2012)</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Comic Sans MS','Arial Rounded MT Bold',sans-serif;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
+.device{width:min(390px,100%);min-height:680px;background:#fff;border-radius:30px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.3);display:flex;flex-direction:column;position:relative}
+.header{background:linear-gradient(135deg,#f093fb 0%,#f5576c 100%);padding:14px 16px;display:flex;justify-content:space-between;align-items:center;color:#fff}
+.logo{font-size:22px;font-weight:bold;text-shadow:2px 2px 4px rgba(0,0,0,.2)}.coins{background:rgba(255,255,255,.3);padding:6px 12px;border-radius:20px;font-weight:bold;font-size:14px}
+.nav{display:flex;background:#fff;border-bottom:2px solid #eee}
+.nav button{flex:1;padding:10px;border:none;background:#fff;font:inherit;font-size:12px;font-weight:bold;color:#666;cursor:pointer}.nav button.on{color:#764ba2;border-bottom:3px solid #764ba2;background:#faf7ff}
+.screen{display:none;flex:1;flex-direction:column}.screen.on{display:flex}
+.turn-info{background:#fff3cd;padding:10px 16px;text-align:center;border-bottom:3px solid #ffc107}.turn-label{font-size:11px;color:#856404;text-transform:uppercase;letter-spacing:1px}.opponent{font-size:15px;font-weight:bold;color:#333}
+.word-reveal{background:#fff;padding:18px;text-align:center}.word-label{font-size:13px;color:#666;margin-bottom:10px;text-transform:uppercase}
+.word-choices{display:flex;gap:10px}.word-choice{flex:1;color:#fff;padding:14px 8px;border-radius:12px;cursor:pointer;font-weight:bold;font-size:13px;box-shadow:0 4px 8px rgba(0,0,0,.2)}.word-choice small{display:block;margin-top:4px;font-size:11px;opacity:.95}
+.word-choice.easy{background:linear-gradient(135deg,#84fab0 0%,#8fd3f4 100%);color:#124}.word-choice.medium{background:linear-gradient(135deg,#ffd89b 0%,#19547b 100%)}.word-choice.hard{background:linear-gradient(135deg,#f093fb 0%,#f5576c 100%)}
+.canvas-container{flex:1;background:#fff;padding:14px;display:flex;flex-direction:column;gap:10px}
+.current-word{background:#f8f9fa;padding:14px;text-align:center;border-radius:10px;border:2px dashed #dee2e6}
+.word-display{font-size:24px;font-weight:bold;color:#333;letter-spacing:6px;word-break:break-word}
+canvas{border:3px solid #dee2e6;border-radius:10px;background:#fff;touch-action:none;width:100%;height:auto;max-height:340px}
+.tools{display:flex;gap:8px;align-items:center}.color-palette{display:flex;gap:6px;flex:1;flex-wrap:wrap}.color{width:32px;height:32px;border-radius:50%;cursor:pointer;border:3px solid transparent}.color.active{border-color:#333;transform:scale(1.1)}
+.tool-btn{width:40px;height:40px;border:none;background:#f8f9fa;border-radius:10px;cursor:pointer;font-size:18px}
+.actions{display:flex;gap:10px;padding:14px 16px;background:#f8f9fa}.action-btn{flex:1;padding:13px;border:none;border-radius:12px;font-weight:bold;font-size:14px;cursor:pointer;text-transform:uppercase}.btn-pass{background:#dc3545;color:#fff}.btn-done{background:#28a745;color:#fff}.btn-bomb{background:#ffc107;color:#333}
+.timer{position:absolute;top:126px;right:18px;background:#fff;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;color:#333;box-shadow:0 4px 12px rgba(0,0,0,.2);border:4px solid #ffc107;z-index:5}
+.guess-wrap{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}.guess-drawing{background:#fff;border:3px solid #dee2e6;border-radius:10px;min-height:260px;display:flex;align-items:center;justify-content:center;padding:10px}
+.guess-drawing svg{width:100%;max-height:280px}
+.guess-input{display:flex;gap:8px}.guess-input input{flex:1;padding:12px;border:2px solid #ddd;border-radius:10px;font:inherit;font-size:15px}.guess-input button{padding:12px 14px;border:none;border-radius:10px;background:#667eea;color:#fff;font-weight:bold;cursor:pointer}
+.letters{display:flex;gap:6px;flex-wrap:wrap}.letter{padding:8px 10px;background:#f1f3f5;border-radius:8px;font-weight:bold;cursor:pointer;user-select:none}.letter.used{opacity:.35}
+.hint{font-size:13px;color:#666}
+.gallery{padding:16px;overflow:auto;flex:1}.card{background:#f8f9fa;border-radius:12px;padding:12px;margin-bottom:10px;display:flex;gap:10px;align-items:center}
+.card .thumb{width:64px;height:64px;background:#fff;border:2px solid #eee;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:28px}
+.card .meta{font-size:12px;color:#666;line-height:1.5}.card b{color:#333;font-size:14px}
+.shop{padding:16px}.shop-item{background:#f8f9fa;border-radius:12px;padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.shop-item button{padding:8px 12px;border:none;border-radius:10px;background:#764ba2;color:#fff;font-weight:bold;cursor:pointer}
+.modal{position:absolute;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}.modal.on{display:flex}
+.modal-content{background:#fff;padding:24px;border-radius:20px;text-align:center;max-width:300px;width:100%}.modal-title{font-size:24px;font-weight:bold;color:#333;margin-bottom:12px}.modal-text{font-size:15px;color:#666;margin-bottom:18px;line-height:1.5}.modal-btn{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;border:none;padding:12px 24px;border-radius:25px;font-weight:bold;font-size:15px;cursor:pointer}
+@media (max-width:420px){.word-choices{flex-direction:column}.timer{top:120px;right:10px}}
+</style>
+</head>
+<body>
+<div class="device">
+  <div class="header"><div class="logo">Draw Something</div><div class="coins" id="coins">💰 450</div></div>
+  <div class="nav">
+    <button class="on" data-s="draw" onclick="showScreen('draw')">Draw</button>
+    <button data-s="guess" onclick="showScreen('guess')">Guess</button>
+    <button data-s="gallery" onclick="showScreen('gallery')">Gallery</button>
+    <button data-s="shop" onclick="showScreen('shop')">Shop</button>
+  </div>
+
+  <div class="screen on" id="screen-draw">
+    <div class="turn-info"><div class="turn-label">Your turn to draw</div><div class="opponent" id="drawOpp">Playing with: Sarah J.</div></div>
+    <div class="word-reveal" id="wordReveal">
+      <div class="word-label">Choose a word to draw:</div>
+      <div class="word-choices" id="choices"></div>
+    </div>
+    <div class="canvas-container" id="drawArea" style="display:none">
+      <div class="current-word"><div class="word-display" id="currentWord"></div><div class="hint" id="drawHint">Draw clearly! Your friend will guess this.</div></div>
+      <canvas id="canvas" width="340" height="320"></canvas>
+      <div class="tools">
+        <div class="color-palette" id="palette"></div>
+        <button class="tool-btn" onclick="undoDraw()" title="Undo">↶</button>
+        <button class="tool-btn" onclick="clearDraw()" title="Clear">🗑️</button>
+      </div>
+    </div>
+    <div class="actions" id="drawActions" style="display:none">
+      <button class="action-btn btn-bomb" onclick="useBomb()">Bomb</button>
+      <button class="action-btn btn-pass" onclick="passWord()">Pass</button>
+      <button class="action-btn btn-done" onclick="submitDrawing()">Done</button>
+    </div>
+    <div class="timer" id="timer" style="display:none">60</div>
+  </div>
+
+  <div class="screen" id="screen-guess">
+    <div class="turn-info"><div class="turn-label">Guess your friend's drawing</div><div class="opponent" id="guessOpp">From: Mike R.</div></div>
+    <div class="guess-wrap">
+      <div class="guess-drawing" id="guessDrawing"></div>
+      <div class="hint" id="guessHint"></div>
+      <div class="letters" id="letterBank"></div>
+      <div class="guess-input"><input id="guessInput" placeholder="Type your guess..." maxlength="20" onkeydown="if(event.key==='Enter')submitGuess()"><button onclick="submitGuess()">Guess</button></div>
+      <div class="actions" style="padding:0;background:#fff"><button class="action-btn btn-bomb" onclick="guessBomb()">Bomb (-50)</button><button class="action-btn btn-pass" onclick="newGuessRound()">Skip</button></div>
+    </div>
+  </div>
+
+  <div class="screen" id="screen-gallery">
+    <div class="turn-info"><div class="turn-label">Your completed turns</div><div class="opponent">Drawings & guesses</div></div>
+    <div class="gallery" id="gallery"></div>
+  </div>
+
+  <div class="screen" id="screen-shop">
+    <div class="turn-info"><div class="turn-label">Coin shop</div><div class="opponent">Spend coins on helpful items</div></div>
+    <div class="shop">
+      <div class="shop-item"><div><b>Bomb Pack</b><div style="font-size:12px;color:#666">Remove letters / reveal hint in a pinch.</div></div><button onclick="buy('bomb',100,3)">💰 100</button></div>
+      <div class="shop-item"><div><b>Color Pack</b><div style="font-size:12px;color:#666">Unlock extra drawing colors.</div></div><button onclick="buy('colors',150,1)">💰 150</button></div>
+      <div class="shop-item"><div><b>Streak Saver</b><div style="font-size:12px;color:#666">A cosmetic badge for your gallery.</div></div><button onclick="buy('badge',200,1)">💰 200</button></div>
+      <div style="font-size:12px;color:#555;line-height:1.6;margin-top:8px">Inventory: <span id="inv"></span></div>
+    </div>
+  </div>
+
+  <div class="modal" id="modal"><div class="modal-content"><div class="modal-title" id="mTitle"></div><div class="modal-text" id="mText"></div><button class="modal-btn" onclick="closeModal()">Continue</button></div></div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const COLORS=['#000000','#FF0000','#FFA500','#FFFF00','#00FF00','#0000FF','#800080','#FFFFFF','#8B4513','#00CED1'];
+let state={coins:450,bombs:1,extraColors:false,badge:false,screen:'draw',color:'#000000',history:[],drawing:false,lastX:0,lastY:0,strokes:[],current:null,time:60,timer:null,guess:null};
+const WORDS=[{w:'CAT',coins:1,d:'easy'},{w:'SUN',coins:1,d:'easy'},{w:'PIZZA',coins:2,d:'medium'},{w:'BICYCLE',coins:2,d:'medium'},{w:'ROCKET',coins:2,d:'medium'},{w:'ASTRONAUT',coins:3,d:'hard'},{w:'VOLCANO',coins:3,d:'hard'},{w:'GIRAFFE',coins:3,d:'hard'}];
+const OPP=['Sarah J.','Mike R.','Lena K.','Josh P.','Ava T.'];
+const GUESS_ROUNDS=[
+  {word:'HOUSE',from:'Mike R.',hint:'A place where people live',svg:`<svg viewBox="0 0 320 240"><rect x="70" y="110" width="180" height="100" fill="#ffe0b2" stroke="#333" stroke-width="4"/><polygon points="160,30 40,110 280,110" fill="#d84315" stroke="#333" stroke-width="4"/><rect x="140" y="150" width="40" height="60" fill="#8d6e63" stroke="#333" stroke-width="4"/><rect x="90" y="135" width="35" height="35" fill="#bbdefb" stroke="#333" stroke-width="4"/><rect x="195" y="135" width="35" height="35" fill="#bbdefb" stroke="#333" stroke-width="4"/></svg>`},
+  {word:'FISH',from:'Lena K.',hint:'It swims',svg:`<svg viewBox="0 0 320 240"><ellipse cx="150" cy="120" rx="90" ry="45" fill="#4fc3f7" stroke="#333" stroke-width="4"/><polygon points="235,120 290,85 290,155" fill="#0288d1" stroke="#333" stroke-width="4"/><circle cx="110" cy="105" r="6" fill="#333"/><path d="M70 120 Q40 105 50 90" fill="none" stroke="#333" stroke-width="4"/></svg>`},
+  {word:'TREE',from:'Ava T.',hint:'Green and tall',svg:`<svg viewBox="0 0 320 240"><rect x="145" y="140" width="30" height="70" fill="#8d6e63" stroke="#333" stroke-width="4"/><circle cx="160" cy="95" r="55" fill="#66bb6a" stroke="#2e7d32" stroke-width="4"/><circle cx="125" cy="115" r="30" fill="#81c784"/><circle cx="195" cy="115" r="30" fill="#81c784"/></svg>`}
+];
+function rand(a){return a[Math.floor(Math.random()*a.length)]}
+function showScreen(s){state.screen=s;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.s===s));['draw','guess','gallery','shop'].forEach(x=>$('screen-'+x).classList.toggle('on',x===s)); if(s==='gallery')renderGallery(); if(s==='shop')renderInv();}
+function updateCoins(){$('coins').textContent='💰 '+state.coins; renderInv();}
+function modal(t,txt){$('mTitle').textContent=t;$('mText').textContent=txt;$('modal').classList.add('on');}
+function closeModal(){$('modal').classList.remove('on');}
+function setupChoices(){
+  const picks=[...WORDS].sort(()=>Math.random()-0.5).slice(0,3);
+  $('choices').innerHTML=picks.map(p=>`<div class="word-choice ${p.d}" onclick="chooseWord('${p.w}',${p.coins})"><div>${p.w}</div><small>💰 ${p.coins}</small></div>`).join('');
+}
+function chooseWord(word,coins){
+  state.current={word,coins,opp:rand(OPP)}; $('wordReveal').style.display='none'; $('drawArea').style.display='flex'; $('drawActions').style.display='flex'; $('timer').style.display='flex';
+  $('currentWord').textContent=word.split('').map(()=>'_').join(' '); $('drawOpp').textContent='Playing with: '+state.current.opp; $('drawHint').textContent='Draw clearly! Your friend will guess this.'; resetCanvas(); startTimer();
+}
+function resetCanvas(){const c=$('canvas'),ctx=c.getContext('2d'); ctx.clearRect(0,0,c.width,c.height); state.strokes=[]; saveStroke();}
+function startTimer(){clearInterval(state.timer); state.time=60; $('timer').textContent='60'; $('timer').style.borderColor='#ffc107'; $('timer').style.color='#333'; state.timer=setInterval(()=>{state.time--; $('timer').textContent=state.time; if(state.time<=10){$('timer').style.borderColor='#dc3545';$('timer').style.color='#dc3545';} if(state.time<=0){submitDrawing(true);} },1000);}
+function canvasPos(e){const c=$('canvas'),r=c.getBoundingClientRect(); const src=e.touches?e.touches[0]:e; return [(src.clientX-r.left)*c.width/r.width,(src.clientY-r.top)*c.height/r.height];}
+function saveStroke(){state.strokes.push($('canvas').getContext('2d').getImageData(0,0,$('canvas').width,$('canvas').height)); if(state.strokes.length>30)state.strokes.shift();}
+function initDraw(){
+  const c=$('canvas'),ctx=c.getContext('2d'); ctx.lineCap='round'; ctx.lineJoin='round'; ctx.lineWidth=4;
+  const down=e=>{state.drawing=true; [state.lastX,state.lastY]=canvasPos(e); saveStroke();};
+  const move=e=>{if(!state.drawing)return; e.preventDefault(); const [x,y]=canvasPos(e); ctx.strokeStyle=state.color; ctx.lineWidth=state.color==='#FFFFFF'?14:4; ctx.beginPath(); ctx.moveTo(state.lastX,state.lastY); ctx.lineTo(x,y); ctx.stroke(); [state.lastX,state.lastY]=[x,y];};
+  const up=()=>state.drawing=false;
+  c.addEventListener('mousedown',down); c.addEventListener('mousemove',move); window.addEventListener('mouseup',up);
+  c.addEventListener('touchstart',down,{passive:false}); c.addEventListener('touchmove',move,{passive:false}); c.addEventListener('touchend',up);
+}
+function undoDraw(){if(state.strokes.length>1){state.strokes.pop(); $('canvas').getContext('2d').putImageData(state.strokes[state.strokes.length-1],0,0);}}
+function clearDraw(){resetCanvas();}
+function useBomb(){if(!state.current)return; if(state.bombs<=0){modal('No bombs','Buy a Bomb Pack in the shop, or earn coins by guessing correctly.');return;} state.bombs--; updateCoins(); const w=state.current.word; $('currentWord').textContent=w.split('').map((ch,i)=> i%2===0?ch:'_').join(' '); $('drawHint').textContent='Bomb used! Some letters revealed for your own reference.';}
+function passWord(){clearInterval(state.timer); modal('Passed','You passed on that word. Pick another one!'); $('drawArea').style.display='none'; $('drawActions').style.display='none'; $('timer').style.display='none'; $('wordReveal').style.display='block'; setupChoices();}
+function submitDrawing(timeout=false){if(!state.current)return; clearInterval(state.timer); const earned=timeout?0:state.current.coins; state.coins+=earned; updateCoins(); state.history.unshift({type:'draw',word:state.current.word,opp:state.current.opp,earned,when:'just now'}); $('drawArea').style.display='none'; $('drawActions').style.display='none'; $('timer').style.display='none'; $('wordReveal').style.display='block'; setupChoices(); modal(timeout?'Time\'s up!':'Drawing sent!', timeout?`The timer ran out. "${state.current.word}" was not sent. Try another word.`:`Your drawing of "${state.current.word}" was sent to ${state.current.opp}. +${earned} coins.`); state.current=null; }
+function setupPalette(){const cols=COLORS.slice(0,state.extraColors?10:7); $('palette').innerHTML=cols.map(c=>`<div class="color ${c===state.color?'active':''}" style="background:${c};${c==='#FFFFFF'?'box-shadow:inset 0 0 0 1px #ccc':''}" onclick="setColor('${c}',this)"></div>`).join('');}
+function setColor(c,el){state.color=c; document.querySelectorAll('.color').forEach(x=>x.classList.remove('active')); el.classList.add('active');}
+function newGuessRound(){state.guess={...rand(GUESS_ROUNDS),revealed:[],wrong:0}; $('guessOpp').textContent='From: '+state.guess.from; $('guessDrawing').innerHTML=state.guess.svg; $('guessHint').textContent=`Hint: ${state.guess.hint} • ${state.guess.word.length} letters`; $('guessInput').value=''; renderLetters();}
+function renderLetters(){const w=state.guess.word; const bank=(w+'QZXJUV').split('').sort(()=>Math.random()-0.5).slice(0,Math.max(10,w.length+4)); state.guess.bank=bank; $('letterBank').innerHTML=bank.map((ch,i)=>`<span class="letter" onclick="pickLetter(${i},this)">${ch}</span>`).join('');}
+function pickLetter(i,el){if(el.classList.contains('used'))return; el.classList.add('used'); const inp=$('guessInput'); if(inp.value.length<20) inp.value+=state.guess.bank[i];}
+function submitGuess(){if(!state.guess)return; const g=$('guessInput').value.trim().toUpperCase(); if(!g)return; if(g===state.guess.word){const earned=3; state.coins+=earned; updateCoins(); state.history.unshift({type:'guess',word:state.guess.word,opp:state.guess.from,earned,when:'just now'}); modal('Correct! 🎉',`You guessed "${state.guess.word}"! +${earned} coins.`); newGuessRound(); renderGallery();} else {state.guess.wrong++; $('guessHint').textContent=`Nope! Hint: ${state.guess.hint} • ${state.guess.word.length} letters • tries: ${state.guess.wrong}`; $('guessInput').value=''; $('guessInput').focus();}}
+function guessBomb(){if(state.bombs<=0){modal('No bombs','You need a bomb. Buy one in the shop.');return;} if(!state.guess)return; state.bombs--; updateCoins(); const w=state.guess.word; const reveal=w.slice(0,Math.ceil(w.length/2)).split('').join(' '); $('guessHint').textContent=`Bomb hint: ${reveal} ... (${w.length} letters)`;}
+function renderGallery(){ $('gallery').innerHTML=state.history.length?state.history.map(h=>`<div class="card"><div class="thumb">${h.type==='draw'?'🎨':'🔤'}</div><div><b>${h.type==='draw'?'Drew':'Guessed'} "${h.word}"</b><div class="meta">${h.type==='draw'?'Sent to':'From'} ${h.opp} • +${h.earned} coins • ${h.when}</div></div></div>`).join(''):'<div style="color:#666;text-align:center;padding:30px">No completed turns yet. Draw or guess to build your gallery.</div>'; }
+function buy(item,cost,qty){if(state.coins<cost){modal('Not enough coins','Play draw/guess rounds to earn more coins.');return;} state.coins-=cost; if(item==='bomb') state.bombs+=qty; if(item==='colors'){state.extraColors=true; setupPalette();} if(item==='badge') state.badge=true; updateCoins(); modal('Purchased!','Item added to your inventory.');}
+function renderInv(){$('inv').textContent=`Bombs: ${state.bombs} • Extra colors: ${state.extraColors?'yes':'no'} • Badge: ${state.badge?'yes':'no'}`;}
+setupChoices(); setupPalette(); initDraw(); newGuessRound(); renderInv(); updateCoins();
+</script>
+
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

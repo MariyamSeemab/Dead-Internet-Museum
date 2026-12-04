@@ -1,251 +1,165 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>MySpace Music Player - Now Playing</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: Arial, sans-serif; background: linear-gradient(135deg, #000, #1a1a2e); display: flex; align-items: center; justify-content: center; min-height: 100vh; overflow: hidden; }
-        .player-container { width: 450px; background: linear-gradient(135deg, #0f0c29, #302b63, #24243e); padding: 30px; border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.8); border: 2px solid #ff6600; }
-        .player-header { text-align: center; margin-bottom: 30px; }
-        .myspace-logo { font-size: 32px; font-weight: bold; color: #ff6600; text-shadow: 0 0 20px rgba(255,102,0,0.5); margin-bottom: 10px; }
-        .now-playing { color: #aaa; font-size: 12px; text-transform: uppercase; letter-spacing: 2px; }
-        .album-art { width: 300px; height: 300px; background: linear-gradient(135deg, #667eea, #764ba2); margin: 0 auto 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; font-size: 120px; position: relative; }
-        .album-art::after { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.3), transparent); border-radius: 15px; }
-        .track-info { text-align: center; margin-bottom: 25px; }
-        .track-title { font-size: 24px; font-weight: bold; color: white; margin-bottom: 8px; }
-        .artist-name { font-size: 16px; color: #ff6600; margin-bottom: 5px; }
-        .album-name { font-size: 14px; color: #aaa; }
-        .progress-container { margin-bottom: 20px; }
-        .progress-bar { height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; overflow: hidden; cursor: pointer; }
-        .progress-fill { height: 100%; background: linear-gradient(to right, #ff6600, #ff9933); width: 0%; transition: width 0.1s; }
-        .time-info { display: flex; justify-content: space-between; color: #aaa; font-size: 11px; margin-top: 5px; }
-        .controls { display: flex; justify-content: center; align-items: center; gap: 20px; margin-bottom: 25px; }
-        .control-btn { width: 50px; height: 50px; background: rgba(255,255,255,0.1); border: 2px solid rgba(255,102,0,0.5); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.3s; color: white; font-size: 20px; }
-        .control-btn:hover { background: rgba(255,102,0,0.2); border-color: #ff6600; transform: scale(1.1); }
-        .play-btn { width: 60px; height: 60px; background: linear-gradient(135deg, #ff6600, #ff9933); border-color: #ff6600; }
-        .play-btn:hover { background: linear-gradient(135deg, #ff7700, #ffaa44); transform: scale(1.15); }
-        .volume-control { display: flex; align-items: center; gap: 10px; justify-content: center; margin-bottom: 20px; }
-        .volume-icon { color: #ff6600; font-size: 20px; }
-        .volume-slider { flex: 1; max-width: 150px; height: 4px; background: rgba(255,255,255,0.1); border-radius: 2px; cursor: pointer; position: relative; }
-        .volume-fill { height: 100%; background: linear-gradient(to right, #ff6600, #ff9933); width: 70%; border-radius: 2px; }
-        .playlist { background: rgba(0,0,0,0.3); padding: 15px; border-radius: 10px; max-height: 150px; overflow-y: auto; }
-        .playlist-title { color: #ff6600; font-weight: bold; margin-bottom: 10px; font-size: 14px; }
-        .playlist-item { padding: 8px; margin-bottom: 5px; background: rgba(255,255,255,0.05); border-radius: 5px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: all 0.2s; }
-        .playlist-item:hover { background: rgba(255,102,0,0.2); }
-        .playlist-item.playing { background: rgba(255,102,0,0.3); border-left: 3px solid #ff6600; }
-        .song-info { flex: 1; }
-        .song-title { color: white; font-size: 12px; font-weight: bold; }
-        .song-artist { color: #aaa; font-size: 10px; }
-        .song-duration { color: #666; font-size: 11px; }
-        .autoplay-notice { text-align: center; color: #ff6600; font-size: 11px; margin-top: 15px; animation: pulse 2s infinite; }
-        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
-    </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MySpace Music Player - Profile Song</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--orange:#ff6600;--orange2:#ff9933;--bg1:#0f0c29;--bg2:#302b63;--bg3:#24243e}
+body{font-family:Arial,sans-serif;background:linear-gradient(135deg,#000,#1a1a2e);color:#fff;min-height:100vh;padding:16px}
+.app{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:420px minmax(0,1fr);gap:16px}
+.panel{background:linear-gradient(135deg,var(--bg1),var(--bg2),var(--bg3));border:2px solid var(--orange);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.45);overflow:hidden}
+.player{padding:24px}
+.header{text-align:center;margin-bottom:18px}
+.logo{font-size:34px;font-weight:bold;color:var(--orange);text-shadow:0 0 20px rgba(255,102,0,.5)}
+.sub{color:#aaa;font-size:12px;text-transform:uppercase;letter-spacing:2px}
+.album{width:260px;height:260px;max-width:100%;margin:0 auto 20px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:110px;position:relative;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.album::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.28),transparent);border-radius:15px}
+.track{text-align:center;margin-bottom:18px}.title{font-size:26px;font-weight:bold;margin-bottom:6px}.artist{font-size:16px;color:var(--orange);margin-bottom:4px}.album-name{font-size:13px;color:#aaa}
+.bar{height:8px;background:rgba(255,255,255,.12);border-radius:4px;cursor:pointer;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(to right,var(--orange),var(--orange2))}
+.times{display:flex;justify-content:space-between;color:#aaa;font-size:11px;margin:6px 0 16px}
+.controls{display:flex;justify-content:center;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.cbtn{width:46px;height:46px;background:rgba(255,255,255,.1);border:2px solid rgba(255,102,0,.5);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;font-size:18px}
+.cbtn:hover,.cbtn.active{background:rgba(255,102,0,.2);border-color:var(--orange)}
+.play{width:62px;height:62px;background:linear-gradient(135deg,var(--orange),var(--orange2));border-color:var(--orange);font-size:24px}
+.row{display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:12px;flex-wrap:wrap}
+.vol{width:160px;max-width:100%} input[type=range]{accent-color:var(--orange);width:100%}
+.toggles{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+.pill{padding:7px 10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);font-size:12px;cursor:pointer}.pill.on{background:rgba(255,102,0,.25);border-color:var(--orange);color:#ffd1b0}
+.notice{text-align:center;color:#ffb067;font-size:12px;min-height:18px}
+.side{padding:18px;display:grid;gap:14px;align-content:start}
+.box{background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:14px}
+.box h3{color:var(--orange);font-size:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.playlist{display:grid;gap:8px;max-height:280px;overflow:auto}
+.item{padding:9px;border-radius:8px;background:rgba(255,255,255,.05);cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+.item:hover{background:rgba(255,102,0,.14)}.item.playing{background:rgba(255,102,0,.22);border-left:3px solid var(--orange)}
+.item .s{font-size:12px;font-weight:bold}.item .a{font-size:11px;color:#bbb}.item .d{font-size:11px;color:#888}
+.item .actions{display:flex;gap:6px}.mini{background:#333;color:#fff;border:1px solid #555;border-radius:4px;padding:3px 6px;font-size:11px;cursor:pointer}.mini:hover{border-color:var(--orange)}
+.form{display:grid;gap:8px}.form input,.form select,.form textarea{width:100%;padding:8px;border-radius:6px;border:1px solid #555;background:#111;color:#fff;font:inherit}
+.form textarea{min-height:70px;resize:vertical}.form .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{background:linear-gradient(135deg,var(--orange),var(--orange2));color:#111;border:none;padding:9px 12px;border-radius:6px;font-weight:bold;cursor:pointer}
+.profile{display:grid;gap:8px;font-size:13px;color:#ddd}.profile .rowline{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:6px}
+.comments{display:grid;gap:8px;max-height:180px;overflow:auto;margin-bottom:8px}.comment{background:rgba(255,255,255,.05);padding:8px;border-radius:8px;font-size:12px;line-height:1.4}.comment b{color:#ffbf8a}
+.visualizer{display:flex;gap:4px;align-items:end;height:44px;margin:8px auto 0;width:180px}.visualizer span{flex:1;background:linear-gradient(var(--orange2),var(--orange));height:8px;border-radius:2px}
+@media (max-width:980px){.app{grid-template-columns:1fr}}
+@media (max-width:520px){.player,.side{padding:16px}.logo{font-size:28px}.title{font-size:22px}.album{width:220px;height:220px;font-size:90px}.form .grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-    <div class="player-container">
-        <div class="player-header">
-            <div class="myspace-logo">MySpace Music</div>
-            <div class="now-playing">Now Playing</div>
-        </div>
-
-        <div class="album-art">🎵</div>
-
-        <div class="track-info">
-            <div class="track-title" id="trackTitle">Bring Me To Life</div>
-            <div class="artist-name" id="artistName">Evanescence</div>
-            <div class="album-name" id="albumName">Fallen (2003)</div>
-        </div>
-
-        <div class="progress-container">
-            <div class="progress-bar" onclick="seek(event)">
-                <div class="progress-fill" id="progressFill"></div>
-            </div>
-            <div class="time-info">
-                <span id="currentTime">0:00</span>
-                <span id="duration">3:56</span>
-            </div>
-        </div>
-
-        <div class="controls">
-            <div class="control-btn" onclick="previous()">⏮</div>
-            <div class="control-btn" onclick="rewind()">⏪</div>
-            <div class="control-btn play-btn" id="playBtn" onclick="togglePlay()">▶</div>
-            <div class="control-btn" onclick="fastForward()">⏩</div>
-            <div class="control-btn" onclick="next()">⏭</div>
-        </div>
-
-        <div class="volume-control">
-            <div class="volume-icon">🔊</div>
-            <div class="volume-slider" onclick="setVolume(event)">
-                <div class="volume-fill" id="volumeFill"></div>
-            </div>
-        </div>
-
-        <div class="playlist">
-            <div class="playlist-title">🎵 My Profile Playlist</div>
-            <div class="playlist-item playing" onclick="playSong(0)">
-                <div class="song-info">
-                    <div class="song-title">Bring Me To Life</div>
-                    <div class="song-artist">Evanescence</div>
-                </div>
-                <div class="song-duration">3:56</div>
-            </div>
-            <div class="playlist-item" onclick="playSong(1)">
-                <div class="song-info">
-                    <div class="song-title">In The End</div>
-                    <div class="song-artist">Linkin Park</div>
-                </div>
-                <div class="song-duration">3:38</div>
-            </div>
-            <div class="playlist-item" onclick="playSong(2)">
-                <div class="song-info">
-                    <div class="song-title">Numb</div>
-                    <div class="song-artist">Linkin Park</div>
-                </div>
-                <div class="song-duration">3:06</div>
-            </div>
-            <div class="playlist-item" onclick="playSong(3)">
-                <div class="song-info">
-                    <div class="song-title">Crawling</div>
-                    <div class="song-artist">Linkin Park</div>
-                </div>
-                <div class="song-duration">3:29</div>
-            </div>
-        </div>
-
-        <div class="autoplay-notice">
-            ⚠️ This song auto-plays when visitors view your profile!
-        </div>
+<div class="app">
+  <section class="panel player">
+    <div class="header"><div class="logo">MySpace Music</div><div class="sub" id="modeLabel">Now Playing on your profile</div></div>
+    <div class="album" id="albumArt">🎵</div>
+    <div class="visualizer" id="viz"></div>
+    <div class="track"><div class="title" id="trackTitle">Bring Me To Life</div><div class="artist" id="artistName">Evanescence</div><div class="album-name" id="albumName">Fallen (2003)</div></div>
+    <div class="bar" id="progressBar"><div class="fill" id="progressFill"></div></div>
+    <div class="times"><span id="currentTime">0:00</span><span id="duration">3:56</span></div>
+    <div class="controls">
+      <button class="cbtn" id="shuffleBtn" title="Shuffle">🔀</button>
+      <button class="cbtn" onclick="prevSong()" title="Previous">⏮</button>
+      <button class="cbtn" onclick="rewind()" title="Rewind 10s">⏪</button>
+      <button class="cbtn play" id="playBtn" onclick="togglePlay()" title="Play/Pause">▶</button>
+      <button class="cbtn" onclick="forward()" title="Forward 10s">⏩</button>
+      <button class="cbtn" onclick="nextSong()" title="Next">⏭</button>
+      <button class="cbtn" id="repeatBtn" title="Repeat">🔁</button>
     </div>
+    <div class="row"><span>🔊</span><div class="vol"><input type="range" id="volume" min="0" max="100" value="70"></div><span id="volLabel">70%</span></div>
+    <div class="toggles">
+      <div class="pill on" id="autoplayToggle">Autoplay: On</div>
+      <div class="pill" id="profileSongToggle">Set as Profile Song</div>
+      <div class="pill" id="shareToggle">Copy Share Link</div>
+    </div>
+    <div class="notice" id="notice">⚠️ This song auto-plays when visitors view your profile!</div>
+  </section>
 
-    <script>
-        let isPlaying = false;
-        let currentProgress = 0;
-        let currentSong = 0;
+  <section class="panel side">
+    <div class="box">
+      <h3>🎵 Profile Playlist <span style="font-size:11px;color:#bbb" id="count"></span></h3>
+      <div class="playlist" id="playlist"></div>
+    </div>
+    <div class="box">
+      <h3>Add a Song</h3>
+      <div class="form">
+        <div class="grid"><input id="newTitle" placeholder="Song title" maxlength="40"><input id="newArtist" placeholder="Artist" maxlength="30"></div>
+        <div class="grid"><input id="newAlbum" placeholder="Album (year)" maxlength="40"><select id="newMood"><option value="🎵">🎵 Pop/Rock</option><option value="🖤">🖤 Emo</option><option value="🎸">🎸 Alt</option><option value="💿">💿 Dance</option><option value="🔥">🔥 Hype</option></select></div>
+        <button class="btn" id="addSongBtn">Add to Playlist</button>
+      </div>
+    </div>
+    <div class="box">
+      <h3>Profile Customizer</h3>
+      <div class="profile">
+        <div class="rowline"><span>Profile song</span><strong id="profileSongName">Bring Me To Life</strong></div>
+        <div class="rowline"><span>Theme</span><select id="theme"><option value="classic">Classic MySpace</option><option value="emo">Emo Black</option><option value="scene">Scene Neon</option></select></div>
+        <div class="rowline"><span>Top 8 mood</span><select id="mood"><option>Angsty</option><option>Party</option><option>Chill</option><option>Dramatic</option></select></div>
+        <div style="font-size:12px;color:#bbb">Visitors: <span id="visitors">12,408</span> • Friends: <span id="friends">128</span></div>
+      </div>
+    </div>
+    <div class="box">
+      <h3>Comments</h3>
+      <div class="comments" id="comments"></div>
+      <div class="form">
+        <input id="commentName" placeholder="Display name" maxlength="20">
+        <textarea id="commentText" placeholder="Leave a comment..." maxlength="140"></textarea>
+        <button class="btn" id="commentBtn">Post Comment</button>
+      </div>
+    </div>
+  </section>
+</div>
 
-        const songs = [
-            { title: "Bring Me To Life", artist: "Evanescence", album: "Fallen (2003)", duration: 236 },
-            { title: "In The End", artist: "Linkin Park", album: "Hybrid Theory (2000)", duration: 218 },
-            { title: "Numb", artist: "Linkin Park", album: "Meteora (2003)", duration: 186 },
-            { title: "Crawling", artist: "Linkin Park", album: "Hybrid Theory (2000)", duration: 209 }
-        ];
+<script>
+const songs=[
+  {title:'Bring Me To Life',artist:'Evanescence',album:'Fallen (2003)',duration:236,art:'🖤'},
+  {title:'In The End',artist:'Linkin Park',album:'Hybrid Theory (2000)',duration:218,art:'🎸'},
+  {title:'Numb',artist:'Linkin Park',album:'Meteora (2003)',duration:186,art:'🔥'},
+  {title:'Crawling',artist:'Linkin Park',album:'Hybrid Theory (2000)',duration:209,art:'💿'}
+];
+let current=0,isPlaying=false,progress=0,volume=70,shuffle=false,repeat=false,autoplay=true,profileSong=0,timer=null;
+const comments=[
+  {name:'xX_darkangel_Xx',text:'OMG this song is so me rn 😭'},
+  {name:'Tom',text:'thanks for the add!!'},
+  {name:'scenequeen',text:'ur profile layout is fire'}
+];
+const $=id=>document.getElementById(id);
+function fmt(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+function notice(msg){$('notice').textContent=msg;}
+function renderViz(){ $('viz').innerHTML=Array.from({length:12},(_,i)=>`<span style="height:${8+(i%5)*6}px"></span>`).join(''); }
+function animateViz(){ const bars=[...$('viz').children]; bars.forEach((b,i)=>{ const h=isPlaying?8+Math.random()*36:8+(i%4)*5; b.style.height=h+'px'; }); }
+function renderPlaylist(){ $('count').textContent=songs.length+' songs'; $('playlist').innerHTML=songs.map((s,i)=>`
+  <div class="item ${i===current?'playing':''}" onclick="playSong(${i})">
+    <div><div class="s">${s.art} ${esc(s.title)}</div><div class="a">${esc(s.artist)}</div></div>
+    <div style="text-align:right"><div class="d">${fmt(s.duration)}</div><div class="actions"><button class="mini" onclick="event.stopPropagation();moveSong(${i},-1)">↑</button><button class="mini" onclick="event.stopPropagation();moveSong(${i},1)">↓</button><button class="mini" onclick="event.stopPropagation();removeSong(${i})">✕</button></div></div>
+  </div>`).join(''); }
+function renderSong(){ const s=songs[current]; $('trackTitle').textContent=s.title; $('artistName').textContent=s.artist; $('albumName').textContent=s.album; $('albumArt').textContent=s.art; $('duration').textContent=fmt(s.duration); $('currentTime').textContent=fmt(progress); $('progressFill').style.width=(progress/s.duration*100)+'%'; $('playBtn').textContent=isPlaying?'⏸':'▶'; $('profileSongName').textContent=songs[profileSong]?.title||'-'; $('profileSongToggle').classList.toggle('on',profileSong===current); $('profileSongToggle').textContent=profileSong===current?'Profile Song ✓':'Set as Profile Song'; renderPlaylist(); }
+function playSong(i){ current=i; progress=0; isPlaying=true; clearInterval(timer); startTimer(); renderSong(); notice('Now playing: '+songs[current].title); }
+function togglePlay(){ isPlaying=!isPlaying; if(isPlaying) startTimer(); else clearInterval(timer); renderSong(); notice(isPlaying?'Playback resumed.':'Playback paused.'); }
+function startTimer(){ clearInterval(timer); timer=setInterval(()=>{ if(!isPlaying) return; progress+=1; if(progress>=songs[current].duration){ if(repeat){ progress=0; } else { nextSong(); return; } } $('currentTime').textContent=fmt(progress); $('progressFill').style.width=(progress/songs[current].duration*100)+'%'; animateViz(); },1000); }
+function nextSong(){ if(shuffle && songs.length>1){ let n=current; while(n===current) n=Math.floor(Math.random()*songs.length); current=n; } else current=(current+1)%songs.length; progress=0; isPlaying=true; clearInterval(timer); startTimer(); renderSong(); }
+function prevSong(){ if(progress>3){progress=0;renderSong();return;} current=(current-1+songs.length)%songs.length; progress=0; isPlaying=true; clearInterval(timer); startTimer(); renderSong(); }
+function rewind(){ progress=Math.max(0,progress-10); renderSong(); }
+function forward(){ progress=Math.min(songs[current].duration,progress+10); renderSong(); }
+$('progressBar').addEventListener('click',e=>{ const r=e.currentTarget.getBoundingClientRect(); const pct=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)); progress=Math.floor(pct*songs[current].duration); renderSong(); });
+$('volume').addEventListener('input',e=>{ volume=+e.target.value; $('volLabel').textContent=volume+'%'; notice(volume===0?'Muted. The drama is silent.':'Volume '+volume+'%'); });
+$('shuffleBtn').onclick=()=>{ shuffle=!shuffle; $('shuffleBtn').classList.toggle('active',shuffle); notice(shuffle?'Shuffle on.':'Shuffle off.'); };
+$('repeatBtn').onclick=()=>{ repeat=!repeat; $('repeatBtn').classList.toggle('active',repeat); notice(repeat?'Repeat on.':'Repeat off.'); };
+$('autoplayToggle').onclick=()=>{ autoplay=!autoplay; $('autoplayToggle').classList.toggle('on',autoplay); $('autoplayToggle').textContent='Autoplay: '+(autoplay?'On':'Off'); notice(autoplay?'Visitors will hear your vibe instantly.':'Autoplay off. Visitors get peace.'); };
+$('profileSongToggle').onclick=()=>{ profileSong=current; renderSong(); notice('"'+songs[current].title+'" is now your profile song.'); };
+$('shareToggle').onclick=async()=>{ const link='https://myspace.com/music/'+encodeURIComponent(songs[current].title.toLowerCase().replace(/\s+/g,'-')); try{await navigator.clipboard.writeText(link); notice('Share link copied!');}catch{notice(link);} };
+$('addSongBtn').onclick=()=>{ const title=$('newTitle').value.trim(); const artist=$('newArtist').value.trim()||'Unknown Artist'; if(!title){notice('Add a song title first.');return;} songs.push({title,artist,album:$('newAlbum').value.trim()||'Self-released (2007)',duration:150+Math.floor(Math.random()*150),art:$('newMood').value}); $('newTitle').value='';$('newArtist').value='';$('newAlbum').value=''; renderPlaylist(); notice('Song added to playlist.'); };
+function moveSong(i,dir){ const n=i+dir; if(n<0||n>=songs.length) return; const [s]=songs.splice(i,1); songs.splice(n,0,s); if(current===i) current=n; else if(i<current&&n>=current) current--; else if(i>current&&n<=current) current++; if(profileSong===i) profileSong=n; renderSong(); }
+function removeSong(i){ if(songs.length===1){notice('You need at least one anthem.');return;} songs.splice(i,1); if(current>=songs.length) current=songs.length-1; if(profileSong>=songs.length) profileSong=0; if(profileSong===i) profileSong=current; progress=0; renderSong(); notice('Song removed.'); }
+$('theme').onchange=e=>{ const v=e.target.value; const root=document.documentElement.style; if(v==='classic'){root.setProperty('--bg1','#0f0c29');root.setProperty('--bg2','#302b63');root.setProperty('--bg3','#24243e');root.setProperty('--orange','#ff6600');root.setProperty('--orange2','#ff9933');}
+  if(v==='emo'){root.setProperty('--bg1','#050505');root.setProperty('--bg2','#1a1a1a');root.setProperty('--bg3','#250000');root.setProperty('--orange','#ff2d55');root.setProperty('--orange2','#ff7a90');}
+  if(v==='scene'){root.setProperty('--bg1','#091a1a');root.setProperty('--bg2','#2b124c');root.setProperty('--bg3','#003b3b');root.setProperty('--orange','#00e5ff');root.setProperty('--orange2','#ff4fd8');}
+  notice('Theme changed to '+e.target.options[e.target.selectedIndex].text+'.'); };
+$('mood').onchange=e=>notice('Top 8 mood set to '+e.target.value+'.');
+function renderComments(){ $('comments').innerHTML=comments.map(c=>`<div class="comment"><b>${esc(c.name)}</b><div>${esc(c.text)}</div></div>`).join(''); }
+$('commentBtn').onclick=()=>{ const name=$('commentName').value.trim()||'Anonymous'; const text=$('commentText').value.trim(); if(!text){notice('Write a comment first.');return;} comments.unshift({name,text}); $('commentText').value=''; renderComments(); notice('Comment posted to your profile.'); };
+function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
 
-        function togglePlay() {
-            isPlaying = !isPlaying;
-            const btn = document.getElementById('playBtn');
-            btn.textContent = isPlaying ? '⏸' : '▶';
-            
-            if (isPlaying) {
-                startPlayback();
-            }
-        }
-
-        function startPlayback() {
-            if (!isPlaying) return;
-            
-            const interval = setInterval(() => {
-                if (!isPlaying) {
-                    clearInterval(interval);
-                    return;
-                }
-                
-                currentProgress += 0.5;
-                const song = songs[currentSong];
-                const progressPercent = (currentProgress / song.duration) * 100;
-                
-                if (currentProgress >= song.duration) {
-                    next();
-                    clearInterval(interval);
-                    return;
-                }
-                
-                document.getElementById('progressFill').style.width = progressPercent + '%';
-                updateTimeDisplay(currentProgress, song.duration);
-            }, 500);
-        }
-
-        function updateTimeDisplay(current, total) {
-            const currentMins = Math.floor(current / 60);
-            const currentSecs = Math.floor(current % 60);
-            const totalMins = Math.floor(total / 60);
-            const totalSecs = Math.floor(total % 60);
-            
-            document.getElementById('currentTime').textContent = 
-                `${currentMins}:${currentSecs.toString().padStart(2, '0')}`;
-            document.getElementById('duration').textContent = 
-                `${totalMins}:${totalSecs.toString().padStart(2, '0')}`;
-        }
-
-        function playSong(index) {
-            currentSong = index;
-            currentProgress = 0;
-            const song = songs[index];
-            
-            document.getElementById('trackTitle').textContent = song.title;
-            document.getElementById('artistName').textContent = song.artist;
-            document.getElementById('albumName').textContent = song.album;
-            document.getElementById('progressFill').style.width = '0%';
-            updateTimeDisplay(0, song.duration);
-            
-            document.querySelectorAll('.playlist-item').forEach((item, i) => {
-                item.classList.toggle('playing', i === index);
-            });
-            
-            if (!isPlaying) togglePlay();
-        }
-
-        function previous() {
-            currentSong = (currentSong - 1 + songs.length) % songs.length;
-            playSong(currentSong);
-        }
-
-        function next() {
-            currentSong = (currentSong + 1) % songs.length;
-            playSong(currentSong);
-        }
-
-        function rewind() {
-            currentProgress = Math.max(0, currentProgress - 10);
-            const progressPercent = (currentProgress / songs[currentSong].duration) * 100;
-            document.getElementById('progressFill').style.width = progressPercent + '%';
-        }
-
-        function fastForward() {
-            currentProgress = Math.min(songs[currentSong].duration, currentProgress + 10);
-            const progressPercent = (currentProgress / songs[currentSong].duration) * 100;
-            document.getElementById('progressFill').style.width = progressPercent + '%';
-        }
-
-        function seek(e) {
-            const bar = e.currentTarget;
-            const rect = bar.getBoundingClientRect();
-            const percent = (e.clientX - rect.left) / rect.width;
-            currentProgress = percent * songs[currentSong].duration;
-            document.getElementById('progressFill').style.width = (percent * 100) + '%';
-        }
-
-        function setVolume(e) {
-            const slider = e.currentTarget;
-            const rect = slider.getBoundingClientRect();
-            const percent = (e.clientX - rect.left) / rect.width;
-            document.getElementById('volumeFill').style.width = (percent * 100) + '%';
-        }
-
-        // Auto-start playing
-        setTimeout(() => {
-            togglePlay();
-        }, 1000);
-
-        // Show MySpace Music facts
-        setTimeout(() => {
-            if (confirm('🎵 MySpace Music Player (2003-2011)\n\n• Auto-played when visiting profiles\n• Everyone hated/loved it\n• Made artists famous overnight\n• Arctic Monkeys, Lily Allen discovered here\n• You could only have 1 song\n• Choosing the perfect song was crucial\n\nRemember your profile song?\n\nClick OK for more memories!')) {
-                alert('🎵 MySpace Music Memories:\n\n• "What\'s your profile song?"\n• Emo/screamo/punk dominated\n• Linkin Park, Evanescence, MCR\n• Visiting 100 profiles = 100 songs playing\n• Parents: "Turn that music off!"\n• Discovering new bands\n• Song = your personality\n\n"Song currently playing: Bring Me To Life"\n\nMySpace Music: Where everyone was an emo kid! 🖤');
-            }
-        }, 10000);
-    </script>
-
-<!-- back-to-museum -->
+renderViz(); renderPlaylist(); renderSong(); renderComments(); animateViz();
+setInterval(()=>{ $('visitors').textContent=(12408+Math.floor(Math.random()*30)).toLocaleString(); if(isPlaying) animateViz(); },1200);
+setTimeout(()=>{ if(autoplay && !isPlaying){ togglePlay(); notice('Autoplay kicked in. Your profile song is blasting.'); } },900);
+</script>
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
 </body>
 </html>

@@ -2,332 +2,474 @@
 <html>
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Internet Explorer 6 - Dead Internet Museum</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: "Tahoma", "MS Sans Serif", sans-serif;
-      background: #0054e3;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      padding: 20px;
-    }
-    .ie-window {
-      width: 100%;
-      max-width: 1000px;
-      background: #fff;
-      border: 3px outset #d4d0c8;
-      box-shadow: 0 10px 40px rgba(0,0,0,0.5);
-    }
-    .title-bar {
-      background: linear-gradient(180deg, #0054e3 0%, #0040c0 100%);
-      padding: 3px 5px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      color: white;
-      font-weight: bold;
-      font-size: 11px;
-    }
-    .title { display: flex; align-items: center; gap: 5px; }
-    .ie-icon { font-size: 16px; }
+    body { font-family: Tahoma, "MS Sans Serif", sans-serif; background: #0054e3; min-height: 100vh; padding: 20px; display: flex; align-items: center; justify-content: center; }
+    .ie-window { width: 100%; max-width: 1100px; background: #fff; border: 3px outset #d4d0c8; box-shadow: 0 10px 40px rgba(0,0,0,.5); position: relative; }
+    .title-bar { background: linear-gradient(180deg,#0054e3 0%,#0040c0 100%); padding: 3px 5px; display: flex; justify-content: space-between; align-items: center; color: #fff; font-weight: bold; font-size: 11px; }
+    .title { display: flex; align-items: center; gap: 5px; min-width: 0; }
+    .title span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .window-controls { display: flex; gap: 2px; }
-    .window-btn {
-      width: 21px; height: 21px;
-      background: #d4d0c8;
-      border: 1px outset #fff;
-      font-size: 11px; cursor: pointer;
-      display: flex; align-items: center;
-      justify-content: center;
-      color: #000;
-    }
-    .menu-bar {
-      background: #ece9d8;
-      padding: 2px 5px;
-      font-size: 11px;
-      border-bottom: 1px solid #bbb;
-    }
-    .menu-bar span {
-      padding: 3px 8px;
-      cursor: pointer;
-      display: inline-block;
-    }
-    .menu-bar span:hover {
-      background: #316ac5;
-      color: white;
-    }
-    .toolbar {
-      background: #f1ede5;
-      padding: 5px;
-      border-bottom: 1px solid #bbb;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 2px;
-    }
-    .toolbar-btn {
-      padding: 4px 8px;
-      background: #f1ede5;
-      border: 1px outset #fff;
-      font-size: 11px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 3px;
-    }
+    .window-btn { width: 21px; height: 21px; background: #d4d0c8; border: 1px outset #fff; font-size: 11px; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #000; }
+    .window-btn:active { border-style: inset; }
+    .menu-bar { background: #ece9d8; padding: 2px 5px; font-size: 11px; border-bottom: 1px solid #bbb; position: relative; display:flex; gap:2px; flex-wrap:wrap; }
+    .menu-item { padding: 3px 8px; cursor: pointer; display: inline-block; position: relative; border-radius: 2px; user-select: none; }
+    .menu-item:hover, .menu-item.open { background: #316ac5; color: #fff; }
+    .dropdown { display: none; position: absolute; top: 100%; left: 0; background: #fff; color: #000; border: 1px solid #999; min-width: 190px; box-shadow: 2px 2px 4px rgba(0,0,0,.25); z-index: 30; }
+    .menu-item.open .dropdown { display: block; }
+    .dropdown button { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 5px 10px; font: 11px Tahoma, sans-serif; cursor: pointer; }
+    .dropdown button:hover { background: #316ac5; color: #fff; }
+    .toolbar { background: #f1ede5; padding: 5px; border-bottom: 1px solid #bbb; display: flex; flex-wrap: wrap; gap: 2px; }
+    .toolbar-btn { padding: 4px 8px; background: #f1ede5; border: 1px outset #fff; font-size: 11px; cursor: pointer; display: flex; align-items: center; gap: 3px; }
     .toolbar-btn:active { border-style: inset; }
-    .address-bar {
-      background: #fff;
-      padding: 5px;
-      border-bottom: 2px groove #d4d0c8;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .address-label {
-      font-size: 11px;
-      font-weight: bold;
-    }
-    .address-input {
-      flex: 1;
-      padding: 3px 5px;
-      border: 1px inset #d4d0c8;
-      font-size: 11px;
-    }
-    .go-btn {
-      padding: 3px 15px;
-      background: #f1ede5;
-      border: 1px outset #fff;
-      font-size: 11px;
-      cursor: pointer;
-    }
-    .content-area {
-      height: 500px;
-      overflow-y: auto;
-      background: white;
-      padding: 20px;
-    }
-    .activex-warning {
-      background: #fff9e6;
-      border: 2px solid #ff9900;
-      padding: 15px;
-      margin-bottom: 20px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .activex-warning button {
-      padding: 5px 15px;
-      background: #f1ede5;
-      border: 1px outset #fff;
-      cursor: pointer;
-    }
-    .webpage {
-      font-family: Arial;
-      line-height: 1.6;
-    }
-    .webpage h1 {
-      color: #0054e3;
-      margin-bottom: 15px;
-    }
-    .bsod {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: #0000aa;
-      color: white;
-      padding: 40px;
-      font-family: "Lucida Console", monospace;
-      font-size: 14px;
-      z-index: 9999;
-    }
+    .toolbar-btn:disabled { opacity: .45; cursor: default; }
+    .address-bar { background: #fff; padding: 5px; border-bottom: 2px groove #d4d0c8; display: flex; align-items: center; gap: 5px; }
+    .address-label { font-size: 11px; font-weight: bold; }
+    .address-input { flex: 1; padding: 3px 5px; border: 1px inset #d4d0c8; font-size: 11px; font-family: Tahoma, sans-serif; }
+    .go-btn { padding: 3px 15px; background: #f1ede5; border: 1px outset #fff; font-size: 11px; cursor: pointer; }
+    .tabs { background: #ece9d8; padding: 4px 6px 0; border-bottom: 1px solid #bbb; display: flex; gap: 4px; overflow-x: auto; }
+    .tab { background: #d8d4cb; border: 1px solid #999; border-bottom: none; padding: 4px 8px; font-size: 11px; cursor: pointer; white-space: nowrap; display:flex; gap:8px; align-items:center; }
+    .tab.active { background: #fff; font-weight: bold; }
+    .tab .x { font-weight: normal; color: #555; }
+    .content-area { height: 520px; overflow-y: auto; background: #fff; padding: 18px; position: relative; }
+    .webpage { font-family: Arial, sans-serif; line-height: 1.6; color: #222; }
+    .webpage h1 { color: #0054e3; margin-bottom: 12px; font-size: 28px; }
+    .webpage h2 { color: #0054e3; margin: 18px 0 8px; font-size: 20px; }
+    .webpage h3 { margin: 16px 0 8px; }
+    .webpage p { margin-bottom: 10px; }
+    .webpage ul { margin: 10px 0 10px 24px; }
+    .webpage li { margin: 4px 0; }
+    .activex-warning, .popup, .download-box, .info-box, .search-box, .news-box { border: 2px solid; padding: 12px; margin-bottom: 14px; }
+    .activex-warning { background: #fff9e6; border-color: #ff9900; display: flex; align-items: center; gap: 10px; }
+    .popup { background: #fff4f4; border-color: #cc0000; }
+    .download-box { background: #f3fff3; border-color: #4a8f4a; }
+    .info-box { background: #e6f3ff; border-color: #0054e3; border-radius: 8px; }
+    .search-box { background: #f7f7f7; border-color: #999; }
+    .news-box { background: #fff; border-color: #d0d0d0; }
+    .btn { padding: 5px 10px; background: #f1ede5; border: 1px outset #fff; cursor: pointer; font: 11px Tahoma, sans-serif; }
+    .btn:active { border-style: inset; }
+    .linkish { color: #0000ee; text-decoration: underline; cursor: pointer; }
+    .linkish:visited { color: #551a8b; }
+    .status-bar { background: #f1ede5; padding: 2px 5px; border-top: 1px solid #bbb; display: flex; justify-content: space-between; gap: 10px; font-size: 11px; }
+    .status-bar span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bsod { display: none; position: fixed; inset: 0; background: #0000aa; color: #fff; padding: 40px; font-family: "Lucida Console", monospace; font-size: 14px; z-index: 9999; overflow: auto; }
     .bsod.show { display: block; }
-    .status-bar {
-      background: #f1ede5;
-      padding: 2px 5px;
-      border-top: 1px solid #bbb;
-      display: flex;
-      justify-content: space-between;
-      font-size: 11px;
-    }
-    .info-box {
-      background: #e6f3ff;
-      border: 2px solid #0054e3;
-      border-radius: 8px;
-      padding: 20px;
-      margin-top: 20px;
-    }
+    .fake-popup { position: absolute; width: min(320px, calc(100% - 20px)); right: 10px; top: 10px; background: #ece9d8; border: 2px outset #fff; box-shadow: 2px 2px 8px rgba(0,0,0,.35); z-index: 20; display: none; }
+    .fake-popup.show { display: block; }
+    .fake-popup .ph { background: linear-gradient(180deg,#0054e3,#0040c0); color: #fff; padding: 3px 6px; font-size: 11px; font-weight: bold; display: flex; justify-content: space-between; }
+    .fake-popup .pb { padding: 10px; font-size: 11px; color: #000; }
+    .loading { font: 12px Tahoma; color: #444; padding: 20px; }
+    .progress { height: 16px; border: 1px inset #d4d0c8; background: #fff; margin-top: 10px; }
+    .progress > div { height: 100%; width: 0%; background: repeating-linear-gradient(45deg,#2f6edb 0 8px,#5a93ea 8px 16px); transition: width .2s; }
+    .toolbar-sep { width: 1px; background: #bbb; margin: 0 2px; }
+    .history-list button { display:block; width:100%; text-align:left; margin:4px 0; }
+    @media (max-width: 700px) { body { padding: 8px; } .content-area { height: 62vh; padding: 12px; } .status-bar { flex-direction: column; } .address-bar { flex-wrap: wrap; } .address-input { min-width: 180px; } }
   </style>
 </head>
 <body>
   <div class="ie-window">
     <div class="title-bar">
-      <div class="title">
-        <span class="ie-icon">🌐</span>
-        <span>Microsoft Internet Explorer</span>
-      </div>
+      <div class="title"><span style="font-size:16px">🌐</span><span id="titleText">Microsoft Internet Explorer - Welcome to IE6</span></div>
       <div class="window-controls">
-        <div class="window-btn">_</div>
-        <div class="window-btn">□</div>
+        <div class="window-btn" onclick="minimizeIE()">_</div>
+        <div class="window-btn" onclick="maximizeIE()">□</div>
         <div class="window-btn" onclick="closeIE()">×</div>
       </div>
     </div>
-    
-    <div class="menu-bar">
-      <span>File</span>
-      <span>Edit</span>
-      <span>View</span>
-      <span>Favorites</span>
-      <span>Tools</span>
-      <span>Help</span>
+
+    <div class="menu-bar" id="menuBar">
+      <div class="menu-item" onclick="toggleMenu(event,'file')">File
+        <div class="dropdown" id="menu-file">
+          <button onclick="newTab()">New Tab</button>
+          <button onclick="printPage()">Print...</button>
+          <button onclick="savePage()">Save As...</button>
+          <button onclick="closeIE()">Close</button>
+        </div>
+      </div>
+      <div class="menu-item" onclick="toggleMenu(event,'edit')">Edit
+        <div class="dropdown" id="menu-edit">
+          <button onclick="copyURL()">Copy Address</button>
+          <button onclick="selectAllFake()">Select All</button>
+          <button onclick="findOnPage()">Find (on This Page)...</button>
+        </div>
+      </div>
+      <div class="menu-item" onclick="toggleMenu(event,'view')">View
+        <div class="dropdown" id="menu-view">
+          <button onclick="zoomPage()">Text Size</button>
+          <button onclick="viewSource()">Source</button>
+          <button onclick="togglePopups()">Popup Blocker Settings</button>
+        </div>
+      </div>
+      <div class="menu-item" onclick="toggleMenu(event,'favorites')">Favorites
+        <div class="dropdown" id="menu-favorites">
+          <button onclick="addFavorite()">Add to Favorites...</button>
+          <button onclick="navigate('favorites://list')">Organize Favorites...</button>
+          <button onclick="navigate('http://www.microsoft.com/ie6')">Microsoft IE6</button>
+          <button onclick="navigate('http://news.myspace.com')">MySpace News</button>
+        </div>
+      </div>
+      <div class="menu-item" onclick="toggleMenu(event,'tools')">Tools
+        <div class="dropdown" id="menu-tools">
+          <button onclick="openPopups()">Pop-up Blocker</button>
+          <button onclick="manageAddons()">Manage Add-ons...</button>
+          <button onclick="internetOptions()">Internet Options...</button>
+        </div>
+      </div>
+      <div class="menu-item" onclick="toggleMenu(event,'help')">Help
+        <div class="dropdown" id="menu-help">
+          <button onclick="aboutIE()">About Internet Explorer</button>
+          <button onclick="navigate('help://tour')">IE6 Tour</button>
+        </div>
+      </div>
     </div>
-    
+
     <div class="toolbar">
-      <div class="toolbar-btn">⬅ Back</div>
-      <div class="toolbar-btn">➡ Forward</div>
-      <div class="toolbar-btn">⏹ Stop</div>
-      <div class="toolbar-btn" onclick="refresh()">🔄 Refresh</div>
-      <div class="toolbar-btn">🏠 Home</div>
-      <div class="toolbar-btn">🔍 Search</div>
-      <div class="toolbar-btn">⭐ Favorites</div>
-      <div class="toolbar-btn">📧 Mail</div>
-      <div class="toolbar-btn">🖨️ Print</div>
+      <button class="toolbar-btn" id="backBtn" onclick="goBack()">⬅ Back</button>
+      <button class="toolbar-btn" id="fwdBtn" onclick="goForward()">➡ Forward</button>
+      <button class="toolbar-btn" onclick="stopLoading()">⏹ Stop</button>
+      <button class="toolbar-btn" onclick="refresh()">🔄 Refresh</button>
+      <button class="toolbar-btn" onclick="navigate(homeUrl)">🏠 Home</button>
+      <div class="toolbar-sep"></div>
+      <button class="toolbar-btn" onclick="navigate('search://web')">🔍 Search</button>
+      <button class="toolbar-btn" onclick="navigate('favorites://list')">⭐ Favorites</button>
+      <button class="toolbar-btn" onclick="navigate('history://list')">🕘 History</button>
+      <button class="toolbar-btn" onclick="navigate('mail://inbox')">📧 Mail</button>
+      <button class="toolbar-btn" onclick="printPage()">🖨️ Print</button>
     </div>
-    
+
     <div class="address-bar">
       <span class="address-label">Address</span>
-      <input type="text" class="address-input" value="http://www.microsoft.com/ie6" readonly />
-      <button class="go-btn">Go</button>
+      <input type="text" class="address-input" id="addressInput" value="http://www.microsoft.com/ie6" onkeydown="if(event.key==='Enter')navigate(this.value)">
+      <button class="go-btn" onclick="navigate(document.getElementById('addressInput').value)">Go</button>
+      <button class="go-btn" onclick="addFavorite()">Add Fav</button>
     </div>
-    
-    <div class="content-area">
-      <div class="activex-warning">
-        <div>⚠️</div>
-        <div style="flex: 1;">
-          <strong>Security Warning:</strong> This page contains ActiveX controls that might not be safe. 
-          Click here to allow blocked content.
-        </div>
-        <button onclick="allowActiveX()">Allow</button>
-      </div>
-      
-      <div class="webpage">
-        <h1>Welcome to Internet Explorer 6</h1>
-        
-        <p><strong>Released:</strong> August 27, 2001</p>
-        <p><strong>Market Share Peak:</strong> 95% (2003)</p>
-        <p><strong>Finally Died:</strong> 2015 (14 years later!)</p>
-        
-        <h3 style="color: #ff0000; margin-top: 30px;">🚨 Why Everyone Hated It:</h3>
-        <ul style="margin: 15px 0 15px 30px; line-height: 2;">
-          <li>Security vulnerabilities everywhere</li>
-          <li>Didn't follow web standards</li>
-          <li>Caused "Best viewed in IE6" notices</li>
-          <li>Made web developers cry daily</li>
-          <li>Constant ActiveX and popup problems</li>
-        </ul>
-        
-        <h3 style="color: #0054e3; margin-top: 30px;">💀 Why It Finally Died:</h3>
-        <ul style="margin: 15px 0 15px 30px; line-height: 2;">
-          <li>Firefox (2004) offered better security & tabs</li>
-          <li>Chrome (2008) was faster and cleaner</li>
-          <li>Microsoft itself begged people to stop using it</li>
-          <li>Websites stopped supporting it</li>
-        </ul>
-        
-        <div class="info-box">
-          <h3>🎮 Try These IE6 "Features":</h3>
-          <p><strong>• Trigger BSOD:</strong> <button onclick="triggerBSOD()" style="padding: 5px 10px; cursor: pointer;">Click Here</button></p>
-          <p><strong>• Allow ActiveX:</strong> See the security warning above</p>
-          <p><strong>• Close Window:</strong> Click the X (might take 3 tries)</p>
-          <p style="margin-top: 15px; font-style: italic; color: #666;">
-            💡 Remember downloading 10 toolbars and not knowing why IE was so slow? Good times... 😅
-          </p>
-        </div>
-        
-        <div style="margin-top: 30px; padding: 20px; background: #f0f0f0; border: 1px solid #ccc;">
-          <h3>📊 IE6 by the Numbers:</h3>
-          <p>• <strong>13 years</strong> as the most-used browser</p>
-          <p>• <strong>600+</strong> documented security vulnerabilities</p>
-          <p>• <strong>Millions</strong> of web developers traumatized</p>
-          <p>• <strong>$0</strong> - Cost to download (came with Windows)</p>
+
+    <div class="tabs" id="tabs"></div>
+
+    <div class="content-area" id="contentArea">
+      <div class="fake-popup" id="fakePopup">
+        <div class="ph"><span>Congratulations!!!</span><button class="btn" style="padding:0 6px" onclick="closePopup()">X</button></div>
+        <div class="pb">
+          <p><b>You are the 1,000,000th visitor!</b></p>
+          <p style="margin:8px 0">Claim your free ringtone, toolbar, and 14 browser hijackers.</p>
+          <button class="btn" onclick="claimPrize()">Claim Prize</button>
         </div>
       </div>
+      <div id="pageRoot"></div>
     </div>
-    
+
     <div class="status-bar">
-      <span>🔒 This site uses a security certificate</span>
-      <span>⚠️ Popup Blocker: 23 popups blocked</span>
-      <span>Done</span>
+      <span id="statusLeft">🔒 This site uses a security certificate</span>
+      <span id="statusMid">⚠️ Popup Blocker: 23 popups blocked</span>
+      <span id="statusRight">Done</span>
     </div>
   </div>
-  
-  <div class="bsod" id="bsod">
-    <pre>
-A problem has been detected and Windows has been shut down to prevent damage
-to your computer.
 
-INTERNET_EXPLORER_6_FAULT
+  <div class="bsod" id="bsod"><pre id="bsodText"></pre></div>
 
-If this is the first time you've seen this Stop error screen,
-restart your computer. If this screen appears again, follow
-these steps:
-
-Check to make sure any new hardware or software is properly installed.
-If this is a new installation, ask your hardware or software manufacturer
-for any Windows updates you might need.
-
-If problems continue, disable or remove any newly installed hardware
-or software. Disable BIOS memory options such as caching or shadowing.
-If you need to use Safe Mode to remove or disable components, restart
-your computer, press F8 to select Advanced Startup Options, and then
-select Safe Mode.
-
-Technical information:
-
-*** STOP: 0x0000000E (0xC0000005, 0x00000000, 0x00000000, 0x00000000)
-
-*** iexplore.exe - Address 0x77F5D843 base at 0x77F50000, DateStamp 0x3f80a98d
-
-Beginning dump of physical memory
-Physical memory dump complete.
-Contact your system administrator or technical support group for further assistance.
-    </pre>
-  </div>
-  
   <script>
-    function triggerBSOD() {
-      document.getElementById('bsod').classList.add('show');
-      setTimeout(() => {
-        document.getElementById('bsod').classList.remove('show');
-        alert('Just kidding! But IE6 really did cause BSODs...\n\nPress OK to recover 😅');
-      }, 3000);
+    const homeUrl = 'http://www.microsoft.com/ie6';
+    const pages = {
+      'http://www.microsoft.com/ie6': {
+        title: 'Welcome to IE6',
+        status: '🔒 This site uses a security certificate',
+        render: () => `
+          <div class="activex-warning" id="activex">
+            <div>⚠️</div>
+            <div style="flex:1"><strong>Security Warning:</strong> This page contains ActiveX controls that might not be safe. Click here to allow blocked content.</div>
+            <button class="btn" onclick="allowActiveX()">Allow</button>
+          </div>
+          <div class="webpage">
+            <h1>Welcome to Internet Explorer 6</h1>
+            <p><strong>Released:</strong> August 27, 2001 &nbsp;|&nbsp; <strong>Peak share:</strong> ~95% (2003) &nbsp;|&nbsp; <strong>Retired:</strong> Far too late</p>
+            <p>IE6 shipped with Windows XP and dominated the early 2000s web. It was everywhere: school labs, office desktops, home PCs, and every "Best viewed in Internet Explorer" banner.</p>
+            <h2>Try the browser</h2>
+            <ul>
+              <li>Use the <span class="linkish" onclick="navigate('search://web')">Search toolbar</span> to "surf the web".</li>
+              <li>Open <span class="linkish" onclick="navigate('favorites://list')">Favorites</span> and <span class="linkish" onclick="navigate('history://list')">History</span>.</li>
+              <li>Install a sketchy toolbar from <span class="linkish" onclick="navigate('http://downloads.bonzipal.com')">Downloads</span>.</li>
+              <li>Trigger classic IE chaos with <button class="btn" onclick="triggerBSOD()">BSOD Simulator</button></li>
+            </ul>
+            <div class="info-box">
+              <h3>🎮 IE6 "Features"</h3>
+              <p><button class="btn" onclick="openPopups()">Spawn Popups</button> <button class="btn" onclick="navigate('http://news.myspace.com')">Visit MySpace News</button> <button class="btn" onclick="navigate('help://tour')">Take the Tour</button></p>
+              <p style="margin-top:10px;color:#555;font-style:italic">Remember when every install asked to add a Yahoo! toolbar?</p>
+            </div>
+          </div>`
+      },
+      'search://web': {
+        title: 'MSN Search',
+        status: 'Searching the web the 2003 way',
+        render: () => `
+          <div class="webpage">
+            <h1>MSN Search</h1>
+            <div class="search-box">
+              <p><b>Search the Web</b></p>
+              <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+                <input id="searchQuery" class="address-input" style="max-width:420px" placeholder="Try: myspace, weather, free cursors" onkeydown="if(event.key==='Enter')runSearch()">
+                <button class="btn" onclick="runSearch()">Search</button>
+              </div>
+            </div>
+            <div id="searchResults" class="info-box"><p>Popular searches: <span class="linkish" onclick="quickSearch('myspace')">myspace</span>, <span class="linkish" onclick="quickSearch('free smileys')">free smileys</span>, <span class="linkish" onclick="quickSearch('weather')">weather</span>, <span class="linkish" onclick="quickSearch('ie6 memes')">ie6 memes</span></p></div>
+          </div>`
+      },
+      'favorites://list': {
+        title: 'Favorites',
+        status: 'Organizing your favorite sites',
+        render: () => `
+          <div class="webpage">
+            <h1>⭐ Favorites</h1>
+            <p>Your saved destinations from a simpler web.</p>
+            <div class="news-box">
+              ${favorites.map((f,i)=>`<div style="display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #eee;align-items:center"><div><div class="linkish" onclick="navigate('${f.url}')">${f.name}</div><div style="font-size:11px;color:#666">${f.url}</div></div><button class="btn" onclick="removeFavorite(${i})">Remove</button></div>`).join('') || '<p>No favorites yet.</p>'}
+            </div>
+            <div style="margin-top:12px"><button class="btn" onclick="addFavorite()">Add Current Page</button></div>
+          </div>`
+      },
+      'history://list': {
+        title: 'History',
+        status: 'Viewing recently visited pages',
+        render: () => `
+          <div class="webpage">
+            <h1>🕘 History</h1>
+            <p>Click an entry to revisit it.</p>
+            <div class="news-box history-list">
+              ${history.length ? history.slice().reverse().map(h=>`<button class="btn" onclick="navigate('${h.url}')">${h.title} — <span style="color:#555">${h.url}</span></button>`).join('') : '<p>No history yet.</p>'}
+            </div>
+            <div style="margin-top:12px"><button class="btn" onclick="clearHistory()">Clear History</button></div>
+          </div>`
+      },
+      'mail://inbox': {
+        title: 'Outlook Express',
+        status: 'You have 1 unread message',
+        render: () => `
+          <div class="webpage">
+            <h1>📧 Outlook Express</h1>
+            <div class="news-box">
+              <p><b>From:</b> admin@microsoft.com</p>
+              <p><b>Subject:</b> PLEASE STOP USING IE6</p>
+              <p><b>Date:</b> A few years too late</p>
+              <hr style="margin:10px 0;border:0;border-top:1px solid #ddd">
+              <p>Dear user,</p>
+              <p>We appreciate your loyalty. However, modern websites would appreciate it if you considered literally anything else.</p>
+              <p>Sincerely,<br>The Internet</p>
+            </div>
+          </div>`
+      },
+      'http://news.myspace.com': {
+        title: 'MySpace News',
+        status: 'Connected to The Place for Friends',
+        render: () => `
+          <div class="webpage">
+            <h1>MySpace News</h1>
+            <p><i>Top 8 headlines from the social web.</i></p>
+            <div class="news-box"><h3>🎵 Profile song autoplay is a human right</h3><p>Users demand that every page load with 30 seconds of unexpected emo.</p></div>
+            <div class="news-box"><h3>✨ Glitter GIF economy booming</h3><p>Analysts report "Thanks 4 the Add" graphics now account for 40% of bandwidth.</p></div>
+            <div class="news-box"><h3>💾 Someone's cousin is learning HTML</h3><p>Sources confirm they copied a marquee tag and are now "basically a web developer."</p><p><span class="linkish" onclick="navigate('http://downloads.bonzipal.com')">Download free cursor packs</span></p></div>
+          </div>`
+      },
+      'http://downloads.bonzipal.com': {
+        title: 'Totally Safe Downloads',
+        status: 'Downloading potentially unwanted nostalgia',
+        render: () => `
+          <div class="webpage">
+            <h1>Totally Safe Downloads</h1>
+            <div class="download-box">
+              <p><b>BonziBuddy Deluxe Toolbar 2.0</b></p>
+              <p>Features: weather, smileys, popups, mystery processes, and vibes.</p>
+              <button class="btn" onclick="installToolbar()">Install Now</button>
+              <button class="btn" onclick="navigate(homeUrl)">No thanks</button>
+            </div>
+            <div class="download-box">
+              <p><b>FREE Cursor Pack!!!</b></p>
+              <p>Makes your cursor sparkle and your CPU cry.</p>
+              <button class="btn" onclick="fakeDownload('Cursor Pack')">Download</button>
+            </div>
+            <div id="downloadStatus"></div>
+          </div>`
+      },
+      'help://tour': {
+        title: 'IE6 Tour',
+        status: 'Learning Internet Explorer basics',
+        render: () => `
+          <div class="webpage">
+            <h1>Internet Explorer 6 Tour</h1>
+            <p>Welcome! Here's what made IE6 feel "modern" in 2001:</p>
+            <ul>
+              <li>Pop-up windows (so many pop-up windows).</li>
+              <li>ActiveX controls for rich web content and rich security regrets.</li>
+              <li>Favorites, History, and a search box that led to MSN.</li>
+              <li>A browser so dominant that web standards took a long nap.</li>
+            </ul>
+            <div class="info-box"><p><b>Try this flow:</b> Search for "free smileys" → open a download → install a toolbar → watch the status bar get weird.</p></div>
+          </div>`
+      }
+    };
+
+    let favorites = [
+      { name: 'Microsoft IE6', url: 'http://www.microsoft.com/ie6' },
+      { name: 'MySpace News', url: 'http://news.myspace.com' },
+      { name: 'Totally Safe Downloads', url: 'http://downloads.bonzipal.com' }
+    ];
+    let history = [];
+    let tabs = [{ id: 1, history: [homeUrl], idx: 0, loading: false }];
+    let activeTab = 1;
+    let tabSeq = 2;
+    let popupBlocked = 23;
+    let popupTimer = null;
+
+    function $(id){ return document.getElementById(id); }
+    function currentTab(){ return tabs.find(t=>t.id===activeTab); }
+    function currentUrl(){ const t=currentTab(); return t.history[t.idx]; }
+    function normalizeUrl(input){
+      const v = (input||'').trim();
+      if (!v) return homeUrl;
+      const lower = v.toLowerCase();
+      if (pages[v] || pages[lower]) return pages[v] ? v : lower;
+      if (/^(search|favorites|history|mail|help):\/\//.test(lower)) return lower;
+      if (/^https?:\/\//i.test(v)) return lower;
+      if (v.includes('.') && !v.includes(' ')) return 'http://' + lower;
+      return 'search://web?q=' + encodeURIComponent(v);
     }
-    
-    function allowActiveX() {
-      alert('⚠️ ActiveX Control Loaded!\n\nYour computer is now:\n' +
-            '✓ 73% more vulnerable\n' +
-            '✓ Running 15 background processes\n' +
-            '✓ Sending data to unknown servers\n\n' +
-            'Welcome to 2001! 🎉');
+    function pageFor(url){
+      if (pages[url]) return pages[url];
+      if (url.startsWith('search://web?q=')) {
+        const q = decodeURIComponent(url.split('q=')[1] || '');
+        return {
+          title: 'Search: ' + q,
+          status: 'Search results loaded slowly, as intended',
+          render: () => searchResultsHTML(q)
+        };
+      }
+      return {
+        title: 'Cannot find server',
+        status: 'The page cannot be displayed',
+        render: () => `<div class="webpage"><h1>The page cannot be displayed</h1><p>The address <b>${escapeHtml(url)}</b> is not available offline in this exhibit.</p><div class="info-box"><p>Try: <span class="linkish" onclick="navigate(homeUrl)">IE6 Home</span>, <span class="linkish" onclick="navigate('search://web')">MSN Search</span>, or <span class="linkish" onclick="navigate('http://news.myspace.com')">MySpace News</span>.</p></div></div>`
+      };
     }
-    
-    function closeIE() {
-      if (confirm('Are you sure you want to close this window?')) {
-        if (confirm('Really close? You have unsaved changes!')) {
-          alert('IE6.exe has stopped responding...\n\n' +
-                '(This was normal. You\'d force-quit via Task Manager)');
-        }
+    function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+    function searchResultsHTML(q){
+      const items = [
+        {t:`${q} - Official Site`, u:`http://${q.replace(/[^a-z0-9]+/gi,'').toLowerCase()||'example'}.com`, d:`Everything you ever wanted to know about ${q}, probably.`},
+        {t:`Free ${q} downloads`, u:'http://downloads.bonzipal.com', d:'Absolutely normal downloads. No need to worry.'},
+        {t:`${q} on MySpace`, u:'http://news.myspace.com', d:'Top 8 friends are already discussing this.'}
+      ];
+      return `<div class="webpage"><h1>Search results for "${escapeHtml(q)}"</h1><div class="search-box"><p><b>MSN Search</b> found 3 extremely relevant results.</p></div>${items.map(it=>`<div class="news-box"><div class="linkish" style="font-size:16px" onclick="navigate('${it.u}')">${escapeHtml(it.t)}</div><div style="color:#008000;font-size:11px;margin:2px 0">${it.u}</div><p>${escapeHtml(it.d)}</p></div>`).join('')}</div>`;
+    }
+
+    function renderTabs(){
+      $('tabs').innerHTML = tabs.map(t=>{
+        const p = pageFor(t.history[t.idx]);
+        return `<div class="tab ${t.id===activeTab?'active':''}" onclick="switchTab(${t.id})"><span>${escapeHtml(p.title)}</span>${tabs.length>1?`<span class="x" onclick="event.stopPropagation();closeTab(${t.id})">×</span>`:''}</div>`;
+      }).join('');
+    }
+
+    function updateNavButtons(){
+      const t=currentTab();
+      $('backBtn').disabled = !t || t.idx<=0;
+      $('fwdBtn').disabled = !t || t.idx>=t.history.length-1;
+    }
+
+    function renderPage(){
+      const url = currentUrl();
+      const page = pageFor(url);
+      $('addressInput').value = url;
+      $('titleText').textContent = 'Microsoft Internet Explorer - ' + page.title;
+      $('statusLeft').textContent = page.status || 'Done';
+      $('statusMid').textContent = `⚠️ Popup Blocker: ${popupBlocked} popups blocked`;
+      $('pageRoot').innerHTML = page.render();
+      renderTabs();
+      updateNavButtons();
+      document.title = page.title + ' - Internet Explorer 6';
+      if (url.startsWith('search://web?q=')) {
+        const q = decodeURIComponent(url.split('q=')[1] || '');
+        const input = $('searchQuery');
+        if (input) input.value = q;
       }
     }
-    
-    function refresh() {
-      alert('🔄 Refreshing...\n\nEstimated time: 2 minutes\n\n' +
-            '(IE6 was SLOW. And it cached everything wrong.)');
+
+    function navigate(input, opts={}){
+      const url = normalizeUrl(input);
+      const t = currentTab();
+      if (!opts.fromHistory) {
+        t.history = t.history.slice(0, t.idx+1);
+        if (t.history[t.idx] !== url) { t.history.push(url); t.idx = t.history.length-1; }
+      }
+      addHistory(url);
+      loadCurrent();
+      closeMenus();
     }
+
+    function addHistory(url){
+      const page = pageFor(url);
+      const last = history[history.length-1];
+      if (!last || last.url !== url) history.push({url, title: page.title});
+      if (history.length > 25) history.shift();
+    }
+
+    function loadCurrent(){
+      const area = $('pageRoot');
+      $('statusRight').textContent = 'Opening page...';
+      area.innerHTML = `<div class="loading">Loading ${escapeHtml(currentUrl())}<div class="progress"><div id="prog"></div></div><p style="margin-top:8px;color:#666">Detecting dial-up vibes...</p></div>`;
+      renderTabs(); updateNavButtons();
+      let p = 0;
+      const timer = setInterval(()=>{ p = Math.min(100, p + Math.random()*28); const bar=$('prog'); if(bar) bar.style.width=p+'%'; if(p>=100){ clearInterval(timer); $('statusRight').textContent='Done'; renderPage(); maybePopup(); } }, 180);
+    }
+
+    function goBack(){ const t=currentTab(); if(t.idx>0){ t.idx--; addHistory(currentUrl()); loadCurrent(); } }
+    function goForward(){ const t=currentTab(); if(t.idx<t.history.length-1){ t.idx++; addHistory(currentUrl()); loadCurrent(); } }
+    function refresh(){ $('statusRight').textContent='Refreshing...'; loadCurrent(); }
+    function stopLoading(){ $('statusRight').textContent='Stopped'; renderPage(); }
+
+    function newTab(){ const id=tabSeq++; tabs.push({id, history:[homeUrl], idx:0, loading:false}); activeTab=id; loadCurrent(); }
+    function switchTab(id){ activeTab=id; renderPage(); }
+    function closeTab(id){ if(tabs.length===1){ navigate(homeUrl); return; } const i=tabs.findIndex(t=>t.id===id); tabs.splice(i,1); if(activeTab===id) activeTab=tabs[Math.max(0,i-1)].id; renderPage(); }
+
+    function toggleMenu(e,name){ e.stopPropagation(); document.querySelectorAll('.menu-item').forEach(m=>{ const d=m.querySelector('.dropdown'); if(d && d.id!=='menu-'+name) m.classList.remove('open'); else if(d) m.classList.toggle('open'); }); }
+    function closeMenus(){ document.querySelectorAll('.menu-item').forEach(m=>m.classList.remove('open')); }
+    document.addEventListener('click', closeMenus);
+
+    function addFavorite(){ const url=currentUrl(); const page=pageFor(url); if(!favorites.some(f=>f.url===url)){ favorites.unshift({name:page.title,url}); $('statusRight').textContent='Added to Favorites'; if(url==='favorites://list') renderPage(); else alert('Added to Favorites:\n'+page.title); } else { alert('This page is already in Favorites.'); } }
+    function removeFavorite(i){ favorites.splice(i,1); renderPage(); }
+    function clearHistory(){ history=[]; renderPage(); }
+
+    function runSearch(){ const q=$('searchQuery').value.trim(); if(!q) return; navigate('search://web?q='+encodeURIComponent(q)); }
+    function quickSearch(q){ navigate('search://web?q='+encodeURIComponent(q)); }
+
+    function triggerBSOD(){
+      const bsod = $('bsod');
+      $('bsodText').textContent = `A problem has been detected and Windows has been shut down to prevent damage\nto your computer.\n\nINTERNET_EXPLORER_6_FAULT\n\nIf this is the first time you've seen this Stop error screen,\nrestart your computer. If this screen appears again, follow\nthese steps:\n\nCheck to make sure any new hardware or software is properly installed.\nIf problems continue, disable or remove any newly installed hardware\nor software. Disable BIOS memory options such as caching or shadowing.\n\nTechnical information:\n\n*** STOP: 0x0000000E (0xC0000005, 0x00000000, 0x00000000, 0x00000000)\n\n*** iexplore.exe - Address 0x77F5D843 base at 0x77F50000\n\nBeginning dump of physical memory\nPhysical memory dump complete.`;
+      bsod.classList.add('show');
+      setTimeout(()=>{ bsod.classList.remove('show'); alert('Just kidding! But IE6 really did cause its share of crashes.\n\nPress OK to recover.'); }, 2600);
+    }
+    function allowActiveX(){ const w=$('activex'); if(w){ w.innerHTML='<div>✅</div><div style="flex:1"><strong>ActiveX enabled.</strong> Your browser is now authentically insecure.</div>'; } popupBlocked = Math.max(0,popupBlocked-2); $('statusMid').textContent=`⚠️ Popup Blocker: ${popupBlocked} popups blocked`; alert('ActiveX Control Loaded!\n\nYour computer is now:\n✓ 73% more vulnerable\n✓ Running 15 background processes\n✓ Ready for 2001'); }
+    function closeIE(){ if(confirm('Are you sure you want to close Internet Explorer?')){ if(confirm('Really close? You have 3 toolbars installed.')) alert('iexplore.exe has stopped responding.\n\n(This felt normal.)'); } }
+    function minimizeIE(){ $('statusRight').textContent='Minimized to taskbar (not really)'; }
+    function maximizeIE(){ document.querySelector('.ie-window').style.maxWidth = document.querySelector('.ie-window').style.maxWidth==='100%'?'1100px':'100%'; }
+    function printPage(){ alert('Printing...\n\nPrinter not found. Also the page margins are wrong.'); }
+    function savePage(){ alert('Save Web Page\n\nOnly the HTML was saved. Images are missing. Good luck.'); }
+    function copyURL(){ navigator.clipboard && navigator.clipboard.writeText(currentUrl()).catch(()=>{}); alert('Address copied:\n'+currentUrl()); }
+    function selectAllFake(){ alert('Selected all text on the page.\n\n(Imagine the blue highlight.)'); }
+    function findOnPage(){ const q=prompt('Find what:'); if(q) alert('No matches found for "'+q+'".\n\nTry again in 30 seconds.'); }
+    function zoomPage(){ alert('Text Size: Medium\n\nOther options: Smaller, Small, Medium, Large, Largest, Regret.'); }
+    function viewSource(){ alert('View Source\n\n<html>\n  <!-- 47 nested tables -->\n  <!-- inline styles everywhere -->\n  <!-- one mystery ActiveX object -->\n</html>'); }
+    function togglePopups(){ alert('Pop-up Blocker Settings\n\nBlocked: '+popupBlocked+'\nAllowed sites: none you remember adding.'); }
+    function openPopups(){ popupBlocked += 2; $('statusMid').textContent=`⚠️ Popup Blocker: ${popupBlocked} popups blocked`; $('fakePopup').classList.add('show'); }
+    function closePopup(){ $('fakePopup').classList.remove('show'); }
+    function claimPrize(){ closePopup(); alert('Congratulations!\n\nYou won: 1 free virus, 3 toolbars, and a lifetime of popups.'); }
+    function manageAddons(){ alert('Manage Add-ons\n\nEnabled:\n- Yahoo! Toolbar\n- Ask Jeeves Bar\n- Mystery Coupon Finder\n- BonziBuddy Helper Object'); }
+    function internetOptions(){ alert('Internet Options\n\nHome page: '+homeUrl+'\nSecurity level: Medium-Low (yikes)\nTemporary files: 4.2 GB'); }
+    function aboutIE(){ alert('About Internet Explorer\n\nVersion: 6.0.2900\nCipher Strength: 128-bit\n\nThe browser that ruled the web and haunted developers forever.'); }
+    function installToolbar(){ $('statusLeft').textContent='🧩 Toolbar installed: BonziBuddy Deluxe'; $('statusRight').textContent='Installed'; alert('Toolbar installed!\n\nYour browser now has 37% less screen space.'); }
+    function fakeDownload(name){ const box=$('downloadStatus'); box.innerHTML='<div class="download-box"><b>Downloading '+escapeHtml(name)+'...</b><div class="progress"><div id="dlp"></div></div></div>'; let p=0; const t=setInterval(()=>{ p=Math.min(100,p+20); const b=$('dlp'); if(b) b.style.width=p+'%'; if(p>=100){ clearInterval(t); box.innerHTML='<div class="download-box"><b>'+escapeHtml(name)+' downloaded.</b><p>Windows Security is mildly concerned.</p></div>'; } },250); }
+    function maybePopup(){ if (Math.random() < 0.25 && !currentUrl().startsWith('favorites://') && !currentUrl().startsWith('history://')) { popupBlocked++; $('statusMid').textContent=`⚠️ Popup Blocker: ${popupBlocked} popups blocked`; $('fakePopup').classList.add('show'); } }
+
+    renderPage();
   </script>
 
-<!-- back-to-museum -->
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
 </body>
 </html>

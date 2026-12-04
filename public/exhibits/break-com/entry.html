@@ -1,34 +1,191 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Break.com - Funny Videos, Pictures & Games</title>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Break.com - Funny Videos, Pictures & Games</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}body{background:#121212;color:#eee;font-family:Arial,Helvetica,sans-serif}
-.hdr{background:#000;border-bottom:4px solid #00a8ff;padding:10px 18px;display:flex;align-items:center;gap:16px}
-.logo{font-size:36px;font-weight:900}.logo span{color:#00a8ff}
-.nav{background:#1b1b1b;padding:8px 18px}.nav a{color:#ccc;text-decoration:none;margin-right:14px;font-size:13px;font-weight:bold}.nav a:hover{color:#00a8ff}
-.wrap{max-width:1200px;margin:16px auto;display:grid;grid-template-columns:1fr 320px;gap:16px;padding:0 12px}
-.main,.box{background:#181818;border:1px solid #2e2e2e}
-.player{aspect-ratio:16/9;background:#000;display:flex;align-items:center;justify-content:center;position:relative}
-.play{width:76px;height:76px;border-radius:50%;background:rgba(0,168,255,.9);display:flex;align-items:center;justify-content:center;font-size:32px;cursor:pointer}
-.info{padding:14px}.info h1{font-size:28px;margin-bottom:6px}.meta{font-size:12px;color:#aaa;margin-bottom:10px}.desc{font-size:13px;color:#ccc;line-height:1.6}
-.actions{display:flex;gap:8px;padding:0 14px 14px}.actions button{background:#252525;color:#eee;border:1px solid #333;padding:7px 12px;cursor:pointer;font-weight:bold}
-.box h3{padding:10px 12px;border-bottom:1px solid #2d2d2d;color:#00a8ff;font-size:14px}
-.item{display:flex;gap:10px;padding:10px 12px;border-bottom:1px solid #262626}.item:last-child{border:0}
-.th{width:112px;height:64px;background:#2b2b2b;display:flex;align-items:center;justify-content:center;color:#00a8ff;flex-shrink:0}.t{font-size:13px;font-weight:bold;margin-bottom:3px}.s{font-size:11px;color:#999}
-</style></head>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#121212;--panel:#181818;--panel2:#1f1f1f;--line:#2e2e2e;--blue:#00a8ff;--muted:#aaa;--text:#eee}
+body{background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+a{color:inherit}
+.hdr{background:#000;border-bottom:4px solid var(--blue);padding:10px 18px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:20}
+.logo{font-size:36px;font-weight:900;letter-spacing:-1px;cursor:pointer}.logo span{color:var(--blue)}
+.search{margin-left:auto;display:flex;gap:6px;flex:1;max-width:360px}
+.search input{flex:1;background:#111;border:1px solid #333;color:#fff;padding:8px 10px;border-radius:3px}
+.search button,.btn{background:#252525;color:#eee;border:1px solid #333;padding:7px 12px;cursor:pointer;font-weight:bold;border-radius:3px}
+.search button:hover,.btn:hover,.nav button:hover{border-color:var(--blue);color:#fff}
+.btn.primary{background:var(--blue);color:#001018;border-color:var(--blue)}
+.btn.active{background:rgba(0,168,255,.18);border-color:var(--blue);color:#8fdcff}
+.nav{background:#1b1b1b;padding:8px 18px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.nav button{background:transparent;border:1px solid transparent;color:#ccc;padding:6px 10px;font-size:13px;font-weight:bold;cursor:pointer;border-radius:3px}
+.nav button.on{color:#fff;background:#252525;border-color:#333}
+.wrap{max-width:1240px;margin:16px auto;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;padding:0 12px 80px}
+.main,.box{background:var(--panel);border:1px solid var(--line)}
+.player{aspect-ratio:16/9;background:#000;position:relative;overflow:hidden}
+.screen{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;padding:20px;text-align:center;background:radial-gradient(circle at 50% 30%,#1f2a33,#000 65%)}
+.screen .big{font-size:58px;line-height:1;filter:drop-shadow(0 6px 18px rgba(0,168,255,.35))}
+.screen h2{font-size:28px}.screen p{color:#9adfff;font-size:13px}
+.play{width:76px;height:76px;border-radius:50%;background:rgba(0,168,255,.92);display:flex;align-items:center;justify-content:center;font-size:32px;cursor:pointer;border:0;color:#001018;box-shadow:0 0 0 8px rgba(0,168,255,.15)}
+.play:hover{transform:scale(1.04)}
+.hud{position:absolute;left:0;right:0;bottom:0;padding:10px;background:linear-gradient(transparent,rgba(0,0,0,.85));}
+.progress{height:8px;background:rgba(255,255,255,.15);border-radius:99px;cursor:pointer;overflow:hidden;margin-bottom:8px}
+.bar{height:100%;width:0;background:linear-gradient(90deg,var(--blue),#7fd6ff)}
+.hud-row{display:flex;align-items:center;gap:8px;font-size:12px}.hud-row .sp{flex:1}.hud-row input[type=range]{width:90px}
+.info{padding:14px}.info h1{font-size:28px;margin-bottom:6px;line-height:1.2}.meta{font-size:12px;color:var(--muted);margin-bottom:10px;display:flex;flex-wrap:wrap;gap:10px}
+.desc{font-size:13px;color:#ccc;line-height:1.6}
+.actions{display:flex;gap:8px;padding:0 14px 14px;flex-wrap:wrap}
+.stats{margin-left:auto;font-size:12px;color:#9adfff;display:flex;align-items:center;gap:10px}
+.box h3{padding:10px 12px;border-bottom:1px solid #2d2d2d;color:var(--blue);font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.item{display:flex;gap:10px;padding:10px 12px;border-bottom:1px solid #262626;cursor:pointer}.item:last-child{border-bottom:0}.item:hover,.item.active{background:#202020}
+.th{width:112px;height:64px;background:#2b2b2b;display:flex;align-items:center;justify-content:center;color:var(--blue);flex-shrink:0;font-size:24px;position:relative;overflow:hidden}
+.th .dur{position:absolute;right:4px;bottom:4px;background:rgba(0,0,0,.75);color:#fff;font-size:10px;padding:1px 4px;border-radius:2px}
+.t{font-size:13px;font-weight:bold;margin-bottom:3px;line-height:1.3}.s{font-size:11px;color:#999}
+.comments{padding:14px;border-top:1px solid var(--line)}
+.comments h3{padding:0 0 10px;border:0;color:#fff;font-size:16px}
+.comment-form{display:grid;gap:8px;margin-bottom:14px}
+.comment-form input,.comment-form textarea{background:#111;border:1px solid #333;color:#fff;padding:9px;border-radius:3px;font:inherit}
+.comment-form textarea{min-height:72px;resize:vertical}
+.comment{display:flex;gap:10px;padding:10px 0;border-top:1px solid #262626}
+.avatar{width:34px;height:34px;border-radius:50%;background:#243847;color:#8fdcff;display:flex;align-items:center;justify-content:center;font-weight:bold;flex-shrink:0}
+.comment .who{font-weight:bold;font-size:13px}.comment .when{color:#888;font-size:11px;margin-left:6px}.comment p{font-size:13px;color:#ddd;margin-top:4px;line-height:1.5}
+.pill{font-size:11px;color:#8fdcff;background:rgba(0,168,255,.12);padding:2px 8px;border-radius:999px}
+.empty{padding:18px;color:#999;font-size:13px;text-align:center}
+.toast{position:fixed;right:16px;bottom:16px;background:#1f2f38;color:#fff;padding:10px 14px;border:1px solid #2f5e75;border-radius:6px;opacity:0;transform:translateY(8px);transition:.2s;z-index:50;font-size:13px}
+.toast.show{opacity:1;transform:none}
+.upload{padding:12px}
+.field{display:grid;gap:6px;margin-bottom:10px;font-size:12px;color:#ccc}
+.field input,.field select{background:#111;border:1px solid #333;color:#fff;padding:8px;border-radius:3px;font:inherit}
+@media (max-width:980px){.wrap{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr;gap:16px}}
+@media (max-width:700px){.hdr{flex-wrap:wrap}.search{order:3;max-width:none;width:100%;margin:0}.logo{font-size:30px}.side{grid-template-columns:1fr}.info h1{font-size:22px}.screen h2{font-size:22px}.stats{margin-left:0;width:100%}}
+</style>
+</head>
 <body>
-<div class="hdr"><div class="logo">Break<span>.com</span></div><div style="margin-left:auto;font-size:12px;color:#aaa">Funny Videos • Pics • Games</div></div>
-<div class="nav"><a href="#">Home</a><a href="#">Videos</a><a href="#">Pictures</a><a href="#">Games</a><a href="#">Channels</a></div>
-<div class="wrap">
-  <main class="main"><div class="player" id="bv"><div class="play" onclick="document.getElementById('bv').innerHTML='<div style=\'text-align:center\'><div style=\'font-size:52px\'>▶</div><div style=\'font-weight:bold;margin-top:8px\'>Epic Office Prank Goes Wrong</div><div style=\'color:#7fd6ff;font-size:12px;margin-top:6px\'>Break.com player</div></div>'">▶</div></div>
-  <div class="info"><h1>Epic Office Prank Goes Wrong</h1><div class="meta">2,431,992 views • prankmaster • Comedy</div><div class="desc">Break.com was a classic home for viral funny videos, pranks, and fails before short-form social video took over.</div></div>
-  <div class="actions"><button>👍 Like</button><button>Share</button><button>Favorite</button></div></main>
-  <aside class="side"><div class="box"><h3>More Break Videos</h3>
-    <div class="item"><div class="th">▶</div><div><div class="t">Skateboard Fail Compilation</div><div class="s">1.8M views</div></div></div>
-    <div class="item"><div class="th">▶</div><div><div class="t">Cat vs Printer</div><div class="s">934K views</div></div></div>
-    <div class="item"><div class="th">▶</div><div><div class="t">News Blooper Reel</div><div class="s">2.2M views</div></div></div>
-  </div></aside>
+<div class="hdr">
+  <div class="logo" onclick="setCategory('All')">Break<span>.com</span></div>
+  <div style="font-size:12px;color:#aaa;display:none">Funny Videos • Pics • Games</div>
+  <div class="search"><input id="search" placeholder="Search videos, channels..." aria-label="Search videos"><button onclick="applySearch()">Search</button></div>
 </div>
+<div class="nav" id="nav"></div>
+<div class="wrap">
+  <main class="main">
+    <div class="player" id="player">
+      <div class="screen" id="screen">
+        <button class="play" id="bigPlay" aria-label="Play video">▶</button>
+        <div class="big" id="screenEmoji">💥</div>
+        <h2 id="screenTitle">Epic Office Prank Goes Wrong</h2>
+        <p id="screenSub">Break.com Player • click play to start the chaos</p>
+      </div>
+      <div class="hud">
+        <div class="progress" id="progress" aria-label="Seek"><div class="bar" id="bar"></div></div>
+        <div class="hud-row">
+          <button class="btn" id="playPause" style="padding:4px 10px">Play</button>
+          <span id="time">0:00 / 0:00</span>
+          <div class="sp"></div>
+          <label style="display:flex;align-items:center;gap:6px">🔊 <input type="range" id="volume" min="0" max="100" value="80"></label>
+        </div>
+      </div>
+    </div>
+    <div class="info">
+      <h1 id="title">Epic Office Prank Goes Wrong</h1>
+      <div class="meta">
+        <span id="views">2,431,992 views</span>
+        <span id="channel">prankmaster</span>
+        <span id="categoryMeta">Comedy</span>
+        <span id="uploaded">Uploaded Apr 2008</span>
+      </div>
+      <div class="desc" id="desc"></div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="likeBtn">👍 Like <span id="likeCount"></span></button>
+      <button class="btn" id="dislikeBtn">👎 <span id="dislikeCount"></span></button>
+      <button class="btn" id="favBtn">★ Favorite</button>
+      <button class="btn" id="shareBtn">Share</button>
+      <div class="stats"><span id="favState"></span><span id="shareCount"></span></div>
+    </div>
+    <section class="comments">
+      <h3>Comments <span class="pill" id="commentCount">0</span></h3>
+      <div class="comment-form">
+        <input id="commentName" placeholder="Name (optional)" maxlength="24">
+        <textarea id="commentText" placeholder="Add a comment..." maxlength="280"></textarea>
+        <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn primary" id="postComment">Post Comment</button></div>
+      </div>
+      <div id="commentList"></div>
+    </section>
+  </main>
+  <aside class="side">
+    <div class="box">
+      <h3>More Break Videos <span class="pill" id="resultCount"></span></h3>
+      <div id="list"></div>
+    </div>
+    <div class="box">
+      <h3>Submit a Clip</h3>
+      <div class="upload">
+        <div class="field"><label>Clip title</label><input id="upTitle" maxlength="60" placeholder="My legendary fail"></div>
+        <div class="field"><label>Channel</label><input id="upChannel" maxlength="24" placeholder="yourname"></div>
+        <div class="field"><label>Category</label><select id="upCat"><option>Comedy</option><option>Fails</option><option>Animals</option><option>Gaming</option><option>Sports</option></select></div>
+        <div class="field"><label>Emoji thumbnail</label><input id="upEmoji" maxlength="2" placeholder="🔥"></div>
+        <button class="btn primary" style="width:100%" id="uploadBtn">Add to Break</button>
+        <div style="font-size:11px;color:#888;margin-top:8px;line-height:1.5">Simulated upload: your clip appears in the library and can be played, liked, and commented on.</div>
+      </div>
+    </div>
+  </aside>
+</div>
+<div class="toast" id="toast"></div>
 
-<!-- back-to-museum -->
+<script>
+const categories=['All','Videos','Pictures','Games','Comedy','Fails','Animals','Sports'];
+const videos=[
+  {id:'v1',title:'Epic Office Prank Goes Wrong',channel:'prankmaster',cat:'Comedy',views:2431992,likes:84211,dislikes:1204,favs:false,shares:9321,dur:83,emoji:'💥',date:'Apr 2008',desc:'Break.com was the home of viral pranks, fails, and "you have to see this" clips before social feeds took over. This classic office ambush ends exactly how you think: with a flying chair and HR paperwork.',comments:[{u:'cubicle_king',t:'The scream at 0:12 is legendary.',ago:'2 hours ago'},{u:'dialup_dan',t:'Sent this to my whole AIM buddy list.',ago:'1 day ago'}]},
+  {id:'v2',title:'Skateboard Fail Compilation',channel:'wheelbite',cat:'Fails',views:1800341,likes:55210,dislikes:932,favs:false,shares:4100,dur:71,emoji:'🛹',date:'Jun 2007',desc:'Seven skaters, zero landings. A pure-era Break compilation with maximum cringe and surprisingly heroic recoveries.',comments:[{u:'xtreme',t:'Number 4 hurt my soul.',ago:'5 hours ago'}]},
+  {id:'v3',title:'Cat vs Printer',channel:'meowtube',cat:'Animals',views:934120,likes:41002,dislikes:211,favs:false,shares:2880,dur:54,emoji:'🐱',date:'Jan 2009',desc:'An office printer makes the forbidden beep. The cat accepts the challenge. Paper jams were never the same.',comments:[{u:'papercut',t:'The paw slap is perfectly timed.',ago:'3 days ago'}]},
+  {id:'v4',title:'News Blooper Reel',channel:'channel6',cat:'Comedy',views:2200450,likes:99302,dislikes:800,favs:false,shares:12030,dur:95,emoji:'📺',date:'Sep 2006',desc:'Live TV has no undo button. Anchors lose it, weather maps revolt, and one weatherman battles an invisible ghost.',comments:[{u:'breakingnews',t:'The green screen fail got me.',ago:'8 hours ago'}]},
+  {id:'v5',title:'Backyard Wrestlemania',channel:'mattressking',cat:'Sports',views:766500,likes:22010,dislikes:3400,favs:false,shares:1932,dur:66,emoji:'🤼',date:'May 2005',desc:'Trampoline. Cardboard belt. Questionable officiating. The neighborhood championship nobody sanctioned.',comments:[{u:'ref',t:'That was a clean three-count!',ago:'4 days ago'}]},
+  {id:'v6',title:'Flash Game Speedrun: Desktop Tower Defense',channel:'aggro',cat:'Games',views:512300,likes:18330,dislikes:144,favs:false,shares:800,dur:121,emoji:'🎮',date:'Nov 2008',desc:'Before livestreams were everywhere, you posted your ridiculous game runs to Break and argued in the comments.',comments:[{u:'tdfan',t:'The maze build is art.',ago:'6 days ago'}]},
+  {id:'v7',title:'Security Cam: Shopping Cart Hero',channel:'lotwatch',cat:'Fails',views:1432880,likes:64010,dislikes:503,favs:false,shares:7322,dur:48,emoji:'🛒',date:'Aug 2007',desc:'One runaway cart, one unsuspecting parking lot, one unlikely hero with incredible reflexes.',comments:[{u:'cartnarcs',t:'Absolute cinema.',ago:'12 hours ago'}]},
+  {id:'v8',title:'Dramatic Prairie Dog Remix',channel:'memearchive',cat:'Animals',views:3011220,likes:120400,dislikes:900,favs:false,shares:22011,dur:39,emoji:'🐹',date:'Feb 2007',desc:'The stare. The zoom. The dramatic chord. An early internet relic that still hits.',comments:[{u:'lol2007',t:'I forgot how hard this goes.',ago:'1 hour ago'}]},
+];
+let state={cat:'All',q:'',current:videos[0].id,playing:false,progress:0,volume:80,liked:{},disliked:{},favs:{}};
+let tick=null;
+const $=id=>document.getElementById(id);
+function fmt(n){return n.toLocaleString('en-US');}
+function fmtTime(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':' + String(s%60).padStart(2,'0');}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),1800);}
+function current(){return videos.find(v=>v.id===state.current);}
+function filtered(){return videos.filter(v=>{const catOk=state.cat==='All'||v.cat===state.cat||(state.cat==='Videos'&&!['Pictures','Games'].includes(v.cat));const q=state.q.toLowerCase();const qOk=!q||v.title.toLowerCase().includes(q)||v.channel.toLowerCase().includes(q)||v.desc.toLowerCase().includes(q);return catOk&&qOk;});}
+function renderNav(){ $('nav').innerHTML=categories.map(c=>`<button class="${state.cat===c?'on':''}" onclick="setCategory('${c}')">${c}</button>`).join(''); }
+function setCategory(c){state.cat=c;renderNav();renderList();toast(c==='All'?'Showing all Break goodness':'Filter: '+c);} 
+function applySearch(){state.q=$('search').value.trim();renderList();toast(state.q?`Results for "${state.q}"`:'Search cleared');}
+$('search').addEventListener('keydown',e=>{if(e.key==='Enter')applySearch();});
+function renderList(){const list=filtered();$('resultCount').textContent=list.length+' clips';$('list').innerHTML=list.length?list.map(v=>`
+  <div class="item ${v.id===state.current?'active':''}" onclick="openVideo('${v.id}')">
+    <div class="th" style="background:linear-gradient(135deg,#22313d,#151515)"><span>${v.emoji}</span><span class="dur">${fmtTime(v.dur)}</span></div>
+    <div><div class="t">${v.title}</div><div class="s">${fmt(v.views)} views • ${v.channel}</div><div class="s">${v.cat}</div></div>
+  </div>`).join(''):'<div class="empty">No videos found. Try another search or category.</div>'; }
+function openVideo(id){const v=videos.find(x=>x.id===id);if(!v)return;state.current=id;state.playing=false;state.progress=0;clearInterval(tick);v.views+=17;renderPlayer();renderList();renderComments();}
+function renderPlayer(){const v=current();$('title').textContent=v.title;$('screenTitle').textContent=v.title;$('screenEmoji').textContent=v.emoji;$('desc').textContent=v.desc;$('views').textContent=fmt(v.views)+' views';$('channel').textContent=v.channel;$('categoryMeta').textContent=v.cat;$('uploaded').textContent='Uploaded '+v.date;$('screenSub').textContent=`${v.channel} • ${v.cat} • ${fmtTime(v.dur)}`;
+  $('likeCount').textContent=fmt(v.likes+(state.liked[v.id]?1:0));$('dislikeCount').textContent=fmt(v.dislikes+(state.disliked[v.id]?1:0));
+  $('likeBtn').classList.toggle('active',!!state.liked[v.id]);$('dislikeBtn').classList.toggle('active',!!state.disliked[v.id]);
+  const fav=!!state.favs[v.id];$('favBtn').classList.toggle('active',fav);$('favBtn').textContent=fav?'★ Favorited':'★ Favorite';$('favState').textContent=fav?'Saved to favorites':'Not favorited';$('shareCount').textContent=fmt(v.shares)+' shares';
+  updateHud();renderScreen();}
+function updateHud(){const v=current();$('bar').style.width=(state.progress/v.dur*100)+'%';$('time').textContent=`${fmtTime(state.progress)} / ${fmtTime(v.dur)}`;$('playPause').textContent=state.playing?'Pause':'Play';$('volume').value=state.volume;}
+function renderScreen(){const v=current();const screen=$('screen');if(state.playing){screen.innerHTML=`<div class="big" style="font-size:72px;animation:pulse 1s infinite alternate">${v.emoji}</div><h2>${v.title}</h2><p>Now playing on Break.com • Volume ${state.volume}%</p><div style="display:flex;gap:8px;margin-top:8px"><span class="pill">LIVE-ish</span><span class="pill">${v.cat}</span></div>`;}else{screen.innerHTML=`<button class="play" id="bigPlay" aria-label="Play video">▶</button><div class="big" id="screenEmoji">${v.emoji}</div><h2 id="screenTitle">${v.title}</h2><p id="screenSub">${state.progress>0?'Paused at '+fmtTime(state.progress):'Break.com Player • click play to start the chaos'}</p>`;$('bigPlay').onclick=togglePlay;}}
+function togglePlay(){state.playing=!state.playing;if(state.playing){startTick();}else{clearInterval(tick);}renderPlayer();}
+function startTick(){clearInterval(tick);tick=setInterval(()=>{const v=current();if(!state.playing)return;state.progress+=1;if(state.progress>=v.dur){state.progress=v.dur;state.playing=false;clearInterval(tick);v.views+=1;toast('Video finished. Autoplaying next...');renderPlayer();renderList();setTimeout(()=>{const list=filtered();const idx=list.findIndex(x=>x.id===v.id);const next=list[(idx+1)%list.length];if(next){openVideo(next.id);togglePlay();}},900);return;}updateHud();},1000);} 
+$('playPause').onclick=togglePlay;$('bigPlay').onclick=togglePlay;
+$('progress').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();const pct=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));state.progress=Math.floor(current().dur*pct);renderPlayer();};
+$('volume').oninput=e=>{state.volume=+e.target.value;renderPlayer();if(state.playing)toast('Volume '+state.volume+'%');};
+$('likeBtn').onclick=()=>{const v=current();state.liked[v.id]=!state.liked[v.id];if(state.liked[v.id])state.disliked[v.id]=false;renderPlayer();toast(state.liked[v.id]?'Liked!':'Like removed');};
+$('dislikeBtn').onclick=()=>{const v=current();state.disliked[v.id]=!state.disliked[v.id];if(state.disliked[v.id])state.liked[v.id]=false;renderPlayer();toast(state.disliked[v.id]?'Disliked':'Dislike removed');};
+$('favBtn').onclick=()=>{const v=current();state.favs[v.id]=!state.favs[v.id];renderPlayer();toast(state.favs[v.id]?'Added to favorites':'Removed from favorites');};
+$('shareBtn').onclick=async()=>{const v=current();v.shares+=1;renderPlayer();const url=`https://break.com/video/${v.id}`;try{await navigator.clipboard.writeText(url);toast('Link copied: '+url);}catch{toast('Share link: '+url);}};
+function renderComments(){const v=current();$('commentCount').textContent=v.comments.length;$('commentList').innerHTML=v.comments.length?v.comments.slice().reverse().map(c=>`<div class="comment"><div class="avatar">${esc(c.u[0]||'U').toUpperCase()}</div><div><div><span class="who">${esc(c.u)}</span><span class="when">${esc(c.ago)}</span></div><p>${esc(c.t)}</p></div></div>`).join(''):'<div class="empty" style="padding:8px 0">No comments yet. Be the first to yell into the void.</div>'; }
+function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+$('postComment').onclick=()=>{const name=$('commentName').value.trim()||'Anonymous';const text=$('commentText').value.trim();if(!text){toast('Write a comment first');return;}current().comments.push({u:name,t:text,ago:'just now'});$('commentText').value='';renderComments();toast('Comment posted');};
+$('uploadBtn').onclick=()=>{const title=$('upTitle').value.trim();if(!title){toast('Clip title required');return;}const v={id:'u'+Date.now(),title,channel:$('upChannel').value.trim()||'guest',cat:$('upCat').value,views:0,likes:0,dislikes:0,shares:0,dur:45+Math.floor(Math.random()*90),emoji:$('upEmoji').value.trim()||'📼',date:'Just now',desc:'User-submitted clip added to your local Break.com library. The internet is beautiful and terrible.',comments:[{u:'BreakBot',t:'Your clip is live! Keep it chaotic.',ago:'just now'}]};videos.unshift(v);$('upTitle').value='';$('upChannel').value='';$('upEmoji').value='';state.cat='All';state.q='';$('search').value='';renderNav();renderList();openVideo(v.id);toast('Clip added to Break');};
+
+renderNav();renderList();renderPlayer();renderComments();
+</script>
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
-</body></html>
+</body>
+</html>

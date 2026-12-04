@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vine - 6 Second Videos (2013)</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#00bf8f;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.shell{width:min(940px,100%);display:grid;grid-template-columns:390px 1fr;gap:18px;align-items:start}
+.phone{width:100%;max-width:390px;background:#000;border-radius:30px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.45);position:relative;min-height:680px}
+.topbar{position:absolute;top:0;left:0;right:0;height:54px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 16px 8px;color:#fff;font-size:12px;z-index:20;background:linear-gradient(to bottom,rgba(0,0,0,.45),transparent)}
+.logo{font-weight:900;letter-spacing:2px}
+.tabs{position:absolute;top:54px;left:0;right:0;display:flex;z-index:20;background:rgba(0,0,0,.35);backdrop-filter:blur(6px)}
+.tabs button{flex:1;border:0;background:transparent;color:#ddd;padding:10px;font-weight:700;cursor:pointer}
+.tabs button.active{color:#fff;border-bottom:3px solid #00bf8f}
+.view{display:none;height:680px;padding-top:92px}.view.active{display:block}
+.camera{height:100%;position:relative;background:#111}
+.preview{position:absolute;inset:92px 0 0;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);display:flex;align-items:center;justify-content:center;overflow:hidden}
+#sceneIcon{font-size:82px;filter:drop-shadow(0 8px 16px rgba(0,0,0,.35))}
+.scene-text{position:absolute;font-size:30px;font-weight:800;color:#fff;text-shadow:0 4px 12px rgba(0,0,0,.6);animation:pop .25s ease}
+@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+.progress{position:absolute;top:92px;left:0;height:4px;background:#00bf8f;width:0;z-index:15}
+.hud{position:absolute;top:106px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;color:#fff;z-index:15;font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+.rec-dot{width:10px;height:10px;border-radius:50%;background:#ff3b30;display:inline-block;margin-right:6px;vertical-align:middle;opacity:0}
+.recording .rec-dot{opacity:1;animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.segments{position:absolute;left:14px;right:14px;bottom:170px;display:flex;gap:4px;z-index:15}
+.seg{flex:1;height:8px;background:rgba(255,255,255,.25);border-radius:4px;overflow:hidden}.seg span{display:block;height:100%;width:0;background:#00bf8f}
+.controls{position:absolute;left:0;right:0;bottom:0;padding:22px 18px 26px;background:linear-gradient(to top,rgba(0,0,0,.88),rgba(0,0,0,0));z-index:15}
+.row{display:flex;justify-content:center;align-items:center;gap:22px}
+.circle{width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.22);color:#fff;font-size:24px;cursor:pointer}
+.record{width:82px;height:82px;border-radius:50%;border:5px solid #00bf8f;background:#fff;cursor:pointer;position:relative}
+.record:after{content:'';position:absolute;inset:16px;background:#00bf8f;border-radius:50%}
+.recording .record{background:#ff3b30;border-color:#fff}.recording .record:after{inset:24px;border-radius:6px;background:#fff}
+.hint{text-align:center;color:#fff;font-size:12px;margin-top:12px;opacity:.9}
+.post{padding:12px;background:#111;height:100%;overflow:auto}
+.card{background:#181818;border-radius:14px;padding:12px;color:#fff;margin-bottom:12px}
+.card label{display:block;font-size:12px;color:#bbb;margin-bottom:6px}
+.card input,.card textarea{width:100%;background:#0e0e0e;color:#fff;border:1px solid #333;border-radius:8px;padding:10px;font:inherit}
+.card textarea{min-height:70px;resize:vertical}
+.btn{width:100%;border:0;border-radius:10px;padding:12px;font-weight:800;cursor:pointer}
+.btn.primary{background:#00bf8f;color:#fff}.btn.secondary{background:#2a2a2a;color:#fff;margin-top:8px}
+.feed{padding:12px;height:100%;overflow:auto;background:#0f0f0f}
+.vine{background:#171717;border-radius:14px;overflow:hidden;color:#fff;margin-bottom:12px;border:1px solid #242424}
+.vine .media{height:210px;display:flex;align-items:center;justify-content:center;font-size:64px;position:relative}
+.vine .meta{padding:10px 12px}
+.vine .cap{font-size:14px;margin-bottom:8px;line-height:1.4}
+.vine .sub{font-size:12px;color:#bbb;margin-bottom:8px}
+.actions{display:flex;gap:8px}.actions button{flex:1;border:0;background:#262626;color:#fff;padding:8px;border-radius:8px;cursor:pointer;font-weight:700}
+.actions button.liked{background:#00bf8f;color:#00382a}
+.empty{color:#bbb;text-align:center;padding:40px 12px;font-size:14px}
+.side{color:#063a2c}
+.side h1{font-size:clamp(28px,4vw,42px);line-height:1;margin-bottom:10px;color:#00382a}
+.side p{font-size:15px;line-height:1.6;margin-bottom:14px;max-width:520px}
+.tips{background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.3);border-radius:16px;padding:14px}
+.tips li{margin:8px 0 8px 18px}
+@media (max-width:860px){.shell{grid-template-columns:1fr;justify-items:center}.side{max-width:390px}.phone{min-height:640px}.view{height:640px}}
+@media (max-width:420px){body{padding:10px;padding-top:60px}.phone{border-radius:22px}.view,.phone{min-height:620px;height:620px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="phone" id="phone">
+    <div class="topbar"><div class="logo">VINE</div><div id="timeLeft">6.0s</div></div>
+    <div class="tabs">
+      <button class="active" data-view="cameraView">Camera</button>
+      <button data-view="postView">Post</button>
+      <button data-view="feedView">Feed</button>
+    </div>
+
+    <section class="view active" id="cameraView">
+      <div class="camera" id="camera">
+        <div class="progress" id="progress"></div>
+        <div class="hud"><div><span class="rec-dot"></span><span id="recLabel">READY</span></div><div id="segCount">0 clips</div></div>
+        <div class="preview" id="preview"><div id="sceneIcon">🌟</div></div>
+        <div class="segments" id="segments"></div>
+        <div class="controls">
+          <div class="row">
+            <button class="circle" id="switchBtn" title="Switch scene">🔄</button>
+            <button class="record" id="recordBtn" aria-label="Hold to record"></button>
+            <button class="circle" id="deleteBtn" title="Delete last clip">🗑️</button>
+          </div>
+          <div class="hint">Hold to record • Release to pause • 6 seconds total</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="postView">
+      <div class="post">
+        <div class="card">
+          <label>Preview</label>
+          <div id="postPreview" style="height:220px;border-radius:10px;background:linear-gradient(135deg,#667eea,#764ba2);display:flex;align-items:center;justify-content:center;font-size:64px">🌟</div>
+        </div>
+        <div class="card">
+          <label for="caption">Caption</label>
+          <textarea id="caption" maxlength="120" placeholder="Do it for the Vine..."></textarea>
+          <label for="channel" style="margin-top:10px">Channel</label>
+          <input id="channel" maxlength="24" placeholder="Comedy" value="Comedy">
+          <button class="btn primary" id="postBtn" style="margin-top:12px">Post to Vine</button>
+          <button class="btn secondary" id="newBtn">New Recording</button>
+          <div id="postStatus" style="font-size:12px;color:#bbb;margin-top:10px;min-height:18px"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="feedView">
+      <div class="feed" id="feed"></div>
+    </section>
+  </div>
+
+  <div class="side">
+    <h1>Vine Creator</h1>
+    <p>Make a looping 6-second masterpiece. Record in bursts, swap scenes, write a caption, and post it to your feed.</p>
+    <div class="tips">
+      <strong>Interactive flows</strong>
+      <ul>
+        <li><b>Record:</b> hold the button to capture clips until the 6-second bar fills.</li>
+        <li><b>Edit:</b> delete the last clip or switch scenes between takes.</li>
+        <li><b>Publish:</b> add a caption, post to feed, then like/revine posts.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const MAX=6000;
+  let recording=false, total=0, segStart=0, raf=null;
+  let segments=[]; // {duration}
+  const scenes=[
+    {icon:'🌟',bg:'linear-gradient(135deg,#667eea 0%,#764ba2 100%)',label:'Scene 1'},
+    {icon:'😂',bg:'linear-gradient(135deg,#f093fb 0%,#f5576c 100%)',label:'Scene 2'},
+    {icon:'🎵',bg:'linear-gradient(135deg,#4facfe 0%,#00f2fe 100%)',label:'Scene 3'},
+    {icon:'🛹',bg:'linear-gradient(135deg,#43e97b 0%,#38f9d7 100%)',label:'Scene 4'},
+    {icon:'🐸',bg:'linear-gradient(135deg,#f6d365 0%,#fda085 100%)',label:'Scene 5'}
+  ];
+  let sceneIdx=0;
+  const feed=[
+    {icon:'😂',bg:scenes[1].bg,caption:'When the Wi-Fi reconnects at 1 bar',channel:'Comedy',likes:124,revines:18,liked:false,loop:6.0},
+    {icon:'🛹',bg:scenes[3].bg,caption:'Six seconds is all I needed.',channel:'Sports',likes:88,revines:9,liked:false,loop:6.0}
+  ];
+  const $=id=>document.getElementById(id);
+  const preview=$('preview'), icon=$('sceneIcon');
+
+  function showView(id){
+    document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));
+    document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));
+    if(id==='feedView') renderFeed();
+    if(id==='postView') renderPostPreview();
+  }
+  document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>showView(b.dataset.view));
+
+  function currentTotal(now=performance.now()){ const extra=recording?Math.max(0,now-segStart):0; return Math.min(MAX,total+extra); }
+  function renderSegments(){
+    const wrap=$('segments'); wrap.innerHTML='';
+    const totalSegs=Math.max(6,segments.length+(recording?1:0));
+    for(let i=0;i<totalSegs;i++){
+      const d=document.createElement('div'); d.className='seg'; const s=document.createElement('span');
+      if(segments[i]) s.style.width='100%';
+      else if(recording && i===segments.length){ const cur=currentTotal()-total; const denom=Math.max(200,MAX-total); s.style.width=Math.min(100,cur/denom*100)+'%'; }
+      d.appendChild(s); wrap.appendChild(d);
+    }
+    $('segCount').textContent=segments.length+' clip'+(segments.length===1?'':'s');
+  }
+  function renderHUD(){
+    const t=currentTotal(); const left=Math.max(0,(MAX-t)/1000).toFixed(1);
+    $('timeLeft').textContent=left+'s'; $('progress').style.width=(t/MAX*100)+'%';
+    $('recLabel').textContent=recording?'REC':(t>=MAX?'DONE':'READY');
+    $('camera').classList.toggle('recording',recording);
+    renderSegments();
+  }
+  function setScene(i){
+    sceneIdx=(i+scenes.length)%scenes.length; const s=scenes[sceneIdx];
+    preview.style.background=s.bg; icon.textContent=s.icon;
+  }
+  function addSceneText(){
+    const t=document.createElement('div'); t.className='scene-text'; t.textContent=scenes[sceneIdx].label;
+    t.style.left=(15+Math.random()*45)+'%'; t.style.top=(20+Math.random()*40)+'%'; preview.appendChild(t);
+    setTimeout(()=>t.remove(),700);
+  }
+  function tick(now){
+    if(!recording) return;
+    renderHUD();
+    if(currentTotal(now)>=MAX){ stopRecording(); return; }
+    raf=requestAnimationFrame(tick);
+  }
+  function startRecording(){
+    if(recording || total>=MAX) return;
+    recording=true; segStart=performance.now(); addSceneText(); renderHUD(); raf=requestAnimationFrame(tick);
+  }
+  function stopRecording(){
+    if(!recording) return;
+    recording=false; cancelAnimationFrame(raf); raf=null;
+    const dur=Math.min(MAX-total, performance.now()-segStart);
+    if(dur>120) segments.push({duration:dur});
+    total=segments.reduce((a,b)=>a+b.duration,0);
+    renderHUD();
+    if(total>=MAX) { $('postStatus').textContent='6 seconds captured! Add a caption and post it.'; showView('postView'); }
+  }
+  function resetAll(){
+    recording=false; cancelAnimationFrame(raf); total=0; segments=[]; $('caption').value=''; $('channel').value='Comedy'; $('postStatus').textContent='New recording ready.';
+    setScene(0); renderHUD(); showView('cameraView');
+  }
+  function renderPostPreview(){
+    const s=scenes[sceneIdx];
+    const p=$('postPreview'); p.style.background=s.bg; p.textContent=s.icon;
+    $('postStatus').textContent=total>=MAX?'Ready to post your 6-second Vine.':'Record a full 6 seconds for the classic Vine feel, or post what you have.';
+  }
+  function renderFeed(){
+    const f=$('feed');
+    f.innerHTML = feed.map((v,i)=>`
+      <article class="vine">
+        <div class="media" style="background:${v.bg}"><span>${v.icon}</span><div style="position:absolute;bottom:8px;right:10px;font-size:12px;background:rgba(0,0,0,.45);padding:4px 7px;border-radius:999px">${v.loop.toFixed(1)}s loop</div></div>
+        <div class="meta">
+          <div class="cap">${escapeHtml(v.caption)}</div>
+          <div class="sub">#${escapeHtml(v.channel)} · ${v.revines} revines</div>
+          <div class="actions">
+            <button class="${v.liked?'liked':''}" data-like="${i}">${v.liked?'♥':'♡'} ${v.likes}</button>
+            <button data-revine="${i}">🔁 Revine</button>
+          </div>
+        </div>
+      </article>`).join('') || '<div class="empty">No vines yet. Record something iconic.</div>';
+    f.querySelectorAll('[data-like]').forEach(b=>b.onclick=()=>{ const v=feed[+b.dataset.like]; v.liked=!v.liked; v.likes+=v.liked?1:-1; renderFeed(); });
+    f.querySelectorAll('[data-revine]').forEach(b=>b.onclick=()=>{ const v=feed[+b.dataset.revine]; v.revines++; feed.unshift({...v,caption:'RV: '+v.caption,likes:0,revines:0,liked:false}); renderFeed(); });
+  }
+  function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+  $('recordBtn').addEventListener('mousedown',startRecording);
+  $('recordBtn').addEventListener('mouseup',stopRecording);
+  $('recordBtn').addEventListener('mouseleave',()=>{ if(recording) stopRecording(); });
+  $('recordBtn').addEventListener('touchstart',e=>{e.preventDefault();startRecording();},{passive:false});
+  $('recordBtn').addEventListener('touchend',e=>{e.preventDefault();stopRecording();},{passive:false});
+  $('switchBtn').onclick=()=>{ setScene(sceneIdx+1); renderPostPreview(); };
+  $('deleteBtn').onclick=()=>{ if(recording||!segments.length) return; segments.pop(); total=segments.reduce((a,b)=>a+b.duration,0); $('postStatus').textContent='Deleted last clip.'; renderHUD(); };
+  $('postBtn').onclick=()=>{
+    if(!segments.length){ $('postStatus').textContent='Record at least one clip before posting.'; return; }
+    const caption=$('caption').value.trim()||'Untitled Vine';
+    const channel=$('channel').value.trim()||'Comedy';
+    const s=scenes[sceneIdx];
+    feed.unshift({icon:s.icon,bg:s.bg,caption,channel,likes:0,revines:0,liked:false,loop:Math.max(1,+(total/1000).toFixed(1))});
+    $('postStatus').textContent='Posted! Check the Feed tab.';
+    showView('feedView');
+  };
+  $('newBtn').onclick=resetAll;
+
+  setScene(0); renderHUD(); renderFeed();
+})();
+</script>
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

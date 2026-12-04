@@ -6,76 +6,92 @@
 <title>Snapchat (2013) - Stories</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { background: #fffc00; height: 100vh; display: flex; align-items: center; justify-content: center; gap: 50px; font-family: 'Avenir Next', 'Helvetica Neue', Arial, sans-serif; }
-  .phone { width: 300px; height: 600px; background: #111; border-radius: 40px; padding: 14px; box-shadow: 0 25px 60px rgba(0,0,0,0.35); }
+  body { background: #fffc00; min-height: 100vh; display: flex; align-items: center; justify-content: center; gap: 40px; font-family: 'Avenir Next', 'Helvetica Neue', Arial, sans-serif; padding:20px; }
+  .phone { width: 320px; max-width:100%; height: 640px; background: #111; border-radius: 40px; padding: 14px; box-shadow: 0 25px 60px rgba(0,0,0,0.35); flex:0 0 auto; }
   .screen { width: 100%; height: 100%; border-radius: 28px; overflow: hidden; position: relative; background: #000; }
   .page { position: absolute; inset: 0; display: none; flex-direction: column; }
   .page.on { display: flex; }
   .camera { background: linear-gradient(160deg, #3a6073, #16222a); color: #fff; }
-  .viewfinder { flex: 1; display: flex; align-items: center; justify-content: center; font-size: 120px; position: relative; }
-  .cam-top { position: absolute; top: 30px; left: 16px; right: 16px; display: flex; justify-content: space-between; font-size: 20px; z-index: 2; }
-  .cam-top span { cursor: pointer; }
-  .shutter-row { display: flex; justify-content: space-around; align-items: center; padding: 20px 0 26px; }
-  .shutter { width: 70px; height: 70px; border-radius: 50%; border: 6px solid #fff; background: transparent; cursor: pointer; }
+  .viewfinder { flex: 1; display: flex; align-items: center; justify-content: center; font-size: 120px; position: relative; user-select:none; }
+  .cam-top { position: absolute; top: 28px; left: 16px; right: 16px; display: flex; justify-content: space-between; font-size: 20px; z-index: 2; }
+  .cam-top span, .icon-btn { cursor: pointer; user-select:none; }
+  .ghost-name { position:absolute; bottom:18px; left:0; right:0; text-align:center; font-size:12px; opacity:.85; }
+  .shutter-row { display: flex; justify-content: space-around; align-items: center; padding: 18px 0 24px; }
+  .shutter { width: 72px; height: 72px; border-radius: 50%; border: 6px solid #fff; background: transparent; cursor: pointer; }
   .shutter:active { background: rgba(255,255,255,0.4); }
-  .nav-btn { font-size: 22px; cursor: pointer; background: none; border: none; color: #fff; }
-  .badge { background: #e8335a; color: #fff; font-size: 10px; border-radius: 8px; padding: 0 5px; vertical-align: top; }
+  .nav-btn { font-size: 22px; cursor: pointer; background: none; border: none; color: inherit; position:relative; }
+  .badge { background: #e8335a; color: #fff; font-size: 10px; border-radius: 8px; padding: 0 5px; position:absolute; top:-4px; right:-8px; min-width:16px; text-align:center; }
   .edit { background: #000; color: #fff; }
-  .edit .snap { flex: 1; display: flex; align-items: center; justify-content: center; font-size: 130px; position: relative; }
-  .caption-bar { position: absolute; left: 0; right: 0; top: 55%; background: rgba(0,0,0,0.55); text-align: center; padding: 6px; font-size: 16px; display: none; }
+  .edit .snap { flex: 1; display: flex; align-items: center; justify-content: center; font-size: 130px; position: relative; overflow:hidden; }
+  .caption-bar { position: absolute; left: 0; right: 0; top: 55%; background: rgba(0,0,0,0.55); text-align: center; padding: 8px 6px; font-size: 16px; display: none; }
   .caption-bar.show { display: block; }
-  .tools { position: absolute; top: 30px; right: 14px; display: flex; flex-direction: column; gap: 14px; font-size: 22px; z-index: 3; }
-  .tools span { cursor: pointer; }
-  canvas.draw { position: absolute; inset: 0; z-index: 2; }
-  .timer-pick { position: absolute; bottom: 90px; left: 14px; background: rgba(0,0,0,0.6); border-radius: 14px; padding: 4px 10px; font-size: 14px; cursor: pointer; z-index: 3; }
+  .tools { position: absolute; top: 28px; right: 14px; display: flex; flex-direction: column; gap: 14px; font-size: 22px; z-index: 3; }
+  .tools span { cursor: pointer; filter: drop-shadow(0 1px 2px rgba(0,0,0,.6)); }
+  canvas.draw { position: absolute; inset: 0; z-index: 2; width:100%; height:100%; }
+  .timer-pick { position: absolute; bottom: 86px; left: 14px; background: rgba(0,0,0,0.6); border-radius: 14px; padding: 4px 10px; font-size: 14px; cursor: pointer; z-index: 3; }
   .edit-bottom { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px 22px; }
-  .send { background: #00b2ff; color: #fff; border: none; border-radius: 20px; padding: 8px 16px; font-weight: bold; cursor: pointer; }
+  .send { background: #00b2ff; color: #fff; border: none; border-radius: 20px; padding: 8px 16px; font-weight: bold; cursor: pointer; font:inherit; }
   .list { background: #fff; color: #222; }
   .list-head { background: #9b55a0; color: #fff; padding: 34px 14px 12px; font-weight: bold; font-size: 18px; display: flex; justify-content: space-between; align-items: center; }
-  .list-head.blue { background: #00b2ff; }
+  .list-head.blue { background: #00b2ff; } .list-head.green { background:#3cb2a0; }
   .rows { flex: 1; overflow-y: auto; }
   .row { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-bottom: 1px solid #eee; cursor: pointer; user-select: none; }
   .row:hover { background: #f6f6f6; }
   .sq { width: 22px; height: 22px; border-radius: 4px; flex-shrink: 0; }
-  .sq.red { background: #e8335a; } .sq.redo { border: 2px solid #e8335a; } .sq.purple { background: #9b55a0; } .sq.blue { border: 2px solid #00b2ff; }
-  .ring { width: 40px; height: 40px; border-radius: 50%; border: 3px solid #9b55a0; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+  .sq.red { background: #e8335a; } .sq.redo { border: 2px solid #e8335a; background:#fff; } .sq.purple { background: #9b55a0; } .sq.blue { border: 2px solid #00b2ff; background:#fff; }
+  .ring { width: 42px; height: 42px; border-radius: 50%; border: 3px solid #9b55a0; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
   .ring.seen { border-color: #ccc; }
-  .row .n { font-weight: bold; } .row .s { font-size: 11px; color: #888; }
-  .check { margin-left: auto; width: 20px; height: 20px; border-radius: 50%; border: 2px solid #ccc; }
+  .row .n { font-weight: bold; } .row .s { font-size: 11px; color: #888; margin-top:2px; }
+  .check { margin-left: auto; width: 22px; height: 22px; border-radius: 50%; border: 2px solid #ccc; flex:0 0 22px; }
   .check.on { background: #00b2ff; border-color: #00b2ff; }
   .viewer { position: absolute; inset: 0; background: #000; color: #fff; display: none; flex-direction: column; z-index: 20; }
   .viewer.on { display: flex; }
   .viewer .snap { flex: 1; display: flex; align-items: center; justify-content: center; font-size: 130px; position: relative; }
-  .viewer .cap { position: absolute; left: 0; right: 0; top: 58%; background: rgba(0,0,0,0.55); text-align: center; padding: 6px; font-size: 16px; }
-  .viewer .count { position: absolute; top: 30px; right: 16px; width: 34px; height: 34px; border-radius: 50%; border: 3px solid #fff; display: flex; align-items: center; justify-content: center; font-weight: bold; }
-  .viewer .progress { position: absolute; top: 24px; left: 12px; right: 60px; display: flex; gap: 3px; }
+  .viewer .cap { position: absolute; left: 0; right: 0; top: 58%; background: rgba(0,0,0,0.55); text-align: center; padding: 8px 6px; font-size: 16px; }
+  .viewer .count { position: absolute; top: 30px; right: 16px; width: 36px; height: 36px; border-radius: 50%; border: 3px solid #fff; display: flex; align-items: center; justify-content: center; font-weight: bold; background:rgba(0,0,0,.2); }
+  .viewer .progress { position: absolute; top: 24px; left: 12px; right: 62px; display: flex; gap: 3px; }
   .viewer .progress div { flex: 1; height: 3px; background: rgba(255,255,255,0.35); border-radius: 2px; overflow: hidden; }
   .viewer .progress div span { display: block; height: 100%; background: #fff; width: 0; }
-  .viewer .hold { position: absolute; bottom: 20px; left: 0; right: 0; text-align: center; font-size: 12px; opacity: 0.7; }
-  .alert { position: absolute; top: 40px; left: 14px; right: 14px; background: #fff; color: #222; border-radius: 10px; padding: 10px; font-size: 12px; z-index: 30; box-shadow: 0 4px 16px rgba(0,0,0,0.4); display: none; }
+  .viewer .hold { position: absolute; bottom: 16px; left: 0; right: 0; text-align: center; font-size: 12px; opacity: 0.9; padding:0 10px; }
+  .viewer .reply-bar { position:absolute; bottom:44px; left:12px; right:12px; display:flex; gap:6px; }
+  .viewer .reply-bar input { flex:1; padding:8px 10px; border-radius:18px; border:none; font:13px Arial; }
+  .viewer .reply-bar button { border:none; border-radius:18px; padding:8px 12px; background:#00b2ff; color:#fff; font-weight:bold; cursor:pointer; }
+  .alert { position: absolute; top: 42px; left: 14px; right: 14px; background: #fff; color: #222; border-radius: 10px; padding: 10px; font-size: 12px; z-index: 30; box-shadow: 0 4px 16px rgba(0,0,0,0.4); display: none; }
   .alert.on { display: block; }
+  .chat-list .msg { padding:12px 14px; border-bottom:1px solid #eee; font-size:13px; }
+  .chat-list .msg b { color:#9b55a0; }
+  .chat-compose { padding:10px; border-top:1px solid #eee; background:#fafafa; display:flex; gap:6px; }
+  .chat-compose input { flex:1; padding:8px; border:1px solid #ccc; border-radius:18px; font:13px Arial; }
+  .chat-compose button { border:none; background:#3cb2a0; color:#fff; border-radius:18px; padding:8px 12px; font-weight:bold; cursor:pointer; }
+  .profile-card { padding:16px; }
+  .profile-card .big { width:80px; height:80px; border-radius:50%; background:#fffc00; display:flex; align-items:center; justify-content:center; font-size:42px; margin:0 auto 10px; }
+  .profile-card h3 { text-align:center; margin-bottom:4px; }
+  .profile-card p { text-align:center; font-size:12px; color:#666; margin-bottom:14px; }
+  .setting { display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px solid #eee; font-size:13px; }
+  .setting button { border:none; background:#eee; padding:6px 10px; border-radius:14px; cursor:pointer; font-weight:bold; }
   .info { max-width: 360px; color: #222; line-height: 1.6; font-size: 14px; }
   .info h1 { font-size: 36px; margin-bottom: 8px; }
   .info .box { background: rgba(0,0,0,0.07); padding: 10px; border-radius: 8px; margin-top: 10px; }
+  @media (max-width: 760px) { body{flex-direction:column; gap:20px;} .info{max-width:320px;} }
 </style>
 </head>
 <body>
 <div class="phone"><div class="screen">
   <div class="page camera on" id="p-camera">
-    <div class="cam-top"><span onclick="flip()">🔄</span><span>⚡</span></div>
-    <div class="viewfinder" id="vf">🙂</div>
+    <div class="cam-top"><span onclick="flip()" title="Flip camera">🔄</span><span onclick="show('profile')" title="Profile">👻</span></div>
+    <div class="viewfinder" id="vf">🙂<div class="ghost-name" id="camHint">Tap shutter to snap</div></div>
     <div class="shutter-row">
-      <button class="nav-btn" onclick="show('inbox')">☰ <span class="badge" id="inboxBadge">2</span></button>
-      <button class="shutter" onclick="takeSnap()"></button>
-      <button class="nav-btn" onclick="show('stories')">⋮⋮ <span class="badge" id="storyBadge">3</span></button>
+      <button class="nav-btn" onclick="show('inbox')" aria-label="Inbox">☰ <span class="badge" id="inboxBadge"></span></button>
+      <button class="shutter" onclick="takeSnap()" aria-label="Take snap"></button>
+      <button class="nav-btn" onclick="show('stories')" aria-label="Stories">⋮⋮ <span class="badge" id="storyBadge"></span></button>
     </div>
   </div>
 
   <div class="page edit" id="p-edit">
-    <div class="snap" id="editSnap"><span id="editEm">🙂</span><div class="caption-bar" id="capBar"></div><canvas class="draw" id="draw" width="272" height="480"></canvas></div>
-    <div class="tools"><span onclick="caption()">T</span><span onclick="toggleDraw()" id="pen">✏️</span><span onclick="clearDraw()">↺</span></div>
+    <div class="snap" id="editSnap"><span id="editEm">🙂</span><div class="caption-bar" id="capBar"></div><canvas class="draw" id="draw"></canvas></div>
+    <div class="tools"><span onclick="caption()" title="Add caption">T</span><span onclick="toggleDraw()" id="pen" title="Draw">✏️</span><span onclick="clearDraw()" title="Clear drawing">↺</span></div>
     <div class="timer-pick" onclick="cycleTimer()">⏱ <span id="tsec">3</span>s</div>
-    <div class="edit-bottom"><button class="nav-btn" onclick="show('camera')">✕</button><button class="nav-btn" onclick="toast('Saved to Camera Roll')">⬇</button><button class="send" onclick="show('send')">Send ➤</button></div>
+    <div class="edit-bottom"><button class="nav-btn" onclick="show('camera')" style="color:#fff">✕</button><button class="nav-btn" onclick="saveMemory()" style="color:#fff">⬇</button><button class="send" onclick="show('send')">Send ➤</button></div>
   </div>
 
   <div class="page list" id="p-send">
@@ -85,7 +101,7 @@
   </div>
 
   <div class="page list" id="p-inbox">
-    <div class="list-head"><span>Snapchat</span><span style="cursor:pointer" onclick="show('camera')">📷</span></div>
+    <div class="list-head"><span>Inbox</span><span style="cursor:pointer" onclick="show('camera')">📷</span></div>
     <div class="rows" id="inboxRows"></div>
   </div>
 
@@ -94,40 +110,68 @@
     <div class="rows" id="storyRows"></div>
   </div>
 
-  <div class="viewer" id="viewer" onmousedown="hold=true" onmouseup="hold=false" onmouseleave="hold=false">
+  <div class="page list" id="p-chat">
+    <div class="list-head green"><span id="chatTitle">Chat</span><span style="cursor:pointer" onclick="show('inbox')">←</span></div>
+    <div class="rows chat-list" id="chatRows" style="background:#fff"></div>
+    <div class="chat-compose"><input id="chatInput" placeholder="Send a chat..." maxlength="120"><button onclick="sendChat()">Send</button></div>
+  </div>
+
+  <div class="page list" id="p-profile">
+    <div class="list-head" style="background:#333"><span>My Profile</span><span style="cursor:pointer" onclick="show('camera')">✕</span></div>
+    <div class="rows" style="background:#fff">
+      <div class="profile-card">
+        <div class="big">👻</div>
+        <h3 id="profileName">museum_ghost</h3>
+        <p id="profileScore">Score: 1240 · Friends: 5</p>
+        <div class="setting"><span>Notifications</span><button id="notifBtn" onclick="toggleNotif()">On</button></div>
+        <div class="setting"><span>Auto-save Memories</span><button id="memBtn" onclick="toggleMem()">On</button></div>
+        <div class="setting"><span>My Story views</span><button onclick="toast('My Story has ' + myStoryViews + ' views')">View</button></div>
+        <div class="setting"><span>Clear Memories</span><button onclick="clearMemories()">Clear</button></div>
+        <div style="margin-top:14px;font-size:12px;color:#666;line-height:1.5">Memories saved: <b id="memCount">0</b><div id="memList" style="margin-top:8px"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="viewer" id="viewer">
     <div class="progress" id="vprog"></div>
     <div class="count" id="vcount">3</div>
     <div class="snap"><span id="vem"></span><div class="cap" id="vcap"></div></div>
-    <div class="hold" id="vhold">Tap to skip</div>
+    <div class="reply-bar" id="replyBar"><input id="replyInput" placeholder="Send a chat reply..." maxlength="100"><button onclick="sendReply()">Send</button></div>
+    <div class="hold" id="vhold">Tap to skip · Hold to pause</div>
   </div>
   <div class="alert" id="alert"></div>
 </div></div>
 
 <div class="info">
   <h1>Snapchat Stories</h1>
-  <p>Snapchat (2011) made photos disappear. You held your finger on a snap to view it for 1-10 seconds, and then it was gone. In October 2013 <b>Stories</b> arrived: a 24-hour reel of snaps that all your friends could watch. Instagram copied the idea in 2016, followed by WhatsApp, Facebook, YouTube and even LinkedIn.</p>
-  <div class="box">📸 Snap a photo, add a caption or doodle, set the timer, then send it to friends or post it to <b>My Story</b>. Red squares are unopened snaps, and you can replay one once.</div>
-  <div class="box">⚠ Take a screenshot (the 📸 button while viewing) and the sender is notified, just as in the original app.</div>
+  <p>Snapchat (2011) made photos disappear. You held to view a snap for seconds, and then it was gone. In October 2013 <b>Stories</b> arrived: a 24-hour reel of snaps friends could watch. Everyone else copied it.</p>
+  <div class="box">📸 <b>Flow 1:</b> Snap a photo, add a caption or doodle, set the timer, then send it to friends or post to <b>My Story</b>.</div>
+  <div class="box">💬 <b>Flow 2:</b> Open inbox snaps/stories, replay once when allowed, screenshot (with notification), and send chat replies.</div>
+  <div class="box">👻 <b>Flow 3:</b> Manage your profile, notifications, and saved Memories from snaps you keep.</div>
 </div>
 
 <script>
 const $ = id => document.getElementById(id);
-const faces = ['🙂', '😜', '🤪', '😎', '🥳', '😱', '🐶', '🍕', '🌅'];
-const friends = ['Alex', 'Jordan', 'Sam', 'Taylor', 'Riley'];
-let face = 0, timer = 3, drawOn = false, cur = { em: '🙂', cap: '', timer: 3 };
+const faces = ['🙂','😜','🤪','😎','🥳','😱','🐶','🍕','🌅','👻'];
+const friends = ['Alex','Jordan','Sam','Taylor','Riley'];
+let face = 0, timer = 3, drawOn = false, cur = { em:'🙂', cap:'', timer:3, drawing:null };
 const inbox = [
-  { from: 'Jordan', em: '😜', cap: 'look at this lol', t: 5, opened: false, replayed: false, time: '2m' },
-  { from: 'Sam', em: '🍕', cap: 'lunch 🤤', t: 3, opened: false, replayed: false, time: '15m' },
-  { from: 'Alex', em: '🏖', cap: '', t: 4, opened: true, replayed: true, time: '1h' },
+  { from:'Jordan', em:'😜', cap:'look at this lol', t:5, opened:false, replayed:false, time:'2m' },
+  { from:'Sam', em:'🍕', cap:'lunch 🤤', t:3, opened:false, replayed:false, time:'15m' },
+  { from:'Alex', em:'🏖', cap:'', t:4, opened:true, replayed:true, time:'1h' },
 ];
 const stories = [
-  { who: 'Taylor', snaps: [{ em: '🎉', cap: 'party time' }, { em: '🎂', cap: 'happy bday me!' }, { em: '🥳', cap: '' }], seen: false, time: '3h' },
-  { who: 'Riley', snaps: [{ em: '🌃', cap: 'city lights' }, { em: '🍜', cap: 'ramen run' }], seen: false, time: '8h' },
-  { who: 'Jordan', snaps: [{ em: '🐱', cap: 'my cat judging me' }], seen: false, time: '20h' },
+  { who:'Taylor', snaps:[{em:'🎉',cap:'party time',timer:3},{em:'🎂',cap:'happy bday me!',timer:3},{em:'🥳',cap:'',timer:3}], seen:false, time:'3h' },
+  { who:'Riley', snaps:[{em:'🌃',cap:'city lights',timer:3},{em:'🍜',cap:'ramen run',timer:3}], seen:false, time:'8h' },
+  { who:'Jordan', snaps:[{em:'🐱',cap:'my cat judging me',timer:3}], seen:false, time:'20h' },
 ];
 const myStory = [];
+let myStoryViews = 0;
 const selected = new Set();
-let hold = false;
+const chats = { Jordan:[{from:'Jordan',text:'ur snap was wild'}], Sam:[{from:'Sam',text:'pizza again??'}], Alex:[{from:'Alex',text:'beach day was elite'}], Taylor:[], Riley:[] };
+let activeChat = 'Jordan';
+let notifications = true, autoMem = true, memories = [];
+let hold = false, pTimer = null, viewerCtx = null;
 
 function show(p) {
   document.querySelectorAll('.page').forEach(x => x.classList.remove('on'));
@@ -135,117 +179,177 @@ function show(p) {
   if (p === 'inbox') renderInbox();
   if (p === 'stories') renderStories();
   if (p === 'send') renderSend();
+  if (p === 'chat') renderChat();
+  if (p === 'profile') renderProfile();
   updateBadges();
 }
-function flip() { face = (face + 1) % faces.length; $('vf').textContent = faces[face]; }
-function takeSnap() {
-  cur = { em: faces[face], cap: '', timer };
-  $('editEm').textContent = cur.em; $('capBar').classList.remove('show'); clearDraw();
-  $('p-camera').animate([{ background: '#fff' }, { background: '' }], { duration: 200 });
+function updateBadges(){
+  const i = inbox.filter(s=>!s.opened).length;
+  const s = stories.filter(s=>!s.seen).length;
+  $('inboxBadge').textContent = i || ''; $('inboxBadge').style.display = i?'inline-block':'none';
+  $('storyBadge').textContent = s || ''; $('storyBadge').style.display = s?'inline-block':'none';
+}
+function toast(t) { const a=$('alert'); a.textContent=t; a.classList.add('on'); clearTimeout(toast._t); toast._t=setTimeout(()=>a.classList.remove('on'),1800); }
+function flip(){ face=(face+1)%faces.length; $('vf').firstChild.textContent=faces[face]; }
+function takeSnap(){
+  cur = { em:faces[face], cap:'', timer, drawing:null };
+  $('editEm').textContent = cur.em; $('capBar').classList.remove('show'); $('capBar').textContent=''; clearDraw();
   show('edit');
 }
-function caption() {
+function caption(){
   const c = prompt('Caption:', cur.cap);
   if (c === null) return;
-  cur.cap = c; $('capBar').textContent = c; $('capBar').classList.toggle('show', !!c);
+  cur.cap = c.trim().slice(0,60); $('capBar').textContent = cur.cap; $('capBar').classList.toggle('show', !!cur.cap);
 }
-function cycleTimer() { timer = timer % 10 + 1; cur.timer = timer; $('tsec').textContent = timer; }
+function cycleTimer(){ timer = timer % 10 + 1; cur.timer = timer; $('tsec').textContent = timer; }
 
-const cv = $('draw'), g = cv.getContext('2d');
-let drawing = false;
-function toggleDraw() { drawOn = !drawOn; $('pen').style.filter = drawOn ? 'drop-shadow(0 0 4px #fffc00)' : ''; cv.style.pointerEvents = drawOn ? 'auto' : 'none'; }
-cv.style.pointerEvents = 'none';
-function pos(e) { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height]; }
-cv.onmousedown = e => { drawing = true; const [x, y] = pos(e); g.beginPath(); g.moveTo(x, y); };
-cv.onmousemove = e => { if (!drawing) return; const [x, y] = pos(e); g.strokeStyle = '#fffc00'; g.lineWidth = 5; g.lineCap = 'round'; g.lineTo(x, y); g.stroke(); };
-cv.onmouseup = cv.onmouseleave = () => drawing = false;
-function clearDraw() { g.clearRect(0, 0, cv.width, cv.height); cur.drawing = null; }
-
-function renderSend() {
-  $('sendRows').innerHTML = `<div class="row" onclick="tog('__story')"><div class="ring">⭐</div><div><div class="n">My Story</div><div class="s">All friends · 24 hours</div></div><div class="check ${selected.has('__story') ? 'on' : ''}"></div></div>` +
-    friends.map(f => `<div class="row" onclick="tog('${f}')"><div class="sq blue"></div><div class="n">${f}</div><div class="check ${selected.has(f) ? 'on' : ''}"></div></div>`).join('');
+// Drawing
+const cv = $('draw'); const g = cv.getContext('2d');
+function sizeCanvas(){
+  const r = $('editSnap').getBoundingClientRect();
+  cv.width = Math.max(1, Math.floor(r.width)); cv.height = Math.max(1, Math.floor(r.height));
 }
-function tog(k) { selected.has(k) ? selected.delete(k) : selected.add(k); renderSend(); }
-function doSend() {
+window.addEventListener('resize', sizeCanvas);
+function toggleDraw(){ drawOn=!drawOn; $('pen').style.filter = drawOn ? 'drop-shadow(0 0 4px #fffc00)' : ''; cv.style.pointerEvents = drawOn ? 'auto' : 'none'; toast(drawOn?'Drawing on':'Drawing off'); }
+cv.style.pointerEvents='none';
+let drawing=false;
+function pos(e){ const r=cv.getBoundingClientRect(); const x=(e.touches?e.touches[0].clientX:e.clientX)-r.left; const y=(e.touches?e.touches[0].clientY:e.clientY)-r.top; return [x*cv.width/r.width, y*cv.height/r.height]; }
+function startDraw(e){ if(!drawOn) return; drawing=true; const [x,y]=pos(e); g.beginPath(); g.moveTo(x,y); e.preventDefault(); }
+function moveDraw(e){ if(!drawing) return; const [x,y]=pos(e); g.strokeStyle='#fffc00'; g.lineWidth=5; g.lineCap='round'; g.lineTo(x,y); g.stroke(); e.preventDefault(); }
+function endDraw(){ drawing=false; }
+cv.addEventListener('mousedown',startDraw); cv.addEventListener('mousemove',moveDraw); window.addEventListener('mouseup',endDraw);
+cv.addEventListener('touchstart',startDraw,{passive:false}); cv.addEventListener('touchmove',moveDraw,{passive:false}); cv.addEventListener('touchend',endDraw);
+function clearDraw(){ g.clearRect(0,0,cv.width,cv.height); }
+
+function renderSend(){
+  $('sendRows').innerHTML = `<div class="row" onclick="tog('__story')"><div class="ring">⭐</div><div><div class="n">My Story</div><div class="s">All friends · 24 hours</div></div><div class="check ${selected.has('__story')?'on':''}"></div></div>` +
+    friends.map(f=>`<div class="row" onclick="tog('${f}')"><div class="sq blue"></div><div><div class="n">${f}</div><div class="s">${(chats[f]&&chats[f].length)?'Tap to chat too':'New friend'}</div></div><div class="check ${selected.has(f)?'on':''}"></div></div>`).join('');
+}
+function tog(k){ selected.has(k)?selected.delete(k):selected.add(k); renderSend(); }
+function doSend(){
   if (!selected.size) return toast('Select at least one friend');
   cur.drawing = cv.toDataURL();
   const names = [];
   selected.forEach(k => {
-    if (k === '__story') { myStory.push({ ...cur }); names.push('My Story'); }
-    else names.push(k);
+    if (k === '__story') { myStory.push({...cur}); myStoryViews = 0; names.push('My Story'); }
+    else { names.push(k); if(!chats[k]) chats[k]=[]; }
   });
+  if(autoMem) saveMemory(true);
   selected.clear();
   show('camera');
   toast('Sent to ' + names.join(', '));
   const f = names.find(n => n !== 'My Story');
   if (f) setTimeout(() => {
-    inbox.unshift({ from: f, em: faces[Math.floor(Math.random() * faces.length)], cap: 'haha nice', t: 3, opened: false, replayed: false, time: 'now' });
-    updateBadges(); toast(`New snap from ${f}!`);
-  }, 4000);
+    inbox.unshift({ from:f, em:faces[Math.floor(Math.random()*faces.length)], cap:'haha nice', t:3, opened:false, replayed:false, time:'now' });
+    if(notifications) toast('New snap from ' + f + '!');
+    updateBadges(); if($('p-inbox').classList.contains('on')) renderInbox();
+  }, 3500);
 }
+function saveMemory(silent){
+  memories.unshift({em:cur.em, cap:cur.cap, at:new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})});
+  memories = memories.slice(0,10);
+  renderProfile();
+  if(!silent) toast('Saved to Memories');
+}
+function clearMemories(){ memories=[]; renderProfile(); toast('Memories cleared'); }
 
-function renderInbox() {
-  $('inboxRows').innerHTML = inbox.map((s, i) => `<div class="row" onmousedown="openSnap(${i})"><div class="sq ${s.opened ? 'redo' : 'red'}"></div><div><div class="n">${s.from}</div><div class="s">${s.opened ? (s.replayed ? 'Opened · ' : 'Opened · Press to replay (once) · ') : 'Press and hold to view · '}${s.time}</div></div></div>`).join('');
+function renderInbox(){
+  $('inboxRows').innerHTML = inbox.map((s,i)=>`<div class="row" onclick="openSnap(${i})"><div class="sq ${s.opened?'redo':'red'}"></div><div style="flex:1"><div class="n">${s.from}</div><div class="s">${s.opened ? (s.replayed?'Opened · Replay used · ':'Opened · Tap to replay once · ') : 'Press to view · '}${s.time}</div></div><button class="nav-btn" style="font-size:16px;color:#3cb2a0" onclick="event.stopPropagation();openChat('${s.from}')">💬</button></div>`).join('') +
+    `<div style="padding:10px 14px;font-size:11px;color:#888">Tap 💬 to chat with a friend.</div>`;
 }
-function openSnap(i) {
+function openSnap(i){
   const s = inbox[i];
   if (s.opened && s.replayed) return toast('Snap expired. It\'s gone forever 👻');
   if (s.opened) s.replayed = true; else s.opened = true;
-  play([{ em: s.em, cap: s.cap }], s.t, s.from, () => show('inbox'));
+  play([{em:s.em, cap:s.cap, timer:s.t}], s.t, s.from, () => show('inbox'));
+  renderInbox(); updateBadges();
 }
 
-function renderStories() {
-  const mine = myStory.length ? `<div class="row" onclick="playMine()"><div class="ring">⭐</div><div><div class="n">My Story</div><div class="s">${myStory.length} snap(s) · ${Math.floor(Math.random() * 6) + 1} views</div></div></div>` :
+function renderStories(){
+  const mine = myStory.length ? `<div class="row" onclick="playMine()"><div class="ring">⭐</div><div><div class="n">My Story</div><div class="s">${myStory.length} snap(s) · ${myStoryViews} view(s)</div></div></div>` :
     `<div class="row" onclick="show('camera')"><div class="ring seen">＋</div><div><div class="n">My Story</div><div class="s">Tap the camera to add a snap</div></div></div>`;
-  $('storyRows').innerHTML = mine + '<div style="padding:6px 14px;font-size:11px;color:#888">RECENT UPDATES</div>' +
-    stories.map((s, i) => `<div class="row" onclick="playStory(${i})"><div class="ring ${s.seen ? 'seen' : ''}">${s.snaps[0].em}</div><div><div class="n">${s.who}</div><div class="s">${s.time} ago · expires in ${24 - parseInt(s.time)}h</div></div></div>`).join('');
+  $('storyRows').innerHTML = mine + '<div style="padding:6px 14px;font-size:11px;color:#888;background:#fafafa">RECENT UPDATES</div>' +
+    stories.map((s,i)=>`<div class="row" onclick="playStory(${i})"><div class="ring ${s.seen?'seen':''}">${s.snaps[0].em}</div><div style="flex:1"><div class="n">${s.who}</div><div class="s">${s.time} ago · ${s.snaps.length} snap(s)</div></div><button class="nav-btn" style="font-size:16px;color:#3cb2a0" onclick="event.stopPropagation();openChat('${s.who}')">💬</button></div>`).join('');
 }
-function playStory(i) { const s = stories[i]; s.seen = true; play(s.snaps, 3, s.who, () => show('stories')); }
-function playMine() { play(myStory, 3, 'My Story', () => show('stories')); }
+function playStory(i){ const s=stories[i]; s.seen=true; play(s.snaps.map(x=>({em:x.em,cap:x.cap,timer:x.timer||3})), 3, s.who, ()=>show('stories')); renderStories(); updateBadges(); }
+function playMine(){ myStoryViews += 1; play(myStory.map(x=>({em:x.em,cap:x.cap,timer:x.timer||3})), 3, 'My Story', ()=>show('stories')); }
 
-let pTimer;
-function play(snaps, sec, who, done) {
-  const v = $('viewer'); v.classList.add('on');
-  $('vprog').innerHTML = snaps.map(() => '<div><span></span></div>').join('');
-  let idx = 0, left = sec * 10;
-  const bars = () => $('vprog').querySelectorAll('span');
-  function load() {
-    const s = snaps[idx];
-    $('vem').textContent = s.em; $('vcap').textContent = s.cap || ''; $('vcap').style.display = s.cap ? 'block' : 'none';
-    left = (s.timer || sec) * 10;
+function play(snaps, sec, who, done){
+  viewerCtx = { who, done };
+  const v=$('viewer'); v.classList.add('on');
+  $('vprog').innerHTML = snaps.map(()=>'<div><span></span></div>').join('');
+  let idx=0, left=(snaps[0].timer||sec)*10, total=left;
+  const bars = ()=>$('vprog').querySelectorAll('span');
+  function load(){
+    const s=snaps[idx];
+    $('vem').textContent=s.em; $('vcap').textContent=s.cap||''; $('vcap').style.display=s.cap?'block':'none';
+    left=(s.timer||sec)*10; total=left; $('vcount').textContent=Math.ceil(left/10);
   }
   load();
-  $('vhold').innerHTML = `${who} · tap to skip · <span style="cursor:pointer" onclick="event.stopPropagation();screenshot('${who}')">📸 screenshot</span>`;
-  v.onclick = () => { left = 0; };
+  $('vhold').innerHTML = `${who} · tap to skip · hold to pause · <span style="cursor:pointer;text-decoration:underline" onclick="event.stopPropagation();screenshot('${who}')">screenshot</span>`;
+  v.onmousedown = (e)=>{ if(e.target.closest('.reply-bar')) return; hold=true; };
+  v.onmouseup = ()=>{ hold=false; };
+  v.onmouseleave = ()=>{ hold=false; };
+  v.onclick = (e)=>{ if(e.target.closest('.reply-bar')||e.target.closest('input')||e.target.closest('button')) return; left=0; };
   clearInterval(pTimer);
-  const total = left;
-  pTimer = setInterval(() => {
-    if (hold) return;
+  pTimer = setInterval(()=>{
+    if(hold) return;
     left--;
-    $('vcount').textContent = Math.ceil(left / 10);
-    const b = bars()[idx]; if (b) b.style.width = (100 - left / total * 100) + '%';
-    if (left <= 0) {
-      if (b) b.style.width = '100%';
+    $('vcount').textContent = Math.max(0, Math.ceil(left/10));
+    const b=bars()[idx]; if(b) b.style.width = Math.max(0, 100-left/total*100)+'%';
+    if(left<=0){
+      if(b) b.style.width='100%';
       idx++;
-      if (idx >= snaps.length) { clearInterval(pTimer); v.classList.remove('on'); done(); return; }
+      if(idx>=snaps.length){ clearInterval(pTimer); v.classList.remove('on'); done(); return; }
       load();
     }
-  }, 100);
+  },100);
 }
-function screenshot(who) {
-  const a = $('alert');
-  a.innerHTML = `📸 <b>You took a screenshot!</b><br>${who === 'My Story' ? 'It\'s your own story.' : who + ' will be notified: "<i>You took a screenshot!</i>"'}`;
-  a.classList.add('on'); setTimeout(() => a.classList.remove('on'), 2500);
+function screenshot(who){
+  const msg = who==='My Story' ? 'Screenshot taken. It\'s your own story.' : `${who} will be notified: "You took a screenshot!"`;
+  toast(msg);
 }
-function toast(t) { const a = $('alert'); a.textContent = t; a.classList.add('on'); setTimeout(() => a.classList.remove('on'), 1800); }
-function updateBadges() {
-  $('inboxBadge').textContent = inbox.filter(s => !s.opened).length || '';
-  $('storyBadge').textContent = stories.filter(s => !s.seen).length || '';
+function sendReply(){
+  const t=$('replyInput').value.trim(); if(!t || !viewerCtx) return;
+  const who = viewerCtx.who === 'My Story' ? 'You' : viewerCtx.who;
+  if(who!=='You'){ if(!chats[who]) chats[who]=[]; chats[who].push({from:'You', text:t}); chats[who].push({from:who, text:'lol 😄'}); }
+  $('replyInput').value='';
+  toast(who==='You' ? 'Note saved' : 'Reply sent to '+who);
 }
+window.sendReply = sendReply;
+
+function openChat(name){ activeChat=name; show('chat'); }
+function renderChat(){
+  $('chatTitle').textContent = activeChat;
+  const msgs = chats[activeChat] || [];
+  $('chatRows').innerHTML = msgs.length ? msgs.map(m=>`<div class="msg"><b>${m.from}:</b> ${m.text}</div>`).join('') : `<div class="msg" style="color:#777">No chats yet. Say hi to ${activeChat}.</div>`;
+}
+function sendChat(){
+  const t=$('chatInput').value.trim(); if(!t) return;
+  if(!chats[activeChat]) chats[activeChat]=[];
+  chats[activeChat].push({from:'You', text:t});
+  $('chatInput').value='';
+  renderChat();
+  setTimeout(()=>{ chats[activeChat].push({from:activeChat, text:['lol','omg','send another snap','😂'][Math.floor(Math.random()*4)]}); if($('p-chat').classList.contains('on')) renderChat(); if(notifications) toast('New chat from '+activeChat); }, 900);
+}
+$('chatInput').addEventListener('keydown', e=>{ if(e.key==='Enter') sendChat(); });
+
+function renderProfile(){
+  $('profileScore').textContent = `Score: ${1240 + inbox.length*7 + myStory.length*11} · Friends: ${friends.length}`;
+  $('notifBtn').textContent = notifications ? 'On' : 'Off';
+  $('memBtn').textContent = autoMem ? 'On' : 'Off';
+  $('memCount').textContent = memories.length;
+  $('memList').innerHTML = memories.slice(0,5).map(m=>`<div>• ${m.em} ${m.cap?'"'+m.cap+'"':'(no caption)'} <span style="color:#888">${m.at}</span></div>`).join('') || '<span style="color:#888">No memories yet.</span>';
+}
+function toggleNotif(){ notifications=!notifications; renderProfile(); toast('Notifications '+(notifications?'on':'off')); }
+function toggleMem(){ autoMem=!autoMem; renderProfile(); toast('Auto-save Memories '+(autoMem?'on':'off')); }
+
+// init
+sizeCanvas();
 updateBadges();
+renderInbox(); renderStories(); renderSend(); renderProfile();
 </script>
 
-<!-- back-to-museum -->
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
 </body>
 </html>

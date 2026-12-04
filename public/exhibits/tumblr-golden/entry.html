@@ -1,249 +1,207 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Tumblr - The Golden Era (Pre-2018)</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: Helvetica, Arial, sans-serif; background: #36465d; overflow-x: hidden; }
-        .tumblr-container { max-width: 540px; margin: 0 auto; min-height: 100vh; background: #36465d; }
-        .header { background: #2c3e50; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.3); position: sticky; top: 0; z-index: 100; }
-        .logo { font-size: 32px; font-weight: bold; color: white; font-style: italic; letter-spacing: -2px; }
-        .nav { display: flex; gap: 20px; }
-        .nav-icon { color: white; font-size: 20px; cursor: pointer; }
-        .nav-icon:hover { color: #529ecc; }
-        .dashboard { padding: 20px 0; }
-        .post { background: white; margin-bottom: 10px; border-radius: 4px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
-        .post-header { padding: 12px 15px; display: flex; align-items: center; gap: 10px; background: #f7f7f7; }
-        .post-avatar { width: 40px; height: 40px; border-radius: 3px; background: linear-gradient(135deg, #667eea, #764ba2); display: flex; align-items: center; justify-content: center; font-size: 24px; }
-        .post-username { font-weight: bold; color: #444; font-size: 14px; }
-        .post-username:hover { text-decoration: underline; cursor: pointer; }
-        .reblogged { color: #999; font-size: 12px; }
-        .post-content { padding: 15px; }
-        .post-text { line-height: 1.6; color: #444; font-size: 14px; margin-bottom: 15px; }
-        .post-image { width: 100%; background: linear-gradient(135deg, #667eea, #764ba2); aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; font-size: 64px; margin-bottom: 15px; }
-        .post-quote { border-left: 4px solid #529ecc; padding-left: 15px; font-style: italic; color: #666; margin-bottom: 15px; }
-        .post-tags { padding: 0 15px 15px; display: flex; flex-wrap: wrap; gap: 8px; }
-        .tag { color: #529ecc; font-size: 12px; cursor: pointer; }
-        .tag:hover { text-decoration: underline; }
-        .post-footer { padding: 12px 15px; border-top: 1px solid #e8e8e8; display: flex; justify-content: space-between; align-items: center; }
-        .post-notes { color: #999; font-size: 12px; }
-        .post-actions { display: flex; gap: 15px; }
-        .action-btn { color: #999; cursor: pointer; font-size: 16px; display: flex; align-items: center; gap: 5px; }
-        .action-btn:hover { color: #529ecc; }
-        .action-btn.liked { color: #ff4757; }
-        .new-post-btn { position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; background: #529ecc; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; color: white; cursor: pointer; box-shadow: 0 4px 15px rgba(82,158,204,0.4); }
-        .new-post-btn:hover { background: #3d8cc4; transform: scale(1.1); }
-        .aesthetic { font-family: 'Courier New', monospace; color: #fff; padding: 20px; text-align: center; font-size: 12px; }
-        .aesthetic-quote { font-style: italic; margin: 10px 0; }
-        .fandom-header { background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 20px; text-align: center; font-weight: bold; font-size: 18px; }
-        .gif-post { width: 100%; aspect-ratio: 1; background: linear-gradient(135deg, #f093fb, #f5576c); display: flex; align-items: center; justify-content: center; font-size: 48px; }
-        .ask-post { background: #f7f7f7; padding: 15px; border-left: 4px solid #529ecc; margin-bottom: 15px; }
-        .ask-label { font-weight: bold; color: #529ecc; margin-bottom: 5px; font-size: 12px; }
-        .ask-text { color: #666; font-size: 14px; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tumblr - Golden Era Dashboard</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Helvetica,Arial,sans-serif;background:#36465d;color:#333;min-height:100vh}
+a{color:inherit}
+.top{position:sticky;top:0;z-index:50;background:#2f4157;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.top-inner{max-width:1120px;margin:0 auto;padding:12px 16px;display:flex;gap:14px;align-items:center}
+.logo{font-size:34px;font-weight:700;font-style:italic;color:#fff;letter-spacing:-2px;margin-right:auto}
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+.nav button{background:transparent;border:0;color:#d8e4f1;padding:8px 10px;border-radius:6px;cursor:pointer;font:700 13px Arial}
+.nav button.active,.nav button:hover{background:rgba(255,255,255,.12);color:#fff}
+.wrap{max-width:1120px;margin:0 auto;padding:18px 16px 90px;display:grid;grid-template-columns:220px minmax(0,560px) 1fr;gap:18px}
+.side,.feed-col,.right{min-width:0}
+.card{background:#fff;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.15);overflow:hidden;margin-bottom:14px}
+.side .card,.right .card{padding:14px}
+.userbox{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.avatar{width:44px;height:44px;border-radius:4px;background:linear-gradient(135deg,#667eea,#764ba2);display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px}
+.muted{color:#7f8a96;font-size:12px}
+.side button,.mini-btn,.post-btn,.tab-btn{font:700 12px Arial}
+.side button{width:100%;padding:10px;border:0;border-radius:4px;background:#529ecc;color:#fff;cursor:pointer;margin-bottom:8px}
+.side button.secondary{background:#eef3f8;color:#425466}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12px;color:#529ecc;background:#eef7fc;padding:4px 8px;border-radius:999px;cursor:pointer}
+.tag:hover{background:#dceef9}
+.composer{padding:14px}
+.composer h3{font-size:15px;color:#445; margin-bottom:10px}
+.row{display:flex;gap:8px;margin-bottom:8px}
+.row input,.row select,.composer textarea,.search{width:100%;padding:10px;border:1px solid #d8dee6;border-radius:4px;font:13px Arial}
+.composer textarea{min-height:88px;resize:vertical}
+.composer .actions{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.post-btn{background:#529ecc;color:#fff;border:0;padding:9px 14px;border-radius:4px;cursor:pointer}
+.post-btn:hover{background:#408ab6}
+.post{background:#fff;border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.15);margin-bottom:14px;overflow:hidden}
+.p-head{padding:12px 14px;background:#f8f8f8;display:flex;gap:10px;align-items:center}
+.p-avatar{width:38px;height:38px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff}
+.p-user{font-weight:700;font-size:14px;color:#444}
+.p-meta{font-size:12px;color:#888}
+.p-body{padding:14px}
+.p-text{font-size:14px;line-height:1.65;color:#444;white-space:pre-wrap;margin-bottom:10px}
+.quote{border-left:4px solid #529ecc;padding-left:12px;color:#666;font-style:italic;margin-bottom:10px;line-height:1.6}
+.media{width:100%;aspect-ratio:16/9;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:56px;margin-bottom:10px;color:#fff}
+.p-tags{padding:0 14px 12px;display:flex;flex-wrap:wrap;gap:8px}
+.p-tags span{color:#8aa0b2;font-size:12px;cursor:pointer}
+.p-tags span:hover{text-decoration:underline}
+.p-foot{padding:10px 14px;border-top:1px solid #eceff3;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.notes{font-size:12px;color:#888}
+.p-actions{display:flex;gap:10px}
+.mini-btn{background:none;border:0;color:#888;cursor:pointer;display:flex;align-items:center;gap:4px}
+.mini-btn:hover{color:#529ecc}.mini-btn.liked{color:#ff4757}
+.search{margin-bottom:10px}
+.list{display:grid;gap:8px}
+.list .item{padding:10px;border-radius:4px;background:#f7fafc;font-size:13px;color:#445}
+.list .item b{display:block;margin-bottom:2px;color:#36465d}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;background:#eef7fc;color:#529ecc;font-size:11px;margin-left:6px}
+.empty{padding:30px;text-align:center;color:#d8e4f1;font:14px Arial}
+.modal{position:fixed;inset:0;background:rgba(24,35,48,.55);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
+.modal.show{display:flex}
+.modal-card{width:min(520px,100%);background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.modal-head{padding:12px 14px;background:#f5f7fa;font-weight:700;color:#445;display:flex;justify-content:space-between}
+.modal-body{padding:14px}
+.modal-body textarea,.modal-body input{width:100%;padding:10px;border:1px solid #d8dee6;border-radius:4px;font:13px Arial;margin-bottom:10px}
+.modal-body textarea{min-height:90px;resize:vertical}
+.close{background:none;border:0;font-size:20px;cursor:pointer;color:#667}
+@media (max-width:1020px){.wrap{grid-template-columns:200px minmax(0,1fr)}.right{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:14px}.right .card{margin-bottom:0}}
+@media (max-width:720px){.wrap{grid-template-columns:1fr}.right{grid-template-columns:1fr}.logo{font-size:30px}.top-inner{flex-wrap:wrap}.nav{width:100%}}
+</style>
 </head>
 <body>
-    <div class="tumblr-container">
-        <div class="header">
-            <div class="logo">tumblr.</div>
-            <div class="nav">
-                <div class="nav-icon">🏠</div>
-                <div class="nav-icon">🔍</div>
-                <div class="nav-icon">✉️</div>
-                <div class="nav-icon">⚙️</div>
-            </div>
-        </div>
-
-        <div class="dashboard">
-            <div class="aesthetic">
-                <div>✧･ﾟ: *✧･ﾟ:*    *:･ﾟ✧*:･ﾟ✧</div>
-                <div class="aesthetic-quote">"we're all mad here"</div>
-                <div>indie // grunge // aesthetic</div>
-            </div>
-
-            <div class="post">
-                <div class="post-header">
-                    <div class="post-avatar">👤</div>
-                    <div>
-                        <div class="post-username">fandom-trash-2013</div>
-                        <div class="reblogged">reblogged from superwholock-forever</div>
-                    </div>
-                </div>
-                <div class="post-content">
-                    <div class="post-image">🎭</div>
-                    <div class="post-text">
-                        when your OTP finally becomes canon and you're just sitting there like<br><br>
-                        <strong>AJDKFJHSKLDFHSD</strong>
-                    </div>
-                </div>
-                <div class="post-tags">
-                    <div class="tag">#supernatural</div>
-                    <div class="tag">#sherlock</div>
-                    <div class="tag">#doctor who</div>
-                    <div class="tag">#superwholock</div>
-                    <div class="tag">#fandom</div>
-                    <div class="tag">#otp</div>
-                </div>
-                <div class="post-footer">
-                    <div class="post-notes">247,329 notes</div>
-                    <div class="post-actions">
-                        <div class="action-btn" onclick="likePost(this)">♡ <span>Like</span></div>
-                        <div class="action-btn" onclick="reblog()">↻ <span>Reblog</span></div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="post">
-                <div class="post-header">
-                    <div class="post-avatar" style="background: linear-gradient(135deg, #f093fb, #f5576c);">✨</div>
-                    <div>
-                        <div class="post-username">aesthetic-vibes</div>
-                    </div>
-                </div>
-                <div class="post-content">
-                    <div class="post-quote">
-                        "She was beautiful, but not like those girls in magazines. She was beautiful, for the way she thought. She was beautiful, for the sparkle in her eyes when she talked about something she loved."
-                    </div>
-                    <div class="post-text">— F. Scott Fitzgerald</div>
-                </div>
-                <div class="post-tags">
-                    <div class="tag">#quotes</div>
-                    <div class="tag">#love</div>
-                    <div class="tag">#aesthetic</div>
-                    <div class="tag">#grunge</div>
-                    <div class="tag">#indie</div>
-                </div>
-                <div class="post-footer">
-                    <div class="post-notes">892,453 notes</div>
-                    <div class="post-actions">
-                        <div class="action-btn" onclick="likePost(this)">♡ <span>Like</span></div>
-                        <div class="action-btn" onclick="reblog()">↻ <span>Reblog</span></div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="post">
-                <div class="post-header">
-                    <div class="post-avatar" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">📷</div>
-                    <div>
-                        <div class="post-username">photography-aesthetic</div>
-                    </div>
-                </div>
-                <div class="post-content">
-                    <div class="gif-post">📸</div>
-                    <div class="post-text">
-                        city lights and late nights ✨
-                    </div>
-                </div>
-                <div class="post-tags">
-                    <div class="tag">#photography</div>
-                    <div class="tag">#aesthetic</div>
-                    <div class="tag">#city</div>
-                    <div class="tag">#night</div>
-                </div>
-                <div class="post-footer">
-                    <div class="post-notes">45,678 notes</div>
-                    <div class="post-actions">
-                        <div class="action-btn" onclick="likePost(this)">♡ <span>Like</span></div>
-                        <div class="action-btn" onclick="reblog()">↻ <span>Reblog</span></div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="post">
-                <div class="post-header">
-                    <div class="post-avatar" style="background: linear-gradient(135deg, #fa709a, #fee140);">💭</div>
-                    <div>
-                        <div class="post-username">random-thoughts-blog</div>
-                    </div>
-                </div>
-                <div class="post-content">
-                    <div class="ask-post">
-                        <div class="ask-label">Anonymous asked:</div>
-                        <div class="ask-text">what's your biggest fear?</div>
-                    </div>
-                    <div class="post-text">
-                        probably being forgotten. like, imagine living your whole life and then just... disappearing from everyone's memory. that's terrifying.
-                    </div>
-                </div>
-                <div class="post-tags">
-                    <div class="tag">#ask</div>
-                    <div class="tag">#anonymous</div>
-                    <div class="tag">#deep thoughts</div>
-                    <div class="tag">#personal</div>
-                </div>
-                <div class="post-footer">
-                    <div class="post-notes">12,847 notes</div>
-                    <div class="post-actions">
-                        <div class="action-btn" onclick="likePost(this)">♡ <span>Like</span></div>
-                        <div class="action-btn" onclick="reblog()">↻ <span>Reblog</span></div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="post">
-                <div class="post-header">
-                    <div class="post-avatar" style="background: linear-gradient(135deg, #667eea, #764ba2);">🎨</div>
-                    <div>
-                        <div class="post-username">art-and-chill</div>
-                        <div class="reblogged">reblogged from tumblr-art</div>
-                    </div>
-                </div>
-                <div class="post-content">
-                    <div class="post-image">🖼️</div>
-                    <div class="post-text">
-                        <strong>Artist:</strong> unknown-artist-2015<br>
-                        <strong>Medium:</strong> Digital<br><br>
-                        this is beautiful omg
-                    </div>
-                </div>
-                <div class="post-tags">
-                    <div class="tag">#art</div>
-                    <div class="tag">#digital art</div>
-                    <div class="tag">#aesthetic</div>
-                    <div class="tag">#beautiful</div>
-                </div>
-                <div class="post-footer">
-                    <div class="post-notes">567,234 notes</div>
-                    <div class="post-actions">
-                        <div class="action-btn" onclick="likePost(this)">♡ <span>Like</span></div>
-                        <div class="action-btn" onclick="reblog()">↻ <span>Reblog</span></div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="aesthetic" style="border-top: 1px solid rgba(255,255,255,0.1); margin-top: 20px;">
-                <div>✧ you've reached the end ✧</div>
-            </div>
-        </div>
-
-        <div class="new-post-btn" onclick="newPost()">✏️</div>
+<div class="top">
+  <div class="top-inner">
+    <div class="logo">tumblr.</div>
+    <div class="nav">
+      <button class="active" data-view="dashboard">Dashboard</button>
+      <button data-view="inbox">Inbox <span class="pill" id="inboxCount">2</span></button>
+      <button data-view="profile">Profile</button>
     </div>
+  </div>
+</div>
 
-    <script>
-        function likePost(btn) {
-            btn.classList.toggle('liked');
-            const icon = btn.classList.contains('liked') ? '♥' : '♡';
-            btn.innerHTML = icon + ' <span>Like</span>';
-        }
+<div class="wrap">
+  <aside class="side">
+    <div class="card">
+      <div class="userbox"><div class="avatar">✦</div><div><div style="font-weight:700;color:#36465d">museum-blog</div><div class="muted">"curating the old web"</div></div></div>
+      <button id="openCompose">✏️ New Post</button>
+      <button class="secondary" id="shuffleFeed">Shuffle Feed</button>
+    </div>
+    <div class="card">
+      <div style="font-weight:700;color:#36465d;margin-bottom:10px">Trending tags</div>
+      <div class="tags" id="tagCloud"></div>
+    </div>
+  </aside>
 
-        function reblog() {
-            alert('↻ Reblog\n\nAdd your tags and commentary!\n\nTumblr\'s reblog culture was everything!\n\nRemember the endless reblog chains? 📝');
-        }
+  <main class="feed-col">
+    <div class="card composer" id="composerCard">
+      <h3>Create a post</h3>
+      <div class="row">
+        <select id="postType"><option value="text">Text</option><option value="quote">Quote</option><option value="photo">Photo</option></select>
+        <input id="postTags" placeholder="tags: aesthetic, fandom">
+      </div>
+      <textarea id="postBody" placeholder="What's on your dashboard today?"></textarea>
+      <div class="actions">
+        <span class="muted" id="draftStatus">Draft ready.</span>
+        <button class="post-btn" id="publishPost">Post</button>
+      </div>
+    </div>
+    <input class="search" id="search" placeholder="Search posts, users, or #tags...">
+    <div id="feed"></div>
+    <div class="empty" id="empty" style="display:none">No posts match that vibe. Try another tag.</div>
+  </main>
 
-        function newPost() {
-            alert('✏️ Create Post\n\nChoose post type:\n• Text\n• Photo\n• Quote\n• Link\n• Chat\n• Audio\n• Video\n\nTumblr had the best posting options! ✨');
-        }
+  <aside class="right">
+    <div class="card">
+      <div style="font-weight:700;color:#36465d;margin-bottom:10px">Inbox</div>
+      <div class="list" id="inboxList"></div>
+    </div>
+    <div class="card">
+      <div style="font-weight:700;color:#36465d;margin-bottom:10px">Blog activity</div>
+      <div class="list" id="activityList"></div>
+    </div>
+  </aside>
+</div>
 
-        setTimeout(() => {
-            if (confirm('✨ Tumblr Golden Era (2007-2018)\n\n• Peak creativity & self-expression\n• Fandoms thrived here\n• Aesthetic culture born\n• GIFs, memes, art everywhere\n• SuperWhoLock dominated\n• NSFW ban killed it (Dec 2018)\n\nDid you have a Tumblr?\n\nClick OK for more memories!')) {
-                alert('✨ Tumblr Memories:\n\n• "I\'m Tumblr famous" (200 followers)\n• SuperWhoLock fandom\n• Aesthetic™ everything\n• Queue posts for 3am\n• Ask box questions\n• Reblog chains that never ended\n• Custom themes with HTML/CSS\n• GIF responses to everything\n• "do it for the vine" era\n\n"RIP Old Tumblr 2007-2018"\nKilled by the NSFW ban 💔\n\nTumblr: Where fandoms lived! ✨');
-            }
-        }, 10000);
-    </script>
+<div class="modal" id="reblogModal">
+  <div class="modal-card">
+    <div class="modal-head"><span>Reblog post</span><button class="close" id="closeReblog">×</button></div>
+    <div class="modal-body">
+      <div class="muted" id="reblogSource" style="margin-bottom:8px"></div>
+      <textarea id="reblogComment" placeholder="Add your commentary (optional)"></textarea>
+      <input id="reblogTags" placeholder="Add tags, comma separated">
+      <button class="post-btn" id="confirmReblog">Reblog to dashboard</button>
+    </div>
+  </div>
+</div>
 
-<!-- back-to-museum -->
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+
+<script>
+const feedEl=document.getElementById('feed');
+const searchEl=document.getElementById('search');
+const inboxList=document.getElementById('inboxList');
+const activityList=document.getElementById('activityList');
+let view='dashboard';
+let posts=[
+  {id:1,user:'fandom-trash-2013',avatar:'🎭',grad:'linear-gradient(135deg,#667eea,#764ba2)',meta:'reblogged superwholock-forever',type:'photo',media:'📺',text:'when your OTP finally becomes canon and you are just sitting there like\n\nAJDKFJHSKLDFHSD',tags:['supernatural','sherlock','doctor who','superwholock','fandom'],notes:247329,liked:false,reblogged:false},
+  {id:2,user:'aesthetic-vibes',avatar:'✨',grad:'linear-gradient(135deg,#f093fb,#f5576c)',meta:'posted a quote',type:'quote',quote:'"She was beautiful, but not like those girls in magazines. She was beautiful, for the way she thought."',text:'— F. Scott Fitzgerald',tags:['quotes','aesthetic','grunge','indie'],notes:892453,liked:true,reblogged:false},
+  {id:3,user:'photography-aesthetic',avatar:'📷',grad:'linear-gradient(135deg,#4facfe,#00f2fe)',meta:'posted a photo',type:'photo',media:'🌃',text:'city lights and late nights',tags:['photography','aesthetic','city','night'],notes:45678,liked:false,reblogged:false},
+  {id:4,user:'random-thoughts-blog',avatar:'💭',grad:'linear-gradient(135deg,#fa709a,#fee140)',meta:'answered an ask',type:'text',ask:'Anonymous asked: what\'s your biggest fear?',text:'probably being forgotten. like, imagine living your whole life and then just... disappearing from everyone\'s memory.',tags:['ask','personal','deep thoughts'],notes:12847,liked:false,reblogged:false},
+  {id:5,user:'art-and-chill',avatar:'🎨',grad:'linear-gradient(135deg,#43cea2,#185a9d)',meta:'reblogged tumblr-art',type:'photo',media:'🖼️',text:'Artist: unknown-artist-2015\nMedium: Digital\n\nthis is beautiful omg',tags:['art','digital art','aesthetic'],notes:567234,liked:false,reblogged:false}
+];
+let inbox=[
+  {from:'anonymous',text:'what song are you listening to on repeat?',time:'2m ago'},
+  {from:'gifwizard',text:'loved your last reblog chain!!',time:'1h ago'}
+];
+let activity=[
+  {text:'<b>aesthetic-vibes</b> liked your post',time:'just now'},
+  {text:'<b>superwholock-forever</b> started following you',time:'12m ago'},
+  {text:'Your post gained <b>48 notes</b>',time:'1h ago'}
+];
+let reblogTarget=null;
+function uid(){return Date.now()+Math.floor(Math.random()*1000)}
+function escapeHtml(s=''){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));}
+function renderTags(){const counts={};posts.forEach(p=>p.tags.forEach(t=>counts[t]=(counts[t]||0)+1)); const tags=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,10); document.getElementById('tagCloud').innerHTML=tags.map(([t])=>`<span class="tag" data-tag="${escapeHtml(t)}">#${escapeHtml(t)}</span>`).join(''); document.querySelectorAll('#tagCloud .tag').forEach(el=>el.onclick=()=>{searchEl.value='#'+el.dataset.tag; render();});}
+function visiblePosts(){let list=[...posts]; const q=searchEl.value.trim().toLowerCase(); if(q){list=list.filter(p=>{const hay=[p.user,p.text,p.quote||'',p.ask||'',...p.tags].join(' ').toLowerCase(); return hay.includes(q.replace(/^#/,''));});}
+  if(view==='profile') list=list.filter(p=>p.user==='museum-blog' || p.rebloggedBy==='museum-blog');
+  return list;
+}
+function render(){renderTags(); renderInbox(); renderActivity(); const list=visiblePosts(); feedEl.innerHTML=list.map(p=>postHTML(p)).join(''); document.getElementById('empty').style.display=list.length?'none':'block'; bindPostActions(); document.getElementById('composerCard').style.display=view==='dashboard'?'block':'none';}
+function postHTML(p){const media=p.type==='photo'?`<div class="media" style="background:${p.grad}">${p.media||'📷'}</div>`:''; const quote=p.type==='quote'?`<div class="quote">${escapeHtml(p.quote||'')}</div>`:''; const ask=p.ask?`<div class="quote" style="border-left-color:#9ab">${escapeHtml(p.ask)}</div>`:''; const comment=p.comment?`<div class="p-text"><b>museum-blog:</b> ${escapeHtml(p.comment)}</div>`:''; return `<article class="post">
+  <div class="p-head"><div class="p-avatar" style="background:${p.grad}">${p.avatar}</div><div><div class="p-user">${escapeHtml(p.user)}</div><div class="p-meta">${escapeHtml(p.meta||'posted')}</div></div></div>
+  <div class="p-body">${ask}${quote}${media}${comment}<div class="p-text">${escapeHtml(p.text||'')}</div></div>
+  <div class="p-tags">${p.tags.map(t=>`<span data-tag="${escapeHtml(t)}">#${escapeHtml(t)}</span>`).join('')}</div>
+  <div class="p-foot"><div class="notes">${p.notes.toLocaleString()} notes</div><div class="p-actions">
+    <button class="mini-btn ${p.liked?'liked':''}" data-act="like" data-id="${p.id}">${p.liked?'♥':'♡'} Like</button>
+    <button class="mini-btn" data-act="reblog" data-id="${p.id}">↻ Reblog</button>
+  </div></div></article>`;}
+function bindPostActions(){feedEl.querySelectorAll('[data-act="like"]').forEach(b=>b.onclick=()=>{const p=posts.find(x=>x.id==b.dataset.id); if(!p) return; p.liked=!p.liked; p.notes+=p.liked?1:-1; activity.unshift({text:`You ${p.liked?'liked':'unliked'} <b>${escapeHtml(p.user)}</b>'s post`,time:'now'}); render();});
+  feedEl.querySelectorAll('[data-act="reblog"]').forEach(b=>b.onclick=()=>openReblog(+b.dataset.id));
+  feedEl.querySelectorAll('.p-tags span').forEach(s=>s.onclick=()=>{searchEl.value='#'+s.dataset.tag; render();});}
+function renderInbox(){inboxList.innerHTML=inbox.map(m=>`<div class="item"><b>${escapeHtml(m.from)}</b>${escapeHtml(m.text)}<div class="muted" style="margin-top:4px">${m.time}</div></div>`).join('')||'<div class="item">No asks yet.</div>'; document.getElementById('inboxCount').textContent=inbox.length;}
+function renderActivity(){activityList.innerHTML=activity.slice(0,5).map(a=>`<div class="item">${a.text}<div class="muted" style="margin-top:4px">${a.time}</div></div>`).join('');}
+function openReblog(id){reblogTarget=id; const p=posts.find(x=>x.id===id); document.getElementById('reblogSource').textContent=`Reblogging ${p.user}: ${p.text.slice(0,60)}${p.text.length>60?'...':''}`; document.getElementById('reblogComment').value=''; document.getElementById('reblogTags').value=p.tags.slice(0,2).join(', '); document.getElementById('reblogModal').classList.add('show');}
+function closeReblog(){document.getElementById('reblogModal').classList.remove('show'); reblogTarget=null;}
+
+document.getElementById('closeReblog').onclick=closeReblog;
+document.getElementById('reblogModal').addEventListener('click',e=>{if(e.target.id==='reblogModal') closeReblog();});
+document.getElementById('confirmReblog').onclick=()=>{const p=posts.find(x=>x.id===reblogTarget); if(!p) return; p.notes+=1; p.reblogged=true; const tags=document.getElementById('reblogTags').value.split(',').map(t=>t.trim().replace(/^#/,'')).filter(Boolean); const comment=document.getElementById('reblogComment').value.trim(); const clone={...p,id:uid(),user:'museum-blog',avatar:'✦',grad:'linear-gradient(135deg,#667eea,#764ba2)',meta:`reblogged ${p.user}`,tags:[...new Set([...p.tags,...tags])],comment,liked:false,notes:p.notes,rebloggedBy:'museum-blog'}; posts.unshift(clone); activity.unshift({text:`You reblogged <b>${escapeHtml(p.user)}</b>`,time:'now'}); closeReblog(); render();};
+
+document.getElementById('publishPost').onclick=()=>{const type=document.getElementById('postType').value; const body=document.getElementById('postBody').value.trim(); const tags=document.getElementById('postTags').value.split(',').map(t=>t.trim().replace(/^#/,'')).filter(Boolean); if(!body){document.getElementById('draftStatus').textContent='Write something first.'; return;} const post={id:uid(),user:'museum-blog',avatar:'✦',grad:'linear-gradient(135deg,#667eea,#764ba2)',meta:'posted just now',type,tags:tags.length?tags:['tumblr'],notes:0,liked:false,text:body};
+  if(type==='quote'){post.quote=body; post.text='— museum-blog';}
+  if(type==='photo'){post.media=['🌆','🌸','📼','🌀','💿'][Math.floor(Math.random()*5)]; post.text=body;}
+  posts.unshift(post); document.getElementById('postBody').value=''; document.getElementById('postTags').value=''; document.getElementById('draftStatus').textContent='Posted to your dashboard!'; activity.unshift({text:'You published a new <b>'+type+'</b> post',time:'now'}); render();};
+
+searchEl.addEventListener('input',render);
+document.getElementById('openCompose').onclick=()=>{view='dashboard'; setViewButtons(); document.getElementById('postBody').focus(); render();};
+document.getElementById('shuffleFeed').onclick=()=>{posts=posts.sort(()=>Math.random()-.5); activity.unshift({text:'You shuffled the dashboard feed',time:'now'}); render();};
+function setViewButtons(){document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===view));}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{view=b.dataset.view; setViewButtons(); if(view==='inbox'){activity.unshift({text:'You checked your <b>Inbox</b>',time:'now'});} render();});
+
+render();
+</script>
 </body>
 </html>

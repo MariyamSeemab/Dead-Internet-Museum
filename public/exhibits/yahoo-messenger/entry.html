@@ -1,225 +1,178 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Yahoo! Messenger - Y! Online</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: Arial, sans-serif; background: linear-gradient(135deg, #720e9e, #540a71); display: flex; align-items: center; justify-content: center; min-height: 100vh; overflow: hidden; }
-        .ym-window { width: 300px; height: 550px; background: linear-gradient(to bottom, #f0f0f0, #e6e6e6); border-radius: 10px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.5); border: 2px solid #720e9e; }
-        .title-bar { background: linear-gradient(to bottom, #720e9e, #540a71); color: white; padding: 8px 12px; display: flex; justify-content: space-between; align-items: center; }
-        .title { font-weight: bold; font-size: 14px; display: flex; align-items: center; gap: 8px; }
-        .ym-logo { font-size: 20px; }
-        .title-buttons { display: flex; gap: 5px; }
-        .title-btn { width: 16px; height: 16px; background: white; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #720e9e; }
-        .user-profile { background: linear-gradient(to right, #540a71, #720e9e); color: white; padding: 12px; display: flex; align-items: center; gap: 10px; }
-        .avatar { width: 48px; height: 48px; background: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; }
-        .user-info { flex: 1; }
-        .username { font-weight: bold; font-size: 14px; }
-        .status { font-size: 11px; opacity: 0.9; }
-        .status-selector { background: white; padding: 8px; border-bottom: 2px solid #720e9e; }
-        .status-dropdown { width: 100%; padding: 6px; border: 1px solid #ccc; border-radius: 3px; font-size: 12px; }
-        .tabs { background: #e6e6e6; display: flex; border-bottom: 2px solid #720e9e; }
-        .tab { flex: 1; padding: 10px; text-align: center; cursor: pointer; font-size: 11px; font-weight: bold; color: #666; border-right: 1px solid #ccc; }
-        .tab:last-child { border-right: none; }
-        .tab:hover { background: #f0f0f0; }
-        .tab.active { background: white; color: #720e9e; }
-        .contact-list { flex: 1; overflow-y: auto; padding: 5px; }
-        .contact-group { margin-bottom: 2px; }
-        .group-header { background: #d6d6d6; padding: 6px 10px; font-size: 11px; font-weight: bold; color: #333; cursor: pointer; }
-        .group-header:hover { background: #cccccc; }
-        .contact { padding: 8px 15px; display: flex; align-items: center; gap: 10px; cursor: pointer; border-left: 3px solid transparent; }
-        .contact:hover { background: #f9f9f9; border-left-color: #720e9e; }
-        .contact-avatar { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; }
-        .contact-avatar.online { background: linear-gradient(135deg, #00cc00, #009900); }
-        .contact-avatar.offline { background: linear-gradient(135deg, #999, #666); }
-        .contact-avatar.away { background: linear-gradient(135deg, #ff9900, #cc7700); }
-        .contact-name { flex: 1; font-size: 12px; }
-        .status-icon { font-size: 10px; }
-        .footer { background: #e6e6e6; padding: 8px; border-top: 2px solid #720e9e; display: flex; gap: 5px; }
-        .footer-btn { flex: 1; padding: 8px; background: white; border: 1px solid #ccc; border-radius: 3px; cursor: pointer; font-size: 10px; text-align: center; font-weight: bold; }
-        .footer-btn:hover { background: #f0f0f0; }
-        .chat-window { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 400px; height: 400px; background: white; border-radius: 10px; box-shadow: 0 10px 40px rgba(0,0,0,0.5); border: 2px solid #720e9e; display: none; flex-direction: column; }
-        .chat-window.show { display: flex; }
-        .chat-header { background: linear-gradient(to bottom, #720e9e, #540a71); color: white; padding: 10px; display: flex; justify-content: space-between; align-items: center; }
-        .chat-messages { flex: 1; padding: 10px; overflow-y: auto; background: #f9f9f9; }
-        .message { margin-bottom: 10px; }
-        .message-sender { font-weight: bold; color: #720e9e; font-size: 11px; margin-bottom: 3px; }
-        .message-text { background: white; padding: 8px; border-radius: 10px; border: 1px solid #e6e6e6; font-size: 12px; }
-        .chat-input-area { padding: 10px; border-top: 1px solid #ccc; display: flex; gap: 5px; }
-        .chat-input { flex: 1; padding: 8px; border: 1px solid #ccc; border-radius: 15px; font-size: 12px; }
-        .send-btn { background: #720e9e; color: white; border: none; padding: 8px 20px; border-radius: 15px; cursor: pointer; font-weight: bold; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yahoo! Messenger - Y! Online</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:linear-gradient(135deg,#720e9e,#540a71);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.app{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;justify-content:center}
+.ym-window{width:320px;height:560px;background:linear-gradient(to bottom,#f0f0f0,#e6e6e6);border-radius:10px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5);border:2px solid #720e9e;display:flex;flex-direction:column}
+.title-bar{background:linear-gradient(to bottom,#720e9e,#540a71);color:#fff;padding:8px 12px;display:flex;justify-content:space-between;align-items:center}
+.title{font-weight:bold;font-size:14px;display:flex;align-items:center;gap:8px}.ym-logo{font-size:20px}
+.title-buttons{display:flex;gap:5px}.title-btn{width:18px;height:18px;background:#fff;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:10px;color:#720e9e;border:0}
+.user-profile{background:linear-gradient(to right,#540a71,#720e9e);color:#fff;padding:12px;display:flex;align-items:center;gap:10px}
+.avatar{width:48px;height:48px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;color:#333}
+.user-info{flex:1}.username{font-weight:bold;font-size:14px}.status{font-size:11px;opacity:.95}
+.status-selector{background:#fff;padding:8px;border-bottom:2px solid #720e9e}
+.status-dropdown{width:100%;padding:6px;border:1px solid #ccc;border-radius:3px;font-size:12px}
+.tabs{background:#e6e6e6;display:flex;border-bottom:2px solid #720e9e}
+.tab{flex:1;padding:10px;text-align:center;cursor:pointer;font-size:11px;font-weight:bold;color:#666;border-right:1px solid #ccc;background:none;border-top:0;border-bottom:0;border-left:0}
+.tab:last-child{border-right:0}.tab.active{background:#fff;color:#720e9e}
+.pane{flex:1;overflow-y:auto;padding:5px;display:none}.pane.active{display:block}
+.group-header{background:#d6d6d6;padding:6px 10px;font-size:11px;font-weight:bold;color:#333;cursor:pointer;margin-bottom:2px}
+.contact{padding:8px 12px;display:flex;align-items:center;gap:10px;cursor:pointer;border-left:3px solid transparent}
+.contact:hover{background:#f9f9f9;border-left-color:#720e9e}.contact.selected{background:#efe0f5;border-left-color:#720e9e}
+.contact-avatar{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px}
+.online{background:linear-gradient(135deg,#00cc00,#009900)}.offline{background:linear-gradient(135deg,#999,#666)}.away{background:linear-gradient(135deg,#ff9900,#cc7700)}.busy{background:linear-gradient(135deg,#ff4444,#cc0000)}
+.contact-name{flex:1;font-size:12px}.status-icon{font-size:10px}
+.footer{background:#e6e6e6;padding:8px;border-top:2px solid #720e9e;display:flex;gap:5px}
+.footer-btn{flex:1;padding:8px;background:#fff;border:1px solid #ccc;border-radius:3px;cursor:pointer;font-size:10px;text-align:center;font-weight:bold}.footer-btn:hover{background:#f0f0f0}
+.chat-window{width:min(420px,92vw);height:560px;background:#fff;border-radius:10px;box-shadow:0 10px 40px rgba(0,0,0,.5);border:2px solid #720e9e;display:flex;flex-direction:column;overflow:hidden}
+.chat-header{background:linear-gradient(to bottom,#720e9e,#540a71);color:#fff;padding:10px;display:flex;justify-content:space-between;align-items:center}
+.chat-header .sub{font-size:10px;opacity:.9}.chat-actions button{background:rgba(255,255,255,.2);border:0;color:#fff;border-radius:4px;padding:4px 8px;cursor:pointer;margin-left:4px;font-size:11px}
+.chat-messages{flex:1;padding:10px;overflow-y:auto;background:#f9f9f9}
+.message{margin-bottom:10px}.message-sender{font-weight:bold;color:#720e9e;font-size:11px;margin-bottom:3px}
+.message-text{background:#fff;padding:8px;border-radius:10px;border:1px solid #e6e6e6;font-size:12px;line-height:1.4;word-wrap:break-word}
+.message.me .message-text{background:#efe0f5}
+.chat-toolbar{display:flex;gap:6px;padding:8px 10px;border-top:1px solid #ddd;background:#f3f3f3;flex-wrap:wrap}
+.chat-toolbar button{border:1px solid #ccc;background:#fff;border-radius:12px;padding:4px 8px;font-size:12px;cursor:pointer}
+.chat-input-area{padding:10px;border-top:1px solid #ccc;display:flex;gap:5px}
+.chat-input{flex:1;padding:8px;border:1px solid #ccc;border-radius:15px;font-size:12px}
+.send-btn{background:#720e9e;color:#fff;border:0;padding:8px 16px;border-radius:15px;cursor:pointer;font-weight:bold}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:50}
+.modal{background:#fff;border:2px solid #720e9e;border-radius:10px;padding:16px;width:min(360px,92vw);box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.modal h3{color:#720e9e;margin-bottom:10px}.modal input,.modal select{width:100%;padding:8px;border:1px solid #ccc;border-radius:4px;margin-bottom:10px}
+.modal .row{display:flex;gap:8px;justify-content:flex-end}.modal button{padding:8px 12px;border-radius:4px;border:1px solid #ccc;background:#fff;cursor:pointer;font-weight:bold}.modal .primary{background:#720e9e;color:#fff;border-color:#720e9e}
+.small{font-size:11px;color:#666;line-height:1.4}
+.call-log,.conf{font-size:12px;color:#333;line-height:1.6}
+.call-log li,.conf li{margin:0 0 8px 18px}
+@media (max-width:760px){.app{gap:12px}.ym-window,.chat-window{height:520px}}
+</style>
 </head>
 <body>
-    <div class="ym-window">
-        <div class="title-bar">
-            <div class="title">
-                <span class="ym-logo">Y!</span>
-                <span>Messenger</span>
-            </div>
-            <div class="title-buttons">
-                <div class="title-btn">_</div>
-                <div class="title-btn">×</div>
-            </div>
-        </div>
-
-        <div class="user-profile">
-            <div class="avatar">👤</div>
-            <div class="user-info">
-                <div class="username">your_yahoo_id</div>
-                <div class="status">🟢 Available</div>
-            </div>
-        </div>
-
-        <div class="status-selector">
-            <select class="status-dropdown" onchange="changeStatus(this)">
-                <option>🟢 Available</option>
-                <option>🔴 Busy</option>
-                <option>🟡 Be Right Back</option>
-                <option>⚫ Invisible</option>
-                <option>📞 On the Phone</option>
-                <option>🍔 Out to Lunch</option>
-                <option>⚫ Offline</option>
-            </select>
-        </div>
-
-        <div class="tabs">
-            <div class="tab active">Contacts</div>
-            <div class="tab">Conferences</div>
-            <div class="tab">Calls</div>
-        </div>
-
-        <div class="contact-list">
-            <div class="contact-group">
-                <div class="group-header">▼ Friends (12 online)</div>
-                <div class="contact" onclick="openChat('Sarah', 'online')">
-                    <div class="contact-avatar online">👩</div>
-                    <div class="contact-name">Sarah</div>
-                    <div class="status-icon">🟢</div>
-                </div>
-                <div class="contact" onclick="openChat('Mike', 'online')">
-                    <div class="contact-avatar online">👨</div>
-                    <div class="contact-name">Mike</div>
-                    <div class="status-icon">🟢</div>
-                </div>
-                <div class="contact" onclick="openChat('Jessica', 'away')">
-                    <div class="contact-avatar away">👧</div>
-                    <div class="contact-name">Jessica</div>
-                    <div class="status-icon">🟡</div>
-                </div>
-            </div>
-
-            <div class="contact-group">
-                <div class="group-header">▼ Family (3 online)</div>
-                <div class="contact" onclick="openChat('Mom', 'online')">
-                    <div class="contact-avatar online">👩</div>
-                    <div class="contact-name">Mom</div>
-                    <div class="status-icon">🟢</div>
-                </div>
-                <div class="contact" onclick="openChat('Dad', 'offline')">
-                    <div class="contact-avatar offline">👨</div>
-                    <div class="contact-name">Dad</div>
-                    <div class="status-icon">⚫</div>
-                </div>
-            </div>
-
-            <div class="contact-group">
-                <div class="group-header">▼ Co-workers (8 online)</div>
-                <div class="contact" onclick="openChat('Boss', 'online')">
-                    <div class="contact-avatar online">🧑</div>
-                    <div class="contact-name">Boss</div>
-                    <div class="status-icon">🟢</div>
-                </div>
-            </div>
-        </div>
-
-        <div class="footer">
-            <div class="footer-btn" onclick="addContact()">➕ Add</div>
-            <div class="footer-btn" onclick="voiceCall()">📞 Call</div>
-            <div class="footer-btn" onclick="videoCall()">📹 Video</div>
-        </div>
+<div class="app">
+  <div class="ym-window">
+    <div class="title-bar">
+      <div class="title"><span class="ym-logo">Y!</span><span>Messenger</span></div>
+      <div class="title-buttons"><button class="title-btn" onclick="minimize()">_</button><button class="title-btn" onclick="closeApp()">×</button></div>
     </div>
-
-    <div class="chat-window" id="chatWindow">
-        <div class="chat-header">
-            <div>
-                <div style="font-weight: bold;" id="chatName">Sarah</div>
-                <div style="font-size: 10px; opacity: 0.9;">🟢 Available</div>
-            </div>
-            <div class="title-buttons">
-                <div class="title-btn" onclick="closeChat()">×</div>
-            </div>
-        </div>
-        <div class="chat-messages" id="chatMessages">
-            <div class="message">
-                <div class="message-sender">Sarah:</div>
-                <div class="message-text">Hey! You there?</div>
-            </div>
-            <div class="message">
-                <div class="message-sender">You:</div>
-                <div class="message-text">Yeah! What's up?</div>
-            </div>
-        </div>
-        <div class="chat-input-area">
-            <input type="text" class="chat-input" id="chatInput" placeholder="Type a message..." onkeypress="handleEnter(event)">
-            <button class="send-btn" onclick="sendMessage()">Send</button>
-        </div>
+    <div class="user-profile">
+      <div class="avatar">👤</div>
+      <div class="user-info"><div class="username">your_yahoo_id</div><div class="status" id="myStatusText">🟢 Available</div></div>
     </div>
+    <div class="status-selector">
+      <select class="status-dropdown" id="statusSelect" onchange="changeStatus(this.value)">
+        <option value="🟢 Available">🟢 Available</option>
+        <option value="🔴 Busy">🔴 Busy</option>
+        <option value="🟡 Be Right Back">🟡 Be Right Back</option>
+        <option value="⚫ Invisible">⚫ Invisible</option>
+        <option value="📞 On the Phone">📞 On the Phone</option>
+        <option value="🍔 Out to Lunch">🍔 Out to Lunch</option>
+      </select>
+    </div>
+    <div class="tabs">
+      <button class="tab active" id="tabContacts" onclick="showTab('contacts')">Contacts</button>
+      <button class="tab" id="tabConferences" onclick="showTab('conferences')">Conferences</button>
+      <button class="tab" id="tabCalls" onclick="showTab('calls')">Calls</button>
+    </div>
+    <div class="pane active" id="paneContacts"></div>
+    <div class="pane" id="paneConferences">
+      <div style="padding:10px">
+        <div style="font-weight:bold;color:#720e9e;margin-bottom:8px">Conference Rooms</div>
+        <ul class="conf" id="confList"></ul>
+        <button class="footer-btn" style="width:100%;margin-top:8px" onclick="joinConference()">Join Selected Room</button>
+        <div class="small" style="margin-top:10px">Yahoo! conferences were chaotic, loud, and unforgettable.</div>
+      </div>
+    </div>
+    <div class="pane" id="paneCalls">
+      <div style="padding:10px">
+        <div style="font-weight:bold;color:#720e9e;margin-bottom:8px">Call History</div>
+        <ul class="call-log" id="callLog"></ul>
+      </div>
+    </div>
+    <div class="footer">
+      <button class="footer-btn" onclick="openAdd()">➕ Add</button>
+      <button class="footer-btn" onclick="startCall('voice')">📞 Call</button>
+      <button class="footer-btn" onclick="startCall('video')">📹 Video</button>
+    </div>
+  </div>
 
-    <script>
-        function changeStatus(select) {
-            alert('Status changed to: ' + select.value + '\n\nYour Yahoo! Messenger contacts can now see your new status!');
-        }
+  <div class="chat-window">
+    <div class="chat-header">
+      <div><div style="font-weight:bold" id="chatName">Sarah</div><div class="sub" id="chatSub">🟢 Available</div></div>
+      <div class="chat-actions">
+        <button onclick="buzz()">BUZZ</button>
+        <button onclick="startCall('voice')">📞</button>
+        <button onclick="startCall('video')">📹</button>
+      </div>
+    </div>
+    <div class="chat-messages" id="chatMessages"></div>
+    <div class="chat-toolbar">
+      <button onclick="insertText(':)')">:)</button><button onclick="insertText(':(')">:(</button><button onclick="insertText('BRB')">BRB</button><button onclick="insertText('lol')">lol</button><button onclick="insertText('💜')">💜</button>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" class="chat-input" id="chatInput" placeholder="Type a message..." onkeydown="if(event.key==='Enter')sendMessage()">
+      <button class="send-btn" onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+</div>
 
-        function openChat(name, status) {
-            document.getElementById('chatName').textContent = name;
-            document.getElementById('chatWindow').classList.add('show');
-        }
+<div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeModal()"><div class="modal" id="modal"></div></div>
 
-        function closeChat() {
-            document.getElementById('chatWindow').classList.remove('show');
-        }
-
-        function sendMessage() {
-            const input = document.getElementById('chatInput');
-            const text = input.value.trim();
-            if (!text) return;
-
-            const messagesDiv = document.getElementById('chatMessages');
-            const msgDiv = document.createElement('div');
-            msgDiv.className = 'message';
-            msgDiv.innerHTML = `
-                <div class="message-sender">You:</div>
-                <div class="message-text">${text}</div>
-            `;
-            messagesDiv.appendChild(msgDiv);
-            messagesDiv.scrollTop = messagesDiv.scrollHeight;
-            input.value = '';
-        }
-
-        function handleEnter(e) {
-            if (e.key === 'Enter') sendMessage();
-        }
-
-        function addContact() {
-            alert('➕ Add Contact\n\nEnter Yahoo! ID:\n\nRemember when you had to know someone\'s exact Yahoo! ID?');
-        }
-
-        function voiceCall() {
-            alert('📞 Voice Call\n\nYahoo! Messenger Voice Call\n\nBefore Skype dominated voice calls!');
-        }
-
-        function videoCall() {
-            alert('📹 Video Call\n\nYahoo! Messenger Video\n\nWebcam chat in the 2000s!\nQuality: 320x240 at 10 FPS 😂');
-        }
-
-        setTimeout(() => {
-            if (confirm('💜 Yahoo! Messenger (1998-2018)\n\n• Peak: 100M+ users\n• Voice & video calls\n• Custom emoticons\n• Invisible status\n• Conference rooms\n• Shut down July 17, 2018\n\nDid you use Y! Messenger?\n\nClick OK for memories!')) {
-                alert('💜 Yahoo! Messenger Memories:\n\n• Purple Y! logo everywhere\n• Custom away messages\n• "Buzz" to annoy friends\n• Webcam chat with 240p quality\n• Conference rooms\n• IMVironments (virtual backgrounds)\n• Games built-in!\n\n"BRB" - Everyone in 2005\n\nY!M: The messenger time forgot! 💜');
-            }
-        }, 10000);
-    </script>
+<script>
+const $=id=>document.getElementById(id);
+const contacts=[
+  {id:'sarah',name:'Sarah',group:'Friends',status:'online',avatar:'👩',history:[['Sarah','Hey! You there?'],['You','Yeah! What\'s up?']]},
+  {id:'mike',name:'Mike',group:'Friends',status:'online',avatar:'👨',history:[['Mike','Wanna hop on voice later?'],['You','Maybe after dinner.']]},
+  {id:'jess',name:'Jessica',group:'Friends',status:'away',avatar:'👧',history:[['Jessica','brb, grabbing food'],['You','kk']]},
+  {id:'mom',name:'Mom',group:'Family',status:'online',avatar:'👩',history:[['Mom','Did you eat?'],['You','Yes mom 🙂']]},
+  {id:'dad',name:'Dad',group:'Family',status:'offline',avatar:'👨',history:[['Dad','Call me when you get a chance.']]},
+  {id:'boss',name:'Boss',group:'Co-workers',status:'busy',avatar:'🧑',history:[['Boss','Please send the file before 5.']]}
+];
+const confRooms=['Music Lovers','90s Kids','Web Design Help','Late Night Chat'];
+let state={tab:'contacts',active:'sarah',myStatus:'🟢 Available',calls:[],conf:confRooms[0],filter:''};
+function statusIcon(s){return {online:'🟢',away:'🟡',busy:'🔴',offline:'⚫'}[s]||'⚫';}
+function statusClass(s){return s==='online'?'online':s==='away'?'away':s==='busy'?'busy':'offline';}
+function statusText(s){return {online:'Available',away:'Be Right Back',busy:'Busy',offline:'Offline'}[s]||s;}
+function renderContacts(){
+  const groups={};contacts.forEach(c=>{(groups[c.group]=groups[c.group]||[]).push(c);});
+  $('paneContacts').innerHTML=Object.keys(groups).map(g=>`<div class="contact-group"><div class="group-header">▼ ${g} (${groups[g].filter(c=>c.status!=='offline').length} online)</div>${groups[g].map(c=>`<div class="contact ${state.active===c.id?'selected':''}" onclick="openChat('${c.id}')"><div class="contact-avatar ${statusClass(c.status)}">${c.avatar}</div><div class="contact-name">${c.name}</div><div class="status-icon">${statusIcon(c.status)}</div></div>`).join('')}</div>`).join('');
+}
+function showTab(tab){state.tab=tab;['contacts','conferences','calls'].forEach(t=>{ $('tab'+cap(t)).classList.toggle('active',t===tab); $('pane'+cap(t)).classList.toggle('active',t===tab); }); if(tab==='calls')renderCalls(); if(tab==='conferences')renderConfs();}
+function cap(s){return s[0].toUpperCase()+s.slice(1);}
+function activeContact(){return contacts.find(c=>c.id===state.active);}
+function openChat(id){state.active=id;const c=activeContact();$('chatName').textContent=c.name;$('chatSub').textContent=statusIcon(c.status)+' '+statusText(c.status);renderContacts();renderMessages();}
+function renderMessages(){const c=activeContact();$('chatMessages').innerHTML=c.history.map(m=>`<div class="message ${m[0]==='You'?'me':''}"><div class="message-sender">${esc(m[0])}:</div><div class="message-text">${esc(m[1])}</div></div>`).join('');$('chatMessages').scrollTop=$('chatMessages').scrollHeight;}
+function sendMessage(){const inp=$('chatInput');const text=inp.value.trim();if(!text)return;const c=activeContact();c.history.push(['You',text]);inp.value='';renderMessages();setTimeout(()=>autoReply(c,text),700+Math.random()*800);}
+function autoReply(c,text){if(c.status==='offline'){c.history.push([c.name,'(Auto-reply) I\'m offline right now.']);renderMessages();return;}
+  let r='haha, totally.'; if(/brb|busy/i.test(text)) r='no worries!'; if(/\?|how|what|when/i.test(text)) r='hmm, good question. let me check.'; if(/hello|hi|hey/i.test(text)) r='hey!!'; if(/buzz/i.test(text)) r='AHH my screen shook!';
+  c.history.push([c.name,r]); if(state.active===c.id)renderMessages();
+}
+function insertText(t){const i=$('chatInput');i.value+=(i.value&& !i.value.endsWith(' ')?' ':'')+t;i.focus();}
+function changeStatus(v){state.myStatus=v;$('myStatusText').textContent=v;sysNote('Status changed to '+v);}
+function sysNote(msg){const c=activeContact();c.history.push(['System',msg]);renderMessages();}
+function buzz(){const box=document.querySelector('.chat-window');box.animate([{transform:'translate(0,0)'},{transform:'translate(-4px,0)'},{transform:'translate(4px,0)'},{transform:'translate(0,0)'}],{duration:250,iterations:3});const c=activeContact();c.history.push(['You','**BUZZ!!**']);renderMessages();setTimeout(()=>{c.history.push([c.name,'Whoa! You buzzed me.']);renderMessages();},700);}
+function openAdd(){openModal(`<h3>Add Contact</h3><input id="addId" placeholder="Yahoo! ID"><select id="addGroup"><option>Friends</option><option>Family</option><option>Co-workers</option></select><div class="row"><button onclick="closeModal()">Cancel</button><button class="primary" onclick="addContact()">Add</button></div>`);}
+function addContact(){const name=$('addId').value.trim();if(!name)return;const group=$('addGroup').value;const id=name.toLowerCase().replace(/[^a-z0-9]+/g,'')+Date.now();contacts.push({id,name,group,status:'online',avatar:'🙂',history:[[name,'Hey! Thanks for adding me.']]});closeModal();renderContacts();openChat(id);sysNote(name+' was added to '+group+'.');}
+function startCall(type){const c=activeContact();if(c.status==='offline'){openModal(`<h3>${type==='video'?'Video':'Voice'} Call</h3><p class="small">${c.name} is offline. Try again later.</p><div class="row"><button class="primary" onclick="closeModal()">OK</button></div>`);return;}
+  const label=type==='video'?'Video call':'Voice call';
+  state.calls.unshift({name:c.name,type:label,time:new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}),dur:'0:34'});
+  openModal(`<h3>${label}</h3><p class="small">Calling ${c.name}... <br><br><strong>Connected.</strong><br>${type==='video'?'Webcam preview: 320x240 at 10 FPS (simulated).':'Crystal-clear-ish voice chat (simulated).'}</p><div class="row"><button onclick="closeModal()">Minimize</button><button class="primary" onclick="endCall('${label}','${c.name}')">End Call</button></div>`);
+  renderCalls();
+}
+function endCall(label,name){closeModal();sysNote(label+' with '+name+' ended.');}
+function renderCalls(){$('callLog').innerHTML=state.calls.length?state.calls.map(c=>`<li><strong>${c.type}</strong> with ${esc(c.name)} <span style="color:#666">(${c.time}, ${c.dur})</span></li>`).join(''):'<li style="list-style:none;margin-left:0;color:#666">No calls yet.</li>';}
+function renderConfs(){$('confList').innerHTML=confRooms.map(r=>`<li><label><input type="radio" name="conf" ${state.conf===r?'checked':''} onchange="state.conf='${r}'"> ${r}</label></li>`).join('');}
+function joinConference(){sysNote('You joined conference room: '+state.conf+'.');showTab('contacts');}
+function minimize(){openModal(`<h3>Yahoo! Messenger</h3><p class="small">Window minimized to tray (simulated). Your status is still ${state.myStatus}.</p><div class="row"><button class="primary" onclick="closeModal()">Restore</button></div>`);}
+function closeApp(){openModal(`<h3>Sign Out?</h3><p class="small">Yahoo! Messenger will sign you out, but your nostalgia will remain.</p><div class="row"><button onclick="closeModal()">Cancel</button><button class="primary" onclick="closeModal();sysNote('Signed out and back in (simulated).')">Sign Out</button></div>`);}
+function openModal(html){$('modal').innerHTML=html;$('modalBg').style.display='flex';}
+function closeModal(){$('modalBg').style.display='none';}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+renderContacts();renderConfs();renderCalls();openChat(state.active);
+</script>
 
 <!-- back-to-museum -->
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>

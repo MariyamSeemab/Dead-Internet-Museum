@@ -20,13 +20,16 @@
   hr { border: none; border-top: 1px solid #d9bfb7; clear: both; margin: 6px 0; }
   .mode { background: #e04000; color: #fff; text-align: center; font-weight: bold; padding: 2px; display: none; }
   .mode a { color: #fff; }
+  .toolbar { display:flex; gap:8px; justify-content:center; align-items:center; flex-wrap:wrap; padding:6px 10px; font-size:9pt; }
+  .toolbar input { font:10pt Arial; border:1px solid #aaa; padding:3px 6px; width:220px; }
+  .toolbar button { font:10pt Arial; padding:3px 8px; cursor:pointer; }
   .form table { margin: 0 auto; border-spacing: 1px; }
   .pb { background: #ea8; border: 1px solid #800; color: #800; font-weight: bold; padding: 0 5px; font-size: 10pt; }
   .form input[type=text], .form textarea, .form select { font: 10pt Arial; border: 1px solid #aaa; width: 270px; padding: 1px 2px; }
   .form textarea { height: 84px; resize: vertical; }
   .form button { font: 10pt Arial; }
-  .rules { font-size: 8pt; color: #800; margin: 3px auto; width: 380px; padding-left: 18px; }
-  .notice { text-align: center; font-weight: bold; color: #cc1105; min-height: 16px; }
+  .rules { font-size: 8pt; color: #800; margin: 3px auto; width: min(380px, calc(100% - 20px)); padding-left: 18px; }
+  .notice { text-align: center; font-weight: bold; color: #cc1105; min-height: 16px; padding:0 8px; }
   .thread { padding: 0 8px; overflow: hidden; }
   .op { overflow: hidden; padding: 2px; }
   .op.hl, .op.hov { background: #f0c0b0; }
@@ -34,7 +37,7 @@
   .fileinfo a { color: #0000ee; text-decoration: underline; }
   .thumb { float: left; width: 160px; height: 120px; margin: 3px 20px 5px 20px; display: flex; align-items: center; justify-content: center; font-size: 64px; border: 1px solid #c9a; cursor: pointer; transition: all .15s; }
   .thumb.sm { width: 96px; height: 72px; font-size: 38px; margin: 3px 12px 5px 12px; }
-  .thumb.big { width: 340px; height: 250px; font-size: 150px; }
+  .thumb.big { width: min(340px, calc(100% - 40px)); height: 250px; font-size: 150px; }
   .sub { color: #cc1105; font-weight: bold; }
   .nm { color: #117743; font-weight: bold; }
   a.nm { color: #34345c; text-decoration: underline; }
@@ -53,6 +56,13 @@
   .empty { text-align: center; color: #707070; padding: 30px; }
   .about { max-width: 720px; margin: 14px auto 0; background: #f0e0d6; border: 1px solid #d9bfb7; padding: 10px 14px; line-height: 1.55; color: #333; }
   .about b { color: #800; }
+  .catalog { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:10px; padding:10px; }
+  .cat { background:#f0e0d6; border:1px solid #d9bfb7; padding:8px; text-align:center; cursor:pointer; }
+  .cat .cimg { height:90px; display:flex; align-items:center; justify-content:center; font-size:48px; margin-bottom:6px; border:1px solid #d9bfb7; }
+  .cat .csub { font-weight:bold; color:#cc1105; font-size:9pt; margin-bottom:4px; }
+  .cat .cmeta { font-size:8pt; color:#666; margin-bottom:4px; }
+  .cat .ccom { font-size:8pt; color:#333; word-break:break-word; max-height:56px; overflow:hidden; }
+  @media (max-width:640px){ blockquote{margin:8px 12px 8px 20px;} .thumb{margin-left:8px;margin-right:12px;width:120px;height:90px;font-size:48px;} .toolbar input{width:160px;} }
 </style>
 </head>
 <body>
@@ -61,7 +71,14 @@
 <div class="logo" id="logo"></div>
 <div class="subtitle" id="subtitle"></div>
 <hr>
-<div class="mode" id="mode">Posting mode: Reply &nbsp; <a onclick="openThread(null)">[Return]</a></div>
+<div class="mode" id="mode">Posting mode: Reply &nbsp; <a onclick="openThread(null)">[Return]</a> &nbsp; <a onclick="refreshView()">[Refresh]</a></div>
+<div class="toolbar">
+  <button onclick="setCatalog(false)" id="listBtn">List</button>
+  <button onclick="setCatalog(true)" id="catBtn">Catalog</button>
+  <input id="search" placeholder="Search threads..." oninput="render()">
+  <button onclick="refreshView()">Refresh</button>
+  <button onclick="clearHidden()">Unhide (<span id="hiddenCount">0</span>)</button>
+</div>
 <div id="form" class="form">
   <table>
     <tr><td class="pb">Name</td><td><input type="text" id="fName" placeholder="Anonymous" maxlength="40"></td></tr>
@@ -82,7 +99,7 @@
 <div id="threads"></div>
 <div class="about">
   <b>4chan (2003–present).</b> Christopher Poole ("moot"), then 15, launched 4chan in October 2003 as an English-language take on Japan's Futaba Channel imageboards. Posting was anonymous, there were no accounts, and old threads vanished once they fell off the last page. That format gave the early internet a lot of its slang: greentext stories, "bump", "sage", and checking post numbers for "dubs". This is the beige-and-maroon "Yotsuba" layout of around 2008. Poole sold the site in 2015 to Hiroyuki Nishimura, the founder of 2channel. 4chan still runs, but this exhibit shows only the harmless side of the old imageboard format, and every post is fictional.<br>
-  <b>Try:</b> start a line with &gt; for greentext, click a post number to quote it, hover or click a &gt;&gt;link, type "sage" to reply without bumping, start a new thread (you need an image), and hope your post number ends in dubs.
+  <b>Try:</b> start a line with &gt; for greentext, click a post number to quote it, hover/click &gt;&gt;links, type "sage" to reply without bumping, start a new thread, switch to catalog, search, hide threads, and hope for dubs.
 </div>
 <script>
 const $ = id => document.getElementById(id);
@@ -99,7 +116,8 @@ const IMGS = [['🐱', '#ffe0b0', 'cat'], ['🎮', '#d8e0ff', 'controller'], ['�
 const BANNERS = [['🍀', 'Welcome to the museum', '#3a7a3a'], ['🐸', 'Lurk moar (politely)', '#5a8a2a'], ['📺', 'Posted from a Wii', '#7a3a7a'], ['💾', 'Remember to bump', '#2a5a8a'], ['🎂', 'Happy birthday, mystery poster', '#a0522d']];
 const POOL = ['bump', 'This thread is great, keep it going.', 'Lurking since 2006, first time posting. Hello everyone.', '>tfw nobody to share this thread with\n>then remember you guys exist', '@q\nThis.', '@q\nCan confirm.', '@q\nTell me more.', '@q\nCitation needed.', '>be me\n>reading this thread\n>forget to eat lunch\n>no regrets', 'Saving this whole thread to my hard drive.', '@q\nI laughed way too hard at this.', 'Mods are asleep, post cute animals 🐱', '@q\n>implying\nOkay fine, you are right.', 'Checking in from the library computer.'];
 let postNo = 1834500 + Math.floor(Math.random() * 400), clock = new Date(2008, 0, 15, 14, 2).getTime(), bumpSeq = 0;
-let cur = 'v', view = null, bannerIdx = 0, noticeTimer;
+let cur = 'v', view = null, bannerIdx = 0, noticeTimer, catalog = false;
+const hidden = new Set();
 
 function nextNo() { postNo += 1 + Math.floor(Math.random() * 9); return postNo; }
 function stamp() {
@@ -119,11 +137,10 @@ const seed = {
   ],
   a: [
     { sub: 'Winter 2008 season thread', img: 5, com: 'What are you watching this season? I have 14 shows on my list and no free time.', r: ['@0\n>14 shows\nMy hero. I only kept the one with the giant robots.', 'Rewatching an old mecha series instead of keeping up. No regrets.', '>waiting for the fansub\n>refresh every 5 minutes\n>it comes out at 3am\nThe true fan experience.'] },
-    { sub: 'MS Paint mascot thread', img: 0, com: 'Rules: MS Paint only. Stick figures welcome. I\'ll start.', r: ['Drew a cat with a sword. It looks like a potato holding a stick.', '@1\nThe potato is strong. I believe in it.'] },
-    { sub: 'Marathon snacks', img: 2, com: 'Planning a 26-episode marathon this weekend. Tea or coffee?', r: ['Green tea. You will feel like a main character.', '@1\nI drank 9 cups and now I can hear colors.', '@0\nBring snacks and a blanket. Comfy marathon is best marathon.'] }
+    { sub: 'MS Paint mascot thread', img: 0, com: 'Rules: MS Paint only. Stick figures welcome. I\'ll start.', r: ['Drew a cat with a sword. It looks like a potato holding a stick.', '@1\nThe potato is strong. I believe in it.'] }
   ],
   g: [
-    { sub: 'Post your desktop', img: 4, com: 'Just installed Ubuntu 7.10 and wireless worked on the first try.\nIs this the year of the Linux desktop?', r: ['@0\n>wireless worked on the first try\nPics or it didn\'t happen.', 'Still on XP. It just works.', '@0\nEvery year is the year of the Linux desktop if you believe.'] },
+    { sub: 'Post your desktop', img: 4, com: 'Just installed Ubuntu 7.10 and wireless worked on the first try.\nIs this the year of the Linux desktop?', r: ['@0\n>wireless worked on the first try\nPics or it didn\'t happen.', 'Still on XP. It just works.'] },
     { sub: 'Build thread', img: 7, com: 'Building a new PC. Is 2GB of RAM overkill?', r: ['@0\nNobody will ever need more than 2GB. Mark my words.', '@1\nSaving this post for the future.'] }
   ]
 };
@@ -134,30 +151,17 @@ for (const b in seed) seed[b].forEach(t => {
 });
 
 function repeats(no) { const s = String(no); let n = 1; while (n < s.length && s[s.length - 1 - n] === s[s.length - 1]) n++; return n; }
-function checkLabel(no) {
-  if (no % 100000 === 0) return 'GET';
-  const r = repeats(no);
-  return r >= 2 ? ['', '', 'dubs', 'trips', 'quads', 'quints'][Math.min(r, 5)] : '';
-}
-function fmt(com) {
-  return esc(com).split('\n').map(l => {
-    const h = l.replace(/&gt;&gt;(\d+)/g, '<a class="ql" onclick="ql($1)" onmouseover="hov($1,1)" onmouseout="hov($1,0)">&gt;&gt;$1</a>');
-    return /^&gt;(?!&gt;\d)/.test(l) ? '<span class="gt">' + h + '</span>' : h;
-  }).join('<br>');
-}
+function checkLabel(no) { if (no % 100000 === 0) return 'GET'; const r = repeats(no); return r >= 2 ? ['', '', 'dubs', 'trips', 'quads', 'quints'][Math.min(r, 5)] : ''; }
+function fmt(com) { return esc(com).split('\n').map(l => { const h = l.replace(/&gt;&gt;(\d+)/g, '<a class="ql" onclick="ql($1)" onmouseover="hov($1,1)" onmouseout="hov($1,0)">&gt;&gt;$1</a>'); return /^&gt;(?!&gt;\d)/.test(l) ? '<span class="gt">' + h + '</span>' : h; }).join('<br>'); }
 function threadOf(no) { return boards[cur].threads.find(t => t.posts.some(p => p.no === no)); }
-function fileHtml(p, small) {
-  if (!p.img) return '';
-  const i = p.img;
-  return `<div class="fileinfo">File: <a onclick="toggleImg(${p.no})">${i.file}</a>-(${i.kb} KB, 400x300, ${esc(i.orig)})</div><div class="thumb${small ? ' sm' : ''}${i.big ? ' big' : ''}" style="background:${i.bg}" onclick="toggleImg(${p.no})" title="Click to expand">${i.e}</div>`;
-}
+function fileHtml(p, small) { if (!p.img) return ''; const i = p.img; return `<div class="fileinfo">File: <a onclick="toggleImg(${p.no})">${i.file}</a>-(${i.kb} KB, 400x300, ${esc(i.orig)})</div><div class="thumb${small ? ' sm' : ''}${i.big ? ' big' : ''}" style="background:${i.bg}" onclick="toggleImg(${p.no})" title="Click to expand">${i.e}</div>`; }
 function head(p, isOp, t) {
   const ck = checkLabel(p.no);
   const nm = p.email ? `<a class="nm" title="mailto:${esc(p.email)}">${esc(p.name)}</a>` : `<span class="nm">${esc(p.name)}</span>`;
   return `${p.sub ? `<span class="sub">${esc(p.sub)}</span> ` : ''}${nm} ${p.time} <span class="no"><a onclick="ql(${p.no})" title="Link to this post">No.</a><a onclick="quote(${p.no})" title="Quote this post">${p.no}</a></span>`
     + (ck ? `<span class="checked${ck === 'GET' ? ' get' : ''}">${ck}</span>` : '')
     + (isOp && t.sticky ? ' 📌 🔒' : '')
-    + (isOp && view === null ? ` &nbsp;[<a class="rl" onclick="openThread(${p.no})">Reply</a>]` : '');
+    + (isOp && view === null ? ` &nbsp;[<a class="rl" onclick="openThread(${p.no})">Reply</a>] [<a class="rl" onclick="hideThread(${p.no})">Hide</a>]` : '');
 }
 function threadHtml(t, full) {
   const op = t.posts[0];
@@ -167,6 +171,17 @@ function threadHtml(t, full) {
     + (omitted ? `<div class="omit">${omitted} post${omitted > 1 ? 's' : ''} omitted. Click <a class="rl" onclick="openThread(${op.no})">Reply</a> to view.</div>` : '')
     + reps.map(p => `<div class="rwrap"><span class="dd">&gt;&gt;</span><div class="reply" id="p${p.no}">${head(p, false, t)}${p.img ? '<br>' + fileHtml(p, true) : ''}<blockquote>${fmt(p.com)}</blockquote></div></div>`).join('')
     + '</div>';
+}
+function catalogHtml(t){
+  const op=t.posts[0], txt=(op.com||'').replace(/\n/g,' ').slice(0,90);
+  return `<div class="cat" onclick="openThread(${op.no})"><div class="cimg" style="background:${op.img?.bg||'#eee'}">${op.img?.e||'📄'}</div><div class="csub">${esc(op.sub||'(no subject)')}</div><div class="cmeta">R: ${t.posts.length-1} / I: ${t.posts.filter(p=>p.img).length}</div><div class="ccom">${esc(txt)}</div></div>`;
+}
+function visibleThreads(){
+  const q = $('search').value.trim().toLowerCase();
+  return [...boards[cur].threads]
+    .filter(t => !hidden.has(t.posts[0].no))
+    .filter(t => !q || t.posts.some(p => (p.sub||'').toLowerCase().includes(q) || (p.com||'').toLowerCase().includes(q) || String(p.no).includes(q)))
+    .sort((a,b)=>(b.sticky-a.sticky)||(b.bumped-a.bumped));
 }
 function render() {
   const names = Object.keys(boards);
@@ -178,13 +193,17 @@ function render() {
   const total = boards[cur].threads.reduce((s, t) => s + t.posts.length, 0);
   $('subtitle').textContent = `${boards[cur].threads.length} threads, ${total} posts on this board. Latest post: No.${postNo}`;
   $('mode').style.display = view === null ? 'none' : 'block';
+  $('hiddenCount').textContent = hidden.size;
+  $('listBtn').style.fontWeight = catalog ? 'normal' : 'bold';
+  $('catBtn').style.fontWeight = catalog ? 'bold' : 'normal';
   if (view !== null) {
     const t = threadOf(view);
     if (!t) { view = null; return render(); }
-    $('threads').innerHTML = threadHtml(t, true) + '<hr><div style="padding:0 8px">[<a class="rl" onclick="openThread(null)">Return</a>]</div>';
+    $('threads').innerHTML = threadHtml(t, true) + '<hr><div style="padding:0 8px">[<a class="rl" onclick="openThread(null)">Return</a>] [<a class="rl" onclick="refreshView()">Refresh</a>]</div>';
   } else {
-    const list = [...boards[cur].threads].sort((a, b) => (b.sticky - a.sticky) || (b.bumped - a.bumped));
-    $('threads').innerHTML = list.length ? list.map(t => threadHtml(t, false)).join('<hr>') : '<div class="empty">No threads on this board yet. Pick a file and start one!</div>';
+    const list = visibleThreads();
+    if (!list.length) $('threads').innerHTML = '<div class="empty">No threads match. Try clearing search or unhiding threads.</div>';
+    else $('threads').innerHTML = catalog ? `<div class="catalog">${list.map(catalogHtml).join('')}</div>` : list.map(t => threadHtml(t, false)).join('<hr>');
   }
 }
 function setBoard(b) { cur = b; view = null; render(); window.scrollTo(0, 0); }
@@ -203,11 +222,13 @@ function ql(no) {
 }
 function quote(no) {
   if (view === null) { const t = threadOf(no); if (t) { view = t.posts[0].no; render(); } }
-  const f = $('fCom');
-  f.value += (f.value && !f.value.endsWith('\n') ? '\n' : '') + '>>' + no + '\n';
-  f.focus(); window.scrollTo(0, 0);
+  const f = $('fCom'); f.value += (f.value && !f.value.endsWith('\n') ? '\n' : '') + '>>' + no + '\n'; f.focus(); window.scrollTo(0, 0);
 }
-function flash(msg) { $('notice').textContent = msg; clearTimeout(noticeTimer); noticeTimer = setTimeout(() => $('notice').textContent = '', 6000); }
+function hideThread(no){ hidden.add(no); if(view===no) view=null; render(); flash('Thread hidden. Use Unhide to restore.'); }
+function clearHidden(){ hidden.clear(); render(); flash('Hidden threads restored.'); }
+function setCatalog(v){ catalog=v; render(); }
+function refreshView(){ render(); flash('Board refreshed.'); }
+function flash(msg) { $('notice').textContent = msg; clearTimeout(noticeTimer); noticeTimer = setTimeout(() => $('notice').textContent = '', 5000); }
 function submitPost() {
   const com = $('fCom').value.replace(/\s+$/, ''), fi = $('fFile').value, email = $('fEmail').value.trim();
   const sage = email.toLowerCase() === 'sage', img = fi === '' ? null : mkImg(+fi), b = boards[cur];
@@ -223,12 +244,7 @@ function submitPost() {
   flash(ck === 'GET' ? `Post successful! No.${p.no}. GET!!! Screenshot this.` : ck ? `Post successful! No.${p.no}. Check 'em: ${ck}!` : `Post successful! No.${p.no}${t ? (sage ? ' (saged, thread not bumped)' : ' (thread bumped)') : ' (new thread created)'}`);
   render(); setTimeout(() => ql(p.no), 60);
 }
-function nextBanner() {
-  bannerIdx = (bannerIdx + 1) % BANNERS.length;
-  const [e, txt, bg] = BANNERS[bannerIdx];
-  $('banner').style.background = `linear-gradient(135deg, ${bg}, #800000)`;
-  $('banner').innerHTML = `<span>${e}</span>${txt}`;
-}
+function nextBanner() { bannerIdx = (bannerIdx + 1) % BANNERS.length; const [e, txt, bg] = BANNERS[bannerIdx]; $('banner').style.background = `linear-gradient(135deg, ${bg}, #800000)`; $('banner').innerHTML = `<span>${e}</span>${txt}`; }
 setInterval(() => {
   const ts = boards[cur].threads.filter(t => !t.sticky);
   if (!ts.length) return;
@@ -243,7 +259,6 @@ $('fFile').innerHTML = '<option value="">(no file)</option>' + IMGS.map((m, i) =
 bannerIdx = -1; nextBanner(); render();
 </script>
 
-<!-- back-to-museum -->
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
 </body>
 </html>

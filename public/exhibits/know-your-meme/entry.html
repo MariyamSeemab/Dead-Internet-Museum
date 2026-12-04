@@ -1,37 +1,366 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Know Your Meme</title>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Know Your Meme - Internet Meme Database</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}body{background:#f3f5f7;font-family:Arial,Helvetica,sans-serif;color:#222}
-.hdr{background:#fff;border-bottom:3px solid #1e88e5;padding:10px 20px;display:flex;align-items:center;gap:16px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
-.logo{font-size:32px;font-weight:900;color:#1e88e5;letter-spacing:-1px}.logo span{color:#333}
-.search{margin-left:auto}.search input{padding:9px 12px;width:280px;border:1px solid #ccd;border-radius:4px}
-.nav{background:#222;padding:8px 20px}.nav a{color:#eee;text-decoration:none;margin-right:16px;font-size:13px;font-weight:bold}.nav a:hover{color:#1e88e5}
-.wrap{max-width:1160px;margin:18px auto;display:grid;grid-template-columns:1fr 320px;gap:18px;padding:0 12px}
-.card,.box{background:#fff;border:1px solid #dfe5ea}
-.card{padding:20px}.status{display:inline-block;background:#43a047;color:#fff;font-size:11px;padding:4px 8px;border-radius:3px;margin-bottom:10px;font-weight:bold}
-.card h1{font-size:34px;margin-bottom:10px;line-height:1.15}
-.hero{height:260px;background:linear-gradient(135deg,#e3f2fd,#f8fbff);border:1px solid #dce8f2;display:flex;align-items:center;justify-content:center;font-size:96px;margin:14px 0}
-.table{display:grid;grid-template-columns:160px 1fr;gap:8px 16px;font-size:14px;margin:14px 0 16px}.table b{color:#556}.table span{color:#222}
-h2{font-size:18px;color:#1e88e5;margin:18px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px}
-p{line-height:1.7;font-size:14px;margin-bottom:10px;color:#333}
-.box h3{padding:12px 14px;border-bottom:1px solid #eee;font-size:14px}
-.item{padding:10px 14px;border-bottom:1px solid #f0f0f0;font-size:13px;color:#333}.item:last-child{border:0}
-</style></head>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--blue:#1e88e5;--blue2:#1565c0;--bg:#f3f5f7;--card:#fff;--line:#dfe5ea;--text:#222;--muted:#667}
+body{background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--text);min-height:100vh}
+a{color:var(--blue);cursor:pointer;text-decoration:none}a:hover{text-decoration:underline}
+button,input,select,textarea{font:inherit}
+.hdr{background:#fff;border-bottom:3px solid var(--blue);padding:10px 16px;display:flex;align-items:center;gap:14px;box-shadow:0 1px 3px rgba(0,0,0,.06);position:sticky;top:0;z-index:50;flex-wrap:wrap}
+.logo{font-size:30px;font-weight:900;color:var(--blue);letter-spacing:-1px;cursor:pointer;white-space:nowrap}.logo span{color:#333}
+.search{margin-left:auto;display:flex;gap:6px;flex:1;max-width:420px;min-width:180px}
+.search input{padding:9px 12px;border:1px solid #ccd;border-radius:4px;flex:1;width:100%}
+.search button,.btn{background:var(--blue);color:#fff;border:none;padding:9px 14px;border-radius:4px;font-weight:bold;cursor:pointer}
+.search button:hover,.btn:hover{background:var(--blue2)}.btn.ghost{background:#eef4fb;color:var(--blue);border:1px solid #cfe0f3}.btn.ghost:hover{background:#dfeefc}
+.btn.small{padding:6px 10px;font-size:12px}.btn.green{background:#43a047}.btn.green:hover{background:#2e7d32}
+.nav{background:#222;padding:0 16px;display:flex;gap:2px;overflow-x:auto}
+.nav a{color:#eee;padding:10px 14px;font-size:13px;font-weight:bold;white-space:nowrap;display:block}.nav a:hover,.nav a.active{background:#333;color:#4fc3f7;text-decoration:none}
+.wrap{max-width:1180px;margin:18px auto;display:grid;grid-template-columns:1fr 320px;gap:18px;padding:0 12px 40px}
+.card,.box{background:var(--card);border:1px solid var(--line)}
+.card{padding:20px}
+.status{display:inline-block;color:#fff;font-size:11px;padding:4px 8px;border-radius:3px;margin-bottom:10px;font-weight:bold;text-transform:uppercase}
+.status.confirmed{background:#43a047}.status.submission{background:#f9a825;color:#333}.status.deadpool{background:#757575}
+.card h1{font-size:34px;margin-bottom:6px;line-height:1.15}
+.meta-line{color:var(--muted);font-size:13px;margin-bottom:12px}
+.hero{height:260px;background:linear-gradient(135deg,#e3f2fd,#f8fbff);border:1px solid #dce8f2;display:flex;align-items:center;justify-content:center;font-size:96px;margin:14px 0;position:relative;overflow:hidden}
+.hero .badge{position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;padding:4px 8px;border-radius:3px}
+.table{display:grid;grid-template-columns:150px 1fr;gap:8px 16px;font-size:14px;margin:14px 0 16px}.table b{color:#556}.table span{color:#222}
+.tabs{display:flex;gap:4px;border-bottom:1px solid #ddd;margin:16px 0 0;flex-wrap:wrap}
+.tab{padding:10px 14px;font-weight:bold;font-size:13px;color:#555;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tab.active{color:var(--blue);border-bottom-color:var(--blue)}
+.tab-panel{padding:14px 0}.tab-panel p{line-height:1.75;font-size:14px;margin-bottom:10px;color:#333}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.gal{border:1px solid #dde;background:#f8fbff;padding:10px;text-align:center;border-radius:4px}
+.gal .img{font-size:48px;height:90px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid #e5eef5;margin-bottom:6px}
+.gal .cap{font-size:12px;color:#444}
+.timeline .ev{padding:10px 0 10px 16px;border-left:3px solid #cfe0f3;margin-left:6px;position:relative}
+.timeline .ev::before{content:'';width:10px;height:10px;background:var(--blue);border-radius:50%;position:absolute;left:-6.5px;top:14px}
+.timeline .yr{font-weight:bold;color:var(--blue);font-size:13px}.timeline .txt{font-size:13px;color:#444;margin-top:2px}
+.box h3{padding:12px 14px;border-bottom:1px solid #eee;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.item{padding:10px 14px;border-bottom:1px solid #f0f0f0;font-size:13px;color:#333;cursor:pointer;display:flex;gap:10px;align-items:center}
+.item:hover{background:#f7fbff}.item:last-child{border:0}
+.item .emoji{font-size:22px;width:28px;text-align:center}.item .t{font-weight:bold;color:#1a4a7a}.item .s{font-size:11px;color:#777}
+.list-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.meme-card{border:1px solid var(--line);background:#fff;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.meme-card:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.meme-card .thumb{height:130px;display:flex;align-items:center;justify-content:center;font-size:56px;background:linear-gradient(135deg,#eef6ff,#fff)}
+.meme-card .body{padding:12px}.meme-card .name{font-weight:bold;font-size:15px;margin-bottom:4px}
+.meme-card .info{font-size:12px;color:#666}
+.pill{display:inline-block;padding:2px 7px;border-radius:10px;font-size:11px;background:#eef4fb;color:#2a5a8a;margin-right:4px}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.toolbar select,.toolbar input{padding:8px;border:1px solid #ccd;border-radius:4px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.stat-row{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0;font-size:13px;color:#555}
+.stat-row span{display:flex;align-items:center;gap:4px}
+.form label{display:block;font-weight:bold;font-size:13px;margin:10px 0 4px;color:#445}
+.form input,.form select,.form textarea{width:100%;padding:9px;border:1px solid #ccd;border-radius:4px}
+.form textarea{min-height:90px;resize:vertical}
+.form .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.notice{padding:12px;background:#e8f5e9;color:#256029;border:1px solid #b7dfb9;border-radius:4px;margin:10px 0;font-size:13px;display:none}
+.empty{padding:30px;text-align:center;color:#777}
+.comments .c{padding:10px 0;border-bottom:1px solid #eee}.comments .who{font-weight:bold;font-size:13px}.comments .when{font-size:11px;color:#888;margin-left:6px}.comments .txt{font-size:13px;margin-top:4px;line-height:1.5}
+@media (max-width:900px){.wrap{grid-template-columns:1fr}.search{margin-left:0;max-width:none;order:3;width:100%}}
+@media (max-width:560px){.card h1{font-size:26px}.hero{height:180px;font-size:72px}.table{grid-template-columns:1fr;gap:2px}.table b{margin-top:6px}.form .row{grid-template-columns:1fr}}
+</style>
+</head>
 <body>
-<div class="hdr"><div class="logo">Know Your <span>Meme</span></div><div class="search"><input placeholder="Search memes, images, videos..."></div></div>
-<div class="nav"><a href="#">Memes</a><a href="#">Images</a><a href="#">Videos</a><a href="#">News</a><a href="#">Forums</a><a href="#">Researching</a></div>
+<div class="hdr">
+  <div class="logo" onclick="go('home')">Know Your <span>Meme</span></div>
+  <div class="search"><input id="q" placeholder="Search memes, types, origins..." onkeydown="if(event.key==='Enter')doSearch()"><button onclick="doSearch()">Search</button></div>
+</div>
+<div class="nav" id="nav">
+  <a data-v="home" onclick="go('home')">Database</a>
+  <a data-v="trending" onclick="go('trending')">Trending</a>
+  <a data-v="images" onclick="go('images')">Images</a>
+  <a data-v="submit" onclick="go('submit')">Submit Meme</a>
+  <a data-v="favorites" onclick="go('favorites')">My Favorites</a>
+</div>
 <div class="wrap">
-  <main class="card">
-    <div class="status">Confirmed</div><h1>Rickroll</h1>
-    <div class="hero">🎵</div>
-    <div class="table"><b>Type</b><span>Bait-and-switch, Viral Video</span><b>Origin</b><span>4chan (discussion boards)</span><b>Year</b><span>2007 (popularized)</span><b>Status</b><span>Confirmed — internet classic</span></div>
-    <h2>About</h2><p>Rickrolling is an internet prank where someone shares a link that appears to lead to relevant content, but instead redirects viewers to the music video for Rick Astley's "Never Gonna Give You Up" (1987).</p>
-    <h2>Origin</h2><p>The practice evolved from "duckrolling" on 4chan and became widespread in 2007. It remains one of the most recognizable early viral memes.</p>
-  </main>
-  <aside><div class="box"><h3>Trending Memes</h3><div class="item">Rage Comics</div><div class="item">Trollface</div><div class="item">Advice Animals</div><div class="item">Doge</div><div class="item">Pepe</div><div class="item">Dancing Baby</div></div>
-  <div class="box" style="margin-top:14px"><h3>Site Sections</h3><div class="item">Meme Database</div><div class="item">Submit a Meme</div><div class="item">Editorials</div></div></aside>
+  <main id="main"></main>
+  <aside id="aside"></aside>
 </div>
 
+<script>
+const MEMES=[
+  {id:'rickroll',name:'Rickroll',emoji:'🎵',status:'Confirmed',type:'Bait-and-switch, Viral Video',origin:'4chan',year:2007,views:1240300,likes:8421,
+   about:'Rickrolling is an internet prank where a seemingly relevant link redirects to Rick Astley\'s 1987 hit "Never Gonna Give You Up." The victim has been "Rickrolled."',
+   originStory:'The bait-and-switch evolved from "duckrolling" on 4chan in 2006. In May 2007, the first trailer for Grand Theft Auto IV overloaded Rockstar\'s site, and users on 4chan began linking people to the Rick Astley video instead. The joke escaped 4chan and became a mainstream phenomenon.',
+   spread:'By 2008, Rickrolling appeared everywhere: YouTube\'s April Fools\' prank redirected featured videos to it, the Macy\'s Thanksgiving Parade featured a live Rickroll, and even the Church of Scientology protests used it. The video surpassed 1 billion YouTube views in 2021.',
+   timeline:[['2006','Duckrolling appears on 4chan as an earlier bait-and-switch.'],['May 2007','GTA IV trailer hype sparks the first Rickroll wave.'],['2008','Rickrolling goes mainstream; YouTube April Fools rickrolls everyone.'],['2021','"Never Gonna Give You Up" passes 1 billion YouTube views.']],
+   gallery:[['🎵','Original video'],['🦆','Duckroll precursor'],['🎤','Live Rickroll'],['📺','YouTube prank']],tags:['video','classic','4chan']},
+  {id:'doge',name:'Doge',emoji:'🐕',status:'Confirmed',type:'Animal, Image Macro',origin:'Tumblr / Reddit',year:2013,views:983400,likes:9102,
+   about:'Doge features a Shiba Inu with internal monologue captions in multicolored Comic Sans, using broken English phrases like "such wow," "very skill," "much amaze."',
+   originStory:'The photo of Kabosu, a Shiba Inu adopted by Japanese teacher Atsuko Sato, was posted to her blog in 2010. The word "doge" had appeared earlier, but the image macro format exploded on Tumblr in 2013.',
+   spread:'Doge became one of the defining memes of the early 2010s, spawning Dogecoin in December 2013, countless remixes, and eventually becoming a recognizable global brand.',
+   timeline:[['2010','Kabosu\'s photo is posted on Atsuko Sato\'s blog.'],['2013','"Doge" image macros spread across Tumblr and Reddit.'],['Dec 2013','Dogecoin cryptocurrency launches, inspired by the meme.'],['2021','Doge experiences a massive resurgence during the meme-stock era.']],
+   gallery:[['🐕','Kabosu'],['✨','Such wow'],['🪙','Dogecoin'],['🚀','To the moon']],tags:['animal','image macro','crypto']},
+  {id:'trollface',name:'Trollface',emoji:'😏',status:'Confirmed',type:'Rage Comic Character',origin:'DeviantArt / 4chan',year:2008,views:1450200,likes:7600,
+   about:'Trollface is a mischievous, grinning face used in rage comics and image macros to signify trolling, pranks, or internet mischief.',
+   originStory:'Carlos Ramirez ("Whynne") drew Trollface in MS Paint on September 19, 2008, as part of a comic about pointless trolling. It spread rapidly through DeviantArt, 4chan, and Reddit.',
+   spread:'The face became the universal symbol of internet trolling, appearing in countless rage comics, remixes, and merchandise. Ramirez later secured copyright and licensed it commercially.',
+   timeline:[['2008','Carlos Ramirez posts the original Trollface comic on DeviantArt.'],['2009','Rage comics featuring Trollface explode on Reddit.'],['2015','Trollface becomes a mainstream symbol of trolling.'],['2020s','"Trollge" and surreal horror variants give it new life.']],
+   gallery:[['😏','Original'],['🖌️','MS Paint'],['📚','Rage comic'],['🌑','Trollge era']],tags:['rage comic','classic','trolling']},
+  {id:'distracted-bf',name:'Distracted Boyfriend',emoji:'👀',status:'Confirmed',type:'Image Macro, Exploitable',origin:'Stock Photo / Twitter',year:2017,views:1100500,likes:8830,
+   about:'A stock photo showing a man looking admiringly at another woman while his girlfriend looks on disapprovingly. Labeled to represent competing desires or priorities.',
+   originStory:'The photo was shot by Antonio Guillem in 2015 for iStock. It became a meme in August 2017 when a Twitter user captioned it with labels about youth leaving jobs.',
+   spread:'It became one of the most versatile object-labeling memes ever, used by brands, politicians, museums, and everyday users to depict shifting attention.',
+   timeline:[['2015','Antonio Guillem shoots the stock photo series in Spain.'],['Aug 2017','The image is posted on Twitter with labels and goes viral.'],['2018','Named one of the top memes of the year; endlessly remixed.'],['2023','The original models acknowledge the meme\'s cultural impact.']],
+   gallery:[['👀','The glance'],['🏷️','Label format'],['🎨','Art remix'],['📊','Chart version']],tags:['stock photo','exploitable','2017']},
+  {id:'loss',name:'Loss',emoji:'📐',status:'Confirmed',type:'Exploitable, Minimalist',origin:'Ctrl+Alt+Del webcomic',year:2008,views:760200,likes:6540,
+   about:'"Loss" refers to a notoriously dramatic Ctrl+Alt+Del comic strip depicting a miscarriage, which became mocked and then abstracted into a minimalist four-panel symbol: | || || |_',
+   originStory:'On June 2, 2008, Tim Buckley published Ctrl+Alt+Del strip #640, a tonal shift from the comic\'s usual gamer humor. The internet responded with edits and parodies.',
+   spread:'Over years, parodies became increasingly abstract until the comic could be represented by just seven lines. Spotting "Loss" in unexpected places became a meme itself.',
+   timeline:[['Jun 2008','Ctrl+Alt+Del publishes the "Loss" strip.'],['2008-2012','Direct parodies and edits spread across forums.'],['2014+','Minimalist/abstract "Is this Loss?" edits take over.'],['Today','Recognized as a foundational internet in-joke.']],
+   gallery:[['📐','Minimal form'],['🖼️','Parody edit'],['🔍','Hidden Loss'],['💬','Comic panel']],tags:['webcomic','abstract','classic']},
+  {id:'this-is-fine',name:'This Is Fine',emoji:'🔥',status:'Confirmed',type:'Image Macro, Reaction',origin:'Gunshow webcomic',year:2013,views:890100,likes:10220,
+   about:'A two-panel image of a cartoon dog sitting in a room engulfed in flames, calmly saying "This is fine." Used to express denial in the face of disaster.',
+   originStory:'KC Green published the strip "On Fire" in his webcomic Gunshow on January 9, 2013. The first two panels were screenshotted and became a universal reaction image.',
+   spread:'The image became shorthand for willful denial during crises, especially in politics, social media, and workplace culture. KC Green has embraced and occasionally commented on its use.',
+   timeline:[['Jan 2013','KC Green publishes "On Fire" in Gunshow.'],['2014','The first two panels become a popular reaction image.'],['2016','Usage spikes during turbulent news cycles.'],['2023','KC Green sells the original artwork as an NFT/auction piece.']],
+   gallery:[['🔥','Room on fire'],['☕','"This is fine"'],['🐶','Question Hound'],['🫠','Melting variant']],tags:['reaction','webcomic','relatable']}
+];
+let state={view:'home',memeId:'rickroll',search:'',type:'All',sort:'views',tab:'about',favorites:JSON.parse(localStorage.getItem('kym-favs')||'[]'),comments:JSON.parse(localStorage.getItem('kym-comments')||'{}')};
+
+function saveFavs(){localStorage.setItem('kym-favs',JSON.stringify(state.favorites))}
+function saveComments(){localStorage.setItem('kym-comments',JSON.stringify(state.comments))}
+function getMeme(id){return MEMES.find(m=>m.id===id)}
+function isFav(id){return state.favorites.includes(id)}
+function toggleFav(id){state.favorites=isFav(id)?state.favorites.filter(x=>x!==id):[...state.favorites,id];saveFavs();render()}
+function fmt(n){return n.toLocaleString()}
+
+function go(view,id){
+  state.view=view;
+  if(id) state.memeId=id;
+  if(view==='detail'&&id) state.tab='about';
+  render();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function doSearch(){
+  state.search=document.getElementById('q').value.trim();
+  state.view='home';
+  render();
+}
+
+function filtered(){
+  let list=[...MEMES];
+  const q=state.search.toLowerCase();
+  if(q) list=list.filter(m=>[m.name,m.type,m.origin,m.about,m.tags.join(' ')].join(' ').toLowerCase().includes(q));
+  if(state.type!=='All') list=list.filter(m=>m.type.toLowerCase().includes(state.type.toLowerCase())||m.status===state.type);
+  if(state.sort==='views') list.sort((a,b)=>b.views-a.views);
+  if(state.sort==='likes') list.sort((a,b)=>b.likes-a.likes);
+  if(state.sort==='newest') list.sort((a,b)=>b.year-a.year);
+  if(state.sort==='az') list.sort((a,b)=>a.name.localeCompare(b.name));
+  return list;
+}
+
+function renderNav(){
+  document.querySelectorAll('#nav a').forEach(a=>{
+    const v=a.dataset.v;
+    a.classList.toggle('active',v===state.view||(v==='home'&&state.view==='detail'));
+  });
+}
+
+function sidebar(activeId){
+  const trending=[...MEMES].sort((a,b)=>b.views-a.views).slice(0,5);
+  return `<div class="box"><h3>Trending Memes <span style="font-size:11px;color:#888">by views</span></h3>
+    ${trending.map(m=>`<div class="item" onclick="go('detail','${m.id}')" ${m.id===activeId?'style="background:#eef6ff"':''}>
+      <div class="emoji">${m.emoji}</div><div><div class="t">${m.name}</div><div class="s">${fmt(m.views)} views · ${m.status}</div></div></div>`).join('')}
+  </div>
+  <div class="box" style="margin-top:14px"><h3>Quick Stats</h3>
+    <div class="item" style="cursor:default"><div class="emoji">📚</div><div><div class="t">${MEMES.length} entries</div><div class="s">in local database</div></div></div>
+    <div class="item" style="cursor:default"><div class="emoji">⭐</div><div><div class="t">${state.favorites.length} favorites</div><div class="s">saved on this device</div></div></div>
+    <div class="item" onclick="go('submit')"><div class="emoji">📝</div><div><div class="t">Submit a Meme</div><div class="s">Add to the database</div></div></div>
+  </div>`;
+}
+
+function homeView(){
+  const list=filtered();
+  return `<div class="card">
+    <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-bottom:14px">
+      <div><div style="font-size:12px;color:#888;font-weight:bold;text-transform:uppercase;letter-spacing:.04em">Meme Database</div>
+      <h1 style="font-size:28px;margin:2px 0 0">Browse Entries</h1></div>
+      <div style="font-size:13px;color:#666">${list.length} result${list.length!==1?'s':''}</div>
+    </div>
+    <div class="toolbar">
+      <input id="filterQ" placeholder="Filter within results..." value="${esc(state.search)}" oninput="state.search=this.value;renderHomeList()" style="flex:1;min-width:160px">
+      <select id="typeSel" onchange="state.type=this.value;render()">
+        ${['All','Confirmed','Submission','Deadpool','Image Macro','Viral Video','Reaction','Exploitable'].map(t=>`<option ${state.type===t?'selected':''}>${t}</option>`).join('')}
+      </select>
+      <select id="sortSel" onchange="state.sort=this.value;render()">
+        <option value="views" ${state.sort==='views'?'selected':''}>Most viewed</option>
+        <option value="likes" ${state.sort==='likes'?'selected':''}>Most liked</option>
+        <option value="newest" ${state.sort==='newest'?'selected':''}>Newest</option>
+        <option value="az" ${state.sort==='az'?'selected':''}>A-Z</option>
+      </select>
+    </div>
+    <div id="homeList">${homeList(list)}</div>
+  </div>`;
+}
+function homeList(list){
+  if(!list.length) return `<div class="empty">No memes match that search. <a onclick="state.search='';state.type='All';document.getElementById('q').value='';render()">Clear filters</a></div>`;
+  return `<div class="list-grid">${list.map(m=>`
+    <div class="meme-card" onclick="go('detail','${m.id}')">
+      <div class="thumb">${m.emoji}</div>
+      <div class="body">
+        <div class="name">${m.name}</div>
+        <div class="info"><span class="pill">${m.status}</span> ${m.year}</div>
+        <div class="info" style="margin-top:4px">${fmt(m.views)} views · ${fmt(m.likes)} likes</div>
+      </div>
+    </div>`).join('')}</div>`;
+}
+function renderHomeList(){
+  const list=filtered();
+  document.getElementById('homeList').innerHTML=homeList(list);
+  document.getElementById('q').value=state.search;
+}
+
+function detailView(){
+  const m=getMeme(state.memeId)||MEMES[0];
+  const fav=isFav(m.id);
+  const comments=state.comments[m.id]||[];
+  const statusClass=m.status.toLowerCase();
+  return `<div class="card">
+    <div class="status ${statusClass}">${m.status}</div>
+    <h1>${m.name}</h1>
+    <div class="meta-line">Added ${m.year} · ${m.origin} · ${fmt(m.views)} views</div>
+    <div class="actions">
+      <button class="btn small ${fav?'green':''}" onclick="toggleFav('${m.id}')">${fav?'★ Favorited':'☆ Add Favorite'}</button>
+      <button class="btn small ghost" onclick="likeMeme('${m.id}')">👍 Like (${fmt(m.likes)})</button>
+      <button class="btn small ghost" onclick="shareMeme('${m.id}')">Share</button>
+      <button class="btn small ghost" onclick="randomMeme()">🎲 Random</button>
+    </div>
+    <div id="shareMsg" style="display:none;font-size:12px;color:#2e7d32;margin-bottom:8px"></div>
+    <div class="hero">${m.emoji}<div class="badge">${m.type}</div></div>
+    <div class="table"><b>Type</b><span>${m.type}</span><b>Origin</b><span>${m.origin}</span><b>Year</b><span>${m.year}</span><b>Status</b><span>${m.status}</span><b>Tags</b><span>${m.tags.map(t=>`<span class="pill">${t}</span>`).join('')}</span></div>
+    <div class="tabs">
+      ${['about','origin','spread','gallery','timeline'].map(t=>`<div class="tab ${state.tab===t?'active':''}" onclick="state.tab='${t}';render()">${t==='origin'?'Origin':t==='spread'?'Spread':t.charAt(0).toUpperCase()+t.slice(1)}</div>`).join('')}
+    </div>
+    <div class="tab-panel">
+      ${state.tab==='about'?`<p>${m.about}</p><p><b>Why it stuck:</b> ${m.spread.split('.')[0]}.</p>`:''}
+      ${state.tab==='origin'?`<p>${m.originStory}</p>`:''}
+      ${state.tab==='spread'?`<p>${m.spread}</p>`:''}
+      ${state.tab==='gallery'?`<div class="gallery">${m.gallery.map(g=>`<div class="gal"><div class="img">${g[0]}</div><div class="cap">${g[1]}</div></div>`).join('')}</div>`:''}
+      ${state.tab==='timeline'?`<div class="timeline">${m.timeline.map(e=>`<div class="ev"><div class="yr">${e[0]}</div><div class="txt">${e[1]}</div></div>`).join('')}</div>`:''}
+    </div>
+    <h2 style="font-size:18px;color:var(--blue);margin:18px 0 8px;border-bottom:1px solid #eee;padding-bottom:4px">Community Notes</h2>
+    <div class="comments" id="comments">${comments.length?comments.map(c=>`<div class="c"><span class="who">${esc(c.who)}</span><span class="when">${c.when}</span><div class="txt">${esc(c.text)}</div></div>`).join(''):'<div style="color:#777;font-size:13px;padding:8px 0">No notes yet. Add your research.</div>'}</div>
+    <div style="display:flex;gap:8px;margin-top:10px"><input id="commentIn" placeholder="Add a note or observation..." style="flex:1;padding:9px;border:1px solid #ccd;border-radius:4px" onkeydown="if(event.key==='Enter')addComment('${m.id}')"><button class="btn small" onclick="addComment('${m.id}')">Post</button></div>
+  </div>`;
+}
+
+function imagesView(){
+  return `<div class="card"><h1 style="font-size:28px;margin-bottom:4px">Image Gallery</h1>
+  <p style="color:#666;font-size:13px;margin-bottom:14px">Browse meme images across the database. Click any card to open the full entry.</p>
+  <div class="gallery" style="grid-template-columns:repeat(auto-fill,minmax(160px,1fr))">
+    ${MEMES.flatMap(m=>m.gallery.map(g=>({m,g}))).map(({m,g})=>`<div class="gal" style="cursor:pointer" onclick="go('detail','${m.id}')"><div class="img">${g[0]}</div><div class="cap"><b>${m.name}</b><br>${g[1]}</div></div>`).join('')}
+  </div></div>`;
+}
+
+function trendingView(){
+  const list=[...MEMES].sort((a,b)=>b.likes-a.likes);
+  return `<div class="card"><h1 style="font-size:28px;margin-bottom:4px">Trending & Top Rated</h1>
+  <p style="color:#666;font-size:13px;margin-bottom:14px">Sorted by community likes. Vote by opening an entry and hitting Like.</p>
+  <div class="list-grid">${list.map((m,i)=>`
+    <div class="meme-card" onclick="go('detail','${m.id}')">
+      <div class="thumb" style="position:relative">${m.emoji}<div style="position:absolute;top:8px;left:8px;background:#222;color:#fff;font-size:12px;font-weight:bold;padding:2px 8px;border-radius:10px">#${i+1}</div></div>
+      <div class="body"><div class="name">${m.name}</div><div class="info">👍 ${fmt(m.likes)} · 👁 ${fmt(m.views)}</div></div>
+    </div>`).join('')}</div></div>`;
+}
+
+function favoritesView(){
+  const list=MEMES.filter(m=>isFav(m.id));
+  return `<div class="card"><h1 style="font-size:28px;margin-bottom:4px">My Favorites</h1>
+  <p style="color:#666;font-size:13px;margin-bottom:14px">Memes you've saved. Stored locally in your browser.</p>
+  ${list.length?`<div class="list-grid">${list.map(m=>`
+    <div class="meme-card" onclick="go('detail','${m.id}')">
+      <div class="thumb">${m.emoji}</div>
+      <div class="body"><div class="name">${m.name}</div><div class="info">${m.status} · ${m.year}</div>
+      <button class="btn small ghost" style="margin-top:8px" onclick="event.stopPropagation();toggleFav('${m.id}')">Remove</button></div>
+    </div>`).join('')}</div>`:`<div class="empty">No favorites yet. Browse the <a onclick="go('home')">database</a> and star some memes.</div>`}
+  </div>`;
+}
+
+function submitView(){
+  return `<div class="card"><h1 style="font-size:28px;margin-bottom:4px">Submit a Meme</h1>
+  <p style="color:#666;font-size:13px;margin-bottom:14px">Add a new entry to the local database. Submissions are saved in this session's page state.</p>
+  <div id="submitNotice" class="notice"></div>
+  <div class="form">
+    <label>Meme name *</label><input id="sName" maxlength="80" placeholder="e.g. Distracted Boyfriend">
+    <div class="row">
+      <div><label>Type *</label><select id="sType"><option>Image Macro</option><option>Viral Video</option><option>Reaction</option><option>Exploitable</option><option>Bait-and-switch</option><option>Catchphrase</option></select></div>
+      <div><label>Year</label><input id="sYear" type="number" min="1990" max="2026" value="2024"></div>
+    </div>
+    <div class="row">
+      <div><label>Origin</label><input id="sOrigin" placeholder="e.g. Twitter, Reddit, TikTok"></div>
+      <div><label>Status</label><select id="sStatus"><option>Submission</option><option>Confirmed</option></select></div>
+    </div>
+    <label>Emoji / icon</label><input id="sEmoji" value="🖼️" maxlength="4" style="width:120px">
+    <label>About *</label><textarea id="sAbout" placeholder="Describe what the meme is and how it's used..."></textarea>
+    <label>Origin story</label><textarea id="sOriginStory" placeholder="Where did it come from?"></textarea>
+    <div style="margin-top:14px;display:flex;gap:8px"><button class="btn" onclick="submitMeme()">Submit Entry</button><button class="btn ghost" onclick="go('home')">Cancel</button></div>
+  </div></div>`;
+}
+
+function submitMeme(){
+  const name=document.getElementById('sName').value.trim();
+  const about=document.getElementById('sAbout').value.trim();
+  const notice=document.getElementById('submitNotice');
+  if(!name||!about){notice.style.display='block';notice.style.background='#fdecea';notice.style.color='#8a1c1c';notice.style.borderColor='#f5c2c0';notice.textContent='Name and About are required.';return;}
+  const id=name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-'+Date.now();
+  const meme={
+    id,name,emoji:document.getElementById('sEmoji').value||'🖼️',status:document.getElementById('sStatus').value,
+    type:document.getElementById('sType').value,origin:document.getElementById('sOrigin').value.trim()||'Unknown',
+    year:parseInt(document.getElementById('sYear').value,10)||2024,views:0,likes:0,
+    about,originStory:document.getElementById('sOriginStory').value.trim()||'Origin details pending research.',
+    spread:'Spread details pending research.',
+    timeline:[[String(parseInt(document.getElementById('sYear').value,10)||2024),'Entry submitted to the database.']],
+    gallery:[[document.getElementById('sEmoji').value||'🖼️','Submitted image']],tags:['submission']
+  };
+  MEMES.unshift(meme);
+  notice.style.display='block';notice.style.background='#e8f5e9';notice.style.color='#256029';notice.style.borderColor='#b7dfb9';
+  notice.innerHTML=`Entry submitted! <a onclick="go('detail','${meme.id}')">Open "${esc(name)}"</a>`;
+  ['sName','sAbout','sOriginStory','sOrigin'].forEach(id=>document.getElementById(id).value='');
+}
+
+function likeMeme(id){const m=getMeme(id);if(!m)return;m.likes++;render();}
+function shareMeme(id){
+  const m=getMeme(id);const msg=document.getElementById('shareMsg');
+  msg.style.display='block';msg.textContent=`Link copied: knowyourmeme.com/memes/${m.id} (simulated)`;
+  setTimeout(()=>{if(msg)msg.style.display='none';},2500);
+}
+function randomMeme(){go('detail',MEMES[Math.floor(Math.random()*MEMES.length)].id)}
+function addComment(id){
+  const inp=document.getElementById('commentIn'); if(!inp) return;
+  const text=inp.value.trim(); if(!text) return;
+  state.comments[id]=state.comments[id]||[];
+  state.comments[id].push({who:'You',when:'just now',text});
+  saveComments(); render();
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+function render(){
+  renderNav();
+  const main=document.getElementById('main');
+  const aside=document.getElementById('aside');
+  let content='';
+  if(state.view==='home') content=homeView();
+  else if(state.view==='detail') content=detailView();
+  else if(state.view==='images') content=imagesView();
+  else if(state.view==='trending') content=trendingView();
+  else if(state.view==='favorites') content=favoritesView();
+  else if(state.view==='submit') content=submitView();
+  else content=homeView();
+  main.innerHTML=content;
+  aside.innerHTML=sidebar(state.view==='detail'?state.memeId:null);
+  const q=document.getElementById('q'); if(q) q.value=state.search;
+}
+render();
+</script>
 <!-- back-to-museum -->
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
-</body></html>
+</body>
+</html>

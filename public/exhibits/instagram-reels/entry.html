@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instagram Reels (2020) - Interactive</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#050505;color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:14px}
+.app{width:min(420px,100%);height:min(86vh,760px);background:#000;border-radius:28px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55);border:1px solid #222;display:flex;flex-direction:column}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;font-weight:700;letter-spacing:.2px;z-index:5}
+.topbar .left{display:flex;align-items:center;gap:10px}
+.pill{font-size:12px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.1);font-weight:600}
+.reel-stage{position:relative;flex:1;overflow:hidden}
+.reel{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;transition:transform .35s ease,opacity .35s ease;opacity:0;pointer-events:none}
+.reel.active{opacity:1;pointer-events:auto}
+.reel .bg{position:absolute;inset:0}
+.reel .emoji{font-size:min(36vw,150px);filter:drop-shadow(0 18px 30px rgba(0,0,0,.35));z-index:1}
+.reel .tag{position:absolute;top:18%;left:50%;transform:translateX(-50%);z-index:1;background:rgba(0,0,0,.35);padding:6px 12px;border-radius:999px;font-size:12px;backdrop-filter:blur(6px)}
+.progress{display:flex;gap:4px;padding:6px 14px}
+.progress span{flex:1;height:2px;background:rgba(255,255,255,.35);border-radius:2px;overflow:hidden}
+.progress span i{display:block;height:100%;width:0;background:#fff}
+.progress span.done i{width:100%}
+.bottom{position:absolute;left:0;right:0;bottom:0;padding:14px 14px 18px;background:linear-gradient(transparent,rgba(0,0,0,.55) 30%,rgba(0,0,0,.92));z-index:4}
+.meta{display:flex;justify-content:space-between;gap:10px;align-items:flex-end}
+.meta .text{max-width:75%}
+.user-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;border:2px solid #fff}
+.username{font-weight:700;font-size:14px}
+.follow{border:1px solid #fff;border-radius:6px;padding:4px 8px;background:transparent;color:#fff;font-size:12px;font-weight:700;cursor:pointer}
+.follow.following{background:#fff;color:#000}
+.caption{font-size:13px;line-height:1.5;margin-bottom:8px}
+.caption .more{color:#cfcfcf;cursor:pointer}
+.audio{display:flex;align-items:center;gap:6px;font-size:12px;color:#efefef}
+.audio span{animation:pulse 1.2s infinite;display:inline-block}
+@keyframes pulse{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+.actions{position:absolute;right:10px;bottom:110px;display:flex;flex-direction:column;gap:18px;z-index:4}
+.action-btn{display:flex;flex-direction:column;align-items:center;gap:4px;color:#fff;background:none;border:none;cursor:pointer;font:inherit}
+.action-btn .icon{font-size:28px;line-height:1;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
+.action-btn .count{font-size:11px;font-weight:600}
+.nav-row{display:flex;justify-content:space-between;align-items:center;padding:8px 14px 14px;gap:8px}
+.nav-btn{flex:1;padding:10px 12px;border-radius:12px;border:1px solid #2a2a2a;background:#121212;color:#fff;font-weight:700;cursor:pointer}
+.nav-btn:active{transform:scale(.98)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#111;border-top-left-radius:20px;border-top-right-radius:20px;transform:translateY(105%);transition:transform .3s ease;z-index:10;padding:14px 14px 18px;max-height:70%;display:flex;flex-direction:column}
+.sheet.show{transform:translateY(0)}
+.sheet-h{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid #2a2a2a;margin-bottom:10px}
+.sheet-h h3{font-size:15px}
+.sheet-close{background:none;border:none;color:#fff;font-size:24px;cursor:pointer;line-height:1}
+.comments{overflow:auto;display:flex;flex-direction:column;gap:10px}
+.comment{display:flex;gap:8px;font-size:13px;line-height:1.45}
+.comment b{white-space:nowrap}
+.comment-form{display:flex;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid #2a2a2a}
+.comment-form input{flex:1;background:#1a1a1a;border:1px solid #333;border-radius:999px;padding:10px 12px;color:#fff;outline:none}
+.comment-form button{border:none;border-radius:999px;padding:10px 14px;background:#fff;color:#000;font-weight:700;cursor:pointer}
+.toast{position:absolute;left:50%;top:62%;transform:translate(-50%,-50%);background:rgba(0,0,0,.75);padding:10px 14px;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+.toast.show{opacity:1}
+@media (max-width:560px){body{padding:8px}.app{height:92vh;border-radius:22px}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <div class="topbar">
+    <div class="left">Reels <span class="pill" id="reelCount">1/5</span></div>
+    <div style="display:flex;gap:10px;align-items:center">
+      <button id="audioBtn" style="background:none;border:none;color:#fff;font-size:18px;cursor:pointer" aria-label="Toggle audio">🔊</button>
+      <span>📷</span>
+    </div>
+  </div>
+  <div class="progress" id="progress"></div>
+  <div class="reel-stage" id="stage"></div>
+  <div class="actions">
+    <button class="action-btn" id="likeBtn" aria-label="Like"><span class="icon" id="likeIcon">🤍</span><span class="count" id="likeCount">0</span></button>
+    <button class="action-btn" id="commentBtn" aria-label="Comments"><span class="icon">💬</span><span class="count" id="commentCount">0</span></button>
+    <button class="action-btn" id="shareBtn" aria-label="Share"><span class="icon">📤</span><span class="count">Share</span></button>
+    <button class="action-btn" id="saveBtn" aria-label="Save"><span class="icon" id="saveIcon">🔖</span><span class="count" id="saveText">Save</span></button>
+  </div>
+  <div class="bottom">
+    <div class="meta">
+      <div class="text">
+        <div class="user-row"><div class="avatar" id="uAvatar">C</div><div class="username" id="uName">@creator</div><button class="follow" id="followBtn">Follow</button></div>
+        <div class="caption" id="captionText"></div>
+        <div class="audio" id="audioLine"><span>♪</span><span id="audioName">Original audio</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="nav-row">
+    <button class="nav-btn" id="prevBtn">↑ Previous</button>
+    <button class="nav-btn" id="nextBtn">↓ Next</button>
+  </div>
+  <div class="sheet" id="sheet">
+    <div class="sheet-h"><h3>Comments</h3><button class="sheet-close" id="closeSheet" aria-label="Close">×</button></div>
+    <div class="comments" id="commentList"></div>
+    <div class="comment-form"><input id="commentInput" placeholder="Add a comment..."><button id="postCommentBtn">Post</button></div>
+  </div>
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+const reels = [
+  {user:'creator_life',avatar:'C',color:'#7c5cff',emoji:'🎬',bg:'linear-gradient(135deg,#667eea 0%,#764ba2 100%)',caption:'Living my best life! ✨ #reels #viral',audio:'Trending Audio - Artist Name',likes:247000,comments:[{u:'maya',t:'This is so good 🔥'},{u:'dev',t:'How did you film this?'}],saved:false},
+  {user:'travel_daily',avatar:'T',color:'#00a884',emoji:'✈️',bg:'linear-gradient(135deg,#11998e,#38ef7d)',caption:'POV: you finally took the trip 🌍',audio:'Chill Beats Loop',likes:128400,comments:[{u:'kai',t:'Add this to my bucket list'},{u:'lee',t:'Where was this?'}],saved:false},
+  {user:'foodiegram',avatar:'F',color:'#ff7a18',emoji:'🍜',bg:'linear-gradient(135deg,#f46b45,#eea849)',caption:'Midnight noodles hit different 🍜',audio:'Lo-fi Kitchen',likes:89300,comments:[{u:'sam',t:'Recipe please!'},{u:'noa',t:'I need this now'}],saved:false},
+  {user:'pet_parade',avatar:'P',color:'#ff5f9e',emoji:'🐶',bg:'linear-gradient(135deg,#fc466b,#3f5efb)',caption:'He learned a new trick today 🐾',audio:'Wholesome Piano',likes:310200,comments:[{u:'ana',t:'SO CUTE omg'},{u:'riz',t:'Good boy!'}],saved:false},
+  {user:'artdrops',avatar:'A',color:'#8e2de2',emoji:'🎨',bg:'linear-gradient(135deg,#4a00e0,#8e2de2)',caption:'Time-lapse of today’s doodle',audio:'Sketch Room Ambience',likes:56200,comments:[{u:'ivy',t:'Love the colors'},{u:'tom',t:'More please'}],saved:false}
+];
+
+let idx = 0;
+const liked = new Set();
+const followed = new Set();
+let audioOn = true;
+
+const stage = document.getElementById('stage');
+const progressEl = document.getElementById('progress');
+
+function fmt(n){ return n >= 1000000 ? (n/1000000).toFixed(1)+'M' : n >= 1000 ? (n/1000).toFixed(1)+'K' : String(n); }
+function showToast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(showToast._t); showToast._t=setTimeout(()=>t.classList.remove('show'),1400); }
+
+function renderStage(){
+  stage.innerHTML = reels.map((r,i)=>`
+    <div class="reel ${i===idx?'active':''}" data-i="${i}">
+      <div class="bg" style="background:${r.bg}"></div>
+      <div class="tag">${i===idx?'Now Playing':'Swipe'}</div>
+      <div class="emoji">${r.emoji}</div>
+    </div>
+  `).join('');
+  progressEl.innerHTML = reels.map((_,i)=>`<span class="${i<idx?'done':''}"><i style="width:${i===idx?'65%':'0'}"></i></span>`).join('');
+  updateMeta();
+}
+
+function updateMeta(){
+  const r = reels[idx];
+  document.getElementById('reelCount').textContent = `${idx+1}/${reels.length}`;
+  document.getElementById('uAvatar').textContent = r.avatar;
+  document.getElementById('uAvatar').style.background = r.color;
+  document.getElementById('uName').textContent = '@' + r.user;
+  document.getElementById('captionText').innerHTML = `${r.caption} <span class="more" id="moreBtn">more</span>`;
+  document.getElementById('audioName').textContent = audioOn ? r.audio : 'Audio muted';
+  document.getElementById('likeIcon').textContent = liked.has(idx) ? '❤️' : '🤍';
+  document.getElementById('likeCount').textContent = fmt(r.likes + (liked.has(idx)?1:0));
+  document.getElementById('commentCount').textContent = fmt(r.comments.length);
+  document.getElementById('saveIcon').textContent = r.saved ? '🔖' : '📑';
+  document.getElementById('saveText').textContent = r.saved ? 'Saved' : 'Save';
+  const fb = document.getElementById('followBtn');
+  const isF = followed.has(r.user);
+  fb.textContent = isF ? 'Following' : 'Follow';
+  fb.classList.toggle('following', isF);
+  const moreBtn = document.getElementById('moreBtn');
+  if(moreBtn){ moreBtn.onclick = ()=> showToast(r.caption); }
+}
+
+function setIndex(next){
+  idx = Math.max(0, Math.min(reels.length-1, next));
+  renderStage();
+}
+
+document.getElementById('prevBtn').onclick = ()=> setIndex(idx-1);
+document.getElementById('nextBtn').onclick = ()=> setIndex(idx+1);
+
+document.getElementById('likeBtn').onclick = ()=>{
+  if(liked.has(idx)) liked.delete(idx); else liked.add(idx);
+  updateMeta();
+  showToast(liked.has(idx) ? 'Liked' : 'Unliked');
+};
+document.getElementById('followBtn').onclick = ()=>{
+  const u = reels[idx].user;
+  if(followed.has(u)) followed.delete(u); else followed.add(u);
+  updateMeta();
+  showToast(followed.has(u) ? `Following @${u}` : `Unfollowed @${u}`);
+};
+document.getElementById('saveBtn').onclick = ()=>{
+  reels[idx].saved = !reels[idx].saved;
+  updateMeta();
+  showToast(reels[idx].saved ? 'Saved to collection' : 'Removed from saved');
+};
+document.getElementById('shareBtn').onclick = async ()=>{
+  const text = `Check this Reel by @${reels[idx].user} on Instagram Reels (demo)`;
+  try{ await navigator.clipboard.writeText(text); showToast('Link copied'); }
+  catch(e){ showToast('Copied: ' + text.slice(0,28) + '...'); }
+};
+document.getElementById('audioBtn').onclick = ()=>{
+  audioOn = !audioOn;
+  document.getElementById('audioBtn').textContent = audioOn ? '🔊' : '🔇';
+  updateMeta();
+  showToast(audioOn ? 'Audio on' : 'Audio muted');
+};
+
+function openComments(){
+  const r = reels[idx];
+  const list = document.getElementById('commentList');
+  list.innerHTML = r.comments.map(c=>`<div class="comment"><b>@${c.u}</b><span>${c.t}</span></div>`).join('');
+  document.getElementById('sheet').classList.add('show');
+}
+document.getElementById('commentBtn').onclick = openComments;
+document.getElementById('closeSheet').onclick = ()=> document.getElementById('sheet').classList.remove('show');
+document.getElementById('postCommentBtn').onclick = ()=>{
+  const inp = document.getElementById('commentInput');
+  const v = inp.value.trim();
+  if(!v) return;
+  reels[idx].comments.unshift({u:'you',t:v});
+  inp.value='';
+  openComments();
+  updateMeta();
+  showToast('Comment posted');
+};
+document.getElementById('commentInput').addEventListener('keydown',e=>{ if(e.key==='Enter') document.getElementById('postCommentBtn').click(); });
+
+let touchY=null;
+stage.addEventListener('touchstart',e=>{ touchY=e.touches[0].clientY; },{passive:true});
+stage.addEventListener('touchend',e=>{
+  if(touchY===null) return;
+  const dy = e.changedTouches[0].clientY - touchY;
+  if(Math.abs(dy)>40) setIndex(idx + (dy<0?1:-1));
+  touchY=null;
+},{passive:true});
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowDown') setIndex(idx+1);
+  if(e.key==='ArrowUp') setIndex(idx-1);
+});
+
+renderStage();
+</script>
+
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

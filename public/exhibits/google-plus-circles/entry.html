@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Google+ Circles (2011)</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Roboto,Arial,sans-serif;background:#f1f1f1;padding:16px;color:#333}
+.container{max-width:1180px;margin:0 auto;background:#fff;border-radius:3px;box-shadow:0 1px 4px rgba(0,0,0,.12);overflow:hidden}
+.header{background:#dd4b39;color:#fff;padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-size:24px;font-weight:300}.logo strong{font-weight:700}
+.nav{display:flex;gap:18px;margin-left:auto;font-size:14px;flex-wrap:wrap}
+.nav button{background:none;border:none;color:rgba(255,255,255,.88);cursor:pointer;font:inherit;padding:4px 0;border-bottom:2px solid transparent}
+.nav button.active{color:#fff;font-weight:600;border-color:#fff}
+.content{padding:24px}
+.intro{background:#f9f9f9;padding:18px;border-radius:2px;margin-bottom:24px;border-left:4px solid #dd4b39}
+.intro h2{font-size:20px;font-weight:400;margin-bottom:8px}.intro p{color:#666;line-height:1.6}
+.view{display:none}.view.active{display:block}
+.circles-area{display:flex;gap:24px}
+.people-list{flex:1;border-right:1px solid #e0e0e0;padding-right:24px;min-width:280px}
+.circles-container{flex:1;min-width:280px}
+h3{color:#333;font-size:15px;font-weight:500;margin-bottom:14px;text-transform:uppercase;letter-spacing:.5px}
+.person{display:flex;align-items:center;gap:12px;padding:11px;background:#fff;border:1px solid #e0e0e0;border-radius:2px;margin-bottom:8px;cursor:move}
+.person:hover{box-shadow:0 2px 8px rgba(0,0,0,.08);border-color:#dd4b39}.person.dragging{opacity:.45}
+.avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:17px;flex:0 0 auto}
+.person-name{font-weight:500}.person-email{font-size:12px;color:#999}
+.circle{margin-bottom:16px;border:2px dashed #ddd;border-radius:8px;padding:14px;min-height:96px;transition:.2s}
+.circle.drag-over{background:#fff7f6;border-color:#dd4b39;border-style:solid}
+.circle-header{display:flex;align-items:center;gap:10px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid #eee}
+.circle-icon{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px}
+.circle-title{font-weight:500;flex:1}.circle-count{font-size:12px;color:#999;background:#f5f5f5;padding:4px 10px;border-radius:12px}
+.circle-members{display:flex;flex-wrap:wrap;gap:8px;min-height:28px}
+.member{display:flex;align-items:center;gap:8px;padding:7px 10px;background:#f9f9f9;border-radius:20px;font-size:13px;border:1px solid #e0e0e0}
+.member .avatar{width:24px;height:24px;font-size:11px}
+.remove{background:none;border:none;color:#999;cursor:pointer;font-size:16px}.remove:hover{color:#d32f2f}
+.stats{display:flex;gap:24px;margin-top:24px;padding:18px;background:#f9f9f9;border-radius:2px;flex-wrap:wrap}
+.stat{text-align:center;min-width:90px}.stat-num{font-size:30px;font-weight:300;color:#dd4b39}.stat-label{font-size:12px;color:#666;margin-top:4px;text-transform:uppercase}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+input,textarea,select{font:inherit;border:1px solid #ddd;border-radius:2px;padding:10px}
+input,select{min-height:40px} textarea{width:100%;min-height:90px;resize:vertical}
+.btn{background:#dd4b39;color:#fff;border:none;padding:10px 14px;border-radius:2px;cursor:pointer;font-weight:500}
+.btn.gray{background:#eee;color:#444}
+.stream-layout{display:grid;grid-template-columns:2fr 1fr;gap:20px}
+.post{border:1px solid #e3e3e3;border-radius:2px;padding:16px;margin-bottom:14px;background:#fff}
+.post-head{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.post-meta{font-size:12px;color:#888}.post-text{line-height:1.6;margin-bottom:10px}
+.post-actions{display:flex;gap:14px;font-size:13px;color:#666}
+.post-actions button{background:none;border:none;color:#666;cursor:pointer;font:inherit}.post-actions button.on{color:#dd4b39;font-weight:600}
+.pill{display:inline-block;background:#fff1ef;color:#dd4b39;padding:3px 8px;border-radius:999px;font-size:12px;margin-left:6px}
+.side-card{border:1px solid #e3e3e3;padding:14px;border-radius:2px;background:#fafafa;margin-bottom:14px}
+.side-card ul{padding-left:18px;color:#555;line-height:1.7;font-size:14px}
+.empty{padding:20px;text-align:center;color:#888;border:1px dashed #ddd}
+@media (max-width:900px){.circles-area,.stream-layout{flex-direction:column;display:flex}.people-list{border-right:none;padding-right:0;border-bottom:1px solid #eee;padding-bottom:18px}}
+@media (max-width:560px){.content{padding:16px}.nav{margin-left:0}}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="logo"><strong>Google</strong>+</div>
+    <div class="nav">
+      <button data-view="home" class="active">Home</button>
+      <button data-view="circles">Circles</button>
+      <button data-view="profile">Profile</button>
+    </div>
+  </div>
+  <div class="content">
+    <div class="intro">
+      <h2 id="introTitle">Organize your world into circles</h2>
+      <p id="introText">Share different things with different people. Drag people into circles, post to a specific audience, and filter your stream by circle.</p>
+    </div>
+
+    <div class="view active" id="view-home">
+      <div class="stream-layout">
+        <div>
+          <div class="row">
+            <select id="audience"></select>
+            <select id="filter"><option value="all">All circles</option></select>
+            <button class="btn gray" id="clearPost">Clear</button>
+          </div>
+          <textarea id="postInput" placeholder="Share what's new..."></textarea>
+          <div class="row" style="margin-top:10px"><button class="btn" id="shareBtn">Share</button><span style="color:#777;font-size:13px;align-self:center" id="shareHint">Sharing to: Friends</span></div>
+          <div id="stream"></div>
+        </div>
+        <div>
+          <div class="side-card"><h3>Your circles</h3><ul id="circleSummary"></ul></div>
+          <div class="side-card"><h3>How it works</h3><ul><li>Drag people into circles in the Circles tab.</li><li>Choose an audience before posting.</li><li>Filter the stream to see posts for a specific circle.</li></ul></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="view" id="view-circles">
+      <div class="row">
+        <input id="newCircleName" placeholder="New circle name">
+        <button class="btn" id="addCircleBtn">Add circle</button>
+      </div>
+      <div class="circles-area">
+        <div class="people-list"><h3>People</h3><div id="peopleList"></div></div>
+        <div class="circles-container"><h3>Your circles</h3><div id="circleBoard"></div></div>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="stat-num" id="totalPeople">0</div><div class="stat-label">People</div></div>
+        <div class="stat"><div class="stat-num" id="totalCircles">0</div><div class="stat-label">Circles</div></div>
+        <div class="stat"><div class="stat-num" id="organized">0</div><div class="stat-label">Organized</div></div>
+      </div>
+    </div>
+
+    <div class="view" id="view-profile">
+      <div class="post" style="max-width:720px">
+        <div class="post-head"><div class="avatar" style="background:#dd4b39">Y</div><div><div class="person-name">You</div><div class="post-meta">@you · google+ profile</div></div></div>
+        <div class="post-text">Early adopter of circles. Sharing vacation photos with Family, tech links with Friends, and everything else with Acquaintances.</div>
+        <div class="side-card" style="margin:0;background:#fff"><h3>Profile stats</h3><ul id="profileStats"></ul></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const people=[
+  {id:1,name:'Sarah Johnson',email:'sarah.j@gmail.com',initial:'S',color:'#667eea'},
+  {id:2,name:'Mike Chen',email:'mchen@gmail.com',initial:'M',color:'#f093fb'},
+  {id:3,name:'Emily Rodriguez',email:'emily.r@gmail.com',initial:'E',color:'#4facfe'},
+  {id:4,name:'David Kim',email:'dkim@gmail.com',initial:'D',color:'#43e97b'},
+  {id:5,name:'Lisa Wang',email:'lwang@gmail.com',initial:'L',color:'#fa709a'},
+  {id:6,name:'James Taylor',email:'jtaylor@gmail.com',initial:'J',color:'#fee140'},
+  {id:7,name:'Maria Garcia',email:'mgarcia@gmail.com',initial:'M',color:'#30cfd0'},
+  {id:8,name:'Tom Anderson',email:'tanderson@gmail.com',initial:'T',color:'#a8edea'}
+];
+let circles=[
+  {id:'friends',name:'Friends',icon:'👥',color:'#4285f4',members:[1,2]},
+  {id:'family',name:'Family',icon:'🏠',color:'#0f9d58',members:[3]},
+  {id:'acquaintances',name:'Acquaintances',icon:'🤝',color:'#f4b400',members:[]},
+  {id:'following',name:'Following',icon:'⭐',color:'#db4437',members:[4]}
+];
+let posts=[
+  {id:'p1',author:'You',avatar:'Y',color:'#dd4b39',aud:'friends',text:'Trying out Google+ Circles. Finally, I can share photos without blasting everyone.',time:'10 min ago',likes:2,liked:false,comments:['Nice!']},
+  {id:'p2',author:'Sarah Johnson',avatar:'S',color:'#667eea',aud:'friends',text:'Sunday brunch photos are for Friends only. Sorry, coworkers.',time:'1 hr ago',likes:5,liked:false,comments:[]},
+  {id:'p3',author:'Emily Rodriguez',avatar:'E',color:'#4facfe',aud:'family',text:'Family video call tonight at 7 PM!',time:'2 hr ago',likes:3,liked:true,comments:['I will be there!']}
+];
+let draggedPerson=null;
+const $=id=>document.getElementById(id);
+function personById(id){return people.find(p=>p.id===id)}
+function circleById(id){return circles.find(c=>c.id===id)}
+function inAnyCircle(pid){return circles.some(c=>c.members.includes(pid))}
+function organizedCount(){return new Set(circles.flatMap(c=>c.members)).size}
+
+function renderNav(view){
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+view));
+  const copy={home:['Your stream, your circles','Share different things with different people and filter by audience.'],circles:['Organize your world into circles','Drag people into circles to control who sees what.'],profile:['Your Google+ profile','A public-ish home with circle-powered sharing.']};
+  $('introTitle').textContent=copy[view][0]; $('introText').textContent=copy[view][1];
+}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>renderNav(b.dataset.view));
+
+function renderPeople(){
+  $('peopleList').innerHTML = people.filter(p=>!inAnyCircle(p.id)).map(p=>`
+    <div class="person" draggable="true" data-id="${p.id}">
+      <div class="avatar" style="background:${p.color}">${p.initial}</div>
+      <div><div class="person-name">${p.name}</div><div class="person-email">${p.email}</div></div>
+    </div>`).join('') || '<div class="empty">Everyone is organized into circles.</div>';
+  document.querySelectorAll('.person').forEach(el=>{
+    el.addEventListener('dragstart',()=>{draggedPerson=+el.dataset.id; el.classList.add('dragging');});
+    el.addEventListener('dragend',()=>el.classList.remove('dragging'));
+  });
+}
+function renderCircles(){
+  $('circleBoard').innerHTML = circles.map(c=>`
+    <div class="circle" data-circle="${c.id}">
+      <div class="circle-header"><div class="circle-icon" style="background:${c.color};color:#fff">${c.icon}</div><div class="circle-title">${c.name}</div><div class="circle-count">${c.members.length} people</div>${['friends','family','acquaintances','following'].includes(c.id)?'':`<button class="remove" onclick="deleteCircle('${c.id}')">×</button>`}</div>
+      <div class="circle-members">${c.members.map(id=>{const p=personById(id); return `<div class="member"><div class="avatar" style="background:${p.color}">${p.initial}</div><span>${p.name.split(' ')[0]}</span><button class="remove" onclick="removeMember('${c.id}',${id})">×</button></div>`;}).join('') || '<span style="color:#999;font-size:13px">Drop people here</span>'}</div>
+    </div>`).join('');
+  document.querySelectorAll('.circle').forEach(circle=>{
+    circle.addEventListener('dragover',e=>{e.preventDefault(); circle.classList.add('drag-over');});
+    circle.addEventListener('dragleave',()=>circle.classList.remove('drag-over'));
+    circle.addEventListener('drop',e=>{e.preventDefault(); circle.classList.remove('drag-over'); if(!draggedPerson) return; const c=circleById(circle.dataset.circle); if(!c.members.includes(draggedPerson)){ c.members.push(draggedPerson); renderAll(); } draggedPerson=null; });
+  });
+  $('totalPeople').textContent=people.length; $('totalCircles').textContent=circles.length; $('organized').textContent=organizedCount();
+}
+window.removeMember=(cid,pid)=>{const c=circleById(cid); c.members=c.members.filter(m=>m!==pid); renderAll();};
+window.deleteCircle=cid=>{circles=circles.filter(c=>c.id!==cid); posts=posts.filter(p=>p.aud!=='cid'?true:p.aud!==cid); renderAll();};
+
+function renderControls(){
+  const opts=circles.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
+  $('audience').innerHTML=opts;
+  $('filter').innerHTML=`<option value="all">All circles</option>`+opts;
+  $('shareHint').textContent='Sharing to: '+(circleById($('audience').value)?.name||'');
+  $('circleSummary').innerHTML=circles.map(c=>`<li>${c.icon} ${c.name} — ${c.members.length}</li>`).join('');
+}
+$('audience').onchange=()=>{$('shareHint').textContent='Sharing to: '+(circleById($('audience').value)?.name||'');};
+$('filter').onchange=renderStream;
+
+function renderStream(){
+  const f=$('filter').value;
+  const list=posts.filter(p=>f==='all'||p.aud===f);
+  $('stream').innerHTML=list.map(p=>`
+    <div class="post">
+      <div class="post-head"><div class="avatar" style="background:${p.color}">${p.avatar}</div><div><div class="person-name">${p.author} <span class="pill">${circleById(p.aud)?.name||'Circle'}</span></div><div class="post-meta">${p.time}</div></div></div>
+      <div class="post-text">${p.text}</div>
+      <div class="post-actions">
+        <button class="${p.liked?'on':''}" onclick="toggleLike('${p.id}')">+1 ${p.likes}</button>
+        <button onclick="commentPost('${p.id}')">Comment (${p.comments.length})</button>
+        <button onclick="reshare('${p.id}')">Share</button>
+      </div>
+      ${p.comments.length?`<div style="margin-top:10px;font-size:13px;color:#555;background:#fafafa;padding:8px;border-radius:2px">${p.comments.map(c=>'• '+c).join('<br>')}</div>`:''}
+    </div>`).join('') || '<div class="empty">No posts in this circle yet.</div>';
+}
+window.toggleLike=id=>{const p=posts.find(x=>x.id===id); p.liked=!p.liked; p.likes+=p.liked?1:-1; renderStream();};
+window.commentPost=id=>{const p=posts.find(x=>x.id===id); const txt=prompt('Add a comment:'); if(txt&&txt.trim()){p.comments.push(txt.trim()); renderStream();}};
+window.reshare=id=>{const p=posts.find(x=>x.id===id); posts.unshift({...p,id:'p'+Math.random().toString(36).slice(2),author:'You',avatar:'Y',color:'#dd4b39',time:'Just now',liked:false,likes:0,comments:[],text:'Reshared: '+p.text}); renderStream();};
+
+$('shareBtn').onclick=()=>{const text=$('postInput').value.trim(); if(!text) return; posts.unshift({id:'p'+Date.now(),author:'You',avatar:'Y',color:'#dd4b39',aud:$('audience').value,text,time:'Just now',likes:0,liked:false,comments:[]}); $('postInput').value=''; renderStream(); renderProfile();};
+$('clearPost').onclick=()=>{$('postInput').value='';};
+$('addCircleBtn').onclick=()=>{const name=$('newCircleName').value.trim(); if(!name) return; const id=name.toLowerCase().replace(/[^a-z0-9]+/g,'-')+Date.now(); circles.push({id,name,icon:'⭕',color:'#888',members:[]}); $('newCircleName').value=''; renderAll();};
+
+function renderProfile(){ $('profileStats').innerHTML=`<li>Posts shared: ${posts.filter(p=>p.author==='You').length}</li><li>Circles: ${circles.length}</li><li>People organized: ${organizedCount()}</li><li>Most used audience: ${circleById(posts.find(p=>p.author==='You')?.aud||'friends')?.name||'Friends'}</li>`; }
+function renderAll(){ renderControls(); renderPeople(); renderCircles(); renderStream(); renderProfile(); }
+renderAll();
+</script>
+
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

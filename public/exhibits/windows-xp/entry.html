@@ -1,355 +1,209 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Windows XP - The Bliss</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { 
-            font-family: Tahoma, sans-serif; 
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200"><defs><linearGradient id="bliss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="%2358a8d8"/><stop offset="0.5" stop-color="%2384c0e0"/><stop offset="1" stop-color="%2398d4e8"/></linearGradient></defs><rect fill="url(%23bliss)" width="1600" height="900"/><ellipse cx="800" cy="1100" rx="600" ry="200" fill="%2340a040"/><ellipse cx="800" cy="1150" rx="550" ry="180" fill="%2348b048"/></svg>') center/cover fixed;
-            height: 100vh;
-            overflow: hidden;
-        }
-        .desktop { width: 100%; height: 100%; position: relative; padding: 20px; }
-        .icon { 
-            width: 80px; 
-            text-align: center; 
-            margin-bottom: 20px; 
-            cursor: pointer;
-            user-select: none;
-        }
-        .icon:hover .icon-label { background: rgba(0,84,227,0.3); }
-        .icon-img { 
-            width: 48px; 
-            height: 48px; 
-            background: linear-gradient(135deg, #4a90e2, #357abd); 
-            border-radius: 5px; 
-            margin: 0 auto 5px; 
-            display: flex; 
-            align-items: center; 
-            justify-content: center; 
-            font-size: 32px; 
-            box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
-        }
-        .icon-label { 
-            color: white; 
-            font-size: 11px; 
-            text-shadow: 1px 1px 2px #000; 
-            font-weight: bold;
-            padding: 2px 4px;
-            border-radius: 2px;
-        }
-        .taskbar { 
-            position: absolute; 
-            bottom: 0; 
-            left: 0; 
-            right: 0; 
-            height: 40px; 
-            background: linear-gradient(to bottom, #245edc, #1941a5); 
-            display: flex; 
-            align-items: center; 
-            padding: 0 5px; 
-            border-top: 2px solid #5897fb;
-        }
-        .start-btn { 
-            background: linear-gradient(to bottom, #3c9d3c, #2d7d2d); 
-            color: white; 
-            border: 1px outset #fff; 
-            padding: 4px 20px; 
-            border-radius: 8px 8px 0 0; 
-            cursor: pointer; 
-            font-weight: bold;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            box-shadow: inset 1px 1px 0 rgba(255,255,255,0.4);
-        }
-        .start-btn:hover { background: linear-gradient(to bottom, #4cad4c, #3d8d3d); }
-        .start-btn:active { border-style: inset; }
-        .taskbar-items { flex: 1; display: flex; gap: 5px; margin-left: 10px; }
-        .task-item { 
-            background: linear-gradient(to bottom, #3a7dd8, #2862c0); 
-            color: white; 
-            padding: 4px 15px; 
-            border: 1px outset #fff; 
-            border-radius: 3px; 
-            cursor: pointer;
-            font-size: 11px;
-        }
-        .task-item:hover { background: linear-gradient(to bottom, #4a8de8, #3872d0); }
-        .system-tray { 
-            display: flex; 
-            gap: 10px; 
-            align-items: center; 
-            color: white; 
-            font-size: 11px;
-            background: rgba(0,0,0,0.2);
-            padding: 4px 10px;
-            border-radius: 3px;
-        }
-        .window { 
-            position: absolute; 
-            background: #ece9d8; 
-            border: 3px solid #0054e3; 
-            border-radius: 8px 8px 0 0; 
-            box-shadow: 3px 3px 10px rgba(0,0,0,0.3); 
-            min-width: 400px; 
-            min-height: 300px;
-        }
-        .window-title { 
-            background: linear-gradient(to right, #0054e3, #1b77f1); 
-            color: white; 
-            padding: 4px 8px; 
-            display: flex; 
-            justify-content: space-between; 
-            align-items: center;
-            border-radius: 5px 5px 0 0;
-            font-size: 12px;
-            font-weight: bold;
-        }
-        .window-buttons { display: flex; gap: 2px; }
-        .win-btn { 
-            width: 21px; 
-            height: 21px; 
-            border: 1px outset #fff; 
-            cursor: pointer; 
-            display: flex; 
-            align-items: center; 
-            justify-content: center;
-            font-size: 10px;
-            background: #ece9d8;
-        }
-        .win-btn:hover { background: #ddd; }
-        .win-btn:active { border-style: inset; }
-        .window-content { padding: 20px; }
-        .start-menu { 
-            position: absolute; 
-            bottom: 40px; 
-            left: 0; 
-            width: 350px; 
-            background: linear-gradient(to right, #245edc 60px, #f1f1f1 60px); 
-            border: 3px solid #0054e3; 
-            border-bottom: none; 
-            border-radius: 8px 8px 0 0;
-            box-shadow: 3px 0 10px rgba(0,0,0,0.3);
-            display: none;
-        }
-        .start-menu.show { display: block; }
-        .user-panel { 
-            background: linear-gradient(to bottom, #5491e7, #245edc); 
-            color: white; 
-            padding: 15px; 
-            display: flex; 
-            align-items: center; 
-            gap: 10px;
-            border-radius: 5px 0 0 0;
-        }
-        .user-icon { 
-            width: 48px; 
-            height: 48px; 
-            background: #fff; 
-            border-radius: 3px; 
-            display: flex; 
-            align-items: center; 
-            justify-content: center;
-            font-size: 32px;
-        }
-        .menu-items { padding: 10px 10px 10px 70px; }
-        .menu-item { 
-            padding: 8px; 
-            cursor: pointer; 
-            border-radius: 3px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 12px;
-        }
-        .menu-item:hover { background: #3c73dd; color: white; }
-        .menu-icon { 
-            width: 32px; 
-            height: 32px; 
-            display: flex; 
-            align-items: center; 
-            justify-content: center;
-            font-size: 24px;
-        }
-        .xp-logo { 
-            position: absolute; 
-            bottom: 60px; 
-            right: 20px; 
-            font-size: 72px; 
-            opacity: 0.3;
-            user-select: none;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Windows XP - The Bliss</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Tahoma,Verdana,sans-serif;overflow:hidden;height:100vh;background:#000}
+.desktop{width:100%;height:calc(100vh - 40px);position:relative;padding:14px;background:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="%234da0d8"/><stop offset="0.55" stop-color="%237ec6ee"/><stop offset="1" stop-color="%2398d8f0"/></linearGradient><linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="%2360c050"/><stop offset="1" stop-color="%23358a2f"/></linearGradient></defs><rect fill="url(%23sky)" width="1600" height="900"/><ellipse cx="350" cy="360" rx="220" ry="90" fill="%23ffffff" opacity="0.75"/><ellipse cx="450" cy="340" rx="180" ry="80" fill="%23ffffff" opacity="0.8"/><ellipse cx="1200" cy="260" rx="180" ry="70" fill="%23ffffff" opacity="0.7"/><path d="M0 520 Q350 430 700 500 T1600 470 V900 H0Z" fill="url(%23hill)"/><path d="M0 590 Q450 520 900 580 T1600 560 V900 H0Z" fill="%232f8f2f"/></svg>') center/cover no-repeat;user-select:none}
+.icons{display:flex;flex-direction:column;flex-wrap:wrap;height:100%;align-content:flex-start;gap:8px}
+.icon{width:84px;text-align:center;padding:6px 2px;cursor:default;border:1px solid transparent;border-radius:2px}
+.icon.selected{background:rgba(11,97,255,.35);border-color:rgba(255,255,255,.35)}
+.icon-img{width:42px;height:42px;margin:0 auto 4px;font-size:34px;line-height:42px;filter:drop-shadow(1px 2px 2px rgba(0,0,0,.35))}
+.icon-label{color:#fff;font-size:11px;text-shadow:1px 1px 2px #000;line-height:1.2;word-break:break-word}
+.taskbar{position:fixed;bottom:0;left:0;right:0;height:40px;background:linear-gradient(to bottom,#245edc,#1941a5);display:flex;align-items:center;padding:0 4px;border-top:1px solid #6ea2ff;z-index:5000}
+.start-btn{background:linear-gradient(to bottom,#3c9d3c,#2d7d2d);color:#fff;border:1px solid #1f5f1f;padding:4px 16px 4px 10px;border-radius:0 10px 10px 0;cursor:pointer;font-weight:bold;font-style:italic;font-size:16px;display:flex;align-items:center;gap:5px;box-shadow:inset 1px 1px 0 rgba(255,255,255,.4)}
+.start-btn:active,.start-btn.active{filter:brightness(.95)}
+.taskbar-items{flex:1;display:flex;gap:4px;margin:0 8px;overflow:auto}
+.task-item{background:linear-gradient(to bottom,#3a7dd8,#2862c0);color:#fff;padding:5px 10px;border:1px solid #1d4f9e;border-radius:3px;cursor:pointer;font-size:11px;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.task-item.active{background:linear-gradient(to bottom,#1e5fc2,#194ea5);box-shadow:inset 1px 1px 3px rgba(0,0,0,.3)}
+.system-tray{display:flex;gap:10px;align-items:center;color:#fff;font-size:11px;background:rgba(0,60,160,.35);padding:4px 10px;border-left:1px solid rgba(255,255,255,.2);height:100%}
+.window{position:absolute;background:#ece9d8;border:3px solid #0054e3;border-radius:8px 8px 0 0;box-shadow:3px 3px 12px rgba(0,0,0,.35);min-width:320px;min-height:220px;overflow:hidden;display:flex;flex-direction:column}
+.window.max{left:0!important;top:0!important;width:100%!important;height:calc(100vh - 40px)!important;border-radius:0}
+.window.min{display:none}
+.window-title{background:linear-gradient(to right,#0054e3,#2a8af7);color:#fff;padding:4px 6px;display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:bold;cursor:move}
+.window.inactive .window-title{background:linear-gradient(to right,#7a96df,#a6b9e8)}
+.win-btns{display:flex;gap:2px}
+.win-btn{width:22px;height:21px;border:1px solid #fff;background:#dcd7c3;cursor:pointer;font-size:12px;line-height:1;color:#000;display:flex;align-items:center;justify-content:center;font-weight:bold}
+.win-btn.close{background:#d35a4a;color:#fff}
+.window-body{padding:10px;flex:1;overflow:auto;background:#ece9d8;font-size:12px}
+.menubar{background:#ece9d8;border-bottom:1px solid #d0ccb9;padding:2px 6px;font-size:11px;display:flex;gap:10px}
+.menubar span{padding:2px 4px;cursor:default}.menubar span:hover{background:#316ac5;color:#fff}
+.toolbar{padding:6px;background:#efebd7;border-bottom:1px solid #d0ccb9;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.toolbar button,.xp-btn{padding:3px 10px;font-size:11px;background:#ece9d8;border:1px solid #888;cursor:pointer}
+.toolbar button:active,.xp-btn:active{border-style:inset}
+.toolbar input{flex:1;min-width:120px;padding:3px;border:1px solid #7f9db9;font-size:11px}
+.file-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px}
+.file{padding:8px;text-align:center;cursor:default;border:1px solid transparent}
+.file:hover{background:#e8f1ff;border-color:#bfd7ff}
+.file .fi{font-size:30px}.file .fn{font-size:11px;margin-top:2px;word-break:break-word}
+.notepad{width:100%;height:100%;min-height:260px;border:1px solid #7f9db9;padding:8px;font:13px 'Lucida Console',monospace;resize:none}
+.ie-page{background:#fff;border:1px solid #7f9db9;padding:14px;min-height:260px;line-height:1.5}
+.ie-page h2{color:#003399;margin-bottom:8px}.ie-page a{color:#00c;cursor:pointer;text-decoration:underline}
+.wmp{background:linear-gradient(#4a6699,#203a66);color:#fff;padding:12px;border:1px solid #203a66;min-height:260px}
+.playlist{background:#111;color:#cfe3ff;margin-top:10px;border:1px solid #5d7fb3}
+.track{padding:6px 8px;border-bottom:1px solid #2d4466;cursor:pointer;font-size:11px;display:flex;justify-content:space-between}
+.track:hover{background:#233f6b}.track.on{background:#2e5591}
+.wmp-controls{display:flex;gap:8px;margin-top:10px}.wmp-controls button{background:#dfe8f5;color:#000;border:1px solid #89a;padding:4px 10px;cursor:pointer}
+.start-menu{position:fixed;bottom:40px;left:0;width:360px;background:#fff;border:3px solid #0054e3;border-bottom:none;border-radius:8px 8px 0 0;box-shadow:3px 0 12px rgba(0,0,0,.35);display:none;z-index:6000}
+.start-menu.show{display:block}
+.start-head{background:linear-gradient(to bottom,#4f93e8,#1d5ec6);color:#fff;padding:12px;display:flex;align-items:center;gap:10px;font-weight:bold;font-size:16px}
+.user-icon{width:46px;height:46px;background:#fff;border:2px solid #fff;border-radius:4px;color:#333;display:flex;align-items:center;justify-content:center;font-size:28px}
+.start-body{display:grid;grid-template-columns:1fr 1fr;min-height:280px}
+.start-left{padding:8px;border-right:1px solid #d7d7d7}.start-right{padding:8px;background:#d3e5fa}
+.sm-item{padding:6px;display:flex;gap:8px;align-items:center;font-size:11px;cursor:default;border-radius:2px}
+.sm-item:hover{background:#316ac5;color:#fff}.sm-ic{font-size:20px;width:24px;text-align:center}
+.start-foot{background:linear-gradient(to bottom,#3b84e0,#245edc);padding:8px;display:flex;justify-content:flex-end;gap:8px}
+.start-foot button{padding:4px 10px;font-size:11px;border:1px solid #1b4fa8;background:#eaf2ff;cursor:pointer}
+.ctx{position:absolute;background:#f1f1f1;border:1px solid #999;box-shadow:2px 2px 4px rgba(0,0,0,.2);font-size:12px;display:none;z-index:7000;min-width:160px}
+.ctx div{padding:5px 10px;cursor:default}.ctx div:hover{background:#316ac5;color:#fff}
+@media (max-width:700px){.window{min-width:280px;width:92vw!important;left:4vw!important}.start-menu{width:min(360px,96vw)}.file-grid{grid-template-columns:repeat(auto-fill,minmax(72px,1fr))}}
+</style>
 </head>
 <body>
-    <div class="desktop">
-        <div class="icon" ondblclick="openWindow('My Computer', '💻')">
-            <div class="icon-img">💻</div>
-            <div class="icon-label">My Computer</div>
-        </div>
-        <div class="icon" ondblclick="openWindow('My Documents', '📁')">
-            <div class="icon-img">📁</div>
-            <div class="icon-label">My Documents</div>
-        </div>
-        <div class="icon" ondblclick="openWindow('Recycle Bin', '🗑️')">
-            <div class="icon-img">🗑️</div>
-            <div class="icon-label">Recycle Bin</div>
-        </div>
-        <div class="icon" ondblclick="openWindow('Internet Explorer', '🌐')">
-            <div class="icon-img">🌐</div>
-            <div class="icon-label">Internet Explorer</div>
-        </div>
-        <div class="icon" ondblclick="openWindow('Windows Media Player', '🎵')">
-            <div class="icon-img">🎵</div>
-            <div class="icon-label">Windows Media Player</div>
-        </div>
+<div class="desktop" id="desktop" onclick="desktopClick(event)" oncontextmenu="showCtx(event)">
+  <div class="icons" id="icons">
+    <div class="icon" data-app="mycomputer"><div class="icon-img">💻</div><div class="icon-label">My Computer</div></div>
+    <div class="icon" data-app="docs"><div class="icon-img">📁</div><div class="icon-label">My Documents</div></div>
+    <div class="icon" data-app="ie"><div class="icon-img">🌐</div><div class="icon-label">Internet Explorer</div></div>
+    <div class="icon" data-app="wmp"><div class="icon-img">🎵</div><div class="icon-label">Windows Media Player</div></div>
+    <div class="icon" data-app="notepad"><div class="icon-img">📝</div><div class="icon-label">Notepad</div></div>
+    <div class="icon" data-app="recycle"><div class="icon-img">🗑️</div><div class="icon-label">Recycle Bin</div></div>
+  </div>
+  <div id="windows"></div>
+  <div class="ctx" id="ctx"><div onclick="openApp('notepad');hideCtx()">New Text Document</div><div onclick="openApp('ie');hideCtx()">Open Internet Explorer</div><div onclick="location.reload()">Refresh</div></div>
+</div>
 
-        <div class="xp-logo">🪟</div>
-        
-        <div id="windowContainer"></div>
+<div class="taskbar">
+  <button class="start-btn" id="startBtn" onclick="toggleStart(event)"><span style="font-size:18px;font-style:normal">🪟</span>start</button>
+  <div class="taskbar-items" id="tasks"></div>
+  <div class="system-tray"><span>🔊</span><span>🛡️</span><span id="clock"></span></div>
+</div>
+
+<div class="start-menu" id="startMenu">
+  <div class="start-head"><div class="user-icon">👤</div><div>User</div></div>
+  <div class="start-body">
+    <div class="start-left">
+      <div class="sm-item" onclick="openApp('ie')"><div class="sm-ic">🌐</div><div><b>Internet</b><br><span style="color:#666">Internet Explorer</span></div></div>
+      <div class="sm-item" onclick="openApp('notepad')"><div class="sm-ic">📝</div><div><b>Notepad</b><br><span style="color:#666">Write notes</span></div></div>
+      <div class="sm-item" onclick="openApp('wmp')"><div class="sm-ic">🎵</div><div><b>Windows Media Player</b></div></div>
+      <div class="sm-item" onclick="openApp('paint')"><div class="sm-ic">🎨</div><div><b>Paint</b></div></div>
+      <div class="sm-item" onclick="openApp('mines')"><div class="sm-ic">💣</div><div><b>Minesweeper</b></div></div>
     </div>
-
-    <div class="taskbar">
-        <div class="start-btn" onclick="toggleStart()">
-            <span style="font-size: 18px;">🪟</span>
-            <span>start</span>
-        </div>
-        <div class="taskbar-items" id="taskbarItems"></div>
-        <div class="system-tray">
-            <span>🔊</span>
-            <span>🌐</span>
-            <span id="clock">2:43 PM</span>
-        </div>
+    <div class="start-right">
+      <div class="sm-item" onclick="openApp('docs')"><div class="sm-ic">📁</div>My Documents</div>
+      <div class="sm-item" onclick="openApp('mycomputer')"><div class="sm-ic">💻</div>My Computer</div>
+      <div class="sm-item" onclick="openApp('control')"><div class="sm-ic">⚙️</div>Control Panel</div>
+      <div class="sm-item" onclick="openApp('search')"><div class="sm-ic">🔍</div>Search</div>
+      <div class="sm-item" onclick="openApp('recycle')"><div class="sm-ic">🗑️</div>Recycle Bin</div>
     </div>
+  </div>
+  <div class="start-foot"><button onclick="openApp('run')">Run...</button><button onclick="shutdown()">Turn Off Computer</button></div>
+</div>
 
-    <div class="start-menu" id="startMenu">
-        <div class="user-panel">
-            <div class="user-icon">👤</div>
-            <div>
-                <strong>User</strong><br>
-                <small>Administrator</small>
-            </div>
-        </div>
-        <div class="menu-items">
-            <div class="menu-item" onclick="alert('🌐 Opening Internet Explorer...')">
-                <div class="menu-icon">🌐</div>
-                Internet
-            </div>
-            <div class="menu-item" onclick="alert('📧 Opening Outlook Express...')">
-                <div class="menu-icon">📧</div>
-                E-mail
-            </div>
-            <div class="menu-item" onclick="openWindow('My Documents', '📁')">
-                <div class="menu-icon">📁</div>
-                My Documents
-            </div>
-            <div class="menu-item" onclick="openWindow('My Music', '🎵')">
-                <div class="menu-icon">🎵</div>
-                My Music
-            </div>
-            <div class="menu-item" onclick="openWindow('My Pictures', '🖼️')">
-                <div class="menu-icon">🖼️</div>
-                My Pictures
-            </div>
-            <div class="menu-item" onclick="openWindow('My Computer', '💻')">
-                <div class="menu-icon">💻</div>
-                My Computer
-            </div>
-            <div class="menu-item" onclick="alert('⚙️ Control Panel\n\nAppearance and Themes\nNetwork and Internet\nUser Accounts\nAdd/Remove Programs\nSounds and Audio')">
-                <div class="menu-icon">⚙️</div>
-                Control Panel
-            </div>
-            <div class="menu-item" onclick="alert('🔍 Search Results\n\nWhat do you want to search for?\n• Pictures, music, video\n• Documents\n• All files and folders\n• Computers or people')">
-                <div class="menu-icon">🔍</div>
-                Search
-            </div>
-            <div class="menu-item" onclick="alert('❓ Help and Support Center\n\n• Pick a task\n• Ask for assistance\n• Pick a Help topic')">
-                <div class="menu-icon">❓</div>
-                Help and Support
-            </div>
-            <div class="menu-item" onclick="alert('🏃 Run\n\nType the name of a program, folder, document, or Internet resource.')">
-                <div class="menu-icon">🏃</div>
-                Run...
-            </div>
-            <div class="menu-item" style="border-top: 1px solid #ccc; margin-top: 5px;" onclick="shutdown()">
-                <div class="menu-icon">⏻</div>
-                Turn Off Computer
-            </div>
-        </div>
-    </div>
+<script>
+const $=id=>document.getElementById(id);
+let z=20, winId=0, active=null, wins={}, recycled=[];
+const files={
+  docs:[{n:'Vacation.jpg',i:'🖼️',type:'img'},{n:'Resume.doc',i:'📄',type:'doc'},{n:'Music',i:'📁',type:'folder',children:[{n:'startup.mp3',i:'🎵'},{n:'nostalgia.wav',i:'🎵'}]},{n:'Notes.txt',i:'📝',type:'txt',content:'Remember to install Winamp skins.\n\nWindows XP rules.'}],
+  comp:[{n:'Local Disk (C:)',i:'💽',type:'drive'},{n:'DVD Drive (D:)',i:'📀',type:'drive'},{n:'Shared Documents',i:'📁',type:'folder'},{n:'Control Panel',i:'⚙️',type:'app',app:'control'}]
+};
+function toggleStart(e){e.stopPropagation();$('startMenu').classList.toggle('show');$('startBtn').classList.toggle('active');hideCtx();}
+function closeStart(){$('startMenu').classList.remove('show');$('startBtn').classList.remove('active');}
+function desktopClick(e){if(!e.target.closest('.icon')){document.querySelectorAll('.icon').forEach(i=>i.classList.remove('selected'));}closeStart();hideCtx();}
+function showCtx(e){e.preventDefault();if(e.target.closest('.window')||e.target.closest('.taskbar')||e.target.closest('.start-menu'))return;const c=$('ctx');c.style.left=e.clientX+'px';c.style.top=Math.min(e.clientY,window.innerHeight-160)+'px';c.style.display='block';closeStart();}
+function hideCtx(){$('ctx').style.display='none';}
+document.querySelectorAll('.icon').forEach(ic=>{
+  ic.addEventListener('click',e=>{e.stopPropagation();document.querySelectorAll('.icon').forEach(i=>i.classList.remove('selected'));ic.classList.add('selected');});
+  ic.addEventListener('dblclick',e=>{e.stopPropagation();openApp(ic.dataset.app);});
+});
+function openApp(app,arg){
+  closeStart();
+  const id='w'+(++winId); const w=document.createElement('div'); w.className='window'; w.id=id; w.style.left=(60+winId*24%260)+'px'; w.style.top=(30+winId*18%120)+'px'; w.style.width='560px'; w.style.height='380px'; w.style.zIndex=++z;
+  let title='Window', icon='🪟', body='', wW=560,wH=380;
+  if(app==='mycomputer'){title='My Computer';icon='💻';body=explorer('My Computer',files.comp);}
+  if(app==='docs'){title='My Documents';icon='📁';body=explorer('My Documents',files.docs);}
+  if(app==='notepad'){title=arg&&arg.name?arg.name+' - Notepad':'Untitled - Notepad';icon='📝';body=`<div class="menubar"><span>File</span><span>Edit</span><span>Format</span><span>View</span><span>Help</span></div><div class="toolbar"><button onclick="saveNote('${id}')">Save</button><button onclick="this.closest('.window').querySelector('textarea').value=''">Clear</button><span id="${id}-status" style="font-size:11px;color:#444">Ready</span></div><textarea class="notepad" id="${id}-note">${arg&&arg.content?esc(arg.content):''}</textarea>`;wW=520;wH=360;}
+  if(app==='ie'){title='Internet Explorer';icon='🌐';body=ieBody(arg||'home');wW=640;wH=430;}
+  if(app==='wmp'){title='Windows Media Player';icon='🎵';body=wmpBody(id);wW=560;wH=400;}
+  if(app==='recycle'){title='Recycle Bin';icon='🗑️';body=recycleBody(id);}
+  if(app==='control'){title='Control Panel';icon='⚙️';body=`<div class="menubar"><span>File</span><span>Edit</span><span>View</span><span>Help</span></div><div class="file-grid" style="padding:10px">${[['Appearance and Themes','🎨'],['Network and Internet','🌐'],['User Accounts','👤'],['Add or Remove Programs','📦'],['Sounds and Audio Devices','🔊'],['Date and Time','🕒']].map(x=>`<div class="file" onclick="alert('${x[0]}\\n\\nThis control panel category is simulated in the exhibit.')"><div class="fi">${x[1]}</div><div class="fn">${x[0]}</div></div>`).join('')}</div>`;}
+  if(app==='search'){title='Search Results';icon='🔍';body=`<div class="toolbar"><input id="${id}-sq" placeholder="Search for files or folders..." onkeydown="if(event.key==='Enter')runSearch('${id}')"><button onclick="runSearch('${id}')">Search</button></div><div id="${id}-sr" style="padding:12px;color:#444">Type a name like "Notes", "Music", or "Resume".</div>`;}
+  if(app==='run'){title='Run';icon='🏃';body=`<div style="padding:8px"><p style="margin-bottom:8px">Type the name of a program to open.</p><input id="${id}-run" style="width:100%;padding:5px;border:1px solid #7f9db9" placeholder="notepad, ie, wmp, paint"><div style="text-align:right;margin-top:10px"><button class="xp-btn" onclick="runCmd('${id}')">OK</button></div></div>`;wW=360;wH=170;}
+  if(app==='paint'){title='Paint';icon='🎨';body=paintBody(id);wW=620;wH=460;}
+  if(app==='mines'){title='Minesweeper';icon='💣';body=minesBody(id);wW=360;wH=430;}
+  w.style.width=wW+'px'; w.style.height=wH+'px';
+  w.innerHTML=`<div class="window-title" onmousedown="startDrag(event,'${id}')" ondblclick="toggleMax('${id}')"><span>${icon} ${title}</span><div class="win-btns"><button class="win-btn" onclick="minWin('${id}')">_</button><button class="win-btn" onclick="toggleMax('${id}')">□</button><button class="win-btn close" onclick="closeWin('${id}')">×</button></div></div><div class="window-body">${body}</div>`;
+  w.addEventListener('mousedown',()=>focusWin(id));
+  $('windows').appendChild(w); wins[id]={id,title,icon,el:w,min:false,max:false}; focusWin(id); renderTasks();
+  if(app==='paint') initPaint(id); if(app==='mines') initMines(id); if(app==='wmp') initWmp(id);
+}
+function explorer(title,items){return `<div class="menubar"><span>File</span><span>Edit</span><span>View</span><span>Favorites</span><span>Help</span></div><div class="toolbar"><button onclick="alert('Back/Forward simulated')">Back</button><span style="font-size:11px">Address: ${title}</span></div><div class="file-grid" style="padding:10px">${items.map((f,idx)=>`<div class="file" ondblclick='openFile(${JSON.stringify(f).replace(/'/g,"&#39;")})'><div class="fi">${f.i}</div><div class="fn">${f.n}</div></div>`).join('')}</div>`;}
+function openFile(f){
+  if(f.type==='folder'){openApp('docs'); const w=Object.values(wins).pop(); w.el.querySelector('.window-body').innerHTML=explorer(f.n,f.children||[]); w.el.querySelector('.window-title span').textContent='📁 '+f.n; renderTasks(); return;}
+  if(f.type==='txt'||f.type==='doc'){openApp('notepad',{name:f.n,content:f.content||'This document is empty in this simulation.'}); return;}
+  if(f.type==='img'){openApp('ie','photo:'+f.n); return;}
+  if(f.type==='drive'){openApp('docs'); return;}
+  if(f.app){openApp(f.app); return;}
+  openApp('notepad',{name:f.n,content:'File preview is not available.'});
+}
+function ieBody(page){
+  const nav=`<div class="menubar"><span>File</span><span>Edit</span><span>View</span><span>Favorites</span><span>Help</span></div><div class="toolbar"><button onclick="ieGo(this,'home')">Home</button><input value="${page.startsWith('photo:')?'C:\\\\My Documents\\\\'+page.slice(6):page==='home'?'http://www.msn.com/':page==='wiki'?'http://en.wikipedia.org/wiki/Windows_XP':'http://'+page}" onkeydown="if(event.key==='Enter')ieGo(this,this.value)"><button onclick="ieGo(this,this.previousElementSibling.value)">Go</button></div>`;
+  let content='';
+  if(page==='home') content=`<div class="ie-page"><h2>MSN.com - Welcome to Internet Explorer</h2><p>The web in 2004: blue links, toolbars, and dial-up patience.</p><ul style="margin:12px 0 12px 20px"><li><a onclick="ieGo(this,'wiki')">Learn about Windows XP</a></li><li><a onclick="ieGo(this,'news')">Top News: Flash games take over the web</a></li><li><a onclick="ieGo(this,'search-web')">Search with MSN Search</a></li></ul><p><b>Tip:</b> Try typing "news" or "wiki" in the address bar.</p></div>`;
+  else if(page==='wiki') content=`<div class="ie-page"><h2>Windows XP</h2><p>Released in 2001, Windows XP became one of the most beloved operating systems ever. Its Bliss wallpaper, Luna theme, and startup sound defined an era.</p><p style="margin-top:8px"><a onclick="ieGo(this,'home')">Back to MSN Home</a></p></div>`;
+  else if(page==='news') content=`<div class="ie-page"><h2>MSN News</h2><p><b>2005:</b> Broadband spreads, MP3 players boom, and Flash portals dominate after-school computer time.</p><p style="margin-top:8px">You have <b>1</b> new pop-up blocked. <a onclick="alert('Pop-up blocked!\\n\\nCongratulations, you have won absolutely nothing.')">View pop-up</a></p></div>`;
+  else if(page.startsWith('photo:')) content=`<div class="ie-page"><h2>${esc(page.slice(6))}</h2><div style="height:220px;background:linear-gradient(135deg,#87ceeb,#98d98e);display:flex;align-items:center;justify-content:center;font-size:64px;border:1px solid #ccc">🖼️</div><p style="margin-top:8px;color:#555">Picture Viewer simulation.</p></div>`;
+  else content=`<div class="ie-page"><h2>Cannot find server</h2><p>Internet Explorer cannot display the webpage <b>${esc(page)}</b>.</p><p style="margin-top:8px">Try <a onclick="ieGo(this,'home')">MSN Home</a> or <a onclick="ieGo(this,'wiki')">Wikipedia</a>.</p></div>`;
+  return nav+content;
+}
+function ieGo(el,page){const body=el.closest('.window-body'); body.innerHTML=ieBody(page.replace(/^http:\/\//,'').replace(/\/$/,''));}
+function wmpBody(id){return `<div class="wmp"><div style="font-size:18px;font-weight:bold">Windows Media Player</div><div id="${id}-now" style="margin-top:6px;font-size:12px;color:#d6e6ff">Now Playing: Nothing</div><div style="margin-top:10px;background:#000;height:120px;display:flex;align-items:center;justify-content:center;border:1px solid #5d7fb3"><div id="${id}-viz" style="font-size:42px">🎶</div></div><div class="wmp-controls"><button onclick="wmpPlay('${id}')">▶ Play</button><button onclick="wmpStop('${id}')">■ Stop</button><button onclick="wmpNext('${id}')">⏭ Next</button></div><div class="playlist" id="${id}-pl"></div></div>`;}
+const tracks=[{t:'Windows XP Startup.wav',d:'0:06'},{t:'Dreamscape.mp3',d:'3:21'},{t:'Dial-up Memories.mp3',d:'2:44'},{t:'Bliss Ambience.mp3',d:'4:08'}];
+function initWmp(id){const pl=$(id+'-pl'); pl.innerHTML=tracks.map((tr,i)=>`<div class="track" data-i="${i}" onclick="wmpSelect('${id}',${i})"><span>${tr.t}</span><span>${tr.d}</span></div>`).join(''); pl.dataset.idx=0; pl.querySelector('.track').classList.add('on');}
+function wmpSelect(id,i){const pl=$(id+'-pl'); pl.dataset.idx=i; pl.querySelectorAll('.track').forEach((t,n)=>t.classList.toggle('on',n===i)); $(id+'-now').textContent='Selected: '+tracks[i].t;}
+function wmpPlay(id){const i=+($(id+'-pl').dataset.idx||0); $(id+'-now').textContent='Now Playing: '+tracks[i].t; $(id+'-viz').textContent=['🎶','🎵','📻','🎼'][i%4];}
+function wmpStop(id){$(id+'-now').textContent='Now Playing: Nothing'; $(id+'-viz').textContent='🎶';}
+function wmpNext(id){const pl=$(id+'-pl'); let i=(+pl.dataset.idx+1)%tracks.length; wmpSelect(id,i); wmpPlay(id);}
+function recycleBody(id){return `<div class="menubar"><span>File</span><span>Edit</span><span>View</span><span>Help</span></div><div class="toolbar"><button onclick="emptyRecycle('${id}')">Empty Recycle Bin</button><button onclick="restoreRecycle('${id}')">Restore All</button></div><div id="${id}-rb" style="padding:10px">${recycled.length?recycleGrid():'<div style="color:#666">Recycle Bin is empty.</div>'}</div>`;}
+function recycleGrid(){return `<div class="file-grid">${recycled.map((r,i)=>`<div class="file" ondblclick="restoreOne(${i},this)"><div class="fi">${r.i}</div><div class="fn">${r.n}</div></div>`).join('')}</div>`;}
+function emptyRecycle(id){recycled=[]; $(id+'-rb').innerHTML='<div style="color:#666">Recycle Bin is empty.</div>'; refreshRecycleIcons();}
+function restoreRecycle(id){recycled=[]; $(id+'-rb').innerHTML='<div style="color:#666">All items restored.</div>'; refreshRecycleIcons();}
+function restoreOne(i,el){recycled.splice(i,1); const body=el.closest('.window-body').querySelector('[id$="-rb"]'); body.innerHTML=recycled.length?recycleGrid():'<div style="color:#666">Recycle Bin is empty.</div>'; refreshRecycleIcons();}
+function refreshRecycleIcons(){document.querySelectorAll('.icon[data-app="recycle"] .icon-img').forEach(e=>e.textContent=recycled.length?'🗑️':'🗑️');}
+function saveNote(id){const name='Note-'+new Date().getHours()+new Date().getMinutes()+'.txt'; const content=$(id+'-note').value; files.docs.push({n:name,i:'📝',type:'txt',content}); $(id+'-status').textContent='Saved to My Documents as '+name; recycled.push({n:'Old Draft.txt',i:'📄'}); refreshRecycleIcons();}
+function runSearch(id){const q=$(id+'-sq').value.toLowerCase().trim(); const all=[...files.docs,...files.comp,...(files.docs.find(f=>f.children)?.children||[])]; const hits=all.filter(f=>f.n.toLowerCase().includes(q)); $(id+'-sr').innerHTML=hits.length?`<div class="file-grid">${hits.map(f=>`<div class="file" ondblclick='openFile(${JSON.stringify(f).replace(/'/g,"&#39;")})'><div class="fi">${f.i}</div><div class="fn">${f.n}</div></div>`).join('')}</div>`:'<div style="color:#666">No results found.</div>';}
+function runCmd(id){const v=$(id+'-run').value.toLowerCase().trim(); const map={notepad:'notepad','internet explorer':'ie',ie:'ie',wmp:'wmp','windows media player':'wmp',paint:'paint','mspaint':'paint',minesweeper:'mines',cmd:'notepad'}; if(map[v]){closeWin(id);openApp(map[v]);} else alert('Cannot find "'+v+'". Try notepad, ie, wmp, paint, or minesweeper.');}
+function paintBody(id){return `<div class="toolbar"><label style="font-size:11px">Color <input type="color" id="${id}-c" value="#000000"></label><label style="font-size:11px">Size <input type="range" id="${id}-s" min="1" max="20" value="4"></label><button onclick="clearPaint('${id}')">Clear</button></div><canvas id="${id}-cv" width="560" height="320" style="background:#fff;border:1px solid #7f9db9;display:block;width:100%;touch-action:none"></canvas>`;}
+function initPaint(id){const c=$(id+'-cv'),ctx=c.getContext('2d'); let d=false,lx=0,ly=0; ctx.lineCap='round'; const pos=e=>{const r=c.getBoundingClientRect(); const x=(e.touches?e.touches[0].clientX:e.clientX)-r.left; const y=(e.touches?e.touches[0].clientY:e.clientY)-r.top; return [x*c.width/r.width,y*c.height/r.height];};
+  c.addEventListener('mousedown',e=>{d=true;[lx,ly]=pos(e);}); c.addEventListener('mousemove',e=>{if(!d)return;const [x,y]=pos(e);ctx.strokeStyle=$(id+'-c').value;ctx.lineWidth=$(id+'-s').value;ctx.beginPath();ctx.moveTo(lx,ly);ctx.lineTo(x,y);ctx.stroke();[lx,ly]=[x,y];}); window.addEventListener('mouseup',()=>d=false);
+  c.addEventListener('touchstart',e=>{d=true;[lx,ly]=pos(e);},{passive:false}); c.addEventListener('touchmove',e=>{if(!d)return;e.preventDefault();const [x,y]=pos(e);ctx.strokeStyle=$(id+'-c').value;ctx.lineWidth=$(id+'-s').value;ctx.beginPath();ctx.moveTo(lx,ly);ctx.lineTo(x,y);ctx.stroke();[lx,ly]=[x,y];},{passive:false}); c.addEventListener('touchend',()=>d=false);
+}
+function clearPaint(id){const c=$(id+'-cv'); c.getContext('2d').clearRect(0,0,c.width,c.height);}
+function minesBody(id){return `<div class="toolbar"><button onclick="initMines('${id}')">New Game</button><span id="${id}-ms" style="font-size:11px">Mines: 10</span></div><div id="${id}-mg" style="display:grid;grid-template-columns:repeat(9,28px);gap:2px;justify-content:start;padding:8px;background:#c0c0c0; width:max-content"></div><div style="padding:0 8px 8px;font-size:11px;color:#444">Left click to reveal, right click to flag.</div>`;}
+function initMines(id){const g=$(id+'-mg'); g.innerHTML=''; const size=9,mines=10; const cells=[]; for(let i=0;i<size*size;i++){cells.push({mine:false,r:false,f:false,n:0,el:null});}
+  let placed=0; while(placed<mines){const i=Math.floor(Math.random()*cells.length); if(!cells[i].mine){cells[i].mine=true;placed++;}}
+  for(let i=0;i<cells.length;i++){if(cells[i].mine)continue; const x=i%size,y=Math.floor(i/size); let n=0; for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const nx=x+dx,ny=y+dy,ni=ny*size+nx; if(nx>=0&&nx<size&&ny>=0&&ny<size&&cells[ni].mine)n++;} cells[i].n=n;}
+  function reveal(i){const c=cells[i]; if(c.r||c.f) return; c.r=true; c.el.style.background='#e0e0e0'; c.el.style.border='1px solid #999'; if(c.mine){c.el.textContent='💣'; $(id+'-ms').textContent='Boom! Game over'; cells.forEach(x=>{if(x.mine)x.el.textContent='💣';}); return;} if(c.n){c.el.textContent=c.n; c.el.style.color=['','#00f','#008200','#f00','#000080','#800000','#008080','#000','#808080'][c.n];} else {const x=i%size,y=Math.floor(i/size); for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const nx=x+dx,ny=y+dy,ni=ny*size+nx; if(nx>=0&&nx<size&&ny>=0&&ny<size) reveal(ni);}}
+    if(cells.filter(x=>!x.mine&&x.r).length===size*size-mines) $(id+'-ms').textContent='You win!';}
+  cells.forEach((c,i)=>{const b=document.createElement('button'); b.style.width='28px'; b.style.height='28px'; b.style.border='2px outset #fff'; b.style.background='#c0c0c0'; b.style.cursor='pointer'; b.style.fontSize='12px'; b.style.fontWeight='bold'; b.oncontextmenu=e=>{e.preventDefault(); if(c.r)return; c.f=!c.f; b.textContent=c.f?'🚩':'';}; b.onclick=()=>reveal(i); c.el=b; g.appendChild(b);}); $(id+'-ms').textContent='Mines: 10';
+}
+function focusWin(id){active=id; z++; const w=wins[id]; if(!w) return; w.el.style.zIndex=z; document.querySelectorAll('.window').forEach(el=>el.classList.add('inactive')); w.el.classList.remove('inactive'); renderTasks();}
+function closeWin(id){const w=wins[id]; if(!w) return; w.el.remove(); delete wins[id]; if(active===id) active=Object.keys(wins).pop()||null; if(active) focusWin(active); renderTasks();}
+function minWin(id){wins[id].min=true; wins[id].el.classList.add('min'); if(active===id) active=null; renderTasks();}
+function toggleMax(id){const w=wins[id]; w.max=!w.max; w.el.classList.toggle('max',w.max);}
+function restoreWin(id){const w=wins[id]; w.min=false; w.el.classList.remove('min'); focusWin(id);}
+function renderTasks(){$('tasks').innerHTML=Object.values(wins).map(w=>`<div class="task-item ${active===w.id&&!w.min?'active':''}" onclick="${w.min?`restoreWin('${w.id}')`:`focusWin('${w.id}')`}">${w.icon} ${w.title}</div>`).join('');}
+function startDrag(e,id){if(e.target.closest('.win-btn')) return; focusWin(id); const w=wins[id].el; if(w.classList.contains('max')) return; const sx=e.clientX, sy=e.clientY, sl=w.offsetLeft, st=w.offsetTop; function mv(ev){w.style.left=Math.max(0,sl+ev.clientX-sx)+'px'; w.style.top=Math.max(0,st+ev.clientY-sy)+'px';} function up(){window.removeEventListener('mousemove',mv);window.removeEventListener('mouseup',up);} window.addEventListener('mousemove',mv); window.addEventListener('mouseup',up);}
+function shutdown(){closeStart(); if(confirm('Turn off computer?\n\nYou will lose any unsaved work in this simulated Windows XP session.')){document.body.innerHTML='<div style="height:100vh;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;font:20px Tahoma, sans-serif;text-align:center;padding:20px"><div><div style="font-size:42px;margin-bottom:12px">🪟</div>It is now safe to turn off your computer.<br><br><button onclick="location.reload()" style="padding:8px 14px;font:14px Tahoma;cursor:pointer">Restart</button></div></div>';}}
+function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+function tick(){const d=new Date(); let h=d.getHours(),m=String(d.getMinutes()).padStart(2,'0'); const am=h>=12?'PM':'AM'; h=h%12||12; $('clock').textContent=h+':'+m+' '+am;} setInterval(tick,1000); tick();
+document.addEventListener('click',e=>{if(!e.target.closest('.start-menu')&&!e.target.closest('.start-btn')) closeStart(); if(!e.target.closest('#ctx')) hideCtx();});
+openApp('mycomputer');
+</script>
 
-    <script>
-        function toggleStart() {
-            document.getElementById('startMenu').classList.toggle('show');
-        }
-
-        function openWindow(title, icon) {
-            toggleStart();
-            
-            const win = document.createElement('div');
-            win.className = 'window';
-            win.style.left = (Math.random() * 400 + 100) + 'px';
-            win.style.top = (Math.random() * 200 + 100) + 'px';
-            win.innerHTML = `
-                <div class="window-title">
-                    <span>${icon} ${title}</span>
-                    <div class="window-buttons">
-                        <div class="win-btn">_</div>
-                        <div class="win-btn">□</div>
-                        <div class="win-btn" onclick="this.closest('.window').remove()">×</div>
-                    </div>
-                </div>
-                <div class="window-content">
-                    <h2>${title}</h2>
-                    <p>Windows XP interface simulation</p>
-                    <p style="margin-top: 15px;">This is what Windows looked like from 2001-2014!</p>
-                </div>
-            `;
-            document.getElementById('windowContainer').appendChild(win);
-        }
-
-        function shutdown() {
-            if (confirm('💻 Turn off computer\n\nStand By\nTurn Off\nRestart\n\nRemember that Windows XP shutdown sound?')) {
-                alert('🎵 *Windows XP shutdown sound plays*\n\n"It is now safe to turn off your computer"\n\nWindows XP (2001-2014)\nMost popular OS of all time!');
-            }
-        }
-
-        // Update clock
-        function updateClock() {
-            const now = new Date();
-            const hours = now.getHours() % 12 || 12;
-            const mins = now.getMinutes().toString().padStart(2, '0');
-            const ampm = now.getHours() >= 12 ? 'PM' : 'AM';
-            document.getElementById('clock').textContent = `${hours}:${mins} ${ampm}`;
-        }
-        setInterval(updateClock, 1000);
-        updateClock();
-
-        // Close start menu when clicking outside
-        document.addEventListener('click', function(e) {
-            if (!e.target.closest('.start-btn') && !e.target.closest('.start-menu')) {
-                document.getElementById('startMenu').classList.remove('show');
-            }
-        });
-
-        // Show Windows XP facts
-        setTimeout(() => {
-            if (confirm('Windows XP launched October 25, 2001\n\n• "Bliss" wallpaper = most viewed photo ever\n• Luna theme revolutionized UI design\n• Supported until April 2014\n• Still running on 25M+ computers in 2019!\n\nRemember the startup sound?')) {
-                alert('🎵 Windows XP Startup Sound\n\n*six-second orchestral chord*\n\nComposed by Bill Brown\nRecorded in a recording studio\nOne of the most iconic sounds in computing!\n\n"The sound of a generation booting up"');
-            }
-        }, 12000);
-
-        // Play startup sound message
-        setTimeout(() => {
-            console.log('🎵 Windows XP Startup Sound playing...');
-        }, 1000);
-    </script>
-
-<!-- back-to-museum -->
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
 </body>
 </html>

@@ -1,295 +1,273 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Kazaa - FastTrack P2P Network</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: Arial, sans-serif; background: #000; overflow: hidden; }
-        .kazaa-window { width: 100%; height: 100vh; background: linear-gradient(135deg, #1a0033 0%, #330066 50%, #1a0033 100%); display: flex; flex-direction: column; }
-        .header { background: linear-gradient(to bottom, #6600cc, #4400aa); padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #9933ff; }
-        .logo { font-size: 32px; font-weight: bold; color: #fff; text-shadow: 0 0 10px #9933ff, 0 0 20px #6600cc; letter-spacing: 3px; }
-        .version { color: #9933ff; font-size: 12px; }
-        .tab-bar { background: #2a0055; display: flex; border-bottom: 2px solid #6600cc; }
-        .tab { padding: 12px 25px; color: #9933ff; cursor: pointer; border-right: 1px solid #4400aa; transition: all 0.2s; }
-        .tab:hover { background: #3a0066; }
-        .tab.active { background: #4400aa; color: white; border-bottom: 3px solid #9933ff; }
-        .content-area { flex: 1; display: flex; }
-        .sidebar { width: 200px; background: #1a0033; border-right: 2px solid #4400aa; padding: 15px; }
-        .sidebar-section { margin-bottom: 20px; }
-        .sidebar-title { color: #9933ff; font-weight: bold; font-size: 11px; margin-bottom: 10px; text-transform: uppercase; }
-        .sidebar-item { padding: 8px; margin-bottom: 5px; background: #2a0055; color: #ccc; border-radius: 3px; cursor: pointer; font-size: 12px; }
-        .sidebar-item:hover { background: #3a0066; color: white; }
-        .main-panel { flex: 1; display: flex; flex-direction: column; }
-        .search-panel { background: #2a0055; padding: 20px; border-bottom: 2px solid #4400aa; }
-        .search-box { display: flex; gap: 10px; align-items: center; }
-        .search-input { flex: 1; padding: 10px 15px; background: #1a0033; border: 2px solid #6600cc; border-radius: 5px; color: white; font-size: 14px; }
-        .search-btn { background: linear-gradient(to bottom, #9933ff, #6600cc); color: white; border: none; padding: 10px 30px; border-radius: 5px; cursor: pointer; font-weight: bold; box-shadow: 0 0 10px rgba(153,51,255,0.5); }
-        .search-btn:hover { background: linear-gradient(to bottom, #aa44ff, #7700dd); box-shadow: 0 0 20px rgba(153,51,255,0.8); }
-        .filter-bar { margin-top: 10px; display: flex; gap: 10px; }
-        .filter-btn { background: #3a0066; color: #9933ff; border: 1px solid #6600cc; padding: 5px 15px; border-radius: 15px; cursor: pointer; font-size: 11px; }
-        .filter-btn.active { background: #6600cc; color: white; }
-        .results-container { flex: 1; overflow-y: auto; padding: 15px; }
-        .result-card { background: linear-gradient(135deg, #2a0055, #1a0033); border: 1px solid #4400aa; border-left: 4px solid #9933ff; padding: 15px; margin-bottom: 10px; border-radius: 5px; display: flex; justify-content: space-between; align-items: center; transition: all 0.2s; }
-        .result-card:hover { background: linear-gradient(135deg, #3a0066, #2a0055); border-left-color: #aa44ff; transform: translateX(5px); }
-        .result-info { flex: 1; }
-        .result-title { color: white; font-weight: bold; margin-bottom: 5px; font-size: 14px; }
-        .result-meta { display: flex; gap: 15px; font-size: 11px; color: #9933ff; }
-        .meta-badge { background: #3a0066; padding: 2px 8px; border-radius: 3px; }
-        .quality-high { color: #00ff00; }
-        .quality-medium { color: #ffff00; }
-        .quality-low { color: #ff6600; }
-        .download-btn { background: linear-gradient(to bottom, #00cc00, #008800); color: white; border: none; padding: 8px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; }
-        .download-btn:hover { background: linear-gradient(to bottom, #00ff00, #00aa00); }
-        .status-bar { background: #1a0033; padding: 10px 20px; border-top: 2px solid #4400aa; display: flex; justify-content: space-between; color: #9933ff; font-size: 11px; }
-        .status-indicator { display: flex; align-items: center; gap: 5px; }
-        .indicator-dot { width: 8px; height: 8px; border-radius: 50%; background: #00ff00; animation: pulse 2s infinite; }
-        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
-        .download-panel { background: #2a0055; padding: 15px; max-height: 200px; overflow-y: auto; border-top: 2px solid #6600cc; }
-        .download-item { background: #1a0033; padding: 12px; margin-bottom: 10px; border-radius: 5px; border-left: 3px solid #9933ff; }
-        .download-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-        .download-name { color: white; font-size: 12px; font-weight: bold; }
-        .download-speed { color: #00ff00; font-size: 11px; }
-        .progress-bar { background: #3a0066; height: 8px; border-radius: 4px; overflow: hidden; }
-        .progress-fill { background: linear-gradient(to right, #9933ff, #6600cc); height: 100%; transition: width 0.3s; }
-        .download-stats { display: flex; justify-content: between; margin-top: 5px; color: #9933ff; font-size: 10px; }
-        .adware-popup { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; border: 3px solid #6600cc; padding: 20px; border-radius: 10px; box-shadow: 0 0 50px rgba(153,51,255,0.8); z-index: 1000; display: none; }
-        .adware-popup.show { display: block; }
-        .popup-title { color: #6600cc; font-weight: bold; margin-bottom: 10px; }
-        .popup-btn { background: #6600cc; color: white; border: none; padding: 8px 20px; border-radius: 5px; cursor: pointer; margin-top: 10px; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kazaa - FastTrack P2P Network</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#000;min-height:100vh;color:#fff}
+.kazaa-window{width:100%;min-height:100vh;background:linear-gradient(135deg,#1a0033 0%,#330066 50%,#1a0033 100%);display:flex;flex-direction:column}
+.header{background:linear-gradient(to bottom,#6600cc,#4400aa);padding:10px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #9933ff;gap:12px;flex-wrap:wrap}
+.logo{font-size:32px;font-weight:bold;color:#fff;text-shadow:0 0 10px #9933ff,0 0 20px #6600cc;letter-spacing:3px}
+.version{color:#d9b3ff;font-size:12px}
+.tab-bar{background:#2a0055;display:flex;border-bottom:2px solid #6600cc;flex-wrap:wrap}
+.tab{padding:12px 25px;color:#9933ff;cursor:pointer;border-right:1px solid #4400aa;transition:.2s;background:none;border:0;border-right:1px solid #4400aa;font:inherit}
+.tab:hover{background:#3a0066}.tab.active{background:#4400aa;color:#fff;box-shadow:inset 0 -3px 0 #9933ff}
+.content-area{flex:1;display:flex;min-height:0}
+.sidebar{width:220px;background:#1a0033;border-right:2px solid #4400aa;padding:15px}
+.sidebar-section{margin-bottom:20px}
+.sidebar-title{color:#9933ff;font-weight:bold;font-size:11px;margin-bottom:10px;text-transform:uppercase}
+.sidebar-item{padding:8px;margin-bottom:5px;background:#2a0055;color:#ccc;border-radius:3px;cursor:pointer;font-size:12px;border:1px solid transparent}
+.sidebar-item:hover,.sidebar-item.active{background:#3a0066;color:#fff;border-color:#6600cc}
+.main-panel{flex:1;display:flex;flex-direction:column;min-width:0}
+.search-panel{background:#2a0055;padding:20px;border-bottom:2px solid #4400aa}
+.search-box{display:flex;gap:10px;align-items:center}
+.search-input{flex:1;padding:10px 15px;background:#1a0033;border:2px solid #6600cc;border-radius:5px;color:#fff;font-size:14px}
+.search-btn,.btn{background:linear-gradient(to bottom,#9933ff,#6600cc);color:#fff;border:none;padding:10px 18px;border-radius:5px;cursor:pointer;font-weight:bold;box-shadow:0 0 10px rgba(153,51,255,.35)}
+.search-btn:hover,.btn:hover{filter:brightness(1.08)}
+.btn.small{padding:6px 10px;font-size:11px}.btn.gray{background:#3a0066;box-shadow:none;border:1px solid #6600cc}.btn.danger{background:#7a1f4d;box-shadow:none;border:1px solid #b44}
+.filter-bar{margin-top:10px;display:flex;gap:10px;flex-wrap:wrap}
+.filter-btn{background:#3a0066;color:#9933ff;border:1px solid #6600cc;padding:5px 15px;border-radius:15px;cursor:pointer;font-size:11px}
+.filter-btn.active{background:#6600cc;color:#fff}
+.results-container{flex:1;overflow-y:auto;padding:15px}
+.result-card,.lib-item,.stat-card{background:linear-gradient(135deg,#2a0055,#1a0033);border:1px solid #4400aa;border-left:4px solid #9933ff;padding:15px;margin-bottom:10px;border-radius:5px}
+.result-card{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.result-card:hover{background:linear-gradient(135deg,#3a0066,#2a0055);border-left-color:#aa44ff}
+.result-info{flex:1;min-width:0}
+.result-title{color:#fff;font-weight:bold;margin-bottom:5px;font-size:14px;word-break:break-word}
+.result-meta{display:flex;gap:10px;font-size:11px;color:#d0b3ff;flex-wrap:wrap}
+.meta-badge{background:#3a0066;padding:2px 8px;border-radius:3px}
+.quality-high{color:#00ff00}.quality-medium{color:#ffff00}.quality-low{color:#ff9966}
+.download-btn{background:linear-gradient(to bottom,#00cc00,#008800);color:#fff;border:none;padding:8px 20px;border-radius:5px;cursor:pointer;font-weight:bold}
+.download-btn:hover{filter:brightness(1.08)}.download-btn:disabled{opacity:.5;cursor:default}
+.status-bar{background:#1a0033;padding:10px 20px;border-top:2px solid #4400aa;display:flex;justify-content:space-between;color:#d0b3ff;font-size:11px;gap:10px;flex-wrap:wrap}
+.status-indicator{display:flex;align-items:center;gap:5px}
+.indicator-dot{width:8px;height:8px;border-radius:50%;background:#00ff00;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.download-panel{background:#2a0055;padding:15px;max-height:220px;overflow-y:auto;border-top:2px solid #6600cc}
+.download-item{background:#1a0033;padding:12px;margin-bottom:10px;border-radius:5px;border-left:3px solid #9933ff}
+.download-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:10px}
+.download-name{color:#fff;font-size:12px;font-weight:bold;word-break:break-word}
+.download-speed{color:#00ff00;font-size:11px;white-space:nowrap}
+.progress-bar{background:#3a0066;height:8px;border-radius:4px;overflow:hidden}
+.progress-fill{background:linear-gradient(to right,#9933ff,#6600cc);height:100%;transition:width .3s}
+.download-stats{display:flex;justify-content:space-between;margin-top:5px;color:#d0b3ff;font-size:10px;gap:8px;flex-wrap:wrap}
+.download-actions{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stat-big{font-size:28px;color:#fff;font-weight:bold;margin-top:6px}
+.notice{background:#3a0066;border:1px solid #9933ff;padding:10px 12px;border-radius:6px;margin-bottom:12px;font-size:12px;color:#f0e6ff}
+.toast{position:fixed;right:16px;bottom:56px;background:#2a0055;border:2px solid #9933ff;padding:12px 14px;border-radius:8px;max-width:340px;font-size:12px;z-index:1000;box-shadow:0 0 20px rgba(153,51,255,.35)}
+.toast button{margin-top:8px}
+.empty{color:#cbb3e6;padding:20px;text-align:center}
+@media (max-width:900px){.content-area{flex-direction:column}.sidebar{width:auto;border-right:0;border-bottom:2px solid #4400aa;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.sidebar-section{margin-bottom:0}}
+@media (max-width:640px){.search-box{flex-direction:column;align-items:stretch}.result-card{flex-direction:column;align-items:stretch}.grid,.sidebar{grid-template-columns:1fr}.tab{flex:1;text-align:center;padding:10px}}
+</style>
 </head>
 <body>
-    <div class="kazaa-window">
-        <div class="header">
-            <div class="logo">K A Z A A</div>
-            <div class="version">v2.7.13 - FastTrack Network</div>
+<div class="kazaa-window">
+  <div class="header">
+    <div class="logo">K A Z A A</div>
+    <div class="version">v2.7.13 - FastTrack Network</div>
+  </div>
+  <div class="tab-bar" id="tabs"></div>
+  <div class="content-area">
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-title">Media Type</div>
+        <div class="sidebar-item active" data-type="All" onclick="setType('All',this)">🌐 All</div>
+        <div class="sidebar-item" data-type="Audio" onclick="setType('Audio',this)">🎵 Audio</div>
+        <div class="sidebar-item" data-type="Video" onclick="setType('Video',this)">🎬 Video</div>
+        <div class="sidebar-item" data-type="Software" onclick="setType('Software',this)">💿 Software</div>
+        <div class="sidebar-item" data-type="Document" onclick="setType('Document',this)">📄 Documents</div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-title">Network</div>
+        <div class="sidebar-item">Connected: <span id="netUsers">2,847,392</span> users</div>
+        <div class="sidebar-item">Files: 847M+</div>
+        <div class="sidebar-item" onclick="toggleConnection()">Status: <span id="connState">Online</span></div>
+      </div>
+    </aside>
+    <div class="main-panel">
+      <div class="search-panel" id="searchPanel">
+        <div class="search-box">
+          <input type="text" class="search-input" id="searchInput" value="Eminem Lose Yourself" onkeydown="if(event.key==='Enter')search()">
+          <button class="search-btn" onclick="search()">Search</button>
         </div>
-
-        <div class="tab-bar">
-            <div class="tab active">🔍 Search</div>
-            <div class="tab">📂 My Kazaa</div>
-            <div class="tab">⬇️ Traffic</div>
-            <div class="tab">📊 Statistics</div>
-            <div class="tab">⚙️ Tools</div>
+        <div class="filter-bar">
+          <button class="filter-btn active" onclick="setQuality('All',this)">All</button>
+          <button class="filter-btn" onclick="setQuality('High',this)">High Quality</button>
+          <button class="filter-btn" onclick="setQuality('Suspicious',this)">Suspicious</button>
+          <button class="filter-btn" onclick="clearSearch()">Clear</button>
         </div>
-
-        <div class="content-area">
-            <div class="sidebar">
-                <div class="sidebar-section">
-                    <div class="sidebar-title">Media Type</div>
-                    <div class="sidebar-item">🎵 Audio</div>
-                    <div class="sidebar-item">🎬 Video</div>
-                    <div class="sidebar-item">💿 Software</div>
-                    <div class="sidebar-item">📄 Documents</div>
-                    <div class="sidebar-item">🖼️ Images</div>
-                </div>
-                <div class="sidebar-section">
-                    <div class="sidebar-title">Network</div>
-                    <div class="sidebar-item">Connected: 2,847,392 users</div>
-                    <div class="sidebar-item">Files: 847M+</div>
-                </div>
-            </div>
-
-            <div class="main-panel">
-                <div class="search-panel">
-                    <div class="search-box">
-                        <input type="text" class="search-input" id="searchInput" placeholder="Search for music, movies, software..." value="Eminem - Lose Yourself">
-                        <button class="search-btn" onclick="search()">Search</button>
-                    </div>
-                    <div class="filter-bar">
-                        <div class="filter-btn active">All</div>
-                        <div class="filter-btn">Audio</div>
-                        <div class="filter-btn">Video</div>
-                        <div class="filter-btn">Software</div>
-                        <div class="filter-btn">High Quality Only</div>
-                    </div>
-                </div>
-
-                <div class="results-container">
-                    <div style="color: #9933ff; padding: 10px 0; font-weight: bold;">Search Results: 1,247 files found</div>
-
-                    <div class="result-card">
-                        <div class="result-info">
-                            <div class="result-title">🎵 Eminem - Lose Yourself.mp3</div>
-                            <div class="result-meta">
-                                <span class="meta-badge">MP3</span>
-                                <span>5.2 MB</span>
-                                <span class="quality-high">★★★★★ 320 kbps</span>
-                                <span>👥 1,247 sources</span>
-                            </div>
-                        </div>
-                        <button class="download-btn" onclick="download('Eminem - Lose Yourself.mp3', 5.2, 320)">Download</button>
-                    </div>
-
-                    <div class="result-card">
-                        <div class="result-info">
-                            <div class="result-title">🎵 Eminem_Lose_Yourself_8_Mile_Soundtrack.mp3</div>
-                            <div class="result-meta">
-                                <span class="meta-badge">MP3</span>
-                                <span>4.8 MB</span>
-                                <span class="quality-high">★★★★☆ 256 kbps</span>
-                                <span>👥 892 sources</span>
-                            </div>
-                        </div>
-                        <button class="download-btn" onclick="download('Eminem - Lose Yourself (HQ).mp3', 4.8, 256)">Download</button>
-                    </div>
-
-                    <div class="result-card">
-                        <div class="result-info">
-                            <div class="result-title">🎬 8_Mile_Full_Movie_2002_DVDRip.avi</div>
-                            <div class="result-meta">
-                                <span class="meta-badge">AVI</span>
-                                <span>698 MB</span>
-                                <span class="quality-medium">★★★☆☆ DivX</span>
-                                <span>👥 234 sources</span>
-                            </div>
-                        </div>
-                        <button class="download-btn" onclick="download('8 Mile (2002).avi', 698, 'DivX')">Download</button>
-                    </div>
-
-                    <div class="result-card">
-                        <div class="result-info">
-                            <div class="result-title">💿 Eminem_Discography_COMPLETE_1996-2002.rar</div>
-                            <div class="result-meta">
-                                <span class="meta-badge">RAR</span>
-                                <span>847 MB</span>
-                                <span class="quality-high">★★★★★ FLAC</span>
-                                <span>👥 67 sources</span>
-                            </div>
-                        </div>
-                        <button class="download-btn" onclick="download('Eminem Discography.rar', 847, 'FLAC')">Download</button>
-                    </div>
-
-                    <div class="result-card">
-                        <div class="result-info">
-                            <div class="result-title">🎵 eminem_lose_yourself_TOTALLY_NOT_VIRUS.mp3.exe</div>
-                            <div class="result-meta">
-                                <span class="meta-badge" style="background: #ff0000;">EXE</span>
-                                <span>89 KB</span>
-                                <span class="quality-low">⚠️ SUSPICIOUS</span>
-                                <span>👥 1 source</span>
-                            </div>
-                        </div>
-                        <button class="download-btn" style="background: #666;" onclick="showVirus()">Download</button>
-                    </div>
-
-                    <div class="result-card">
-                        <div class="result-info">
-                            <div class="result-title">💿 Windows_XP_Professional_SP2_CRACK_KEYGEN.iso</div>
-                            <div class="result-meta">
-                                <span class="meta-badge">ISO</span>
-                                <span>567 MB</span>
-                                <span class="quality-medium">★★★☆☆</span>
-                                <span>👥 445 sources</span>
-                            </div>
-                        </div>
-                        <button class="download-btn" onclick="download('Windows XP.iso', 567, 'ISO')">Download</button>
-                    </div>
-                </div>
-
-                <div class="download-panel">
-                    <div style="color: white; font-weight: bold; margin-bottom: 10px;">⬇️ Active Downloads (3)</div>
-                    <div class="download-item">
-                        <div class="download-header">
-                            <div class="download-name">🎵 Eminem - Lose Yourself.mp3</div>
-                            <div class="download-speed">↓ 234 KB/s</div>
-                        </div>
-                        <div class="progress-bar">
-                            <div class="progress-fill" id="progress1" style="width: 73%;"></div>
-                        </div>
-                        <div class="download-stats">
-                            <span>73% (3.8 MB of 5.2 MB)</span>
-                            <span style="margin-left: auto;">ETA: 8 seconds • 847 sources</span>
-                        </div>
-                    </div>
-                    <div class="download-item">
-                        <div class="download-header">
-                            <div class="download-name">🎬 8 Mile (2002).avi</div>
-                            <div class="download-speed">↓ 89 KB/s</div>
-                        </div>
-                        <div class="progress-bar">
-                            <div class="progress-fill" id="progress2" style="width: 34%;"></div>
-                        </div>
-                        <div class="download-stats">
-                            <span>34% (237 MB of 698 MB)</span>
-                            <span style="margin-left: auto;">ETA: 1 hour 24 min • 156 sources</span>
-                        </div>
-                    </div>
-                    <div class="download-item">
-                        <div class="download-header">
-                            <div class="download-name">🎵 50 Cent - In Da Club.mp3</div>
-                            <div class="download-speed">↓ 312 KB/s</div>
-                        </div>
-                        <div class="progress-bar">
-                            <div class="progress-fill" id="progress3" style="width: 91%;"></div>
-                        </div>
-                        <div class="download-stats">
-                            <span>91% (4.1 MB of 4.5 MB)</span>
-                            <span style="margin-left: auto;">ETA: 2 seconds • 1,023 sources</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="status-bar">
-            <div class="status-indicator">
-                <div class="indicator-dot"></div>
-                <span>Connected to FastTrack Network</span>
-            </div>
-            <div>Upload: 45 KB/s • Download: 635 KB/s</div>
-            <div>Supernode: Yes • Firewalled: No</div>
-        </div>
+      </div>
+      <div class="results-container" id="mainView"></div>
+      <div class="download-panel">
+        <div style="color:#fff;font-weight:bold;margin-bottom:10px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>⬇️ Active Transfers (<span id="dlCount">0</span>)</span><span style="color:#d0b3ff;font-weight:normal">Pause, resume, or cancel downloads</span></div>
+        <div id="downloads"></div>
+      </div>
     </div>
+  </div>
+  <div class="status-bar">
+    <div class="status-indicator"><div class="indicator-dot" id="dot"></div><span id="statusText">Connected to FastTrack Network</span></div>
+    <div>Upload: <span id="upSpeed">45</span> KB/s • Download: <span id="downSpeed">0</span> KB/s</div>
+    <div>Supernode: Yes • Firewalled: No</div>
+  </div>
+</div>
+<div class="toast" id="toast"><b>⚠️ Bundled software notice</b><div style="margin-top:6px;color:#e6d6ff">This exhibit simulates Kazaa-era adware nags. No real spyware, no real downloads, no real lawsuits.</div><button class="btn small gray" onclick="document.getElementById('toast').remove()">Dismiss</button></div>
 
-    <div class="adware-popup" id="adwarePopup">
-        <div class="popup-title">🎁 Congratulations! You've won!</div>
-        <div>Click here to claim your FREE iPod!</div>
-        <div>⚠️ This is the adware/spyware that came bundled with Kazaa</div>
-        <button class="popup-btn" onclick="closePopup()">Close (This was unavoidable)</button>
+<script>
+const tabs=['Search','My Library','Traffic','Statistics'];
+let activeTab='Search', typeFilter='All', qualityFilter='All', connected=true;
+const files=[
+  f('Eminem - Lose Yourself.mp3','Audio','MP3','5.2 MB',320,'High','1,247','clean'),
+  f('Eminem_Lose_Yourself_8_Mile_Soundtrack.mp3','Audio','MP3','4.8 MB',256,'High','892','clean'),
+  f('8_Mile_Full_Movie_2002_DVDRip.avi','Video','AVI','698 MB','DivX','Medium','234','clean'),
+  f('Eminem_Discography_COMPLETE_1996-2002.rar','Software','RAR','847 MB','FLAC','High','67','clean'),
+  f('eminem_lose_yourself_TOTALLY_NOT_VIRUS.mp3.exe','Software','EXE','89 KB','N/A','Low','1','virus'),
+  f('Windows_XP_Professional_SP2_CRACK_KEYGEN.iso','Software','ISO','567 MB','ISO','Medium','445','risky'),
+  f('50 Cent - In Da Club.mp3','Audio','MP3','4.5 MB',192,'Medium','1,023','clean'),
+  f('Shrek_2_CAM_TSRip.exe','Video','EXE','412 KB','CAM','Low','3','virus'),
+  f('Winamp_2.95_Setup.exe','Software','EXE','2.3 MB','Installer','High','4,201','clean'),
+  f('Funny_Cat_Video.mpg','Video','MPG','12 MB','MPEG','Medium','328','clean'),
+  f('Homework_Essay_FINAL_REAL.doc','Document','DOC','84 KB','Text','High','12','clean'),
+];
+const downloads=[];
+const library=[];
+function f(name,type,fmt,size,qualityLabel,quality,sources,risk){return {id:name+Math.random(),name,type,fmt,size,qualityLabel,quality,sources,risk,progress:0,status:'queued',speed:0};}
+function $(id){return document.getElementById(id);}
+function renderTabs(){$('tabs').innerHTML=tabs.map(t=>`<button class="tab ${activeTab===t?'active':''}" onclick="switchTab('${t}')">${icon(t)} ${t}</button>`).join('');}
+function icon(t){return ({Search:'🔍','My Library':'📂',Traffic:'⬇️',Statistics:'📊'})[t];}
+function switchTab(t){activeTab=t; renderTabs(); renderMain();}
+function setType(t,el){typeFilter=t; document.querySelectorAll('.sidebar-item[data-type]').forEach(n=>n.classList.remove('active')); el.classList.add('active'); if(activeTab!=='Search') switchTab('Search'); else renderMain();}
+function setQuality(q,el){qualityFilter=q; document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active')); el.classList.add('active'); renderMain();}
+function clearSearch(){$('searchInput').value=''; search();}
+function search(){if(activeTab!=='Search') activeTab='Search'; renderTabs(); renderMain();}
+function filtered(){
+  const q=$('searchInput').value.trim().toLowerCase();
+  return files.filter(file=>{
+    if(typeFilter!=='All' && file.type!==typeFilter) return false;
+    if(qualityFilter==='High' && file.quality!=='High') return false;
+    if(qualityFilter==='Suspicious' && !(file.risk==='virus'||file.risk==='risky'||file.quality==='Low')) return false;
+    if(q && !file.name.toLowerCase().includes(q)) return false;
+    return true;
+  });
+}
+function renderMain(){
+  const v=$('mainView');
+  if(activeTab==='Search') return renderSearch(v);
+  if(activeTab==='My Library') return renderLibrary(v);
+  if(activeTab==='Traffic') return renderTraffic(v);
+  return renderStats(v);
+}
+function renderSearch(v){
+  const list=filtered();
+  v.innerHTML=`<div class="notice"><b>Search results:</b> ${list.length} file${list.length!==1?'s':''} found on the FastTrack Network. ${connected?'':'<span style="color:#ffb3b3">You are offline.</span>}</div>` +
+  (list.length?list.map(file=>`<div class="result-card">
+    <div class="result-info">
+      <div class="result-title">${fileIcon(file)} ${esc(file.name)}</div>
+      <div class="result-meta">
+        <span class="meta-badge">${file.fmt}</span><span>${file.size}</span>
+        <span class="${file.quality==='High'?'quality-high':file.quality==='Medium'?'quality-medium':'quality-low'}">${stars(file.quality)} ${file.qualityLabel}</span>
+        <span>👥 ${file.sources} sources</span>
+        ${file.risk==='virus'?'<span class="meta-badge" style="background:#7a1f1f;color:#fff">⚠️ VIRUS BAIT</span>':file.risk==='risky'?'<span class="meta-badge" style="background:#805300;color:#fff">RISKY</span>':''}
+      </div>
     </div>
-
-    <script>
-        function search() {
-            alert('🔍 Searching FastTrack Network...\n\nSearching 2.8M+ users\n847M+ files available\n\nFound 1,247 results for:\n"' + document.getElementById('searchInput').value + '"');
-        }
-
-        function download(filename, size, quality) {
-            alert('⬇️ Starting Download\n\nFile: ' + filename + '\nSize: ' + size + ' MB\nQuality: ' + quality + '\n\nDownload added to queue!\n\n⚠️ Remember: Downloading copyrighted content is illegal!\n\nKazaa was sued for $100M+ in damages.');
-        }
-
-        function showVirus() {
-            alert('⚠️ VIRUS ALERT!\n\nFile: eminem_lose_yourself_TOTALLY_NOT_VIRUS.mp3.exe\n\n🚨 DANGER SIGNS:\n• EXE file pretending to be MP3\n• Suspiciously small (89 KB)\n• Only 1 source (not popular)\n• Filename says "NOT VIRUS" (red flag!)\n\nThis is 100% a virus/trojan!\n\nKazaa was NOTORIOUS for virus-infected files.\n\nDO NOT DOWNLOAD!');
-        }
-
-        function closePopup() {
-            document.getElementById('adwarePopup').style.display = 'none';
-        }
-
-        // Animate progress bars
-        setInterval(() => {
-            ['progress1', 'progress2', 'progress3'].forEach(id => {
-                const bar = document.getElementById(id);
-                let width = parseInt(bar.style.width);
-                if (width < 100) {
-                    bar.style.width = Math.min(100, width + Math.random() * 3) + '%';
-                }
-            });
-        }, 1000);
-
-        // Show adware popup
-        setTimeout(() => {
-            document.getElementById('adwarePopup').classList.add('show');
-        }, 8000);
-
-        // Show Kazaa history
-        setTimeout(() => {
-            if (confirm('💿 Kazaa (2001-2012)\n\n• Napster successor\n• Peak: 400M+ downloads\n• FastTrack P2P network\n• Bundled with MASSIVE adware/spyware\n• RIAA sued for $100M+\n• Shut down in 2012\n\nDid you use Kazaa?\n\nClick OK for more Kazaa facts!')) {
-                alert('🎵 Kazaa Facts:\n\n• Downloaded more than any software ever\n• Came with Cydoor, B3D, and other spyware\n• Caused millions of virus infections\n• Users shared 3+ billion files\n• Your downloads were also automatically shared\n• FBI tracked users for piracy\n\n"I definitely got viruses from Kazaa" - Everyone\n\nKazaa: The app that taught us about malware! 🦠');
-            }
-        }, 15000);
-    </script>
+    <button class="download-btn" onclick="queueDownload('${file.id}')" ${!connected?'disabled':''}>Download</button>
+  </div>`).join(''):`<div class="empty">No files matched. Try a less cursed query.</div>`);
+}
+function renderLibrary(v){
+  v.innerHTML=`<div class="notice"><b>My Kazaa Library</b> — files you've "downloaded" in this simulation.</div>` +
+  (library.length?library.map(item=>`<div class="lib-item"><div class="result-title">${fileIcon(item)} ${esc(item.name)}</div><div class="result-meta"><span class="meta-badge">${item.fmt}</span><span>${item.size}</span><span>${item.type}</span><span class="quality-high">Ready</span></div><div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn small" onclick="playItem('${item.id}')">${item.type==='Audio'||item.type==='Video'?'Play':'Open'}</button><button class="btn small gray" onclick="removeLibrary('${item.id}')">Remove</button></div></div>`).join(''):`<div class="empty">Your library is empty. Which, historically, was safer.</div>`);
+}
+function renderTraffic(v){
+  v.innerHTML=`<div class="notice"><b>Traffic Monitor</b> — manage active and completed transfers.</div>` +
+  (downloads.length?downloads.map(d=>downloadCard(d,true)).join(''):`<div class="empty">No transfers yet.</div>`);
+}
+function renderStats(v){
+  const completed=downloads.filter(d=>d.status==='complete').length;
+  const suspicious=downloads.filter(d=>d.risk!=='clean').length;
+  const downTotal=downloads.reduce((a,d)=>a+d.progress,0);
+  v.innerHTML=`<div class="grid">
+    <div class="stat-card"><div class="result-meta">Completed downloads</div><div class="stat-big">${completed}</div></div>
+    <div class="stat-card"><div class="result-meta">Suspicious files avoided/clicked</div><div class="stat-big">${suspicious}</div></div>
+    <div class="stat-card"><div class="result-meta">Library items</div><div class="stat-big">${library.length}</div></div>
+    <div class="stat-card"><div class="result-meta">Network mood</div><div class="stat-big">${connected?'Chaotic':'Offline'}</div></div>
+  </div>
+  <div class="stat-card" style="margin-top:12px"><div class="result-title">Session log</div><div class="result-meta" style="display:block;line-height:1.7;color:#e6d6ff">${sessionLog.map(l=>'• '+esc(l)).join('<br>')}</div></div>`;
+}
+function fileIcon(file){return ({Audio:'🎵',Video:'🎬',Software:'💿',Document:'📄'})[file.type]||'📁';}
+function stars(q){return q==='High'?'★★★★★':q==='Medium'?'★★★☆☆':'★☆☆☆☆';}
+function esc(s){return String(s).replace(/[&<>\"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m]));}
+const sessionLog=['Connected to FastTrack Network.','Adware bundle smiled ominously.'];
+function log(msg){sessionLog.unshift(msg); sessionLog.splice(8); if(activeTab==='Statistics') renderMain();}
+function queueDownload(id){
+  const src=files.find(f=>f.id===id); if(!src) return;
+  if(src.risk==='virus'){ log(`Blocked panic moment: ${src.name} looked extremely suspicious.`); return showNotice(`"${src.name}" is a classic Kazaa trap: fake extension, tiny size, sketchy source count. Download blocked by your museum-grade common sense.`,'danger'); }
+  if(src.risk==='risky'){ showNotice(`"${src.name}" looks legally/riskily spicy. You can download it in this simulation, but 2003-you would be sweating.`,'warn'); }
+  const item={...src,id:'dl'+Math.random(),progress:downloads.find(d=>d.name===src.name)?100:0,status:'downloading',speed:rand(60,320)};
+  if(downloads.find(d=>d.name===src.name && d.status!=='cancelled')){ showNotice('That file is already in your transfer list.','warn'); return; }
+  downloads.unshift(item); log(`Started download: ${src.name}`); renderDownloads(); if(activeTab!=='Search') renderMain(); showNotice(`Added "${src.name}" to transfers.`,'ok');
+}
+function showNotice(msg,type){
+  const n=document.createElement('div');
+  n.className='toast';
+  n.style.bottom='16px'; n.style.right='16px'; n.style.borderColor=type==='danger'?'#ff6666':type==='warn'?'#ffcc66':'#9933ff';
+  n.innerHTML=`<div>${esc(msg)}</div><button class="btn small gray" onclick="this.parentElement.remove()">OK</button>`;
+  document.body.appendChild(n); setTimeout(()=>n.remove(),3200);
+}
+function downloadCard(d,full){
+  const pct=Math.floor(d.progress);
+  return `<div class="download-item">
+    <div class="download-header"><div class="download-name">${fileIcon(d)} ${esc(d.name)}</div><div class="download-speed">${d.status==='downloading'?'↓ '+d.speed+' KB/s':d.status.toUpperCase()}</div></div>
+    <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+    <div class="download-stats"><span>${pct}% • ${d.size}</span><span>${d.status==='downloading'?`ETA: ${eta(d)}`:d.status==='paused'?'Paused':d.status==='complete'?'In library':'Cancelled'}</span></div>
+    <div class="download-actions">
+      ${d.status==='downloading'?`<button class="btn small gray" onclick="pauseDl('${d.id}')">Pause</button>`:''}
+      ${d.status==='paused'?`<button class="btn small" onclick="resumeDl('${d.id}')">Resume</button>`:''}
+      ${d.status!=='complete'&&d.status!=='cancelled'?`<button class="btn small danger" onclick="cancelDl('${d.id}')">Cancel</button>`:''}
+      ${d.status==='complete'?`<button class="btn small" onclick="playItemByName('${escAttr(d.name)}')">Open</button>`:''}
+    </div>
+  </div>`;
+}
+function escAttr(s){return s.replace(/'/g,"\\'");}
+function eta(d){const rem=Math.max(1,100-d.progress); const secs=Math.ceil(rem*5/(d.speed/60+1)); if(secs<60) return secs+'s'; return Math.floor(secs/60)+'m '+(secs%60)+'s';}
+function renderDownloads(){
+  $('downloads').innerHTML=downloads.slice(0,4).map(d=>downloadCard(d,false)).join('') || '<div class="empty" style="padding:8px">No active transfers.</div>';
+  $('dlCount').textContent=downloads.filter(d=>d.status==='downloading'||d.status==='paused').length;
+  const totalDown=downloads.filter(d=>d.status==='downloading').reduce((a,d)=>a+d.speed,0);
+  $('downSpeed').textContent=totalDown;
+}
+function pauseDl(id){const d=downloads.find(x=>x.id===id); if(d){d.status='paused'; d.speed=0; log(`Paused: ${d.name}`); renderDownloads(); if(activeTab!=='Search') renderMain();}}
+function resumeDl(id){const d=downloads.find(x=>x.id===id); if(d&&connected){d.status='downloading'; d.speed=rand(60,320); log(`Resumed: ${d.name}`); renderDownloads(); if(activeTab!=='Search') renderMain();}}
+function cancelDl(id){const d=downloads.find(x=>x.id===id); if(d){d.status='cancelled'; d.speed=0; log(`Cancelled: ${d.name}`); renderDownloads(); if(activeTab!=='Search') renderMain();}}
+function playItem(id){const item=library.find(x=>x.id===id); if(item) showNotice(`Opening "${item.name}"... in your imagination. This is a museum simulation.`, 'ok');}
+function playItemByName(name){const item=library.find(x=>x.name===name); if(item) playItem(item.id);}
+function removeLibrary(id){const i=library.findIndex(x=>x.id===id); if(i>=0){log(`Removed from library: ${library[i].name}`); library.splice(i,1); renderMain();}}
+function rand(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+function toggleConnection(){
+  connected=!connected; $('connState').textContent=connected?'Online':'Offline';
+  $('statusText').textContent=connected?'Connected to FastTrack Network':'Disconnected - no peers available';
+  $('dot').style.background=connected?'#00ff00':'#ff6666'; $('dot').style.animation=connected?'pulse 2s infinite':'none';
+  downloads.forEach(d=>{if(!connected && d.status==='downloading'){d.status='paused'; d.speed=0;}});
+  log(connected?'Reconnected to network.':'Disconnected from network.'); renderDownloads(); if(activeTab==='Search') renderMain();
+}
+setInterval(()=>{
+  let changed=false;
+  downloads.forEach(d=>{
+    if(d.status==='downloading' && connected){
+      d.progress=Math.min(100,d.progress+Math.random()*4);
+      d.speed=rand(40,380);
+      if(d.progress>=100){d.progress=100; d.status='complete'; d.speed=0; if(!library.find(l=>l.name===d.name)){library.unshift({...d,id:'lib'+Math.random()}); log(`Completed: ${d.name}`); showNotice(`"${d.name}" finished downloading.`, 'ok');}}
+      changed=true;
+    }
+  });
+  if(changed){renderDownloads(); if(activeTab==='Traffic'||activeTab==='Statistics'||activeTab==='My Library') renderMain();}
+  $('upSpeed').textContent=connected?rand(20,90):0;
+  $('netUsers').textContent=(2847392+rand(-1200,1200)).toLocaleString();
+},1200);
+renderTabs(); renderMain(); renderDownloads();
+</script>
 
 <!-- back-to-museum -->
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>

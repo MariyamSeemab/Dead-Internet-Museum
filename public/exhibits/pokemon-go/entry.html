@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pokémon GO Launch (2016)</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#3bb7ff;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:16px}
+.device{width:min(390px,100%);height:min(760px,92vh);background:#fff;border-radius:30px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.3);position:relative}
+.screen{height:100%;display:flex;flex-direction:column;background:linear-gradient(to bottom,#87CEEB 0%,#90EE90 100%)}
+.topbar{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.avatar{width:44px;height:44px;border-radius:50%;background:#fff;border:3px solid #000;display:flex;align-items:center;justify-content:center;font-size:22px}
+.stats{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.stat{background:rgba(255,255,255,.92);padding:7px 12px;border-radius:20px;font-weight:700;font-size:13px;border:2px solid #000}
+.view{flex:1;position:relative;overflow:auto;padding:0 14px 14px}
+.panel{background:rgba(255,255,255,.92);border:2px solid #000;border-radius:18px;padding:14px;margin-bottom:12px}
+.panel h3{font-size:16px;margin-bottom:8px}
+.catch-area{min-height:360px;position:relative;border-radius:18px;overflow:hidden;background:linear-gradient(to bottom,rgba(135,206,235,.2),rgba(144,238,144,.2))}
+.cloud{position:absolute;font-size:42px;opacity:.55;animation:float 18s linear infinite}@keyframes float{from{transform:translateX(-80px)}to{transform:translateX(420px)}}
+.ar-toggle{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.92);padding:7px 12px;border-radius:20px;font-weight:700;font-size:12px;border:2px solid #000;cursor:pointer;z-index:2}
+.cp-badge{position:absolute;top:18%;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.72);color:#fff;padding:6px 14px;border-radius:20px;font-weight:700}
+.pokemon{position:absolute;top:48%;left:50%;transform:translate(-50%,-50%);font-size:112px;cursor:pointer;animation:bounce 2s infinite ease-in-out;user-select:none}
+@keyframes bounce{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,-58%)}}
+.catch-circle{position:absolute;top:48%;left:50%;transform:translate(-50%,-50%);width:190px;height:190px;border:3px dashed rgba(255,255,255,.6);border-radius:50%;pointer-events:none}
+.throw-hint{position:absolute;bottom:110px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.72);color:#fff;padding:10px 16px;border-radius:20px;font-size:13px;font-weight:600;white-space:nowrap}
+.pokeball-btn{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);width:76px;height:76px;border-radius:50%;background:#fff;border:5px solid #000;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:44px;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.pokeball-btn:active{transform:translateX(-50%) scale(.92)}
+.inventory{position:absolute;bottom:20px;right:14px;display:flex;flex-direction:column;gap:8px}
+.pill{background:rgba(255,255,255,.92);padding:7px 11px;border-radius:14px;font-weight:700;font-size:13px;border:2px solid #000}
+.map-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.spawn{background:#f5fbff;border:2px solid #b9dff5;border-radius:12px;padding:10px;text-align:center;cursor:pointer}
+.spawn.active{border-color:#ffcb05;background:#fffce8}
+.spawn .e{font-size:34px}.spawn .n{font-size:12px;font-weight:700;margin-top:2px}.spawn .cp{font-size:11px;color:#555}
+.list{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;justify-content:space-between;align-items:center;background:#f7f7f7;border-radius:12px;padding:10px 12px;font-size:13px}
+.row strong{font-size:14px}
+.bag-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.item{background:#f7f7f7;border-radius:12px;padding:10px;border:2px solid #eee}
+.item button{margin-top:8px;width:100%;padding:7px;border:none;border-radius:10px;background:#3bb7ff;color:#fff;font-weight:700;cursor:pointer}
+.item button:disabled{background:#bbb;cursor:not-allowed}
+.nav{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:2px solid #000}
+.nav button{padding:10px 6px;border:none;background:#fff;font:700 11px Arial;cursor:pointer}
+.nav button.active{background:#e8f7ff;color:#0b6ea8}
+.modal{position:absolute;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;z-index:30;padding:16px}
+.modal.open{display:flex}
+.modal-card{background:#fff;border-radius:20px;padding:24px;text-align:center;width:100%;max-width:300px}
+.modal-card h2{font-size:30px;margin-bottom:8px}.modal-card .big{font-size:84px;margin:10px 0}
+.modal-card .stats{display:block;background:#f5f5f5;border-radius:12px;padding:12px;margin:12px 0;text-align:left}
+.modal-card .stats div{display:flex;justify-content:space-between;margin:4px 0;font-size:14px}
+.modal-card button{width:100%;padding:12px;background:#3bb7ff;color:#fff;border:none;border-radius:25px;font-weight:700;font-size:15px;cursor:pointer}
+.toast{position:absolute;top:76px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.82);color:#fff;padding:10px 14px;border-radius:20px;font-size:13px;font-weight:600;z-index:40;opacity:0;transition:.2s;max-width:90%;text-align:center}
+.toast.show{opacity:1}
+@media (max-width:420px){.pokemon{font-size:96px}.catch-circle{width:160px;height:160px}}
+</style>
+</head>
+<body>
+<div class="device">
+  <div class="screen">
+    <div class="topbar">
+      <div class="avatar">👤</div>
+      <div class="stats"><div class="stat" id="lvlStat">Lv 12</div><div class="stat" id="xpStat">1247 XP</div><div class="stat" id="caughtStat">0 Caught</div></div>
+    </div>
+    <div class="view" id="view"></div>
+    <div class="nav" id="nav">
+      <button data-tab="catch" class="active">Catch</button>
+      <button data-tab="map">Map</button>
+      <button data-tab="dex">Pokédex</button>
+      <button data-tab="bag">Bag</button>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <div class="modal" id="modal"><div class="modal-card" id="modalCard"></div></div>
+</div>
+
+<script>
+const spawns=[
+  {id:1,name:'Pidgey',e:'🐦',cp:142,weight:'1.8 kg',height:'0.3 m'},
+  {id:2,name:'Rattata',e:'🐭',cp:98,weight:'3.5 kg',height:'0.3 m'},
+  {id:3,name:'Pikachu',e:'🐹',cp:328,weight:'6.0 kg',height:'0.4 m',rare:true},
+  {id:4,name:'Bulbasaur',e:'🦎',cp:456,weight:'6.9 kg',height:'0.7 m',rare:true},
+  {id:5,name:'Eevee',e:'🦊',cp:389,weight:'6.5 kg',height:'0.3 m'},
+  {id:6,name:'Squirtle',e:'🐢',cp:412,weight:'9.0 kg',height:'0.5 m',rare:true}
+];
+const state={tab:'catch',xp:1247,level:12,balls:24,greatBalls:4,berries:3,caught:[],current:2,ar:true,throwing:false,berryActive:false};
+const $=s=>document.querySelector(s);
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),1800);}
+function current(){return spawns.find(s=>s.id===state.current)||spawns[0];}
+function updateTop(){$('#xpStat').textContent=state.xp+' XP'; $('#lvlStat').textContent='Lv '+state.level; $('#caughtStat').textContent=state.caught.length+' Caught';}
+function render(){
+  updateTop();
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===state.tab));
+  const v=$('#view'); const c=current();
+  if(state.tab==='catch'){
+    v.innerHTML=`<div class="panel catch-area" id="catchArea" style="background:${state.ar?'linear-gradient(to bottom,rgba(135,206,235,.2),rgba(144,238,144,.2))':'radial-gradient(circle at 50% 40%,#30495f,#16212b 70%)'}">
+      <div class="ar-toggle" onclick="toggleAR()">AR ${state.ar?'ON':'OFF'}</div>
+      <div class="cloud" style="top:18px;animation-delay:0s">☁️</div><div class="cloud" style="top:70px;animation-delay:-6s">☁️</div>
+      <div class="cp-badge" id="cpBadge">CP ${c.cp}${state.berryActive?' · Berry':''}</div>
+      <div class="pokemon" id="pokemon" onclick="throwBall()">${c.e}</div>
+      <div class="catch-circle"></div>
+      <div class="throw-hint" id="hint">Tap Pokémon or Pokéball to throw!</div>
+      <div class="pokeball-btn" onclick="throwBall()">⚪</div>
+      <div class="inventory"><div class="pill">⚪ ${state.balls}</div><div class="pill">🫐 ${state.berries}</div></div>
+    </div>
+    <div class="panel"><h3>Nearby</h3><div class="map-grid">${spawns.map(s=>`<div class="spawn ${s.id===state.current?'active':''}" onclick="selectSpawn(${s.id})"><div class="e">${s.e}</div><div class="n">${s.name}</div><div class="cp">CP ${s.cp}</div></div>`).join('')}</div></div>`;
+  } else if(state.tab==='map'){
+    v.innerHTML=`<div class="panel"><h3>Nearby Map</h3><p style="font-size:13px;color:#555;margin-bottom:10px">Choose a spawn to encounter. Rare Pokémon appear with a golden border.</p>
+      <div class="map-grid">${spawns.map(s=>`<div class="spawn ${s.id===state.current?'active':''}" style="${s.rare?'border-color:#e0b000':''}" onclick="selectSpawn(${s.id});state.tab='catch';render();"><div class="e">${s.e}</div><div class="n">${s.name}</div><div class="cp">${s.rare?'★ Rare · ':''}CP ${s.cp}</div></div>`).join('')}</div></div>
+      <div class="panel"><h3>Trainer Tips</h3><div class="list"><div class="row"><span>Use Razz Berry</span><strong>+Catch chance</strong></div><div class="row"><span>Great Balls</span><strong>Better throws</strong></div><div class="row"><span>AR Off</span><strong>Focus mode</strong></div></div></div>`;
+  } else if(state.tab==='dex'){
+    v.innerHTML=`<div class="panel"><h3>Pokédex</h3><p style="font-size:13px;color:#555;margin-bottom:10px">Catch Pokémon to register them. Caught: ${state.caught.length}/${spawns.length}</p>
+      <div class="list">${spawns.map(s=>{const got=state.caught.includes(s.id); return `<div class="row"><div><strong>${got?s.e:'❓'} ${got?s.name:'???'}</strong><div style="color:#666;font-size:12px">${got?'CP '+s.cp+' · '+s.weight:'Not seen yet'}</div></div><div style="font-weight:700;color:${got?'#1b8f3a':'#888'}">${got?'Caught':'—'}</div></div>`;}).join('')}</div></div>`;
+  } else if(state.tab==='bag'){
+    v.innerHTML=`<div class="panel"><h3>Bag</h3><div class="bag-grid">
+      <div class="item"><strong>Poké Ball</strong><div>Standard catch ball</div><div style="margin-top:6px;font-weight:700">x ${state.balls}</div><button onclick="buy('balls')">Get +5</button></div>
+      <div class="item"><strong>Great Ball</strong><div>Higher catch rate</div><div style="margin-top:6px;font-weight:700">x ${state.greatBalls}</div><button onclick="buy('greatBalls')">Get +1</button></div>
+      <div class="item"><strong>Razz Berry</strong><div>Makes next catch easier</div><div style="margin-top:6px;font-weight:700">x ${state.berries}</div><button onclick="useBerry()" ${state.berries<=0?'disabled':''}>Use</button></div>
+      <div class="item"><strong>Lucky Egg</strong><div>Bonus XP event</div><div style="margin-top:6px;font-weight:700">Ready</div><button onclick="luckyEgg()">Activate</button></div>
+    </div></div>
+    <div class="panel"><h3>Recent Catches</h3><div class="list">${state.caught.length?state.caught.map(id=>{const s=spawns.find(x=>x.id===id); return `<div class="row"><span>${s.e} ${s.name}</span><strong>CP ${s.cp}</strong></div>`;}).reverse().join(''):'<div class="row"><span>No catches yet.</span><strong>Go!</strong></div>'}</div></div>`;
+  }
+}
+function selectSpawn(id){state.current=id; state.berryActive=false; render(); toast('Encounter: '+current().name);}
+function toggleAR(){state.ar=!state.ar; render(); toast('AR '+(state.ar?'enabled':'disabled'));}
+function throwBall(){
+  if(state.throwing) return;
+  if(state.balls<=0){toast('Out of Poké Balls! Visit Bag.'); return;}
+  state.throwing=true; state.balls--; updateTop();
+  const p=$('#pokemon'); const hint=$('#hint');
+  if(hint) hint.textContent='Throwing...';
+  if(p){p.style.transition='.5s'; p.style.transform='translate(-50%,-50%) scale(.85)';}
+  setTimeout(()=>{
+    const c=current();
+    let chance = c.rare ? 0.45 : 0.72;
+    if(state.berryActive) chance += 0.2;
+    const caught = Math.random() < chance;
+    if(caught){
+      if(p){p.style.transform='translate(-50%,-50%) scale(0)'; p.style.opacity='0';}
+      setTimeout(()=>{ onCatch(c); }, 350);
+    } else {
+      if(p){p.style.transition='.2s'; p.style.transform='translate(-50%,-50%)'; p.style.opacity='1';}
+      state.throwing=false; state.berryActive=false; toast(c.name+' broke free!'); render();
+    }
+  }, 550);
+}
+function onCatch(c){
+  if(!state.caught.includes(c.id)) state.caught.push(c.id);
+  const gain = state.berryActive ? 150 : 100;
+  state.xp += gain;
+  const newLevel = 12 + Math.floor((state.xp-1247)/500);
+  if(newLevel>state.level){state.level=newLevel; toast('Level up! Lv '+state.level);} 
+  state.berryActive=false; state.throwing=false;
+  updateTop();
+  $('#modalCard').innerHTML=`<h2>Gotcha!</h2><div class="big">${c.e}</div><div style="font-weight:700;font-size:18px">${c.name} was caught!</div><div class="stats"><div><span>CP</span><strong>${c.cp}</strong></div><div><span>Weight</span><strong>${c.weight}</strong></div><div><span>Height</span><strong>${c.height}</strong></div></div><div style="color:#03a87c;font-weight:700;font-size:18px;margin:10px 0">+${gain} XP</div><button onclick="closeCatch()">Continue</button>`;
+  $('#modal').classList.add('open');
+}
+function closeCatch(){
+  $('#modal').classList.remove('open');
+  const remaining = spawns.filter(s=>!state.caught.includes(s.id));
+  const pool = remaining.length?remaining:spawns;
+  state.current = pool[Math.floor(Math.random()*pool.length)].id;
+  render();
+}
+function buy(type){ if(type==='balls'){state.balls+=5; toast('+5 Poké Balls');} else {state.greatBalls+=1; toast('+1 Great Ball');} render(); }
+function useBerry(){ if(state.berries<=0) return; state.berries--; state.berryActive=true; toast('Razz Berry used! Next catch easier.'); if(state.tab!=='catch') state.tab='catch'; render(); }
+function luckyEgg(){ state.xp+=250; const nl=12+Math.floor((state.xp-1247)/500); if(nl>state.level) state.level=nl; toast('Lucky Egg activated! +250 XP'); render(); }
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]'); if(!b) return; state.tab=b.dataset.tab; render();});
+render();
+</script>
+
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

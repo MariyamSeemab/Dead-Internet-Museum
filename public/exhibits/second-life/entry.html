@@ -1,299 +1,199 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Second Life - Your World. Your Imagination.</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: Arial, sans-serif; background: #1a1a2e; overflow: hidden; }
-        .sl-container { width: 100%; height: 100vh; display: flex; flex-direction: column; }
-        .top-bar { background: linear-gradient(to bottom, #2a2a3e, #1a1a2e); padding: 8px 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #4a5568; }
-        .menu-bar { display: flex; gap: 15px; color: #e0e0e0; font-size: 13px; }
-        .menu-item { cursor: pointer; padding: 5px 10px; border-radius: 3px; }
-        .menu-item:hover { background: #4a5568; }
-        .user-info { display: flex; align-items: center; gap: 15px; color: #e0e0e0; font-size: 12px; }
-        .balance { background: #2ecc71; color: white; padding: 4px 10px; border-radius: 15px; font-weight: bold; }
-        .viewport { flex: 1; background: linear-gradient(to bottom, #87ceeb 0%, #4a90a4 50%, #2d5a66 100%); position: relative; overflow: hidden; }
-        .world-view { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; position: relative; }
-        .avatar { width: 150px; height: 400px; position: absolute; bottom: 30%; left: 50%; transform: translateX(-50%); }
-        .avatar-body { width: 100%; height: 100%; background: linear-gradient(135deg, #ff6b9d, #c94b8b); border-radius: 10px; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.5); border: 3px solid #fff; }
-        .avatar-head { width: 80px; height: 80px; background: #ffcc99; border-radius: 50%; position: absolute; top: -40px; left: 50%; transform: translateX(-50%); border: 3px solid #fff; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
-        .avatar-hair { width: 90px; height: 50px; background: #3d2817; border-radius: 50% 50% 0 0; position: absolute; top: -20px; left: 50%; transform: translateX(-50%); }
-        .avatar-eyes { width: 10px; height: 10px; background: #000; border-radius: 50%; position: absolute; top: 30px; }
-        .avatar-eye-left { left: 20px; }
-        .avatar-eye-right { right: 20px; }
-        .avatar-name { position: absolute; top: -80px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.8); color: #2ecc71; padding: 5px 15px; border-radius: 15px; white-space: nowrap; font-weight: bold; border: 2px solid #2ecc71; }
-        .environment { position: absolute; width: 100%; height: 100%; pointer-events: none; }
-        .ground { position: absolute; bottom: 0; width: 100%; height: 30%; background: linear-gradient(to bottom, #8b7355, #6b5345); }
-        .building { position: absolute; width: 200px; height: 300px; background: linear-gradient(to bottom, #d4d4d4, #a0a0a0); border: 3px solid #666; }
-        .building-1 { left: 10%; bottom: 30%; transform: perspective(500px) rotateY(10deg); }
-        .building-2 { right: 15%; bottom: 30%; height: 250px; transform: perspective(500px) rotateY(-10deg); }
-        .tree { position: absolute; width: 60px; height: 120px; }
-        .tree-trunk { width: 20px; height: 50px; background: #8b4513; margin: 0 auto; }
-        .tree-top { width: 60px; height: 70px; background: #228b22; border-radius: 50%; margin-top: -20px; }
-        .sidebar { position: absolute; right: 0; top: 0; bottom: 0; width: 300px; background: rgba(42, 42, 62, 0.95); backdrop-filter: blur(10px); border-left: 2px solid #4a5568; display: flex; flex-direction: column; }
-        .sidebar-section { padding: 15px; border-bottom: 1px solid #4a5568; }
-        .sidebar-title { color: #2ecc71; font-weight: bold; margin-bottom: 10px; font-size: 14px; }
-        .nearby-list { max-height: 150px; overflow-y: auto; }
-        .nearby-item { padding: 8px; background: #2a2a3e; margin-bottom: 5px; border-radius: 5px; color: #e0e0e0; font-size: 12px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
-        .nearby-item:hover { background: #3a3a4e; }
-        .distance { color: #999; font-size: 10px; }
-        .chat-panel { flex: 1; display: flex; flex-direction: column; padding: 15px; }
-        .chat-messages { flex: 1; overflow-y: auto; margin-bottom: 10px; }
-        .chat-msg { padding: 8px; background: #2a2a3e; margin-bottom: 5px; border-radius: 5px; font-size: 12px; }
-        .chat-name { color: #2ecc71; font-weight: bold; }
-        .chat-text { color: #e0e0e0; }
-        .chat-input { width: 100%; padding: 10px; background: #2a2a3e; border: 2px solid #4a5568; border-radius: 5px; color: #e0e0e0; font-size: 12px; }
-        .bottom-toolbar { background: #2a2a3e; padding: 10px 15px; border-top: 2px solid #4a5568; display: flex; gap: 10px; }
-        .tool-btn { flex: 1; background: #3498db; color: white; border: none; padding: 10px; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 12px; transition: all 0.2s; }
-        .tool-btn:hover { background: #2980b9; transform: translateY(-2px); }
-        .tool-btn.fly { background: #9b59b6; }
-        .tool-btn.build { background: #e67e22; }
-        .tool-btn.shop { background: #2ecc71; }
-        .hud-overlay { position: absolute; top: 15px; left: 15px; }
-        .hud-item { background: rgba(0,0,0,0.7); color: #2ecc71; padding: 8px 12px; border-radius: 5px; margin-bottom: 5px; font-size: 11px; border: 1px solid #2ecc71; }
-        .location-banner { position: absolute; top: 15px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.8); color: white; padding: 10px 20px; border-radius: 20px; font-size: 14px; font-weight: bold; border: 2px solid #2ecc71; }
-        .particle-effect { position: absolute; width: 10px; height: 10px; background: #2ecc71; border-radius: 50%; animation: float 3s ease-in-out infinite; opacity: 0.6; }
-        @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-30px); } }
-        .minimap { position: absolute; bottom: 15px; right: 315px; width: 150px; height: 150px; background: rgba(0,0,0,0.8); border: 2px solid #2ecc71; border-radius: 10px; overflow: hidden; }
-        .minimap-dot { position: absolute; width: 8px; height: 8px; background: #2ecc71; border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%, -50%); }
-        .minimap-label { position: absolute; bottom: 5px; left: 50%; transform: translateX(-50%); color: #2ecc71; font-size: 10px; font-weight: bold; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Second Life - Your World. Your Imagination.</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#1a1a2e;overflow:hidden;color:#e0e0e0}
+.sl-container{width:100%;height:100vh;display:flex;flex-direction:column}
+.top-bar{background:linear-gradient(to bottom,#2a2a3e,#1a1a2e);padding:8px 12px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #4a5568;gap:10px;flex-wrap:wrap}
+.menu-bar{display:flex;gap:8px;flex-wrap:wrap;font-size:12px}
+.menu-item{cursor:pointer;padding:5px 8px;border-radius:3px;user-select:none}
+.menu-item:hover{background:#4a5568}
+.user-info{display:flex;align-items:center;gap:10px;font-size:12px;flex-wrap:wrap}
+.balance{background:#2ecc71;color:#fff;padding:4px 10px;border-radius:15px;font-weight:bold}
+.viewport{flex:1;position:relative;overflow:hidden;background:linear-gradient(to bottom,#87ceeb 0%,#4a90a4 45%,#2d5a66 100%)}
+.world-view{width:100%;height:100%;position:relative;transition:filter .3s}
+.world-view.flying{filter:saturate(1.1) brightness(1.02)}
+.environment{position:absolute;inset:0;pointer-events:none}
+.ground{position:absolute;bottom:0;width:100%;height:30%;background:linear-gradient(to bottom,#8b7355,#6b5345)}
+.building{position:absolute;width:180px;height:280px;background:linear-gradient(to bottom,#d4d4d4,#a0a0a0);border:3px solid #666;bottom:30%}
+.building .label{padding:18px;color:#555;font-weight:bold;text-align:center}
+.building-1{left:8%;transform:perspective(500px) rotateY(10deg)}
+.building-2{right:12%;height:240px;transform:perspective(500px) rotateY(-10deg)}
+.tree{position:absolute;width:60px;height:120px;bottom:30%}.tree-trunk{width:20px;height:50px;background:#8b4513;margin:0 auto}.tree-top{width:60px;height:70px;background:#228b22;border-radius:50%;margin-top:-20px}
+.avatar{width:150px;height:360px;position:absolute;bottom:30%;left:50%;transform:translateX(-50%);transition:left .25s,bottom .25s}
+.avatar.flying{bottom:45%!important;filter:drop-shadow(0 20px 20px rgba(0,0,0,.35))}
+.avatar-name{position:absolute;top:-72px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.8);color:#2ecc71;padding:5px 12px;border-radius:15px;white-space:nowrap;font-weight:bold;border:2px solid #2ecc71;font-size:12px}
+.avatar-body{width:100%;height:100%;background:linear-gradient(135deg,#ff6b9d,#c94b8b);border-radius:10px;position:relative;box-shadow:0 10px 30px rgba(0,0,0,.5);border:3px solid #fff}
+.avatar-head{width:80px;height:80px;background:#ffcc99;border-radius:50%;position:absolute;top:-40px;left:50%;transform:translateX(-50%);border:3px solid #fff}
+.avatar-hair{width:90px;height:50px;background:#3d2817;border-radius:50% 50% 0 0;position:absolute;top:-20px;left:50%;transform:translateX(-50%)}
+.avatar-eyes{width:10px;height:10px;background:#000;border-radius:50%;position:absolute;top:30px}.avatar-eye-left{left:20px}.avatar-eye-right{right:20px}
+.hud-overlay{position:absolute;top:12px;left:12px;z-index:5}
+.hud-item{background:rgba(0,0,0,.7);color:#2ecc71;padding:7px 10px;border-radius:5px;margin-bottom:5px;font-size:11px;border:1px solid #2ecc71}
+.location-banner{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.8);color:#fff;padding:10px 18px;border-radius:20px;font-size:14px;font-weight:bold;border:2px solid #2ecc71;z-index:5;text-align:center;max-width:calc(100% - 360px)}
+.minimap{position:absolute;bottom:14px;right:330px;width:150px;height:150px;background:rgba(0,0,0,.8);border:2px solid #2ecc71;border-radius:10px;overflow:hidden;z-index:5}
+.minimap-dot{position:absolute;width:8px;height:8px;background:#2ecc71;border-radius:50%;transform:translate(-50%,-50%)}
+.minimap-label{position:absolute;bottom:5px;left:50%;transform:translateX(-50%);color:#2ecc71;font-size:10px;font-weight:bold;white-space:nowrap}
+.sidebar{position:absolute;right:0;top:0;bottom:0;width:320px;background:rgba(42,42,62,.96);backdrop-filter:blur(10px);border-left:2px solid #4a5568;display:flex;flex-direction:column;z-index:6}
+.sidebar-section{padding:12px;border-bottom:1px solid #4a5568}
+.sidebar-title{color:#2ecc71;font-weight:bold;margin-bottom:8px;font-size:13px}
+.nearby-list{max-height:140px;overflow-y:auto}
+.nearby-item{padding:8px;background:#2a2a3e;margin-bottom:5px;border-radius:5px;font-size:12px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.nearby-item:hover{background:#3a3a4e}.distance{color:#999;font-size:10px}
+.chat-panel{flex:1;display:flex;flex-direction:column;padding:12px;min-height:0}
+.chat-messages{flex:1;overflow-y:auto;margin-bottom:10px}
+.chat-msg{padding:8px;background:#2a2a3e;margin-bottom:5px;border-radius:5px;font-size:12px}
+.chat-name{color:#2ecc71;font-weight:bold}.chat-text{color:#e0e0e0}
+.chat-input{width:100%;padding:10px;background:#2a2a3e;border:2px solid #4a5568;border-radius:5px;color:#e0e0e0;font-size:12px}
+.bottom-toolbar{background:#2a2a3e;padding:10px 12px;border-top:2px solid #4a5568;display:flex;gap:8px;flex-wrap:wrap}
+.tool-btn{flex:1 1 110px;background:#3498db;color:#fff;border:none;padding:10px;border-radius:5px;cursor:pointer;font-weight:bold;font-size:12px}
+.tool-btn:hover{filter:brightness(1.08)}.tool-btn.fly{background:#9b59b6}.tool-btn.build{background:#e67e22}.tool-btn.shop{background:#2ecc71}
+.tool-btn.active{outline:2px solid #fff;box-shadow:0 0 0 2px rgba(255,255,255,.2) inset}
+.panel-modal{position:absolute;left:12px;bottom:74px;width:min(360px,calc(100% - 350px));max-height:50%;background:rgba(20,20,34,.96);border:1px solid #4a5568;border-radius:10px;z-index:8;display:none;flex-direction:column;overflow:hidden}
+.panel-modal.show{display:flex}
+.panel-head{padding:10px 12px;background:#2a2a3e;border-bottom:1px solid #4a5568;display:flex;justify-content:space-between;align-items:center;font-weight:bold}
+.panel-body{padding:12px;overflow:auto;font-size:13px;line-height:1.5}
+.panel-body .item{background:#2a2a3e;padding:8px;border-radius:6px;margin-bottom:8px}
+.panel-body button{background:#3498db;color:#fff;border:none;padding:6px 10px;border-radius:5px;cursor:pointer;font-size:12px;margin-top:6px}
+.panel-body button.green{background:#2ecc71}.panel-body button.orange{background:#e67e22}
+.close-btn{background:none;border:none;color:#fff;font-size:18px;cursor:pointer}
+.toast{position:absolute;top:62px;right:334px;background:rgba(0,0,0,.8);color:#fff;padding:8px 12px;border-radius:8px;font-size:12px;z-index:20;opacity:0;transition:.2s}
+.toast.show{opacity:1}
+@media (max-width:980px){.sidebar{width:280px}.minimap{right:294px}.location-banner{max-width:calc(100% - 320px)}.toast{right:294px}.panel-modal{width:min(360px,calc(100% - 310px))}}
+@media (max-width:760px){body{overflow:auto}.sl-container{height:auto;min-height:100vh}.viewport{min-height:62vh}.sidebar{position:static;width:100%;max-height:320px;border-left:none;border-top:2px solid #4a5568}.minimap{right:12px;bottom:12px;width:110px;height:110px}.location-banner{max-width:calc(100% - 24px);font-size:12px}.toast{right:12px;top:auto;bottom:130px}.panel-modal{left:12px;right:12px;width:auto;bottom:140px;max-height:40vh}}
+</style>
 </head>
 <body>
-    <div class="sl-container">
-        <div class="top-bar">
-            <div class="menu-bar">
-                <div class="menu-item" onclick="showMenu('File')">File</div>
-                <div class="menu-item" onclick="showMenu('Edit')">Edit</div>
-                <div class="menu-item" onclick="showMenu('View')">View</div>
-                <div class="menu-item" onclick="showMenu('World')">World</div>
-                <div class="menu-item" onclick="showMenu('Tools')">Tools</div>
-                <div class="menu-item" onclick="showMenu('Help')">Help</div>
-            </div>
-            <div class="user-info">
-                <span>👤 YourAvatar Resident</span>
-                <span class="balance">L$ 2,547</span>
-                <span>📍 Sandbox Island</span>
-            </div>
+<div class="sl-container">
+  <div class="top-bar">
+    <div class="menu-bar">
+      <div class="menu-item" onclick="menuAction('File')">File</div>
+      <div class="menu-item" onclick="menuAction('Edit')">Edit</div>
+      <div class="menu-item" onclick="menuAction('View')">View</div>
+      <div class="menu-item" onclick="menuAction('World')">World</div>
+      <div class="menu-item" onclick="menuAction('Tools')">Tools</div>
+      <div class="menu-item" onclick="menuAction('Help')">Help</div>
+    </div>
+    <div class="user-info">
+      <span>👤 <span id="avatarName">YourAvatar Resident</span></span>
+      <span class="balance" id="balance">L$ 2547</span>
+      <span>📍 <span id="locName">Sandbox Island</span></span>
+    </div>
+  </div>
+
+  <div class="viewport">
+    <div class="location-banner" id="banner">Welcome to Sandbox Island</div>
+    <div class="hud-overlay">
+      <div class="hud-item" id="hudMode">🚶 Mode: Walking</div>
+      <div class="hud-item" id="hudTime">⏱️ Time: 14:32 SLT</div>
+      <div class="hud-item" id="hudFps">📊 FPS: 45</div>
+    </div>
+    <div class="toast" id="toast"></div>
+
+    <div class="world-view" id="worldView">
+      <div class="environment" id="environment">
+        <div class="building building-1"><div class="label">SHOP</div></div>
+        <div class="building building-2"><div class="label">CLUB</div></div>
+        <div class="tree" style="left:25%"><div class="tree-top"></div><div class="tree-trunk"></div></div>
+        <div class="tree" style="right:35%"><div class="tree-top"></div><div class="tree-trunk"></div></div>
+        <div class="ground"></div>
+      </div>
+      <div class="avatar" id="avatar">
+        <div class="avatar-name" id="avatarTag">YourAvatar Resident</div>
+        <div class="avatar-body">
+          <div class="avatar-head"><div class="avatar-hair"></div><div class="avatar-eyes avatar-eye-left"></div><div class="avatar-eyes avatar-eye-right"></div></div>
         </div>
-
-        <div class="viewport">
-            <div class="location-banner">Welcome to Sandbox Island</div>
-            
-            <div class="hud-overlay">
-                <div class="hud-item">🎥 Camera: Normal</div>
-                <div class="hud-item">⏱️ Time: 14:32 SLT</div>
-                <div class="hud-item">📊 FPS: 45</div>
-            </div>
-
-            <div class="world-view">
-                <div class="environment">
-                    <div class="building building-1">
-                        <div style="padding: 20px; color: #666; font-weight: bold; text-align: center;">SHOP</div>
-                    </div>
-                    <div class="building building-2">
-                        <div style="padding: 20px; color: #666; font-weight: bold; text-align: center;">CLUB</div>
-                    </div>
-                    
-                    <div class="tree" style="left: 25%; bottom: 30%;">
-                        <div class="tree-top"></div>
-                        <div class="tree-trunk"></div>
-                    </div>
-                    <div class="tree" style="right: 35%; bottom: 30%;">
-                        <div class="tree-top"></div>
-                        <div class="tree-trunk"></div>
-                    </div>
-                    
-                    <div class="ground"></div>
-                </div>
-
-                <div class="avatar">
-                    <div class="avatar-name">YourAvatar Resident</div>
-                    <div class="avatar-body">
-                        <div class="avatar-head">
-                            <div class="avatar-hair"></div>
-                            <div class="avatar-eyes avatar-eye-left"></div>
-                            <div class="avatar-eyes avatar-eye-right"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Particle effects -->
-                <div class="particle-effect" style="left: 30%; top: 40%;"></div>
-                <div class="particle-effect" style="left: 70%; top: 50%; animation-delay: 1s;"></div>
-                <div class="particle-effect" style="left: 50%; top: 30%; animation-delay: 2s;"></div>
-            </div>
-
-            <div class="minimap">
-                <div class="minimap-dot"></div>
-                <div class="minimap-label">Sandbox (128,128)</div>
-            </div>
-
-            <div class="sidebar">
-                <div class="sidebar-section">
-                    <div class="sidebar-title">👥 NEARBY PEOPLE (12)</div>
-                    <div class="nearby-list">
-                        <div class="nearby-item" onclick="clickAvatar('Builder123')">
-                            <span>Builder123 Resident</span>
-                            <span class="distance">15m</span>
-                        </div>
-                        <div class="nearby-item" onclick="clickAvatar('FashionQueen')">
-                            <span>FashionQueen Resident</span>
-                            <span class="distance">23m</span>
-                        </div>
-                        <div class="nearby-item" onclick="clickAvatar('DJ_Master')">
-                            <span>DJ_Master Resident</span>
-                            <span class="distance">45m</span>
-                        </div>
-                        <div class="nearby-item" onclick="clickAvatar('BusinessOwner')">
-                            <span>BusinessOwner Resident</span>
-                            <span class="distance">67m</span>
-                        </div>
-                        <div class="nearby-item" onclick="clickAvatar('Artist2007')">
-                            <span>Artist2007 Resident</span>
-                            <span class="distance">89m</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="sidebar-section">
-                    <div class="sidebar-title">📍 NEARBY PLACES</div>
-                    <div class="nearby-list">
-                        <div class="nearby-item" onclick="teleport('Shop')">
-                            <span>🏪 Clothing Store</span>
-                        </div>
-                        <div class="nearby-item" onclick="teleport('Club')">
-                            <span>🎵 Night Club</span>
-                        </div>
-                        <div class="nearby-item" onclick="teleport('Gallery')">
-                            <span>🎨 Art Gallery</span>
-                        </div>
-                        <div class="nearby-item" onclick="teleport('Casino')">
-                            <span>🎰 Casino</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="chat-panel">
-                    <div class="sidebar-title">💬 LOCAL CHAT</div>
-                    <div class="chat-messages" id="chatMessages">
-                        <div class="chat-msg">
-                            <span class="chat-name">Builder123:</span>
-                            <span class="chat-text"> Check out my new build!</span>
-                        </div>
-                        <div class="chat-msg">
-                            <span class="chat-name">FashionQueen:</span>
-                            <span class="chat-text"> Anyone selling skins?</span>
-                        </div>
-                        <div class="chat-msg">
-                            <span class="chat-name">DJ_Master:</span>
-                            <span class="chat-text"> Party at the club tonight! 🎉</span>
-                        </div>
-                    </div>
-                    <input type="text" class="chat-input" placeholder="Type to chat..." onkeypress="sendChat(event)">
-                </div>
-            </div>
-        </div>
-
-        <div class="bottom-toolbar">
-            <button class="tool-btn" onclick="walk()">🚶 Walk</button>
-            <button class="tool-btn fly" onclick="fly()">🦅 Fly</button>
-            <button class="tool-btn build" onclick="build()">🔨 Build</button>
-            <button class="tool-btn" onclick="inventory()">🎒 Inventory</button>
-            <button class="tool-btn shop" onclick="marketplace()">🛍️ Marketplace</button>
-            <button class="tool-btn" onclick="friends()">👥 Friends</button>
-        </div>
+      </div>
     </div>
 
-    <script>
-        function showMenu(menu) {
-            const menus = {
-                'File': 'Quit\nPreferences\nAbout',
-                'Edit': 'Undo\nRedo\nPreferences',
-                'View': 'Mouselook\nCamera Controls\nMinimap',
-                'World': 'Teleport\nMap\nSearch\nCreate Landmark',
-                'Tools': 'Build\nEdit Object\nTake Copy\nScript',
-                'Help': 'Second Life Help\nTutorials\nReport Bug'
-            };
-            alert(menu + ' Menu:\n\n' + menus[menu]);
-        }
+    <div class="minimap"><div class="minimap-dot" id="mapDot" style="left:50%;top:50%"></div><div class="minimap-label" id="mapLabel">Sandbox (128,128)</div></div>
 
-        function clickAvatar(name) {
-            alert('👤 ' + name + ' Resident\n\nProfile:\n• Member since: 2007\n• Groups: 24\n• Picks: 8\n\n[Add Friend] [IM] [Teleport Offer] [Profile]');
-        }
+    <div class="panel-modal" id="panelModal">
+      <div class="panel-head"><span id="panelTitle">Panel</span><button class="close-btn" onclick="closePanel()">×</button></div>
+      <div class="panel-body" id="panelBody"></div>
+    </div>
 
-        function teleport(place) {
-            alert('✨ Teleporting to ' + place + '...\n\n*Teleport effect*\n\nYou have arrived at ' + place + '!');
-        }
+    <div class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-title">👥 NEARBY PEOPLE (<span id="nearCount">0</span>)</div>
+        <div class="nearby-list" id="nearbyPeople"></div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-title">📍 NEARBY PLACES</div>
+        <div class="nearby-list" id="places"></div>
+      </div>
+      <div class="chat-panel">
+        <div class="sidebar-title">💬 LOCAL CHAT</div>
+        <div class="chat-messages" id="chatMessages"></div>
+        <input type="text" class="chat-input" id="chatInput" placeholder="Type to chat..." onkeydown="if(event.key==='Enter')sendChat()">
+      </div>
+    </div>
+  </div>
 
-        function sendChat(e) {
-            if (e.key === 'Enter') {
-                const msg = e.target.value.trim();
-                if (!msg) return;
-                
-                const chatDiv = document.createElement('div');
-                chatDiv.className = 'chat-msg';
-                chatDiv.innerHTML = `<span class="chat-name">You:</span><span class="chat-text"> ${msg}</span>`;
-                document.getElementById('chatMessages').appendChild(chatDiv);
-                document.getElementById('chatMessages').scrollTop = document.getElementById('chatMessages').scrollHeight;
-                
-                e.target.value = '';
-            }
-        }
+  <div class="bottom-toolbar">
+    <button class="tool-btn" id="walkBtn" onclick="setMode('walk')">🚶 Walk</button>
+    <button class="tool-btn fly" id="flyBtn" onclick="setMode('fly')">🦅 Fly</button>
+    <button class="tool-btn build" id="buildBtn" onclick="toggleBuild()">🔨 Build</button>
+    <button class="tool-btn" onclick="openInventory()">🎒 Inventory</button>
+    <button class="tool-btn shop" onclick="openMarketplace()">🛍️ Marketplace</button>
+    <button class="tool-btn" onclick="openFriends()">👥 Friends</button>
+  </div>
+</div>
 
-        function walk() {
-            alert('🚶 Walking mode activated\n\nUse arrow keys or WASD to move your avatar around the world.');
-        }
+<script>
+const $=id=>document.getElementById(id);
+const state={mode:'walk',x:50,y:30,balance:2547,location:'Sandbox Island',build:false,inventory:[
+  {name:'Classic Jeans',type:'Clothing',qty:1},{name:'Neon Wings',type:'Body Part',qty:1},{name:'Dance Animation',type:'Gesture',qty:1},{name:'Wooden Cube',type:'Object',qty:4}
+],friends:[{name:'Builder123 Resident',online:true},{name:'FashionQueen Resident',online:true},{name:'DJ_Master Resident',online:true},{name:'Artist2007 Resident',online:false}]};
+const locations={
+  'Sandbox Island':{banner:'Welcome to Sandbox Island',map:'Sandbox (128,128)',color:['#87ceeb','#4a90a4','#2d5a66'],places:[['Shop','Clothing Store','🏪'],['Club','Night Club','🎵'],['Gallery','Art Gallery','🎨'],['Casino','Casino','🎰']],people:[['Builder123 Resident',15],['FashionQueen Resident',23],['DJ_Master Resident',45],['BusinessOwner Resident',67],['Artist2007 Resident',89]]},
+  'Clothing Store':{banner:'Browsing the Clothing Store',map:'Shop (96,140)',color:['#fbc2eb','#a6c1ee','#5d6d8a'],places:[['Sandbox Island','Sandbox Hub','🏝️'],['Club','Night Club','🎵']],people:[['FashionQueen Resident',4],['StylistBot Resident',12]]},
+  'Night Club':{banner:'Welcome to the Night Club',map:'Club (160,90)',color:['#3a1c71','#d76d77','#ffaf7b'],places:[['Sandbox Island','Sandbox Hub','🏝️'],['Casino','Casino','🎰']],people:[['DJ_Master Resident',2],['DanceFan Resident',8],['GlowStick Resident',10]]},
+  'Art Gallery':{banner:'Art Gallery — User Creations',map:'Gallery (80,170)',color:['#d9afd9','#97d9e1','#5a7a8a'],places:[['Sandbox Island','Sandbox Hub','🏝️']],people:[['Artist2007 Resident',6],['Curator Resident',14]]},
+  'Casino':{banner:'Feeling lucky at the Casino?',map:'Casino (190,150)',color:['#232526','#414345','#1d3b2a'],places:[['Sandbox Island','Sandbox Hub','🏝️'],['Club','Night Club','🎵']],people:[['HighRoller Resident',5],['DealerBot Resident',9]]}
+};
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),1800);}
+function renderLocation(){
+  const loc=locations[state.location];
+  $('locName').textContent=state.location; $('banner').textContent=loc.banner; $('mapLabel').textContent=loc.map;
+  $('worldView').style.background=`linear-gradient(to bottom,${loc.color[0]} 0%,${loc.color[1]} 45%,${loc.color[2]} 100%)`;
+  $('places').innerHTML=loc.places.map(p=>`<div class="nearby-item" onclick="teleport('${p[0]}')"><span>${p[2]} ${p[1]}</span></div>`).join('');
+  $('nearbyPeople').innerHTML=loc.people.map(p=>`<div class="nearby-item" onclick="clickAvatar('${p[0]}')"><span>${p[0]}</span><span class="distance">${p[1]}m</span></div>`).join('');
+  $('nearCount').textContent=loc.people.length;
+  addChat('System',`You arrived at ${state.location}.`);
+}
+function setMode(mode){state.mode=mode; $('avatar').classList.toggle('flying',mode==='fly'); $('worldView').classList.toggle('flying',mode==='fly'); $('hudMode').textContent=(mode==='fly'?'🦅 Mode: Flying':'🚶 Mode: Walking'); $('walkBtn').classList.toggle('active',mode==='walk'); $('flyBtn').classList.toggle('active',mode==='fly'); toast(mode==='fly'?'Flying enabled — use arrow keys':'Walking enabled — use arrow keys');}
+function move(dx,dy){state.x=Math.max(15,Math.min(85,state.x+dx)); state.y=Math.max(20,Math.min(45,state.y+(state.mode==='fly'?dy:0))); $('avatar').style.left=state.x+'%'; $('avatar').style.bottom=state.y+'%'; $('mapDot').style.left=state.x+'%'; $('mapDot').style.top=(100-state.y)+'%';}
+document.addEventListener('keydown',e=>{ if(['INPUT','TEXTAREA'].includes(document.activeElement.tagName)) return; if(e.key==='ArrowLeft') move(-3,0); if(e.key==='ArrowRight') move(3,0); if(e.key==='ArrowUp') move(0,3); if(e.key==='ArrowDown') move(0,-3); });
+function menuAction(menu){ const txt={File:'Preferences saved locally in this demo.\nQuit returns you to the museum.',Edit:'Undo/Redo simulated.\nAvatar appearance editor is in Inventory.',View:'Camera: Normal\nMinimap: On\nUse arrow keys to move.',World:'Teleport using Nearby Places.\nLandmarks can be saved in chat.',Tools:'Build mode toggles object placement.\nScripts are simulated.',Help:'Second Life (2003) pioneered user-created virtual worlds and economies.'}[menu]; alert(menu+' Menu\n\n'+txt); }
+function clickAvatar(name){ openPanel(name, `<div class="item"><b>${name}</b><br>Member since 2007<br>Groups: 24<br>Status: ${Math.random()>0.5?'Online':'Online'}</div><button class="green" onclick="sendIM('${name}')">Send IM</button> <button onclick="offerTeleport('${name}')">Offer Teleport</button>`); }
+function sendIM(name){ addChat('IM to '+name,'Hey! Nice to see you in Second Life.'); toast('IM sent to '+name); }
+function offerTeleport(name){ addChat('System',`Teleport offer sent to ${name}.`); toast('Teleport offer sent'); }
+function teleport(place){ state.location=place; renderLocation(); closePanel(); toast('Teleported to '+place); }
+function addChat(name,text){ const div=document.createElement('div'); div.className='chat-msg'; div.innerHTML=`<span class="chat-name">${escapeHtml(name)}:</span><span class="chat-text"> ${escapeHtml(text)}</span>`; $('chatMessages').appendChild(div); $('chatMessages').scrollTop=$('chatMessages').scrollHeight; }
+function escapeHtml(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function sendChat(){ const inp=$('chatInput'); const msg=inp.value.trim(); if(!msg) return; addChat('You',msg); inp.value=''; setTimeout(()=>autoReply(msg),700); }
+function autoReply(msg){ const loc=locations[state.location]; const who=loc.people[Math.floor(Math.random()*loc.people.length)][0]; let reply='Nice!'; if(/hi|hello|hey/i.test(msg)) reply='Hey there! Welcome in.'; else if(/fly|build|linden|shop/i.test(msg)) reply='Try the toolbar buttons below — they actually work in this exhibit.'; else if(/party|music/i.test(msg)) reply='The club event starts soon!'; addChat(who,reply); }
+function openPanel(title,html){ $('panelTitle').textContent=title; $('panelBody').innerHTML=html; $('panelModal').classList.add('show'); }
+function closePanel(){ $('panelModal').classList.remove('show'); }
+function toggleBuild(){ state.build=!state.build; $('buildBtn').classList.toggle('active',state.build); if(state.build){ openPanel('Build Tools', `<div class="item"><b>Create a prim</b><br>Choose an object to place in the world.</div><button class="orange" onclick="placeObject('Cube')">Place Cube</button> <button class="orange" onclick="placeObject('Sphere')">Place Sphere</button> <button class="orange" onclick="placeObject('Sign')">Place Sign</button><div class="item" style="margin-top:8px">Build mode lets residents create everything in Second Life.</div>`); } else { closePanel(); toast('Build mode off'); } }
+function placeObject(type){ addChat('Build',`${type} placed at (${Math.round(state.x)}, ${Math.round(state.y)}).`); toast(type+' placed'); }
+function openInventory(){ openPanel('Inventory', state.inventory.map((it,i)=>`<div class="item"><b>${it.name}</b><br>${it.type} • Qty ${it.qty}<br><button onclick="useItem(${i})">Use / Wear</button></div>`).join('')); }
+function useItem(i){ const it=state.inventory[i]; addChat('Inventory',`Used ${it.name}.`); toast(it.name+' equipped/used'); }
+function openMarketplace(){ const items=[['Cyber Jacket','Clothing',120],['Hoverboard','Vehicle',450],['Club Lighting Pack','Object',220],['Dance HUD','Script',75]];
+  openPanel('Marketplace', items.map((it,i)=>`<div class="item"><b>${it[0]}</b><br>${it[1]} • L$ ${it[2]}<br><button class="green" onclick="buyItem('${it[0]}',${it[2]},'${it[1]}')">Buy</button></div>`).join('')+`<div class="item"><b>Your balance:</b> <span id="panelBal">L$ ${state.balance}</span></div>`); }
+function buyItem(name,price,type){ if(state.balance<price){ toast('Not enough L$'); return; } state.balance-=price; $('balance').textContent='L$ '+state.balance; state.inventory.push({name,type,qty:1}); addChat('Marketplace',`Purchased ${name} for L$ ${price}.`); openMarketplace(); toast('Purchased '+name); }
+function openFriends(){ openPanel('Friends', state.friends.map(f=>`<div class="item"><b>${f.name}</b><br>${f.online?'🟢 Online':'⚪ Offline'}<br>${f.online?`<button onclick="sendIM('${f.name}')">IM</button> <button onclick="offerTeleport('${f.name}')">Teleport</button>`:''}</div>`).join('')); }
 
-        function fly() {
-            alert('🦅 Flying mode activated!\n\nPress Page Up to ascend\nPress Page Down to descend\n\nYou can fly anywhere in Second Life!');
-        }
+setInterval(()=>{ const d=new Date(); $('hudTime').textContent='⏱️ Time: '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+' SLT'; $('hudFps').textContent='📊 FPS: '+(42+Math.floor(Math.random()*8)); }, 3000);
+setInterval(()=>{ const loc=locations[state.location]; if(Math.random()<0.35){ const who=loc.people[Math.floor(Math.random()*loc.people.length)][0]; const msgs=['Anyone up for exploring?','This place has changed so much!','Looking for cool builds.','Second Life still has the best weird corners of the internet.']; addChat(who,msgs[Math.floor(Math.random()*msgs.length)]); } }, 9000);
 
-        function build() {
-            alert('🔨 Build Mode\n\nCreate objects:\n• Cube\n• Sphere\n• Cylinder\n• Torus\n• Prims\n\nEdit, texture, and script your creations!\n\nSecond Life\'s user-generated content!');
-        }
+renderLocation(); setMode('walk'); addChat('System','Use arrow keys to move. Try Fly, Build, Marketplace, and teleporting to different places.');
+</script>
 
-        function inventory() {
-            alert('🎒 Inventory\n\nYour items:\n📁 Clothing (247)\n📁 Body Parts (18)\n📁 Objects (156)\n📁 Scripts (89)\n📁 Textures (342)\n📁 Landmarks (67)\n📁 Gestures (24)');
-        }
-
-        function marketplace() {
-            alert('🛍️ Second Life Marketplace\n\nBuy and sell:\n• Avatar skins & shapes\n• Clothing & accessories\n• Furniture & decorations\n• Scripts & tools\n• Land & property\n• Vehicles\n\nSpend Linden Dollars (L$) or real money!');
-        }
-
-        function friends() {
-            alert('👥 Friends List\n\nOnline Friends (8):\n• Builder123 Resident\n• FashionQueen Resident\n• BusinessOwner Resident\n\nOffline Friends (34)\n\n[Invite to Group] [IM] [Teleport]');
-        }
-
-        // Random chat messages
-        const randomChats = [
-            { name: 'Builder123', msg: 'This place looks amazing!' },
-            { name: 'FashionQueen', msg: 'Love your avatar!' },
-            { name: 'DJ_Master', msg: 'Music event in 10 minutes!' },
-            { name: 'Artist2007', msg: 'Visit my gallery!' }
-        ];
-
-        setInterval(() => {
-            if (Math.random() < 0.3) {
-                const chat = randomChats[Math.floor(Math.random() * randomChats.length)];
-                const chatDiv = document.createElement('div');
-                chatDiv.className = 'chat-msg';
-                chatDiv.innerHTML = `<span class="chat-name">${chat.name}:</span><span class="chat-text"> ${chat.msg}</span>`;
-                document.getElementById('chatMessages').appendChild(chatDiv);
-            }
-        }, 8000);
-
-        // Show info
-        setTimeout(() => {
-            if (confirm('Second Life launched in 2003 and is STILL ACTIVE!\n\nThe original metaverse where people:\n• Build businesses\n• Create art\n• Own virtual land\n• Make real money\n\nClick OK to learn more')) {
-                alert('Second Life Facts:\n\n• Peak: 1M+ active users (2007)\n• Real economy: $500M+ GDP\n• Users created everything\n• Still running in 2024!\n• Inspired many metaverse projects\n\nYour World. Your Imagination. ✨');
-            }
-        }, 15000);
-    </script>
-
-<!-- back-to-museum -->
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
 </body>
 </html>

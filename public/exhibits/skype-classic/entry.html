@@ -1,264 +1,117 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Skype - Making calls, connecting people</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Segoe UI', Arial, sans-serif; background: linear-gradient(135deg, #00aff0, #0087c8); display: flex; align-items: center; justify-content: center; min-height: 100vh; overflow: hidden; }
-        .skype-window { width: 350px; height: 600px; background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.5); border: 3px solid #00aff0; }
-        .title-bar { background: linear-gradient(to bottom, #00aff0, #0087c8); color: white; padding: 10px 15px; display: flex; justify-content: space-between; align-items: center; }
-        .title { display: flex; align-items: center; gap: 10px; font-weight: bold; }
-        .skype-logo { font-size: 24px; }
-        .title-buttons { display: flex; gap: 8px; }
-        .title-btn { width: 20px; height: 20px; background: rgba(255,255,255,0.3); border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 12px; }
-        .title-btn:hover { background: rgba(255,255,255,0.5); }
-        .user-panel { background: linear-gradient(to right, #0087c8, #00aff0); color: white; padding: 15px; display: flex; align-items: center; gap: 15px; }
-        .user-avatar { width: 60px; height: 60px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 36px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
-        .user-info { flex: 1; }
-        .user-name { font-weight: bold; font-size: 16px; }
-        .user-status { font-size: 12px; opacity: 0.9; display: flex; align-items: center; gap: 5px; margin-top: 3px; }
-        .status-dot { width: 10px; height: 10px; background: #00ff00; border-radius: 50%; border: 2px solid white; }
-        .search-bar { padding: 15px; background: #f0f0f0; border-bottom: 1px solid #ddd; }
-        .search-input { width: 100%; padding: 10px 15px; border: 2px solid #00aff0; border-radius: 20px; font-size: 13px; }
-        .tabs { display: flex; background: white; border-bottom: 2px solid #00aff0; }
-        .tab { flex: 1; padding: 12px; text-align: center; cursor: pointer; font-size: 13px; font-weight: 600; color: #666; }
-        .tab:hover { background: #f9f9f9; }
-        .tab.active { color: #00aff0; border-bottom: 3px solid #00aff0; }
-        .contact-list { flex: 1; overflow-y: auto; }
-        .contact { padding: 12px 15px; display: flex; align-items: center; gap: 12px; cursor: pointer; border-bottom: 1px solid #f0f0f0; }
-        .contact:hover { background: #f9f9f9; }
-        .contact-avatar { width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; position: relative; }
-        .contact-avatar.online { background: linear-gradient(135deg, #00cc00, #009900); }
-        .contact-avatar.offline { background: linear-gradient(135deg, #999, #666); }
-        .contact-avatar.away { background: linear-gradient(135deg, #ffaa00, #ff8800); }
-        .status-indicator { position: absolute; bottom: 0; right: 0; width: 14px; height: 14px; border-radius: 50%; border: 2px solid white; }
-        .status-indicator.online { background: #00ff00; }
-        .status-indicator.offline { background: #999; }
-        .status-indicator.away { background: #ffaa00; }
-        .contact-info { flex: 1; }
-        .contact-name { font-weight: 600; font-size: 14px; color: #333; }
-        .contact-mood { font-size: 11px; color: #666; margin-top: 2px; }
-        .action-buttons { display: flex; gap: 5px; }
-        .action-btn { width: 32px; height: 32px; background: #00aff0; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; color: white; font-size: 14px; }
-        .action-btn:hover { background: #0087c8; }
-        .bottom-bar { background: white; padding: 15px; border-top: 2px solid #00aff0; display: flex; gap: 10px; }
-        .bottom-btn { flex: 1; padding: 10px; background: #00aff0; color: white; border: none; border-radius: 20px; cursor: pointer; font-weight: 600; font-size: 12px; }
-        .bottom-btn:hover { background: #0087c8; }
-        .call-window { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 400px; height: 500px; background: linear-gradient(135deg, #1a1a2e, #2d2d44); border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.8); border: 3px solid #00aff0; display: none; flex-direction: column; }
-        .call-window.show { display: flex; }
-        .call-header { background: rgba(0,0,0,0.3); padding: 15px; text-align: center; color: white; }
-        .call-status { font-size: 14px; color: #00aff0; margin-bottom: 5px; }
-        .call-name { font-size: 24px; font-weight: bold; }
-        .call-video { flex: 1; display: flex; align-items: center; justify-content: center; background: #000; position: relative; }
-        .video-avatar { font-size: 100px; }
-        .call-controls { background: rgba(0,0,0,0.5); padding: 20px; display: flex; justify-content: center; gap: 15px; }
-        .call-btn { width: 60px; height: 60px; border-radius: 50%; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 24px; }
-        .call-btn.red { background: #ff3333; color: white; }
-        .call-btn.green { background: #00cc00; color: white; }
-        .call-btn.blue { background: #00aff0; color: white; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skype - Making calls, connecting people</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Arial,sans-serif;background:linear-gradient(135deg,#00aff0,#0087c8);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.app{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;justify-content:center}
+.skype-window{width:350px;height:620px;background:#fff;border-radius:15px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5);border:3px solid #00aff0;display:flex;flex-direction:column}
+.title-bar{background:linear-gradient(to bottom,#00aff0,#0087c8);color:#fff;padding:10px 15px;display:flex;justify-content:space-between;align-items:center}
+.title{display:flex;align-items:center;gap:10px;font-weight:bold}.skype-logo{font-size:24px;font-weight:900}
+.title-buttons{display:flex;gap:8px}.title-btn{width:20px;height:20px;background:rgba(255,255,255,.3);border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:12px;border:0;color:#fff}
+.user-panel{background:linear-gradient(to right,#0087c8,#00aff0);color:#fff;padding:15px;display:flex;align-items:center;gap:15px}
+.user-avatar{width:60px;height:60px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;color:#333}
+.user-info{flex:1}.user-name{font-weight:bold;font-size:16px}.user-status{font-size:12px;opacity:.95;display:flex;align-items:center;gap:5px;margin-top:3px}
+.status-dot{width:10px;height:10px;background:#00ff00;border-radius:50%;border:2px solid #fff}
+.search-bar{padding:12px 15px;background:#f0f0f0;border-bottom:1px solid #ddd}.search-input{width:100%;padding:10px 15px;border:2px solid #00aff0;border-radius:20px;font-size:13px}
+.tabs{display:flex;background:#fff;border-bottom:2px solid #00aff0}.tab{flex:1;padding:12px;text-align:center;cursor:pointer;font-size:13px;font-weight:600;color:#666;background:none;border:0}.tab.active{color:#00aff0;border-bottom:3px solid #00aff0}
+.list{flex:1;overflow-y:auto}
+.contact{padding:12px 15px;display:flex;align-items:center;gap:12px;cursor:pointer;border-bottom:1px solid #f0f0f0}
+.contact:hover,.contact.selected{background:#f3fbff}
+.contact-avatar{width:45px;height:45px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;position:relative}
+.c-online{background:linear-gradient(135deg,#00cc00,#009900)}.c-offline{background:linear-gradient(135deg,#999,#666)}.c-away{background:linear-gradient(135deg,#ffaa00,#ff8800)}
+.status-indicator{position:absolute;bottom:0;right:0;width:14px;height:14px;border-radius:50%;border:2px solid #fff}
+.si-online{background:#00ff00}.si-offline{background:#999}.si-away{background:#ffaa00}
+.contact-info{flex:1;min-width:0}.contact-name{font-weight:600;font-size:14px;color:#333}.contact-mood{font-size:11px;color:#666;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.action-buttons{display:flex;gap:5px}.action-btn{width:32px;height:32px;background:#00aff0;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;font-size:14px;border:0}.action-btn:hover{background:#0087c8}.action-btn[disabled]{background:#999;cursor:default}
+.bottom-bar{background:#fff;padding:12px 15px;border-top:2px solid #00aff0;display:flex;gap:10px}
+.bottom-btn{flex:1;padding:10px;background:#00aff0;color:#fff;border:0;border-radius:20px;cursor:pointer;font-weight:600;font-size:12px}.bottom-btn:hover{background:#0087c8}
+.panel{width:min(430px,92vw);height:620px;background:#fff;border-radius:15px;box-shadow:0 20px 60px rgba(0,0,0,.5);border:3px solid #00aff0;overflow:hidden;display:flex;flex-direction:column}
+.chat-head{background:linear-gradient(to bottom,#00aff0,#0087c8);color:#fff;padding:12px 15px;display:flex;justify-content:space-between;align-items:center}
+.chat-head .sub{font-size:11px;opacity:.9}.chat-head button{background:rgba(255,255,255,.2);border:0;color:#fff;padding:6px 10px;border-radius:14px;cursor:pointer;font-size:12px;margin-left:4px}
+.chat-body{flex:1;background:#f7fbfd;padding:12px;overflow-y:auto}
+.msg{margin-bottom:10px;max-width:85%}.msg .bubble{padding:9px 12px;border-radius:14px;font-size:13px;line-height:1.4}.msg.me{margin-left:auto}.msg.me .bubble{background:#dff4ff;border:1px solid #bde8fb}.msg.them .bubble{background:#fff;border:1px solid #dceff7}.msg .who{font-size:10px;color:#666;margin:0 4px 3px}
+.chat-input{padding:10px;border-top:1px solid #ddd;display:flex;gap:8px;background:#fff}.chat-input input{flex:1;padding:10px 12px;border:1px solid #ccc;border-radius:20px;font-size:13px}.chat-input button{background:#00aff0;color:#fff;border:0;padding:10px 16px;border-radius:20px;cursor:pointer;font-weight:600}
+.call-window{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:100}
+.call-card{width:min(420px,92vw);height:520px;background:linear-gradient(135deg,#1a1a2e,#2d2d44);border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.8);border:3px solid #00aff0;display:flex;flex-direction:column;overflow:hidden;color:#fff}
+.call-header{background:rgba(0,0,0,.3);padding:15px;text-align:center}.call-status{font-size:14px;color:#00aff0;margin-bottom:5px}.call-name{font-size:24px;font-weight:bold}
+.call-video{flex:1;display:flex;align-items:center;justify-content:center;background:#000;position:relative;flex-direction:column;gap:10px}
+.video-avatar{font-size:100px}.call-timer{font-size:18px;color:#9fdfff;font-variant-numeric:tabular-nums}
+.call-controls{background:rgba(0,0,0,.5);padding:20px;display:flex;justify-content:center;gap:15px}
+.call-btn{width:60px;height:60px;border-radius:50%;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff}.call-btn.red{background:#ff3333}.call-btn.blue{background:#00aff0}.call-btn.off{background:#666}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:120}
+.modal{background:#fff;border-radius:12px;padding:18px;width:min(360px,92vw);border:2px solid #00aff0}.modal h3{color:#0087c8;margin-bottom:10px}.modal input,.modal select{width:100%;padding:9px;border:1px solid #ccc;border-radius:6px;margin-bottom:10px}.modal .row{display:flex;gap:8px;justify-content:flex-end}.modal button{padding:8px 12px;border-radius:6px;border:1px solid #ccc;background:#fff;cursor:pointer;font-weight:600}.modal .primary{background:#00aff0;color:#fff;border-color:#00aff0}
+.small{font-size:12px;color:#555;line-height:1.5}
+@media (max-width:820px){.skype-window,.panel{height:560px}}
+</style>
 </head>
 <body>
-    <div class="skype-window">
-        <div class="title-bar">
-            <div class="title">
-                <span class="skype-logo">S</span>
-                <span>Skype</span>
-            </div>
-            <div class="title-buttons">
-                <div class="title-btn">_</div>
-                <div class="title-btn">□</div>
-                <div class="title-btn">×</div>
-            </div>
-        </div>
+<div class="app">
+  <div class="skype-window">
+    <div class="title-bar"><div class="title"><span class="skype-logo">S</span><span>Skype</span></div><div class="title-buttons"><button class="title-btn" onclick="mini()">_</button><button class="title-btn" onclick="info()">□</button><button class="title-btn" onclick="info()">×</button></div></div>
+    <div class="user-panel"><div class="user-avatar">👤</div><div class="user-info"><div class="user-name">your_skype_name</div><div class="user-status"><div class="status-dot"></div><span id="myState">Online · $<span id="credit">5.00</span> credit</span></div></div></div>
+    <div class="search-bar"><input class="search-input" id="search" placeholder="🔍 Search contacts..." oninput="renderList()"></div>
+    <div class="tabs"><button class="tab active" id="tabContacts" onclick="setTab('contacts')">Contacts</button><button class="tab" id="tabRecent" onclick="setTab('recent')">Recent</button><button class="tab" id="tabCalls" onclick="setTab('calls')">Calls</button></div>
+    <div class="list" id="list"></div>
+    <div class="bottom-bar"><button class="bottom-btn" onclick="addCredit()">💳 Add Credit</button><button class="bottom-btn" onclick="callPhone()">📱 Call Phones</button></div>
+  </div>
 
-        <div class="user-panel">
-            <div class="user-avatar">👤</div>
-            <div class="user-info">
-                <div class="user-name">your_skype_name</div>
-                <div class="user-status">
-                    <div class="status-dot"></div>
-                    <span>Online</span>
-                </div>
-            </div>
-        </div>
+  <div class="panel">
+    <div class="chat-head"><div><div style="font-weight:bold" id="chatName">Sarah Johnson</div><div class="sub" id="chatSub">Online</div></div><div><button onclick="startCall(activeId,'voice')">📞 Call</button><button onclick="startCall(activeId,'video')">📹 Video</button></div></div>
+    <div class="chat-body" id="chatBody"></div>
+    <div class="chat-input"><input id="msg" placeholder="Type a message..." onkeydown="if(event.key==='Enter')sendMsg()"><button onclick="sendMsg()">Send</button></div>
+  </div>
+</div>
 
-        <div class="search-bar">
-            <input type="text" class="search-input" placeholder="🔍 Search contacts...">
-        </div>
+<div class="call-window" id="callWin"><div class="call-card"><div class="call-header"><div class="call-status" id="callStatus">Calling...</div><div class="call-name" id="callName">Sarah</div></div><div class="call-video"><div class="video-avatar" id="callAvatar">👩</div><div class="call-timer" id="callTimer">00:00</div><div id="callTypeLabel" style="color:#bbb;font-size:13px"></div></div><div class="call-controls"><button class="call-btn blue" id="videoBtn" onclick="toggleVideo()" title="Toggle Video">📹</button><button class="call-btn blue" id="muteBtn" onclick="toggleMute()" title="Mute">🎤</button><button class="call-btn red" onclick="endCall()" title="End Call">☎</button></div></div></div>
+<div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeModal()"><div class="modal" id="modal"></div></div>
 
-        <div class="tabs">
-            <div class="tab active">Contacts</div>
-            <div class="tab">Recent</div>
-            <div class="tab">Calls</div>
-        </div>
-
-        <div class="contact-list">
-            <div class="contact" onclick="selectContact(this, 'Sarah')">
-                <div class="contact-avatar online">
-                    👩
-                    <div class="status-indicator online"></div>
-                </div>
-                <div class="contact-info">
-                    <div class="contact-name">Sarah Johnson</div>
-                    <div class="contact-mood">Working from home 🏠</div>
-                </div>
-                <div class="action-buttons">
-                    <div class="action-btn" onclick="startCall(event, 'Sarah', 'video')">📹</div>
-                    <div class="action-btn" onclick="startCall(event, 'Sarah', 'voice')">📞</div>
-                </div>
-            </div>
-
-            <div class="contact" onclick="selectContact(this, 'Mike')">
-                <div class="contact-avatar online">
-                    👨
-                    <div class="status-indicator online"></div>
-                </div>
-                <div class="contact-info">
-                    <div class="contact-name">Mike Peters</div>
-                    <div class="contact-mood">In a meeting 💼</div>
-                </div>
-                <div class="action-buttons">
-                    <div class="action-btn" onclick="startCall(event, 'Mike', 'video')">📹</div>
-                    <div class="action-btn" onclick="startCall(event, 'Mike', 'voice')">📞</div>
-                </div>
-            </div>
-
-            <div class="contact" onclick="selectContact(this, 'Mom')">
-                <div class="contact-avatar online">
-                    👵
-                    <div class="status-indicator online"></div>
-                </div>
-                <div class="contact-info">
-                    <div class="contact-name">Mom</div>
-                    <div class="contact-mood">Available to chat</div>
-                </div>
-                <div class="action-buttons">
-                    <div class="action-btn" onclick="startCall(event, 'Mom', 'video')">📹</div>
-                    <div class="action-btn" onclick="startCall(event, 'Mom', 'voice')">📞</div>
-                </div>
-            </div>
-
-            <div class="contact" onclick="selectContact(this, 'Jessica')">
-                <div class="contact-avatar away">
-                    👧
-                    <div class="status-indicator away"></div>
-                </div>
-                <div class="contact-info">
-                    <div class="contact-name">Jessica Smith</div>
-                    <div class="contact-mood">Be right back ☕</div>
-                </div>
-                <div class="action-buttons">
-                    <div class="action-btn" onclick="startCall(event, 'Jessica', 'video')">📹</div>
-                    <div class="action-btn" onclick="startCall(event, 'Jessica', 'voice')">📞</div>
-                </div>
-            </div>
-
-            <div class="contact" onclick="selectContact(this, 'Dad')">
-                <div class="contact-avatar offline">
-                    👴
-                    <div class="status-indicator offline"></div>
-                </div>
-                <div class="contact-info">
-                    <div class="contact-name">Dad</div>
-                    <div class="contact-mood">Last seen 2 hours ago</div>
-                </div>
-                <div class="action-buttons">
-                    <div class="action-btn" style="background: #999;">📹</div>
-                    <div class="action-btn" style="background: #999;">📞</div>
-                </div>
-            </div>
-
-            <div class="contact" onclick="selectContact(this, 'Tom')">
-                <div class="contact-avatar online">
-                    🧑
-                    <div class="status-indicator online"></div>
-                </div>
-                <div class="contact-info">
-                    <div class="contact-name">Tom Wilson</div>
-                    <div class="contact-mood">Skype me! 📞</div>
-                </div>
-                <div class="action-buttons">
-                    <div class="action-btn" onclick="startCall(event, 'Tom', 'video')">📹</div>
-                    <div class="action-btn" onclick="startCall(event, 'Tom', 'voice')">📞</div>
-                </div>
-            </div>
-        </div>
-
-        <div class="bottom-bar">
-            <button class="bottom-btn" onclick="addCredit()">💳 Add Credit</button>
-            <button class="bottom-btn" onclick="callPhone()">📱 Call Phones</button>
-        </div>
-    </div>
-
-    <div class="call-window" id="callWindow">
-        <div class="call-header">
-            <div class="call-status" id="callStatus">Calling...</div>
-            <div class="call-name" id="callName">Sarah Johnson</div>
-        </div>
-        <div class="call-video">
-            <div class="video-avatar" id="videoAvatar">👩</div>
-        </div>
-        <div class="call-controls">
-            <button class="call-btn blue" onclick="toggleVideo()" title="Toggle Video">📹</button>
-            <button class="call-btn blue" onclick="toggleMute()" title="Mute">🎤</button>
-            <button class="call-btn red" onclick="endCall()" title="End Call">📞</button>
-        </div>
-    </div>
-
-    <script>
-        function selectContact(el, name) {
-            alert('💬 Chat with ' + name + '\n\nDouble-click to open chat window\nClick video/call buttons for voice or video call');
-        }
-
-        function startCall(e, name, type) {
-            e.stopPropagation();
-            
-            const typeText = type === 'video' ? 'Video Call' : 'Voice Call';
-            document.getElementById('callName').textContent = name;
-            document.getElementById('callStatus').textContent = 'Calling...';
-            document.getElementById('callWindow').classList.add('show');
-            
-            // Simulate ringing
-            setTimeout(() => {
-                document.getElementById('callStatus').textContent = 'Ringing...';
-            }, 1000);
-            
-            // Simulate answer
-            setTimeout(() => {
-                document.getElementById('callStatus').textContent = 'Connected - ' + typeText;
-            }, 3000);
-        }
-
-        function endCall() {
-            document.getElementById('callWindow').classList.remove('show');
-            alert('📞 Call Ended\n\nCall duration: 00:00:34\n\nRemember the iconic Skype ringtone? 🎵');
-        }
-
-        function toggleVideo() {
-            alert('📹 Video Toggled\n\nSkype video calls were revolutionary in 2003!\nQuality: 320x240 at 15 FPS 📺');
-        }
-
-        function toggleMute() {
-            alert('🎤 Microphone Muted\n\n"Can you hear me now?"\n- Everyone on Skype calls');
-        }
-
-        function addCredit() {
-            alert('💳 Skype Credit\n\nAdd credit to:\n• Call mobile phones\n• Call landlines\n• Send SMS\n\nSkype-to-Skype calls are FREE! ✨');
-        }
-
-        function callPhone() {
-            alert('📱 Call Phones\n\nCall any phone number worldwide!\n\nRates as low as 2¢/min\n\nSkype Out revolutionized international calling! 🌍');
-        }
-
-        // Show Skype facts
-        setTimeout(() => {
-            if (confirm('💙 Skype Classic (2003-2017)\n\n• Peak: 300M+ monthly users\n• First major VoIP service\n• Video calls for free!\n• Microsoft bought it for $8.5B (2011)\n• The iconic ringtone 🎵\n• "Skype me" became a verb\n\nDid you use Skype?\n\nClick OK for more memories!')) {
-                alert('💙 Skype Memories:\n\n• *Skype ringtone playing*\n• "Can you hear me? Hello?"\n• Video quality: potato 🥔\n• Echo, lag, frozen screens\n• Calling family overseas for FREE\n• Screen sharing for tech support\n• Group video calls (before Zoom)\n• The green S logo everywhere\n\n"You\'re breaking up!" - Every Skype call\n\nSkype: We connected the world! 🌍');
-            }
-        }, 12000);
-    </script>
+<script>
+const $=id=>document.getElementById(id);
+const contacts=[
+  {id:'sarah',name:'Sarah Johnson',avatar:'👩',status:'online',mood:'Working from home 🏠',history:[['Sarah','Hey! Are you free for a quick call?'],['You','Sure, give me 2 minutes.']]},
+  {id:'mike',name:'Mike Peters',avatar:'👨',status:'online',mood:'In a meeting 💼',history:[['Mike','Can you send the deck?'],['You','Sent it over Skype.']]},
+  {id:'mom',name:'Mom',avatar:'👵',status:'online',mood:'Available to chat',history:[['Mom','Can you hear me now?'],['You','Yes! Loud and clear.']]},
+  {id:'jess',name:'Jessica Smith',avatar:'👧',status:'away',mood:'Be right back ☕',history:[['Jessica','brb, coffee emergency']]},
+  {id:'dad',name:'Dad',avatar:'👴',status:'offline',mood:'Last seen 2 hours ago',history:[['Dad','Let\'s Skype this weekend.']]},
+  {id:'tom',name:'Tom Wilson',avatar:'🧑',status:'online',mood:'Skype me! 📞',history:[['Tom','yo!'],['You','Yo, what\'s up?']]}
+];
+let state={tab:'contacts',active:'sarah',credit:5.00,recent:[],calls:[],call:null,timer:null,seconds:0,muted:false,video:true};
+function byId(id){return contacts.find(c=>c.id===id);}
+function statusLabel(s){return s==='online'?'Online':s==='away'?'Away':'Offline';}
+function setTab(t){state.tab=t;['contacts','recent','calls'].forEach(x=>$('tab'+x[0].toUpperCase()+x.slice(1)).classList.toggle('active',x===t));renderList();}
+function renderList(){const q=$('search').value.toLowerCase().trim(); let html='';
+  if(state.tab==='contacts'){const list=contacts.filter(c=>!q||c.name.toLowerCase().includes(q)); html=list.map(c=>contactRow(c)).join('')||empty('No contacts found.');}
+  if(state.tab==='recent'){const ids=[...new Set(state.recent)]; const list=ids.map(byId).filter(Boolean).filter(c=>!q||c.name.toLowerCase().includes(q)); html=list.map(c=>contactRow(c,true)).join('')||empty('No recent chats yet.');}
+  if(state.tab==='calls'){const list=state.calls.filter(c=>!q||c.name.toLowerCase().includes(q)); html=list.length?list.map(c=>`<div class="contact" onclick="openChat('${c.id}')"><div class="contact-avatar ${c.type==='video'?'c-online':'c-away'}">${c.type==='video'?'📹':'📞'}</div><div class="contact-info"><div class="contact-name">${esc(c.name)}</div><div class="contact-mood">${c.type} · ${c.when} · ${c.dur}</div></div></div>`).join(''):empty('No calls yet.');}
+  $('list').innerHTML=html;
+}
+function empty(t){return `<div style="padding:20px;color:#777;font-size:13px">${t}</div>`;}
+function contactRow(c,recent){const off=c.status==='offline'; return `<div class="contact ${state.active===c.id?'selected':''}" onclick="openChat('${c.id}')"><div class="contact-avatar c-${c.status}">${c.avatar}<div class="status-indicator si-${c.status}"></div></div><div class="contact-info"><div class="contact-name">${esc(c.name)}</div><div class="contact-mood">${esc(c.mood)}</div></div><div class="action-buttons"><button class="action-btn" ${off?'disabled':''} onclick="event.stopPropagation();startCall('${c.id}','video')">📹</button><button class="action-btn" ${off?'disabled':''} onclick="event.stopPropagation();startCall('${c.id}','voice')">📞</button></div></div>`;}
+function openChat(id){state.active=id;state.recent.unshift(id);$('chatName').textContent=byId(id).name;$('chatSub').textContent=statusLabel(byId(id).status)+' · '+byId(id).mood;renderList();renderChat();}
+function renderChat(){const c=byId(state.active);$('chatBody').innerHTML=c.history.map(m=>`<div class="msg ${m[0]==='You'?'me':'them'}"><div class="who">${esc(m[0])}</div><div class="bubble">${esc(m[1])}</div></div>`).join('');$('chatBody').scrollTop=$('chatBody').scrollHeight;}
+function sendMsg(){const inp=$('msg');const t=inp.value.trim();if(!t)return;const c=byId(state.active);c.history.push(['You',t]);inp.value='';state.recent.unshift(c.id);renderChat();renderList();setTimeout(()=>reply(c,t),700+Math.random()*900);}
+function reply(c,t){if(c.status==='offline'){c.history.push([c.name,'(Offline) Message will be delivered later.']);renderChat();return;} let r='Got it!'; if(/\?/.test(t)) r='Hmm, let me check.'; if(/hi|hello|hey/i.test(t)) r='Hey there!'; if(/call/i.test(t)) r='Sure, call me anytime.'; c.history.push([c.name,r]); if(state.active===c.id)renderChat();}
+function startCall(id,type){const c=byId(id); if(c.status==='offline') return; state.call={id,type}; state.seconds=0; state.muted=false; state.video=(type==='video'); $('callName').textContent=c.name; $('callAvatar').textContent=c.avatar; $('callStatus').textContent='Calling...'; $('callTypeLabel').textContent=type==='video'?'Video call':'Voice call'; $('callTimer').textContent='00:00'; $('videoBtn').className='call-btn '+(state.video?'blue':'off'); $('muteBtn').className='call-btn blue'; $('callWin').style.display='flex'; clearInterval(state.timer); setTimeout(()=>{if(state.call)$('callStatus').textContent='Ringing...';},800); setTimeout(()=>{if(state.call){$('callStatus').textContent='Connected'; state.timer=setInterval(()=>{state.seconds++; $('callTimer').textContent=fmt(state.seconds);},1000);}},2200);}
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+function endCall(){if(!state.call)return; clearInterval(state.timer); const c=byId(state.call.id); const rec={id:c.id,name:c.name,type:state.call.type==='video'?'Video':'Voice',when:new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}),dur:fmt(state.seconds)}; state.calls.unshift(rec); $('callWin').style.display='none'; c.history.push(['System',`${rec.type} call ended (${rec.dur}).`]); if(state.active===c.id) renderChat(); state.call=null; renderList(); if(state.tab!=='calls') setTab('calls');}
+function toggleMute(){state.muted=!state.muted;$('muteBtn').className='call-btn '+(state.muted?'off':'blue');$('callStatus').textContent=state.muted?'Muted':'Connected';}
+function toggleVideo(){state.video=!state.video;$('videoBtn').className='call-btn '+(state.video?'blue':'off');$('callTypeLabel').textContent=state.video?'Video call':'Voice call (camera off)';}
+function addCredit(){openModal(`<h3>Add Skype Credit</h3><p class="small">Add credit to call mobiles and landlines worldwide.</p><select id="amt"><option value="5">$5.00</option><option value="10">$10.00</option><option value="25">$25.00</option></select><div class="row"><button onclick="closeModal()">Cancel</button><button class="primary" onclick="doCredit()">Add</button></div>`);}
+function doCredit(){const amt=parseFloat($('amt').value);state.credit+=amt;$('credit').textContent=state.credit.toFixed(2);closeModal();sys('Added $'+amt.toFixed(2)+' Skype Credit.');}
+function callPhone(){openModal(`<h3>Call Phones</h3><p class="small">SkypeOut lets you call landlines and mobiles.</p><input id="phone" placeholder="+1 555 0123"><div class="row"><button onclick="closeModal()">Cancel</button><button class="primary" onclick="doPhone()">Call</button></div>`);}
+function doPhone(){const p=$('phone').value.trim(); if(!p)return; if(state.credit<0.20){closeModal();openModal(`<h3>Not enough credit</h3><p class="small">You need Skype Credit to call ${esc(p)}.</p><div class="row"><button class="primary" onclick="closeModal();addCredit()">Add Credit</button></div>`);return;} state.credit-=0.20; $('credit').textContent=state.credit.toFixed(2); closeModal(); state.calls.unshift({id:state.active,name:p,type:'Phone',when:new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}),dur:'0:20'}); sys('Phone call placed to '+p+' (simulated). $0.20 deducted.'); setTab('calls');}
+function sys(msg){const c=byId(state.active);c.history.push(['System',msg]);renderChat();}
+function mini(){openModal(`<h3>Skype</h3><p class="small">Skype is still running in the tray. That little green icon never really left.</p><div class="row"><button class="primary" onclick="closeModal()">OK</button></div>`);}
+function info(){openModal(`<h3>Skype Classic</h3><p class="small">A museum recreation of classic Skype: contacts, chat, voice/video calls, and Skype Credit flows.</p><div class="row"><button class="primary" onclick="closeModal()">Close</button></div>`);}
+function openModal(html){$('modal').innerHTML=html;$('modalBg').style.display='flex';}
+function closeModal(){$('modalBg').style.display='none';}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+openChat(state.active); setTab('contacts');
+</script>
 
 <!-- back-to-museum -->
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>

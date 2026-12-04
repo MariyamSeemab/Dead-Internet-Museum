@@ -1,257 +1,324 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Friendster - Dead Internet Museum</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Friendster - Profile</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: Arial, sans-serif;
-      background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
-      padding: 20px;
-      min-height: 100vh;
-    }
-    .friendster-window {
-      max-width: 900px;
-      margin: 0 auto;
-      background: white;
-      border-radius: 10px;
-      overflow: hidden;
-      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
-    }
-    .header {
-      background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
-      color: white;
-      padding: 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .logo { font-size: 32px; font-weight: bold; }
-    .nav { display: flex; gap: 20px; }
-    .nav a { color: white; text-decoration: none; font-size: 14px; }
-    .profile-section {
-      display: grid;
-      grid-template-columns: 250px 1fr;
-      gap: 20px;
-      padding: 20px;
-    }
-    .sidebar {
-      background: #f8f8f8;
-      padding: 20px;
-      border-radius: 8px;
-    }
-    .profile-pic {
-      width: 100%;
-      aspect-ratio: 1;
-      background: linear-gradient(135deg, #ff6b35, #f7931e);
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 80px;
-      margin-bottom: 15px;
-    }
-    .stat { margin: 10px 0; font-size: 13px; }
-    .stat strong { color: #ff6b35; }
-    .main-content { flex: 1; }
-    .section {
-      background: #f8f8f8;
-      padding: 20px;
-      border-radius: 8px;
-      margin-bottom: 20px;
-    }
-    .section h3 {
-      color: #ff6b35;
-      margin-bottom: 15px;
-      border-bottom: 2px solid #ff6b35;
-      padding-bottom: 10px;
-    }
-    .testimonial {
-      background: white;
-      padding: 15px;
-      border-left: 4px solid #f7931e;
-      margin: 10px 0;
-      border-radius: 4px;
-    }
-    .testimonial-author {
-      font-weight: bold;
-      color: #ff6b35;
-      margin-bottom: 5px;
-    }
-    .friends-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 15px;
-    }
-    .friend-card {
-      text-align: center;
-      padding: 10px;
-      background: white;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: transform 0.3s;
-    }
-    .friend-card:hover { transform: scale(1.05); }
-    .friend-avatar {
-      width: 60px;
-      height: 60px;
-      background: linear-gradient(135deg, #ff6b35, #f7931e);
-      border-radius: 50%;
-      margin: 0 auto 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 32px;
-    }
+    body { font-family: Arial, sans-serif; background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%); padding: 20px; min-height: 100vh; color:#333; }
+    .friendster-window { max-width: 980px; margin: 0 auto; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.3); }
+    .header { background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%); color: white; padding: 20px; display: flex; justify-content: space-between; align-items: center; gap:12px; flex-wrap:wrap; }
+    .logo { font-size: 32px; font-weight: bold; cursor:pointer; }
+    .nav { display: flex; gap: 8px; flex-wrap:wrap; }
+    .nav button { background:rgba(255,255,255,.12); color: white; border:1px solid rgba(255,255,255,.2); padding:8px 12px; border-radius:999px; font-size: 13px; cursor:pointer; font-weight:bold; }
+    .nav button.active,.nav button:hover { background:#fff; color:#ff6b35; }
+    .profile-section { display: grid; grid-template-columns: 260px 1fr; gap: 20px; padding: 20px; }
+    .sidebar { background: #f8f8f8; padding: 20px; border-radius: 8px; align-self:start; }
+    .profile-pic { width: 100%; aspect-ratio: 1; background: linear-gradient(135deg, #ff6b35, #f7931e); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 80px; margin-bottom: 15px; position:relative; overflow:hidden; }
+    .status-dot { position:absolute; bottom:12px; right:12px; width:18px; height:18px; border-radius:50%; background:#35c759; border:3px solid #fff; }
+    .stat { margin: 10px 0; font-size: 13px; } .stat strong { color: #ff6b35; }
+    .main-content { min-width:0; }
+    .tab-panel { display:none; } .tab-panel.active { display:block; }
+    .section { background: #f8f8f8; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+    .section h3 { color: #ff6b35; margin-bottom: 15px; border-bottom: 2px solid #ff6b35; padding-bottom: 10px; display:flex; justify-content:space-between; gap:10px; align-items:center; }
+    .testimonial { background: white; padding: 15px; border-left: 4px solid #f7931e; margin: 10px 0; border-radius: 4px; }
+    .testimonial.pending { opacity:.72; border-left-style:dashed; }
+    .testimonial-author { font-weight: bold; color: #ff6b35; margin-bottom: 5px; font-size:13px; }
+    .testimonial-actions { margin-top:8px; display:flex; gap:8px; flex-wrap:wrap; }
+    .friends-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 15px; }
+    .friend-card { text-align: center; padding: 10px; background: white; border-radius: 8px; cursor: pointer; transition: transform 0.2s, box-shadow .2s; border:1px solid #eee; }
+    .friend-card:hover { transform: translateY(-2px); box-shadow:0 4px 12px rgba(0,0,0,.08); }
+    .friend-avatar { width: 60px; height: 60px; background: linear-gradient(135deg, #ff6b35, #f7931e); border-radius: 50%; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; font-size: 32px; }
     .friend-name { font-size: 12px; font-weight: bold; }
-    .btn {
-      background: #ff6b35;
-      color: white;
-      padding: 10px 20px;
-      border: none;
-      border-radius: 5px;
-      cursor: pointer;
-      font-weight: bold;
-      margin: 5px;
-    }
-    .btn:hover { background: #f7931e; }
-    .info-box {
-      background: #fff9e6;
-      border: 3px solid #ff6b35;
-      border-radius: 10px;
-      padding: 25px;
-      margin: 20px;
-    }
+    .friend-meta { font-size:11px; color:#777; margin-top:2px; }
+    .btn { background: #ff6b35; color: white; padding: 10px 14px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; font-size:13px; }
+    .btn:hover { background: #f7931e; } .btn.secondary { background:#666; } .btn.secondary:hover { background:#555; }
+    .btn.small { padding:6px 10px; font-size:12px; }
+    .btn:disabled { opacity:.55; cursor:default; }
+    .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+    input[type=text], textarea, select { width:100%; padding:10px; border:1px solid #ccc; border-radius:6px; font:14px Arial; }
+    textarea { min-height:90px; resize:vertical; }
+    .msg-list { display:grid; gap:10px; }
+    .msg { background:#fff; border:1px solid #eee; border-radius:8px; padding:12px; cursor:pointer; }
+    .msg.unread { border-left:4px solid #ff6b35; }
+    .msg .from { font-weight:bold; color:#ff6b35; font-size:13px; }
+    .msg .subj { font-size:13px; margin:2px 0; }
+    .msg .prev { font-size:12px; color:#666; }
+    .compose { background:#fff; border:1px solid #eee; border-radius:8px; padding:14px; }
+    .gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+    .photo { background:#fff; border:1px solid #eee; border-radius:8px; overflow:hidden; }
+    .photo .img { aspect-ratio:1; display:flex; align-items:center; justify-content:center; font-size:46px; background:linear-gradient(135deg,#fff1e8,#ffe0b8); }
+    .photo .cap { padding:10px; font-size:12px; color:#555; }
+    .photo .cap b { color:#ff6b35; display:block; margin-bottom:3px; }
+    .notice { padding:10px 12px; background:#fff3cd; border:1px solid #ffe08a; border-radius:6px; font-size:12px; color:#664d03; margin-bottom:12px; }
+    .pill { display:inline-block; padding:3px 8px; border-radius:999px; background:#ffe5d6; color:#b34700; font-size:11px; font-weight:bold; }
+    .modal { position:fixed; inset:0; background:rgba(0,0,0,.45); display:none; align-items:center; justify-content:center; padding:20px; z-index:1000; }
+    .modal.open { display:flex; }
+    .modal-card { background:#fff; width:min(520px,100%); border-radius:10px; padding:20px; box-shadow:0 20px 60px rgba(0,0,0,.3); }
+    .modal-card h4 { color:#ff6b35; margin-bottom:10px; font-size:20px; }
+    .modal-card p { font-size:14px; line-height:1.6; margin:6px 0; }
+    .close-row { display:flex; justify-content:flex-end; gap:8px; margin-top:14px; }
+    .search { margin-bottom:12px; }
+    @media (max-width: 820px) { .profile-section { grid-template-columns: 1fr; } .friends-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+    @media (max-width: 560px) { body { padding:10px; } .header { padding:16px; } .logo { font-size:28px; } .profile-section { padding:14px; } .friends-grid,.gallery { grid-template-columns: repeat(2,minmax(0,1fr)); } .nav { width:100%; } .nav button { flex:1; } }
   </style>
 </head>
 <body>
   <div class="friendster-window">
     <div class="header">
-      <div class="logo">🤝 Friendster</div>
+      <div class="logo" onclick="showTab('profile')">🤝 Friendster</div>
       <div class="nav">
-        <a href="#">Home</a>
-        <a href="#">Profile</a>
-        <a href="#">Friends</a>
-        <a href="#">Messages</a>
-        <a href="#">Gallery</a>
+        <button class="active" data-tab="profile" onclick="showTab('profile')">Profile</button>
+        <button data-tab="friends" onclick="showTab('friends')">Friends</button>
+        <button data-tab="messages" onclick="showTab('messages')">Messages <span id="msgBadge" class="pill">1</span></button>
+        <button data-tab="gallery" onclick="showTab('gallery')">Gallery</button>
       </div>
     </div>
-    
+
     <div class="profile-section">
-      <div class="sidebar">
-        <div class="profile-pic">👤</div>
-        <h2 style="text-align: center; margin-bottom: 20px;">YourNameHere</h2>
-        
+      <aside class="sidebar">
+        <div class="profile-pic">👤<span class="status-dot" title="Online"></span></div>
+        <h2 style="text-align: center; margin-bottom: 16px;">xX_YourName_Xx</h2>
         <div class="stat"><strong>Age:</strong> 16</div>
         <div class="stat"><strong>Location:</strong> California, USA</div>
-        <div class="stat"><strong>Status:</strong> Single</div>
-        <div class="stat"><strong>Friends:</strong> 247</div>
-        <div class="stat"><strong>Views:</strong> 12,453</div>
-        
-        <button class="btn" style="width: 100%; margin-top: 20px;" onclick="addFriend()">
-          Add as Friend
-        </button>
-        <button class="btn" style="width: 100%; background: #666;" onclick="sendMessage()">
-          Send Message
-        </button>
-      </div>
-      
-      <div class="main-content">
-        <div class="section">
-          <h3>📝 About Me</h3>
-          <p>Hey! Welcome to my Friendster page! I love music, hanging with friends, and just living life. Add me if you're cool! 😎</p>
-          <p style="margin-top: 10px;"><strong>Interests:</strong> Music, Movies, Skateboarding, Photography</p>
-          <p><strong>Favorite Bands:</strong> Linkin Park, Good Charlotte, Sum 41</p>
-        </div>
-        
-        <div class="section">
-          <h3>💬 Testimonials (3)</h3>
-          <div class="testimonial">
-            <div class="testimonial-author">Sarah - 2 days ago</div>
-            <div>OMG best friend ever!! We have so much fun together! Love ya! 💕</div>
-          </div>
-          <div class="testimonial">
-            <div class="testimonial-author">Mike - 1 week ago</div>
-            <div>Cool dude, always down to hang. Great taste in music! 🎸</div>
-          </div>
-          <div class="testimonial">
-            <div class="testimonial-author">Jenny - 2 weeks ago</div>
-            <div>Met at the mall last week, super nice! Add me back! 😊</div>
-          </div>
-          <button class="btn" onclick="writeTestimonial()">Write Testimonial</button>
-        </div>
-        
-        <div class="section">
-          <h3>👥 Friends</h3>
-          <div class="friends-grid">
-            <div class="friend-card" onclick="viewFriend('Tom')">
-              <div class="friend-avatar">👨</div>
-              <div class="friend-name">Tom</div>
-            </div>
-            <div class="friend-card" onclick="viewFriend('Sarah')">
-              <div class="friend-avatar">👩</div>
-              <div class="friend-name">Sarah</div>
-            </div>
-            <div class="friend-card" onclick="viewFriend('Mike')">
-              <div class="friend-avatar">👦</div>
-              <div class="friend-name">Mike</div>
-            </div>
-            <div class="friend-card" onclick="viewFriend('Jenny')">
-              <div class="friend-avatar">👧</div>
-              <div class="friend-name">Jenny</div>
+        <div class="stat"><strong>Status:</strong> <span id="relStatus">Single</span></div>
+        <div class="stat"><strong>Friends:</strong> <span id="friendCount">247</span></div>
+        <div class="stat"><strong>Views:</strong> <span id="viewCount">12453</span></div>
+        <button class="btn" id="addFriendBtn" style="width: 100%; margin-top: 18px;" onclick="toggleAddFriend()">Add as Friend</button>
+        <button class="btn secondary" style="width: 100%; margin-top:8px;" onclick="openCompose('xX_YourName_Xx')">Send Message</button>
+        <div style="margin-top:14px;font-size:12px;color:#666;line-height:1.5">Tip: testimonials are public after approval, just like old Friendster.</div>
+      </aside>
+
+      <main class="main-content">
+        <section class="tab-panel active" id="tab-profile">
+          <div class="section">
+            <h3>📝 About Me <span class="pill">Profile</span></h3>
+            <p>Hey! Welcome to my Friendster page! I love music, hanging with friends, and just living life. Add me if you're cool! 😎</p>
+            <p style="margin-top: 10px;"><strong>Interests:</strong> Music, Movies, Skateboarding, Photography</p>
+            <p><strong>Favorite Bands:</strong> Linkin Park, Good Charlotte, Sum 41</p>
+            <p style="margin-top:10px"><strong>Currently listening to:</strong> <span id="nowPlaying">Blink-182 - I Miss You</span></p>
+            <div class="row" style="margin-top:12px">
+              <button class="btn small" onclick="changeSong()">Change Song</button>
+              <button class="btn small secondary" onclick="pokeProfile()">Poke</button>
             </div>
           </div>
-          <button class="btn" style="margin-top: 15px;" onclick="viewAll()">
-            View All 247 Friends
-          </button>
-        </div>
-      </div>
-    </div>
-    
-    <div class="info-box">
-      <h3 style="color: #ff6b35; margin-bottom: 15px;">🤝 Friendster (2002-2015)</h3>
-      <p><strong>Peak:</strong> 115 million users (2008)</p>
-      <p><strong>First major social network</strong> before MySpace & Facebook</p>
-      <p style="margin-top: 15px;"><strong>Key features:</strong></p>
-      <ul style="margin-left: 25px; line-height: 1.8;">
-        <li>Testimonials from friends (like recommendations)</li>
-        <li>Photo galleries with comments</li>
-        <li>Friend connections visualization</li>
-        <li>Profile customization</li>
-      </ul>
-      <p style="margin-top: 15px;"><strong>Why it died:</strong> MySpace offered better customization. Facebook was cleaner and faster. Technical problems and slow performance killed user growth.</p>
-      <p style="margin-top: 15px;"><strong>What replaced it:</strong> MySpace (2003), then Facebook (2004)</p>
-      <p style="margin-top: 15px; font-style: italic; color: #666;">💡 Friendster pioneered online social networking but couldn't scale. Its legacy lives on in every social network today!</p>
+
+          <div class="section">
+            <h3>💬 Testimonials <span id="testimonialCount" class="pill">3</span></h3>
+            <div id="testimonialList"></div>
+            <div style="margin-top:14px;background:#fff;padding:14px;border-radius:8px;border:1px solid #eee">
+              <h4 style="font-size:14px;color:#ff6b35;margin-bottom:8px">Write a testimonial</h4>
+              <input id="testimonialName" type="text" placeholder="Your name" maxlength="24" style="margin-bottom:8px">
+              <textarea id="testimonialText" placeholder="Say something nice... (public after approval)" maxlength="180"></textarea>
+              <div class="row" style="margin-top:8px"><button class="btn small" onclick="writeTestimonial()">Submit Testimonial</button><span id="testimonialMsg" style="font-size:12px;color:#666"></span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="tab-friends">
+          <div class="section">
+            <h3>👥 Friends <span class="pill" id="friendsLabel">247 friends</span></h3>
+            <div class="search"><input id="friendSearch" type="text" placeholder="Search friends by name..." oninput="renderFriends()"></div>
+            <div class="friends-grid" id="friendsGrid"></div>
+            <div class="row" style="margin-top:14px">
+              <button class="btn small" onclick="loadMoreFriends()">Load More</button>
+              <span id="friendsShown" style="font-size:12px;color:#666"></span>
+            </div>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="tab-messages">
+          <div class="section">
+            <h3>📧 Inbox <span class="pill" id="inboxCount">1 unread</span></h3>
+            <div class="msg-list" id="msgList"></div>
+          </div>
+          <div class="section">
+            <h3>✍️ Compose Message</h3>
+            <div class="compose">
+              <label style="font-size:12px;color:#666;display:block;margin-bottom:4px">To</label>
+              <input id="composeTo" type="text" placeholder="Friend name">
+              <label style="font-size:12px;color:#666;display:block;margin:10px 0 4px">Subject</label>
+              <input id="composeSubj" type="text" placeholder="What's up?">
+              <label style="font-size:12px;color:#666;display:block;margin:10px 0 4px">Message</label>
+              <textarea id="composeBody" placeholder="Write your message..."></textarea>
+              <div class="row" style="margin-top:10px"><button class="btn small" onclick="sendMessage()">Send</button><span id="composeMsg" style="font-size:12px;color:#666"></span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="tab-gallery">
+          <div class="section">
+            <h3>📸 Photo Gallery <span class="pill">6 photos</span></h3>
+            <div class="notice">Friendster galleries were for blurry party pics, mirror selfies, and aggressively cropped group shots.</div>
+            <div class="gallery" id="galleryGrid"></div>
+          </div>
+        </section>
+      </main>
     </div>
   </div>
-  
+
+  <div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+    <div class="modal-card">
+      <h4 id="modalTitle"></h4>
+      <div id="modalBody"></div>
+      <div class="close-row"><button class="btn small secondary" onclick="closeModal()">Close</button></div>
+    </div>
+  </div>
+
   <script>
-    function addFriend() {
-      alert('🤝 Friend Request Sent!\n\nWaiting for approval...\n\n(Remember when you had to WAIT for people to accept? No instant follows!)');
+    const state = {
+      tab: 'profile',
+      friendRequested: false,
+      views: 12453,
+      friends: [
+        {name:'Tom', icon:'👨', meta:'Online now'}, {name:'Sarah', icon:'👩', meta:'Last seen 5m ago'},
+        {name:'Mike', icon:'👦', meta:'Skate park'}, {name:'Jenny', icon:'👧', meta:'At the mall'},
+        {name:'Chris', icon:'🧑', meta:'Listening to emo'}, {name:'Ashley', icon:'👱‍♀️', meta:'BRB'},
+        {name:'Brandon', icon:'🧔', meta:'New pics up'}, {name:'Megan', icon:'👩‍🎤', meta:'Band practice'},
+        {name:'Josh', icon:'👨‍🎤', meta:'Away'}, {name:'Lindsey', icon:'👩‍🦰', meta:'Online now'},
+        {name:'Ryan', icon:'🧑‍💻', meta:'Coding MySpace? traitor'}, {name:'Brittany', icon:'👸', meta:'Shopping'}
+      ],
+      friendsVisible: 8,
+      testimonials: [
+        {author:'Sarah', time:'2 days ago', text:'OMG best friend ever!! We have so much fun together! Love ya! 💕', approved:true},
+        {author:'Mike', time:'1 week ago', text:'Cool dude, always down to hang. Great taste in music! 🎸', approved:true},
+        {author:'Jenny', time:'2 weeks ago', text:'Met at the mall last week, super nice! Add me back! 😊', approved:true}
+      ],
+      messages: [
+        {from:'Tom', subject:'Are you on tonight?', preview:'yo you signing on AIM later?', body:'yo you signing on AIM later? i got new pics from the show.', time:'10:42 PM', unread:true},
+        {from:'Sarah', subject:'Re: weekend', preview:'that was so fun!!', body:'that was so fun!! we should do it again next weekend. also approve my testimonial lol', time:'Yesterday', unread:false}
+      ],
+      gallery: [
+        {icon:'🎸', title:'Garage Band', cap:'we sound bad but loud'},
+        {icon:'🛹', title:'Skate Spot', cap:'landed it on the 3rd try'},
+        {icon:'🌅', title:'Beach Day', cap:'disposable camera vibes'},
+        {icon:'🎧', title:'New Headphones', cap:'burned a fresh mix CD'},
+        {icon:'🍕', title:'Pizza Night', cap:'no pineapple allowed'},
+        {icon:'📷', title:'Mirror Selfie', cap:'flash on, obviously'}
+      ],
+      songs: ['Blink-182 - I Miss You','My Chemical Romance - Helena','Linkin Park - Numb','Green Day - Boulevard of Broken Dreams','Sum 41 - Pieces']
+    };
+
+    function $(id){ return document.getElementById(id); }
+    function esc(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+    function showTab(tab){
+      state.tab = tab;
+      document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active', b.dataset.tab===tab));
+      document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('active', p.id==='tab-'+tab));
+      if(tab==='friends') renderFriends();
+      if(tab==='messages') renderMessages();
+      if(tab==='gallery') renderGallery();
     }
-    
-    function sendMessage() {
-      alert('📧 New Message\n\nTo: YourNameHere\n\nType your message...\n\n(Friendster messaging was basically email but slower)');
+
+    function toggleAddFriend(){
+      const btn = $('addFriendBtn');
+      if(state.friendRequested){ btn.textContent='Add as Friend'; btn.disabled=false; state.friendRequested=false; $('composeMsg').textContent=''; openModal('Friend Request Canceled','<p>You withdrew the friend request. The social drama is palpable.</p>'); return; }
+      state.friendRequested = true;
+      btn.textContent='Friend Request Sent';
+      btn.disabled = true;
+      openModal('🤝 Friend Request Sent','<p>Your friend request is pending approval.</p><p style="color:#666;font-size:13px">Remember when you had to wait for people to accept? No instant follows.</p>');
     }
-    
-    function writeTestimonial() {
-      const testimonial = prompt('Write a testimonial:\n\n(This will appear on their profile for everyone to see!)');
-      if (testimonial) {
-        alert('✅ Testimonial Posted!\n\n"' + testimonial + '"\n\nWaiting for approval...\n\n(Yes, they had to APPROVE your testimonial first!)');
-      }
+
+    function openCompose(to){
+      showTab('messages');
+      $('composeTo').value = to || '';
+      $('composeSubj').focus();
     }
-    
-    function viewFriend(name) {
-      alert(`👤 ${name}'s Profile\n\nFriends: ${Math.floor(Math.random() * 500 + 50)}\nTestimonials: ${Math.floor(Math.random() * 20 + 1)}\n\nLoading... (Friendster was SLOW)`);
+
+    function sendMessage(){
+      const to = $('composeTo').value.trim();
+      const subj = $('composeSubj').value.trim() || '(no subject)';
+      const body = $('composeBody').value.trim();
+      if(!to || !body){ $('composeMsg').textContent='To and message are required.'; return; }
+      state.messages.unshift({from:'You → '+to, subject:subj, preview:body.slice(0,40), body, time:'Just now', unread:false, sent:true});
+      $('composeTo').value=''; $('composeSubj').value=''; $('composeBody').value='';
+      $('composeMsg').textContent='Message sent (eventually).';
+      setTimeout(()=>$('composeMsg').textContent='',2000);
+      renderMessages();
     }
-    
-    function viewAll() {
-      alert('📋 All 247 Friends\n\nLoading all friends...\n\n⏳ This might take a while...\n\n(Friendster\'s slow performance was legendary!)');
+
+    function renderMessages(){
+      const list = $('msgList');
+      const unread = state.messages.filter(m=>m.unread).length;
+      $('msgBadge').textContent = unread;
+      $('msgBadge').style.display = unread ? 'inline-block' : 'none';
+      $('inboxCount').textContent = unread + ' unread';
+      list.innerHTML = state.messages.map((m,i)=>`
+        <div class="msg ${m.unread?'unread':''}" onclick="openMessage(${i})">
+          <div class="from">${esc(m.from)} <span style="color:#888;font-weight:normal">· ${esc(m.time)}</span></div>
+          <div class="subj">${esc(m.subject)}</div>
+          <div class="prev">${esc(m.preview)}</div>
+        </div>`).join('');
     }
+
+    function openMessage(i){
+      const m = state.messages[i]; if(!m) return;
+      m.unread = false;
+      renderMessages();
+      openModal(esc(m.subject), `<p><b>From:</b> ${esc(m.from)}</p><p><b>Time:</b> ${esc(m.time)}</p><p style="margin-top:10px;white-space:pre-wrap">${esc(m.body)}</p><div class="close-row" style="justify-content:flex-start;padding:0;margin-top:12px"><button class="btn small" onclick="closeModal();openCompose('${esc(m.from.replace('You → ',''))}')">Reply</button></div>`);
+    }
+
+    function renderTestimonials(){
+      const list = $('testimonialList');
+      list.innerHTML = state.testimonials.map((t,i)=>`
+        <div class="testimonial ${t.approved?'':'pending'}">
+          <div class="testimonial-author">${esc(t.author)} - ${esc(t.time)} ${t.approved?'':'<span class="pill">Pending approval</span>'}</div>
+          <div>${esc(t.text)}</div>
+          ${!t.approved ? `<div class="testimonial-actions"><button class="btn small" onclick="approveTestimonial(${i})">Approve</button><button class="btn small secondary" onclick="rejectTestimonial(${i})">Reject</button></div>` : ''}
+        </div>`).join('');
+      $('testimonialCount').textContent = state.testimonials.filter(t=>t.approved).length + ' approved';
+    }
+
+    function writeTestimonial(){
+      const name = $('testimonialName').value.trim() || 'Anonymous';
+      const text = $('testimonialText').value.trim();
+      if(!text){ $('testimonialMsg').textContent='Write something first.'; return; }
+      state.testimonials.unshift({author:name, time:'Just now', text, approved:false});
+      $('testimonialName').value=''; $('testimonialText').value='';
+      $('testimonialMsg').textContent='Submitted for approval.';
+      setTimeout(()=>$('testimonialMsg').textContent='',2000);
+      renderTestimonials();
+    }
+    function approveTestimonial(i){ state.testimonials[i].approved=true; state.testimonials[i].time='Just now'; renderTestimonials(); }
+    function rejectTestimonial(i){ state.testimonials.splice(i,1); renderTestimonials(); }
+
+    function renderFriends(){
+      const q = $('friendSearch').value.toLowerCase().trim();
+      const filtered = state.friends.filter(f=>f.name.toLowerCase().includes(q));
+      const shown = filtered.slice(0, state.friendsVisible);
+      $('friendsGrid').innerHTML = shown.map(f=>`
+        <div class="friend-card" onclick="viewFriend('${esc(f.name)}')">
+          <div class="friend-avatar">${f.icon}</div>
+          <div class="friend-name">${esc(f.name)}</div>
+          <div class="friend-meta">${esc(f.meta)}</div>
+        </div>`).join('') || '<div style="font-size:13px;color:#666">No friends match that search.</div>';
+      $('friendsShown').textContent = `Showing ${Math.min(shown.length, filtered.length)} of ${filtered.length} matches`;
+      $('friendsLabel').textContent = state.friends.length + ' friends';
+      $('friendCount').textContent = 247 + (state.friendRequested?0:0);
+    }
+    function loadMoreFriends(){ state.friendsVisible = Math.min(state.friends.length, state.friendsVisible + 4); renderFriends(); }
+    function viewFriend(name){
+      const f = state.friends.find(x=>x.name===name);
+      openModal(`👤 ${name}'s Profile`, `<p><b>Status:</b> ${esc(f?f.meta:'Unknown')}</p><p><b>Friends:</b> ${Math.floor(Math.random()*400+50)}</p><p><b>Testimonials:</b> ${Math.floor(Math.random()*20+1)}</p><p style="color:#666;font-size:13px">Loading... (Friendster was famously slow.)</p><div class="close-row" style="justify-content:flex-start;padding:0;margin-top:12px"><button class="btn small" onclick="closeModal();openCompose('${esc(name)}')">Message ${esc(name)}</button></div>`);
+    }
+
+    function renderGallery(){
+      $('galleryGrid').innerHTML = state.gallery.map(g=>`
+        <div class="photo"><div class="img">${g.icon}</div><div class="cap"><b>${esc(g.title)}</b>${esc(g.cap)}</div></div>`).join('');
+    }
+
+    function openModal(title, body){ $('modalTitle').innerHTML = title; $('modalBody').innerHTML = body; $('modal').classList.add('open'); }
+    function closeModal(){ $('modal').classList.remove('open'); }
+    function pokeProfile(){ openModal('👉 Poke!','<p>You poked xX_YourName_Xx. They will be mildly confused, as tradition dictates.</p>'); }
+    function changeSong(){ const s = state.songs[Math.floor(Math.random()*state.songs.length)]; $('nowPlaying').textContent=s; }
+
+    // initial
+    $('viewCount').textContent = (state.views + Math.floor(Math.random()*20)).toLocaleString();
+    renderTestimonials(); renderFriends(); renderMessages(); renderGallery();
   </script>
 
-<!-- back-to-museum -->
-<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+  <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
 </body>
 </html>

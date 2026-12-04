@@ -2,43 +2,171 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Addicting Games</title>
+<title>Addicting Games - Play Free Online Games</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,sans-serif;background:#1a1a1a;color:#fff}
-.top{background:#ff6600;padding:10px 16px;display:flex;align-items:center;gap:16px}.logo{font-size:28px;font-weight:900;color:#fff;text-shadow:1px 1px 0 #000}.logo span{color:#ffe000}
-.top input{flex:1;max-width:360px;padding:8px 10px;border-radius:4px;border:0}
-nav{background:#333;padding:8px 16px;display:flex;gap:14px;font-size:13px}nav a{color:#ffd27a;text-decoration:none;font-weight:bold}
-.wrap{display:grid;grid-template-columns:220px 1fr 260px;gap:14px;padding:14px;max-width:1400px;margin:0 auto}
-.panel{background:#242424;border:1px solid #444;border-radius:6px;overflow:hidden}.panel h3{background:#ff6600;color:#000;padding:8px 10px;font-size:13px}
-.panel ul{list-style:none}.panel li{padding:8px 10px;border-bottom:1px solid #333;font-size:13px;cursor:pointer}.panel li:hover{background:#333}
-.game{background:#111;border:2px solid #ff6600;border-radius:6px;padding:10px}.game h1{font-size:22px;margin-bottom:8px;color:#ffe000}
-#stage{width:100%;max-width:720px;aspect-ratio:4/3;background:#000;display:block;border:1px solid #555;margin:0 auto}
-.meta{display:flex;gap:12px;margin-top:8px;font-size:12px;color:#ccc}.btn{background:#ff6600;color:#000;border:0;padding:8px 12px;font-weight:bold;border-radius:4px;cursor:pointer}
-.side .card{padding:10px;border-bottom:1px solid #333;font-size:13px}.thumb{height:72px;background:linear-gradient(135deg,#444,#222);border-radius:4px;margin-bottom:6px;display:flex;align-items:center;justify-content:center;color:#ff6600;font-weight:bold}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#1a1a1a;--panel:#242424;--line:#444;--orange:#ff6600;--yellow:#ffe000}
+body{font-family:Arial,sans-serif;background:var(--bg);color:#fff;min-height:100vh}
+.top{background:var(--orange);padding:10px 16px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:30}
+.logo{font-size:30px;font-weight:900;color:#fff;text-shadow:1px 1px 0 #000;cursor:pointer}.logo span{color:var(--yellow)}
+.top input{flex:1;max-width:420px;padding:9px 10px;border-radius:4px;border:0}
+.btn{background:var(--orange);color:#000;border:0;padding:8px 12px;font-weight:bold;border-radius:4px;cursor:pointer}
+.btn.alt{background:#333;color:#fff;border:1px solid #555}.btn.alt.active,.btn.alt:hover{border-color:var(--orange);color:var(--yellow)}
+nav{background:#333;padding:8px 16px;display:flex;gap:10px;font-size:13px;flex-wrap:wrap}
+nav button{background:none;border:none;color:#ffd27a;font-weight:bold;cursor:pointer;padding:4px 6px;border-radius:4px}
+nav button.on,nav button:hover{background:#444;color:#fff}
+.wrap{display:grid;grid-template-columns:230px minmax(0,1fr) 280px;gap:14px;padding:14px;max-width:1450px;margin:0 auto}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.panel h3{background:var(--orange);color:#000;padding:8px 10px;font-size:13px}
+.panel ul{list-style:none}.panel li{padding:9px 10px;border-bottom:1px solid #333;font-size:13px;cursor:pointer;display:flex;justify-content:space-between}
+.panel li:hover,.panel li.on{background:#333}
+.game{background:#111;border:2px solid var(--orange);border-radius:6px;padding:12px;min-width:0}
+.game h1{font-size:24px;margin-bottom:4px;color:var(--yellow)}.sub{font-size:13px;color:#bbb;margin-bottom:10px}
+.stage-wrap{background:#000;border:1px solid #555;border-radius:4px;overflow:hidden;max-width:760px;margin:0 auto}
+canvas{width:100%;max-width:760px;aspect-ratio:4/3;background:#000;display:block}
+.meta{display:flex;gap:10px;margin-top:10px;font-size:12px;color:#ccc;flex-wrap:wrap;align-items:center}
+.meta .sp{flex:1}
+.side .card{padding:10px;border-bottom:1px solid #333;font-size:13px;cursor:pointer}.side .card:hover,.side .card.on{background:#303030}
+.thumb{height:72px;background:linear-gradient(135deg,#444,#222);border-radius:4px;margin-bottom:6px;display:flex;align-items:center;justify-content:center;color:var(--orange);font-weight:bold;font-size:24px}
+.small{font-size:11px;color:#aaa;margin-top:2px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.stat{background:#1b1b1b;border:1px solid #333;padding:8px;border-radius:4px;text-align:center}.stat b{display:block;color:var(--yellow);font-size:18px}
+.how{margin-top:10px;background:#1b1b1b;border:1px solid #333;padding:10px;border-radius:4px;font-size:12px;color:#ddd;line-height:1.5}
+.fav{color:#999}.fav.on{color:var(--yellow)}
+.toast{position:fixed;right:14px;bottom:14px;background:#333;border:1px solid #555;padding:10px 12px;border-radius:6px;z-index:40;opacity:0;transform:translateY(8px);transition:.2s;font-size:13px}.toast.show{opacity:1;transform:none}
+@media (max-width:1100px){.wrap{grid-template-columns:220px 1fr}.side{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.side h3{grid-column:1/-1}.side .card{border-right:1px solid #333}}
+@media (max-width:760px){.wrap{grid-template-columns:1fr}.top{flex-wrap:wrap}.top input{max-width:none;width:100%;order:3}.logo{font-size:26px}}
 </style>
 </head>
 <body>
-<div class="top"><div class="logo">Addicting<span>Games</span></div><input placeholder="Search games..."><button class="btn">Search</button></div>
-<nav><a href="#">Action</a><a href="#">Puzzle</a><a href="#">Sports</a><a href="#">Strategy</a><a href="#">Multiplayer</a><a href="#">Classics</a></nav>
+<div class="top"><div class="logo" onclick="setCategory('All')">Addicting<span>Games</span></div><input id="search" placeholder="Search games..." aria-label="Search games"><button class="btn" onclick="applySearch()">Search</button></div>
+<nav id="nav"></nav>
 <div class="wrap">
-  <aside class="panel"><h3>Categories</h3><ul><li>🔥 Top Games</li><li>🏎️ Racing</li><li>🧩 Puzzle</li><li>⚔️ Action</li><li>🏀 Sports</li><li>🛡️ Tower Defense</li><li>👾 Arcade</li></ul></aside>
-  <main class="game"><h1>Bubble Spinner</h1><canvas id="stage" width="720" height="540"></canvas><div class="meta"><span>⭐ 4.6/5</span><span>Plays: 12,483,291</span><span>Controls: Mouse to aim, click to shoot</span><button class="btn" onclick="reset()">Restart</button></div></main>
-  <aside class="panel side"><h3>More Games</h3><div class="card"><div class="thumb">Bloons</div>Pop balloons before they escape!</div><div class="card"><div class="thumb">Kitten Cannon</div>Launch for distance and upgrades.</div><div class="card"><div class="thumb">Clear Vision</div>Stick-figure sniper classic.</div></aside>
+  <aside class="panel"><h3>Categories</h3><ul id="cats"></ul></aside>
+  <main class="game">
+    <h1 id="gameTitle">Bubble Spinner</h1>
+    <div class="sub" id="gameSub">Aim, shoot, and clear the bubble field.</div>
+    <div class="stage-wrap"><canvas id="stage" width="720" height="540"></canvas></div>
+    <div class="meta">
+      <span id="rating">⭐ 4.6/5</span><span id="plays">Plays: 12,483,291</span><span id="controls">Mouse/touch to aim, click/tap to shoot</span>
+      <div class="sp"></div>
+      <button class="btn alt" id="pauseBtn">Pause</button>
+      <button class="btn" id="restartBtn">Restart</button>
+      <button class="btn alt" id="favBtn">☆ Favorite</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="score">0</b>Score</div>
+      <div class="stat"><b id="high">0</b>High Score</div>
+      <div class="stat"><b id="status">Ready</b>Status</div>
+    </div>
+    <div class="how" id="how"></div>
+  </main>
+  <aside class="panel side"><h3>More Games</h3><div id="gameList"></div></aside>
 </div>
+<div class="toast" id="toast"></div>
 <script>
-const c=document.getElementById('stage'),x=c.getContext('2d');let bubbles=[],shooter,proj,score=0,colors=['#ff4757','#2ed573','#1e90ff','#ffa502','#e056fd'];
-function reset(){bubbles=[];score=0;proj=null;for(let r=0;r<5;r++)for(let i=0;i<10;i++){bubbles.push({x:55+i*65+(r%2?32:0),y:55+r*56,r:24,color:colors[(r+i)%colors.length]});}shooter={x:360,y:500,angle:-Math.PI/2,next:colors[Math.floor(Math.random()*colors.length)]};}
-function draw(){x.clearRect(0,0,c.width,c.height);x.fillStyle='#0a1020';x.fillRect(0,0,c.width,c.height);bubbles.forEach(b=>{x.beginPath();x.arc(b.x,b.y,b.r,0,Math.PI*2);x.fillStyle=b.color;x.fill();x.strokeStyle='rgba(255,255,255,.25)';x.stroke();});
-x.save();x.translate(shooter.x,shooter.y);x.rotate(shooter.angle);x.fillStyle='#888';x.fillRect(-6,-60,12,60);x.restore();
-x.beginPath();x.arc(shooter.x,shooter.y,28,0,Math.PI*2);x.fillStyle=shooter.next;x.fill();
-if(proj){x.beginPath();x.arc(proj.x,proj.y,20,0,Math.PI*2);x.fillStyle=proj.color;x.fill();}
-x.fillStyle='#fff';x.font='20px Arial';x.fillText('Score: '+score,20,30);}
-function step(){if(proj){proj.x+=proj.vx;proj.y+=proj.vy;if(proj.x<20||proj.x>700)proj.vx*=-1;let hit=bubbles.find(b=>Math.hypot(b.x-proj.x,b.y-proj.y)<42);if(hit||proj.y<20){bubbles.push({x:proj.x,y:Math.max(30,proj.y),r:24,color:proj.color});score+=10;proj=null;shooter.next=colors[Math.floor(Math.random()*colors.length)];}}
-draw();requestAnimationFrame(step);}c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();shooter.angle=Math.atan2((e.clientY-r.top)*(c.height/r.height)-shooter.y,(e.clientX-r.left)*(c.width/r.width)-shooter.x);});
-c.addEventListener('click',()=>{if(proj)return;proj={x:shooter.x,y:shooter.y-30,vx:Math.cos(shooter.angle)*9,vy:Math.sin(shooter.angle)*9,color:shooter.next};});reset();step();
-</script>
+const categories=['All','Action','Puzzle','Sports','Strategy','Arcade'];
+const games=[
+  {id:'bubble',title:'Bubble Spinner',cat:'Puzzle',rating:'4.6/5',plays:12483291,emoji:'🫧',desc:'Aim, shoot, and clear the bubble field before it crowds you out.',controls:'Aim with mouse/touch. Click/tap to shoot. Match 3+ same-color bubbles.',how:'Shoot bubbles into the cluster. When 3+ of the same color touch, they pop for points. Don\'t let the stack reach the bottom.'},
+  {id:'catch',title:'Pixel Catch',cat:'Arcade',rating:'4.4/5',plays:8422100,emoji:'🧺',desc:'Catch falling coins, dodge bombs, and chase a high score.',controls:'Move with mouse/touch or ← → keys.',how:'Catch coins for +10 points. Bombs cost a life. You have 3 lives — survive as long as you can.'},
+  {id:'pong',title:'Paddle Panic',cat:'Sports',rating:'4.2/5',plays:5310440,emoji:'🏓',desc:'Classic paddle defense with accelerating ball speed.',controls:'Move paddle with mouse/touch or ← → keys.',how:'Keep the ball in play. Every hit increases score and speed. Miss it and you lose a life.'}
+];
+let selectedCat='All', query='', current='bubble', paused=false, favs={}, highs={bubble:0,catch:0,pong:0};
+const c=document.getElementById('stage'), x=c.getContext('2d');
+const $=id=>document.getElementById(id);
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),1700);}
+function saveHigh(id,val){highs[id]=Math.max(highs[id]||0,val);$('high').textContent=highs[id];}
+function filteredGames(){return games.filter(g=>(selectedCat==='All'||g.cat===selectedCat)&&(!query||g.title.toLowerCase().includes(query)||g.desc.toLowerCase().includes(query)));}
 
-<!-- back-to-museum -->
+function renderNav(){ $('nav').innerHTML=categories.map(cat=>`<button class="${selectedCat===cat?'on':''}" onclick="setCategory('${cat}')">${cat}</button>`).join(''); }
+function renderCats(){ $('cats').innerHTML=categories.map(cat=>{const count=games.filter(g=>cat==='All'||g.cat===cat).length;return `<li class="${selectedCat===cat?'on':''}" onclick="setCategory('${cat}')"><span>${cat==='All'?'🔥 Top Games':cat}</span><span style="color:#999">${count}</span></li>`;}).join(''); }
+function setCategory(cat){selectedCat=cat;renderNav();renderCats();renderList();toast('Category: '+cat);}
+function applySearch(){query=$('search').value.trim().toLowerCase();renderList();toast(query?`Searching "${$('search').value.trim()}"`:'Search cleared');}
+$('search').addEventListener('keydown',e=>{if(e.key==='Enter')applySearch();});
+function renderList(){const list=filteredGames();$('gameList').innerHTML=list.map(g=>`<div class="card ${g.id===current?'on':''}" onclick="selectGame('${g.id}')"><div class="thumb">${g.emoji}</div><div style="display:flex;justify-content:space-between;gap:8px"><strong>${g.title}</strong><span class="fav ${favs[g.id]?'on':''}">${favs[g.id]?'★':'☆'}</span></div><div class="small">${g.cat} • ⭐ ${g.rating}</div><div class="small">${g.desc}</div></div>`).join('')||'<div style="padding:12px;color:#bbb">No games match.</div>';}
+function selectGame(id){current=id;paused=false;$('pauseBtn').textContent='Pause';const g=games.find(x=>x.id===id);$('gameTitle').textContent=g.title;$('gameSub').textContent=g.desc;$('rating').textContent='⭐ '+g.rating;$('plays').textContent='Plays: '+g.plays.toLocaleString();$('controls').textContent=g.controls;$('how').innerHTML='<b>How to play:</b> '+g.how;$('favBtn').textContent=favs[id]?'★ Favorited':'☆ Favorite';$('favBtn').classList.toggle('active',!!favs[id]);$('high').textContent=highs[id]||0;startGame(id);renderList();}
+$('favBtn').onclick=()=>{favs[current]=!favs[current];$('favBtn').textContent=favs[current]?'★ Favorited':'☆ Favorite';$('favBtn').classList.toggle('active',!!favs[current]);renderList();toast(favs[current]?'Added to favorites':'Removed from favorites');};
+$('pauseBtn').onclick=()=>{paused=!paused;$('pauseBtn').textContent=paused?'Resume':'Pause';$('status').textContent=paused?'Paused':'Playing';};
+$('restartBtn').onclick=()=>{paused=false;$('pauseBtn').textContent='Pause';startGame(current);toast('Game restarted');};
+
+/* Shared input */
+let pointer={x:360,y:270,down:false};
+function pos(e){const r=c.getBoundingClientRect();const t=e.touches?e.touches[0]:e;return {x:(t.clientX-r.left)*(c.width/r.width),y:(t.clientY-r.top)*(c.height/r.height)};}
+c.addEventListener('mousemove',e=>pointer=pos(e));
+c.addEventListener('touchmove',e=>{pointer=pos(e);e.preventDefault();},{passive:false});
+c.addEventListener('mousedown',e=>{pointer=pos(e);pointer.down=true;handleAction();});
+c.addEventListener('touchstart',e=>{pointer=pos(e);pointer.down=true;handleAction();e.preventDefault();},{passive:false});
+window.addEventListener('mouseup',()=>pointer.down=false);
+window.addEventListener('touchend',()=>pointer.down=false);
+window.addEventListener('keydown',e=>{keys[e.key]=true;if(['ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();if(e.key===' '&&current!=='bubble')handleAction();});
+window.addEventListener('keyup',e=>keys[e.key]=false);
+let keys={};
+
+/* Games */
+let game={mode:'bubble'}; let raf;
+function startGame(id){cancelAnimationFrame(raf);if(id==='bubble')initBubble();if(id==='catch')initCatch();if(id==='pong')initPong();$('status').textContent='Playing';$('score').textContent=game.score||0;loop();}
+function handleAction(){if(paused)return;if(game.mode==='bubble')shootBubble();if(game.mode==='pong'&&game.over)initPong();if(game.mode==='catch'&&game.over)initCatch();}
+
+/* Bubble Spinner-ish */
+function initBubble(){game={mode:'bubble',score:0,bubbles:[],proj:null,colors:['#ff4757','#2ed573','#1e90ff','#ffa502','#e056fd','#00cec9'],angle:-Math.PI/2,next:null,over:false};for(let r=0;r<6;r++)for(let i=0;i<10;i++){game.bubbles.push({x:55+i*65+(r%2?32:0),y:55+r*52,r:24,color:game.colors[(r+i)%game.colors.length]});}game.next=randColor();}
+function randColor(){const present=[...new Set(game.bubbles.map(b=>b.color))];const pool=present.length?present:game.colors;return pool[Math.floor(Math.random()*pool.length)];}
+function shootBubble(){if(game.proj||game.over)return;game.proj={x:360,y:500,vx:Math.cos(game.angle)*10,vy:Math.sin(game.angle)*10,color:game.next};}
+function updateBubble(){game.angle=Math.atan2(pointer.y-500,pointer.x-360);game.angle=Math.max(-Math.PI+0.2,Math.min(-0.2,game.angle));
+  if(game.proj){game.proj.x+=game.proj.vx;game.proj.y+=game.proj.vy;if(game.proj.x<24||game.proj.x>696)game.proj.vx*=-1;
+    let hit=game.bubbles.find(b=>Math.hypot(b.x-game.proj.x,b.y-game.proj.y)<44);
+    if(hit||game.proj.y<24){const p={x:game.proj.x,y:Math.max(28,game.proj.y),r:24,color:game.proj.color};game.bubbles.push(p);game.proj=null;resolveBubbles(p);game.next=randColor();if(game.bubbles.some(b=>b.y>470)){game.over=true;$('status').textContent='Game Over';toast('Stack reached bottom! Restart to try again.');}}
+  }
+}
+function resolveBubbles(start){const same=game.bubbles.filter(b=>b.color===start.color);const cluster=[];const q=[start];const seen=new Set();
+  while(q.length){const b=q.pop();const k=b.x+','+b.y+','+b.color;if(seen.has(k))continue;seen.add(k);cluster.push(b);same.forEach(n=>{if(Math.hypot(n.x-b.x,n.y-b.y)<54&&!seen.has(n.x+','+n.y+','+n.color))q.push(n);});}
+  if(cluster.length>=3){cluster.forEach(b=>{const i=game.bubbles.indexOf(b);if(i>-1)game.bubbles.splice(i,1);});game.score+=cluster.length*10;saveHigh('bubble',game.score);$('score').textContent=game.score;$('status').textContent='Combo +'+(cluster.length*10);if(!game.bubbles.length){game.over=true;$('status').textContent='You Win!';toast('Board cleared! Legendary.');}}
+}
+function drawBubble(){x.clearRect(0,0,c.width,c.height);const g=x.createLinearGradient(0,0,0,c.height);g.addColorStop(0,'#0a1020');g.addColorStop(1,'#120d22');x.fillStyle=g;x.fillRect(0,0,c.width,c.height);
+  x.strokeStyle='rgba(255,255,255,.08)';for(let i=0;i<12;i++){x.beginPath();x.arc(360,500,60+i*35,Math.PI,0);x.stroke();}
+  game.bubbles.forEach(b=>{x.beginPath();x.arc(b.x,b.y,b.r,0,Math.PI*2);x.fillStyle=b.color;x.fill();x.strokeStyle='rgba(255,255,255,.25)';x.stroke();x.fillStyle='rgba(255,255,255,.18)';x.beginPath();x.arc(b.x-7,b.y-8,7,0,Math.PI*2);x.fill();});
+  x.save();x.translate(360,500);x.rotate(game.angle);x.fillStyle='#888';x.fillRect(-6,-70,12,70);x.restore();
+  x.beginPath();x.arc(360,500,28,0,Math.PI*2);x.fillStyle=game.next;x.fill();x.strokeStyle='#fff3';x.stroke();
+  if(game.proj){x.beginPath();x.arc(game.proj.x,game.proj.y,22,0,Math.PI*2);x.fillStyle=game.proj.color;x.fill();}
+  if(game.over){overlay(game.bubbles.length?'Game Over':'Board Cleared!','Press Restart');}
+}
+
+/* Catch */
+function initCatch(){game={mode:'catch',score:0,lives:3,paddle:{x:310,w:120,h:18},items:[],spawn:0,over:false};}
+function updateCatch(){const p=game.paddle;p.x=Math.max(0,Math.min(c.width-p.w,pointer.x-p.w/2));if(keys.ArrowLeft)p.x=Math.max(0,p.x-8);if(keys.ArrowRight)p.x=Math.min(c.width-p.w,p.x+8);
+  game.spawn++;if(game.spawn>35){game.spawn=0;const bomb=Math.random()<0.22;game.items.push({x:30+Math.random()*660,y:-20,vy:2.6+Math.random()*2.2+game.score/300,r:18,bomb});}
+  game.items.forEach(it=>it.y+=it.vy);
+  game.items=game.items.filter(it=>{const hit=it.y+it.r>500&&it.y-it.r<520&&it.x>p.x&&it.x<p.x+p.w;if(hit){if(it.bomb){game.lives--; $('status').textContent='Ouch! -1 life'; if(game.lives<=0){game.over=true;$('status').textContent='Game Over';}} else {game.score+=10;saveHigh('catch',game.score);$('score').textContent=game.score;} return false;} if(it.y>560){if(!it.bomb){/* miss */} return false;} return true;});
+}
+function drawCatch(){x.clearRect(0,0,c.width,c.height);const g=x.createLinearGradient(0,0,0,c.height);g.addColorStop(0,'#1b2740');g.addColorStop(1,'#090d16');x.fillStyle=g;x.fillRect(0,0,c.width,c.height);
+  for(let i=0;i<40;i++){x.fillStyle='rgba(255,255,255,.4)';x.fillRect((i*97)%720,(i*53)%300,2,2);} 
+  game.items.forEach(it=>{x.font='28px serif';x.textAlign='center';x.textBaseline='middle';x.fillText(it.bomb?'💣':'💰',it.x,it.y);});
+  x.fillStyle='#ffb347';x.fillRect(game.paddle.x,500,game.paddle.w,game.paddle.h);x.fillStyle='#fff3';x.fillRect(game.paddle.x,500,game.paddle.w,4);
+  x.fillStyle='#fff';x.font='20px Arial';x.textAlign='left';x.fillText('Lives: '+'❤'.repeat(game.lives)+'♡'.repeat(Math.max(0,3-game.lives)),20,34);
+  if(game.over)overlay('Game Over','Click/tap or Restart');
+}
+
+/* Pong */
+function initPong(){game={mode:'pong',score:0,lives:3,paddle:{x:300,w:130,h:16},ball:{x:360,y:260,vx:4,vy:4,r:10},over:false};}
+function updatePong(){const p=game.paddle;p.x=Math.max(0,Math.min(c.width-p.w,pointer.x-p.w/2));if(keys.ArrowLeft)p.x=Math.max(0,p.x-9);if(keys.ArrowRight)p.x=Math.min(c.width-p.w,p.x+9);
+  const b=game.ball;b.x+=b.vx;b.y+=b.vy;if(b.x<b.r||b.x>c.width-b.r)b.vx*=-1;if(b.y<b.r)b.vy*=-1;
+  if(b.y+b.r>500&&b.y-b.r<516&&b.x>p.x&&b.x<p.x+p.w&&b.vy>0){b.vy=-Math.abs(b.vy)*1.03;const hit=(b.x-(p.x+p.w/2))/(p.w/2);b.vx=hit*7;game.score+=1;saveHigh('pong',game.score);$('score').textContent=game.score;$('status').textContent='Rally '+game.score;}
+  if(b.y>560){game.lives--;if(game.lives<=0){game.over=true;$('status').textContent='Game Over';}else{b.x=360;b.y=260;b.vx=4*(Math.random()>.5?1:-1);b.vy=4;$('status').textContent='Life lost!';}}
+}
+function drawPong(){x.clearRect(0,0,c.width,c.height);x.fillStyle='#07111f';x.fillRect(0,0,c.width,c.height);x.strokeStyle='rgba(255,255,255,.15)';x.setLineDash([10,10]);x.beginPath();x.moveTo(360,0);x.lineTo(360,540);x.stroke();x.setLineDash([]);
+  x.fillStyle='#39d9ff';x.fillRect(game.paddle.x,500,game.paddle.w,game.paddle.h);
+  x.beginPath();x.arc(game.ball.x,game.ball.y,game.ball.r,0,Math.PI*2);x.fillStyle='#ffe000';x.fill();
+  x.fillStyle='#fff';x.font='20px Arial';x.fillText('Lives: '+game.lives,20,34);
+  if(game.over)overlay('Game Over','Click/tap or Restart');
+}
+
+function overlay(title,sub){x.fillStyle='rgba(0,0,0,.55)';x.fillRect(0,0,c.width,c.height);x.fillStyle='#fff';x.textAlign='center';x.font='bold 48px Arial';x.fillText(title,c.width/2,250);x.font='22px Arial';x.fillStyle='#ffe000';x.fillText(sub,c.width/2,290);x.textAlign='left';}
+function loop(){if(!paused){if(game.mode==='bubble')updateBubble();if(game.mode==='catch')updateCatch();if(game.mode==='pong')updatePong();}
+  if(game.mode==='bubble')drawBubble();if(game.mode==='catch')drawCatch();if(game.mode==='pong')drawPong();
+  raf=requestAnimationFrame(loop);
+}
+
+renderNav();renderCats();renderList();selectGame('bubble');
+</script>
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
 </body>
 </html>

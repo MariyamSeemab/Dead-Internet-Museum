@@ -1,32 +1,172 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Justin.tv - Live Video Streaming</title>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Justin.tv - Live Video Streaming</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}body{background:#181818;font-family:Arial,Helvetica,sans-serif;color:#eee}
-.hdr{background:#262626;border-bottom:3px solid #67c52a;padding:10px 18px;display:flex;align-items:center;gap:14px}
-.logo{font-size:34px;font-weight:900;color:#67c52a;letter-spacing:-1px}.logo span{color:#fff}
-.nav a{color:#ccc;text-decoration:none;margin-right:14px;font-size:13px;font-weight:bold}.nav a:hover{color:#67c52a}
-.wrap{max-width:1240px;margin:16px auto;display:grid;grid-template-columns:1fr 340px;gap:14px;padding:0 12px}
-.main,.chat{background:#222;border:1px solid #333}
-.player{aspect-ratio:16/9;background:#000;display:flex;align-items:center;justify-content:center;position:relative}
-.live{position:absolute;left:12px;top:12px;background:#cc0000;color:#fff;font-size:11px;font-weight:bold;padding:3px 7px;border-radius:2px}
-.play{font-size:56px;cursor:pointer;opacity:.9}
-.info{padding:12px 14px;border-top:1px solid #333}.info h1{font-size:22px;margin-bottom:4px}.meta{font-size:12px;color:#aaa;display:flex;gap:14px}
-.tags{padding:0 14px 14px;display:flex;gap:8px}.tag{background:#333;color:#67c52a;font-size:11px;padding:4px 8px;border-radius:3px}
-.chat h3{padding:10px 12px;border-bottom:1px solid #333;color:#67c52a;font-size:14px}
-.msgs{height:390px;overflow:auto;padding:10px 12px;font-size:13px}.msgs p{margin-bottom:7px;line-height:1.35}.u{color:#67c52a;font-weight:bold}
-.send{display:flex;border-top:1px solid #333}.send input{flex:1;background:#111;color:#fff;border:0;padding:10px;font-size:13px}.send button{background:#67c52a;color:#111;border:0;padding:0 14px;font-weight:bold;cursor:pointer}
-</style></head>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#181818;font-family:Arial,Helvetica,sans-serif;color:#eee;min-height:100vh}
+a{color:inherit}
+.hdr{background:#262626;border-bottom:3px solid #67c52a;padding:10px 18px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:50}
+.logo{font-size:32px;font-weight:900;color:#67c52a;letter-spacing:-1px;cursor:pointer}.logo span{color:#fff}
+.nav{display:flex;gap:6px;flex-wrap:wrap}.nav button{background:none;border:0;color:#ccc;padding:8px 10px;font-size:13px;font-weight:bold;cursor:pointer;border-radius:4px}.nav button:hover,.nav button.active{color:#111;background:#67c52a}
+.spacer{flex:1}
+.search{display:flex;gap:6px}.search input{background:#111;border:1px solid #444;color:#fff;padding:7px 10px;border-radius:4px;width:180px;font-size:13px}.search button,.btn{background:#67c52a;color:#111;border:0;padding:8px 12px;font-weight:bold;cursor:pointer;border-radius:4px;font-size:12px}.btn.sec{background:#333;color:#eee;border:1px solid #555}.btn:hover{filter:brightness(1.05)}
+.wrap{max-width:1280px;margin:16px auto;display:grid;grid-template-columns:1fr 340px;gap:14px;padding:0 12px 80px}
+.main,.panel{background:#222;border:1px solid #333;border-radius:6px;overflow:hidden}
+.player{aspect-ratio:16/9;background:#000;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.player canvas,.player .scene{width:100%;height:100%;position:absolute;inset:0}
+.live{position:absolute;left:12px;top:12px;background:#cc0000;color:#fff;font-size:11px;font-weight:bold;padding:4px 8px;border-radius:2px;z-index:2}
+.viewer-badge{position:absolute;right:12px;top:12px;background:rgba(0,0,0,.6);padding:4px 8px;border-radius:2px;font-size:12px;z-index:2}
+.play-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:2;cursor:pointer}
+.play-btn{width:74px;height:74px;border-radius:50%;background:rgba(103,197,42,.9);color:#111;font-size:34px;display:flex;align-items:center;justify-content:center;padding-left:5px;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+.controls{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#1b1b1b;border-top:1px solid #333}
+.controls .grow{flex:1}.controls input[type=range]{width:100%;accent-color:#67c52a}
+.vol{width:110px;display:flex;align-items:center;gap:6px}.vol input{width:70px}
+.pill{font-size:11px;color:#aaa;background:#111;padding:4px 8px;border-radius:999px;border:1px solid #333}
+.info{padding:14px;border-top:1px solid #333}.info h1{font-size:22px;margin-bottom:4px}.meta{font-size:12px;color:#aaa;display:flex;gap:14px;flex-wrap:wrap;margin-bottom:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tags{padding:0 14px 14px;display:flex;gap:8px;flex-wrap:wrap}.tag{background:#333;color:#67c52a;font-size:11px;padding:4px 8px;border-radius:3px}
+.desc{padding:0 14px 14px;font-size:13px;color:#ccc;line-height:1.5}
+.tabs{display:flex;border-bottom:1px solid #333}.tabs button{flex:1;background:#1d1d1d;color:#bbb;border:0;padding:10px;font-weight:bold;cursor:pointer}.tabs button.active{color:#67c52a;border-bottom:2px solid #67c52a;background:#222}
+.tab-body{padding:12px}
+.channel-list{display:flex;flex-direction:column;gap:8px;max-height:520px;overflow:auto}
+.channel{display:flex;gap:10px;padding:8px;border:1px solid #333;border-radius:6px;background:#1b1b1b;cursor:pointer}.channel:hover,.channel.active{border-color:#67c52a;background:#202a1c}
+.thumb{width:96px;height:54px;border-radius:4px;background:#333;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;position:relative}
+.thumb .s{position:absolute;left:4px;bottom:4px;background:#c00;font-size:9px;padding:1px 4px;border-radius:2px}
+.ch-info{min-width:0}.ch-info .t{font-size:13px;font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ch-info .m{font-size:11px;color:#aaa;margin-top:2px}
+.chat{display:flex;flex-direction:column;height:100%}.chat-head{padding:10px 12px;border-bottom:1px solid #333;color:#67c52a;font-size:14px;font-weight:bold;display:flex;justify-content:space-between;align-items:center}
+.msgs{height:390px;overflow:auto;padding:10px 12px;font-size:13px;background:#1a1a1a}.msgs p{margin-bottom:7px;line-height:1.35;word-wrap:break-word}.u{color:#67c52a;font-weight:bold}.sys{color:#888;font-style:italic}
+.send{display:flex;border-top:1px solid #333}.send input{flex:1;background:#111;color:#fff;border:0;padding:11px;font-size:13px}.send button{background:#67c52a;color:#111;border:0;padding:0 14px;font-weight:bold;cursor:pointer}
+.emotes{display:flex;gap:6px;padding:8px 10px;border-top:1px solid #333;background:#202020;flex-wrap:wrap}.emotes button{background:#333;border:1px solid #444;color:#fff;border-radius:4px;padding:4px 7px;cursor:pointer;font-size:14px}
+.following{font-size:12px;color:#bbb;line-height:1.6}.following li{margin-left:18px;margin-bottom:4px}
+.toast{position:fixed;bottom:18px;right:18px;background:#222;border:1px solid #67c52a;color:#fff;padding:10px 14px;border-radius:8px;z-index:200;box-shadow:0 8px 24px rgba(0,0,0,.4);display:none}
+@media (max-width:980px){.wrap{grid-template-columns:1fr}.msgs{height:260px}.search input{width:120px}}
+@media (max-width:600px){.hdr{padding:10px}.logo{font-size:26px}.search{width:100%;order:5}.search input{flex:1;width:auto}.controls{flex-wrap:wrap}.vol{width:100%}.vol input{flex:1}}
+</style>
+</head>
 <body>
-<div class="hdr"><div class="logo">Justin<span>.tv</span></div><div class="nav"><a href="#">Browse</a><a href="#">Gaming</a><a href="#">Entertainment</a><a href="#">Social</a><a href="#">Sports</a></div></div>
-<div class="wrap">
-  <main class="main"><div class="player" id="jp"><div class="live">LIVE</div><div class="play" onclick="document.getElementById('jp').innerHTML='<div style=\'text-align:center\'><div style=\'font-size:54px\'>📹</div><div style=\'font-weight:bold;margin-top:8px\'>Lifecasting Live</div><div style=\'color:#9adf6b;font-size:12px;margin-top:6px\'>Justin.tv stream player</div></div>'">▶</div></div>
-  <div class="info"><h1>justin_live: Lifecasting stream</h1><div class="meta"><span>1,284 viewers</span><span>Category: IRL</span><span>Streaming since 2007 vibe</span></div></div>
-  <div class="tags"><span class="tag">live</span><span class="tag">lifecasting</span><span class="tag">chat</span></div></main>
-  <aside class="chat"><h3>Stream Chat</h3><div class="msgs" id="msgs"><p><span class="u">mod:</span> Welcome to Justin.tv!</p><p><span class="u">viewer1:</span> this is so old school</p><p><span class="u">gamer42:</span> Twitch literally grew out of this</p><p><span class="u">streamfan:</span> webcam + chat = magic</p></div>
-  <div class="send"><input id="ci" placeholder="Send a message"><button onclick="send()">Chat</button></div></aside>
+<div class="hdr">
+  <div class="logo" onclick="setCategory('All')">Justin<span>.tv</span></div>
+  <div class="nav" id="nav"></div>
+  <div class="spacer"></div>
+  <div class="search"><input id="searchInput" placeholder="Search channels..." onkeydown="if(event.key==='Enter')applySearch()"><button onclick="applySearch()">Search</button></div>
 </div>
-<script>function send(){const i=document.getElementById('ci'); if(!i.value.trim())return; const m=document.getElementById('msgs'); const p=document.createElement('p'); p.innerHTML='<span class="u">you:</span> '+i.value.replace(/</g,'&lt;'); m.appendChild(p); i.value=''; m.scrollTop=m.scrollHeight;}</script>
+<div class="wrap">
+  <main class="main">
+    <div class="player" id="player">
+      <div class="live" id="liveBadge">LIVE</div>
+      <div class="viewer-badge">👁 <span id="viewerCount">0</span></div>
+      <canvas id="scene" width="960" height="540"></canvas>
+      <div class="play-overlay" id="playOverlay" onclick="togglePlay()"><div class="play-btn" id="playIcon">▶</div></div>
+    </div>
+    <div class="controls">
+      <button class="btn sec" id="playToggle" onclick="togglePlay()">Play</button>
+      <button class="btn sec" onclick="toggleMute()" id="muteBtn">Mute</button>
+      <div class="vol"><span style="font-size:12px;color:#aaa">Vol</span><input type="range" id="vol" min="0" max="100" value="70" oninput="setVol(this.value)"></div>
+      <div class="grow"></div>
+      <span class="pill" id="qualityLabel">Quality: 480p</span>
+      <select id="quality" onchange="setQuality(this.value)" style="background:#111;color:#fff;border:1px solid #444;padding:6px;border-radius:4px;font-size:12px">
+        <option value="240p">240p</option><option value="360p">360p</option><option value="480p" selected>480p</option><option value="720p">720p HD</option>
+      </select>
+    </div>
+    <div class="info">
+      <h1 id="chTitle"></h1>
+      <div class="meta"><span id="chMetaViews"></span><span id="chMetaCat"></span><span id="chMetaUptime"></span></div>
+      <div class="row">
+        <button class="btn" id="followBtn" onclick="toggleFollow()">Follow</button>
+        <button class="btn sec" id="subBtn" onclick="toggleSub()">Subscribe</button>
+        <button class="btn sec" onclick="shareChannel()">Share</button>
+        <span class="pill" id="followState">Not following</span>
+      </div>
+    </div>
+    <div class="tags" id="tags"></div>
+    <div class="desc" id="desc"></div>
+  </main>
+
+  <aside class="panel chat">
+    <div class="tabs">
+      <button class="active" id="tabChat" onclick="switchTab('chat')">Chat</button>
+      <button id="tabBrowse" onclick="switchTab('browse')">Browse</button>
+      <button id="tabFollowing" onclick="switchTab('following')">Following</button>
+    </div>
+    <div id="paneChat">
+      <div class="chat-head"><span id="chatTitle">Stream Chat</span><span style="font-size:11px;color:#aaa" id="chatMode">All messages</span></div>
+      <div class="msgs" id="msgs"></div>
+      <div class="emotes" id="emotes"></div>
+      <div class="send"><input id="ci" placeholder="Send a message" maxlength="160" onkeydown="if(event.key==='Enter')sendMsg()"><button onclick="sendMsg()">Chat</button></div>
+    </div>
+    <div id="paneBrowse" class="tab-body" style="display:none">
+      <div style="font-size:12px;color:#aaa;margin-bottom:8px">Pick a channel to switch the stream.</div>
+      <div class="channel-list" id="channelList"></div>
+    </div>
+    <div id="paneFollowing" class="tab-body" style="display:none">
+      <div style="font-weight:bold;color:#67c52a;margin-bottom:8px">Channels you follow</div>
+      <ul class="following" id="followingList"></ul>
+      <div style="font-size:12px;color:#888;margin-top:10px">Following a channel pins it here and adds a system message in chat.</div>
+    </div>
+  </aside>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const categories=['All','IRL','Gaming','Entertainment','Sports','Music'];
+const channels=[
+  {id:'justin',name:'justin_live',title:'Lifecasting: walking around with a webcam',cat:'IRL',viewers:1284,tags:['lifecasting','live','chat'],desc:'The original Justin.tv lifecast vibe. A shaky webcam, a chatroom, and absolutely no plan.',color:'#67c52a',icon:'📹',msgs:[['mod','Welcome to Justin.tv!'],['viewer1','this is so old school'],['gamer42','Twitch literally grew out of this'],['streamfan','webcam + chat = magic']]},
+  {id:'protips',name:'protips_gaming',title:'Halo 3 customs with viewers',cat:'Gaming',viewers:842,tags:['halo3','xbox','customs'],desc:'Late-2000s gaming stream: green HUDs, lobby music, and people arguing about map veto.',color:'#4aa3ff',icon:'🎮',msgs:[['fragmaster','BR start next game'],['noobtube','inv me!!'],['mod','Be nice in chat.'],['lanparty','this lobby is chaos']]},
+  {id:'dj',name:'dj_nightwave',title:'Chiptune & electro DJ set',cat:'Music',viewers:2210,tags:['music','dj','electro'],desc:'A tiny DJ cam in the corner, visualizer in the back, chat requesting tracks.',color:'#ff66cc',icon:'🎧',msgs:[['raver','DROP IT'],['mod','Song requests in chat!'],['vinylkid','this mix is clean'],['guest88','what synth is that?']]},
+  {id:'news',name:'jtv_newsdesk',title:'Indie news desk - live caller reactions',cat:'Entertainment',viewers:564,tags:['talk','news','live'],desc:'Low-budget desk show with a scrolling ticker and chat acting as the producer.',color:'#ffb347',icon:'📺',msgs:[['producer','caller on line 2'],['viewer9','audio is clipping lol'],['mod','Keep it respectful.'],['nightowl','this feels like 2008 internet']]},
+  {id:'arena',name:'lan_arena',title:'Street Fighter bracket finals',cat:'Sports',viewers:1530,tags:['fgc','bracket','live'],desc:'Top 8 bracket, crowd noise, and a chat full of frame-data experts.',color:'#ff5555',icon:'🕹️',msgs:[['fgcfan','GRAND FINALS'],['mod','No spoilers from the venue!'],['combo','that punish was nasty'],['streamfan','LETS GO']]},
+];
+const emotes=['😀','😂','🔥','👏','💚','📹','🎮','🎵','😮','❤️'];
+let state={cat:'All',search:'',channelId:channels[0].id,playing:false,muted:false,vol:70,quality:'480p',followed:{},subs:{},tab:'chat',tick:0,lastMsg:Date.now()};
+const $=id=>document.getElementById(id);
+function toast(msg){const t=$('toast');t.textContent=msg;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',1800);}
+function current(){return channels.find(c=>c.id===state.channelId);}
+function filtered(){return channels.filter(c=>(state.cat==='All'||c.cat===state.cat)&&(!state.search|| (c.name+c.title+c.cat+c.tags.join(' ')).toLowerCase().includes(state.search)));}
+function renderNav(){ $('nav').innerHTML=categories.map(c=>`<button class="${state.cat===c?'active':''}" onclick="setCategory('${c}')">${c}</button>`).join(''); }
+function setCategory(c){state.cat=c;renderNav();renderBrowse();toast(c==='All'?'Showing all channels':'Category: '+c);}
+function applySearch(){state.search=$('searchInput').value.trim().toLowerCase();renderBrowse();switchTab('browse');toast(state.search?'Search: '+state.search:'Search cleared');}
+function switchTab(t){state.tab=t;['chat','browse','following'].forEach(k=>{ $('pane'+k[0].toUpperCase()+k.slice(1)).style.display=k===t?'block':'none'; $('tab'+k[0].toUpperCase()+k.slice(1)).classList.toggle('active',k===t); }); if(t==='browse')renderBrowse(); if(t==='following')renderFollowing();}
+function renderBrowse(){const list=filtered();$('channelList').innerHTML=list.map(c=>`<div class="channel ${c.id===state.channelId?'active':''}" onclick="selectChannel('${c.id}')"><div class="thumb" style="background:linear-gradient(135deg,#111,${c.color})"><span>${c.icon}</span><span class="s">LIVE</span></div><div class="ch-info"><div class="t">${c.title}</div><div class="m">${c.name} · ${c.cat} · ${c.viewers.toLocaleString()} viewers</div></div></div>`).join('')||'<div style="color:#888;font-size:12px">No channels match your search.</div>';}
+function renderFollowing(){const f=channels.filter(c=>state.followed[c.id]);$('followingList').innerHTML=f.length?f.map(c=>`<li><a href="#" onclick="event.preventDefault();selectChannel('${c.id}')" style="color:#67c52a;text-decoration:none">${c.name}</a> <span style="color:#888">(${c.cat})</span></li>`).join(''):'<li style="list-style:none;color:#888;margin-left:0">No followed channels yet.</li>';}
+function selectChannel(id){state.channelId=id;state.playing=true;state.tick=0;const c=current();$('chTitle').textContent=c.title;$('chMetaCat').textContent='Category: '+c.cat;$('chMetaUptime').textContent='Streaming since 2007 vibe';$('desc').textContent=c.desc;$('tags').innerHTML=c.tags.map(t=>`<span class="tag">#${t}</span>`).join('');$('chatTitle').textContent=c.name+' chat';$('msgs').innerHTML='';c.msgs.forEach(m=>addMsg(m[0],m[1],false));sysMsg('Joined '+c.name+' channel.');updateMeta();renderBrowse();renderFollowing();updateButtons();draw();toast('Watching '+c.name);}
+function updateMeta(){const c=current();const v=c.viewers+(state.playing?Math.floor(Math.random()*30):0);$('viewerCount').textContent=v.toLocaleString();$('chMetaViews').textContent=v.toLocaleString()+' viewers';}
+function updateButtons(){const c=current();$('followBtn').textContent=state.followed[c.id]?'Following':'Follow';$('subBtn').textContent=state.subs[c.id]?'Subscribed':'Subscribe';$('followBtn').className='btn'+(state.followed[c.id]?' sec':'');$('subBtn').className='btn'+(state.subs[c.id]?'':' sec');$('followState').textContent=(state.followed[c.id]?'Following':'Not following')+(state.subs[c.id]?' · Subscribed':'');$('playToggle').textContent=state.playing?'Pause':'Play';$('playIcon').textContent=state.playing?'❚❚':'▶';$('playOverlay').style.display=state.playing?'none':'flex';$('muteBtn').textContent=state.muted||state.vol==0?'Unmute':'Mute';$('qualityLabel').textContent='Quality: '+state.quality;}
+function togglePlay(){state.playing=!state.playing;updateButtons();sysMsg(state.playing?'Playback resumed.':'Playback paused.');draw();}
+function toggleMute(){state.muted=!state.muted;updateButtons();toast(state.muted?'Muted':'Sound on');}
+function setVol(v){state.vol=+v;if(state.vol>0)state.muted=false;updateButtons();}
+function setQuality(q){state.quality=q;updateButtons();sysMsg('Quality changed to '+q+'.');toast('Quality: '+q);}
+function toggleFollow(){const c=current();state.followed[c.id]=!state.followed[c.id];updateButtons();renderFollowing();sysMsg(state.followed[c.id]?('You followed '+c.name+'.'):('You unfollowed '+c.name+'.'));toast(state.followed[c.id]?'Followed':'Unfollowed');}
+function toggleSub(){const c=current();state.subs[c.id]=!state.subs[c.id];updateButtons();sysMsg(state.subs[c.id]?('You subscribed to '+c.name+'!'):('Subscription removed.'));toast(state.subs[c.id]?'Subscribed!':'Subscription removed');}
+function shareChannel(){const c=current();const url='justin.tv/'+c.name;copyText(url);toast('Share link copied: '+url);}
+function copyText(t){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}ta.remove();}
+function addMsg(user,text,own){const m=$('msgs');const p=document.createElement('p');const u=document.createElement('span');u.className='u';u.textContent=user+': ';p.appendChild(u);p.appendChild(document.createTextNode(text));if(own)p.style.color='#fff';m.appendChild(p);while(m.children.length>80)m.removeChild(m.firstChild);m.scrollTop=m.scrollHeight;}
+function sysMsg(text){const m=$('msgs');const p=document.createElement('p');p.className='sys';p.textContent='• '+text;m.appendChild(p);m.scrollTop=m.scrollHeight;}
+function sendMsg(){const i=$('ci');const v=i.value.trim();if(!v)return;addMsg('you',v,true);i.value='';state.lastMsg=Date.now();setTimeout(()=>autoReply(v),700+Math.random()*900);}
+function autoReply(v){const c=current();const pool=['lol true','classic Justin.tv','who else is watching in '+state.quality+'?','can you hear the audio?','this stream is wild','pog moments only','I miss 2007 internet'];const u=['viewer'+(Math.floor(Math.random()*90)+10),'streamfan','chatmod','retro_tv'][Math.floor(Math.random()*4)];let r=pool[Math.floor(Math.random()*pool.length)];if(/hi|hello|hey/i.test(v))r='hey hey! welcome in';if(/follow|sub/i.test(v))r='hit that follow button!';if(/\?|how|what/i.test(v))r='good question - chat probably knows';addMsg(u,r,false);}
+function renderEmotes(){$('emotes').innerHTML=emotes.map(e=>`<button onclick="insertEmote('${e}')">${e}</button>`).join('');}
+function insertEmote(e){const i=$('ci');i.value+=(i.value&& !i.value.endsWith(' ')?' ':'')+e;i.focus();}
+function draw(){const c=$('scene');const ctx=c.getContext('2d');const W=c.width,H=c.height;const ch=current();ctx.fillStyle='#050505';ctx.fillRect(0,0,W,H);if(!state.playing){ctx.fillStyle='#111';ctx.fillRect(0,0,W,H);ctx.fillStyle='#67c52a';ctx.font='bold 42px Arial';ctx.textAlign='center';ctx.fillText('Paused',W/2,H/2-10);ctx.fillStyle='#aaa';ctx.font='20px Arial';ctx.fillText(ch.name,W/2,H/2+28);return;}
+const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,ch.color+'33');g.addColorStop(1,'#000');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+for(let i=0;i<24;i++){ctx.fillStyle='rgba(255,255,255,'+(0.03+(i%5)*0.01)+')';ctx.fillRect((i*53+state.tick*2)%W,(i*37)%H,120,2);}
+ctx.fillStyle='rgba(0,0,0,0.25)';ctx.fillRect(40,H-170,W-80,120);ctx.fillStyle='#fff';ctx.font='bold 44px Arial';ctx.textAlign='left';ctx.fillText(ch.icon+'  '+ch.name,70,H-110);
+ctx.font='24px Arial';ctx.fillStyle='#ddd';ctx.fillText(ch.title.slice(0,48),70,H-75);
+ctx.fillStyle=ch.color;ctx.fillRect(70,H-55,Math.max(80,(W-140)*(0.3+0.2*Math.sin(state.tick/30))),8);
+ctx.fillStyle='rgba(255,255,255,0.08)';for(let x=0;x<W;x+=40){ctx.fillRect(x+((state.tick%40)),0,1,H);}
+ctx.fillStyle='#fff';ctx.globalAlpha=0.07;ctx.font='120px Arial';ctx.textAlign='center';ctx.fillText(ch.icon,W/2,H/2+20);ctx.globalAlpha=1;
+ctx.textAlign='right';ctx.fillStyle='#fff';ctx.font='bold 20px Arial';ctx.fillText(state.quality,W-24,H-24);ctx.textAlign='left';
+if(state.muted||state.vol==0){ctx.fillStyle='rgba(0,0,0,.6)';ctx.fillRect(W-170,20,150,34);ctx.fillStyle='#fff';ctx.font='bold 16px Arial';ctx.fillText('🔇 Muted',W-150,43);}
+}
+function tick(){state.tick++;if(state.playing){if(state.tick%30===0)updateMeta();if(state.tick%180===0){const c=current();const u=['chatlurker','retrofan','vidwatcher','someone'][Math.floor(Math.random()*4)];const m=['this is peak 2007','anyone remember the lifecast?','chat is moving tonight','lol','the quality is actually '+state.quality][Math.floor(Math.random()*5)];addMsg(u,m,false);} }
+if(state.tick%2===0)draw();requestAnimationFrame(tick);}
+function init(){renderNav();renderEmotes();selectChannel(state.channelId);renderBrowse();renderFollowing();updateButtons();
+setInterval(()=>{if(!state.playing)return;const c=current();c.viewers=Math.max(80,c.viewers+Math.floor(Math.random()*11)-5);updateMeta();},2500);
+requestAnimationFrame(tick);}
+init();
+</script>
 
 <!-- back-to-museum -->
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
-</body></html>
+</body>
+</html>

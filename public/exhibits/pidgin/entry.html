@@ -5,76 +5,65 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pidgin - Buddy List</title>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    background: linear-gradient(#3c6eb4, #1f3f6e);
-    height: 100vh; overflow: hidden;
-    font-family: 'DejaVu Sans', 'Ubuntu', Arial, sans-serif; font-size: 12px;
-    display: flex; align-items: center; justify-content: center; gap: 20px;
-  }
-  .gtk {
-    background: #edeceb;
-    border: 1px solid #8c8a85;
-    border-radius: 6px 6px 2px 2px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-    display: flex; flex-direction: column;
-    overflow: hidden;
-  }
-  .wm-title {
-    background: linear-gradient(#5a5a5a, #3c3b37);
-    color: #dfdbd2; padding: 5px 8px; font-weight: bold;
-    display: flex; align-items: center; gap: 8px;
-  }
-  .wm-btns { display: flex; gap: 5px; }
-  .wm-btns span { width: 13px; height: 13px; border-radius: 50%; display: inline-block; }
-  .wm-btns .c { background: #e95420; } .wm-btns .m { background: #8c8a85; } .wm-btns .x { background: #8c8a85; }
-  .menubar { display: flex; gap: 2px; padding: 2px 4px; border-bottom: 1px solid #c9c7c3; }
-  .menubar span { padding: 3px 8px; cursor: pointer; border-radius: 3px; }
-  .menubar span:hover { background: #e95420; color: #fff; }
-  .dropdown { position: absolute; background: #fff; border: 1px solid #8c8a85; box-shadow: 2px 2px 6px rgba(0,0,0,0.3); z-index: 20; min-width: 180px; }
-  .dropdown div { padding: 5px 14px; cursor: pointer; }
-  .dropdown div:hover { background: #e95420; color: #fff; }
-  .buddylist { width: 250px; height: 540px; }
-  .tree { flex: 1; overflow-y: auto; background: #fff; border-bottom: 1px solid #c9c7c3; }
-  .group { padding: 4px 6px; font-weight: bold; background: #f2f1f0; border-bottom: 1px solid #e0dfdc; cursor: pointer; user-select: none; }
-  .buddy { display: flex; align-items: center; gap: 8px; padding: 4px 8px 4px 18px; cursor: pointer; }
-  .buddy:hover { background: #fbe3d8; }
-  .buddy.sel { background: #e95420; color: #fff; }
-  .avatar { width: 28px; height: 28px; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: bold; }
-  .bname { font-weight: bold; }
-  .bstatus { font-size: 10px; color: #888; }
-  .buddy.sel .bstatus { color: #fde; }
-  .proto { margin-left: auto; font-size: 9px; padding: 1px 4px; border-radius: 3px; background: #ddd; color: #333; }
-  .idle { opacity: 0.5; }
-  .statusbox { padding: 6px; display: flex; flex-direction: column; gap: 4px; }
-  .statusbox select, .statusbox input { width: 100%; padding: 4px; font: 12px Arial; border: 1px solid #b5b3ae; border-radius: 3px; }
-  .convwin { width: 440px; height: 540px; }
-  .convtabs { display: flex; background: #dad8d4; padding: 3px 3px 0; gap: 2px; min-height: 26px; }
-  .ctab { padding: 4px 10px; background: #e5e3df; border: 1px solid #b5b3ae; border-bottom: none; border-radius: 4px 4px 0 0; cursor: pointer; display: flex; gap: 6px; }
-  .ctab.active { background: #fff; font-weight: bold; }
-  .ctab.typing { color: #3465a4; } .ctab.unseen { color: #c00; }
-  .infopane { padding: 6px 8px; display: flex; gap: 8px; align-items: center; background: #fff; border-bottom: 1px solid #ddd; }
-  .history { flex: 1; overflow-y: auto; padding: 6px 8px; background: #fff; line-height: 1.5; }
-  .history .ts { color: #888; } .history .self { color: #16569e; font-weight: bold; } .history .other { color: #a82f2f; font-weight: bold; }
-  .history .sys { color: #666; font-style: italic; }
-  .typingnote { height: 18px; padding: 0 8px; color: #3465a4; font-style: italic; background: #fff; }
-  .toolbar { display: flex; gap: 2px; padding: 3px; border-top: 1px solid #ddd; }
-  .toolbar button { background: none; border: 1px solid transparent; border-radius: 3px; padding: 2px 6px; cursor: pointer; font-size: 12px; }
-  .toolbar button:hover { border-color: #b5b3ae; background: #f5f5f5; }
-  .entry { height: 70px; border: none; border-top: 1px solid #ddd; padding: 6px; resize: none; font: 12px Arial; outline: none; }
-  .empty { margin: auto; color: #888; text-align: center; padding: 40px; }
-  .info { width: 280px; color: #eef3fb; line-height: 1.6; font-size: 13px; }
-  .info h1 { font-size: 28px; margin-bottom: 6px; }
-  .otr { color: #4e9a06; font-weight: bold; }
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:linear-gradient(#3c6eb4,#1f3f6e);min-height:100vh;overflow:auto;font-family:'DejaVu Sans','Ubuntu',Arial,sans-serif;font-size:12px;display:flex;align-items:flex-start;justify-content:center;gap:20px;padding:20px}
+.gtk{background:#edeceb;border:1px solid #8c8a85;border-radius:6px 6px 2px 2px;box-shadow:0 10px 30px rgba(0,0,0,.5);display:flex;flex-direction:column;overflow:hidden;min-height:0}
+.wm-title{background:linear-gradient(#5a5a5a,#3c3b37);color:#dfdbd2;padding:5px 8px;font-weight:bold;display:flex;align-items:center;gap:8px}
+.wm-btns{display:flex;gap:5px}.wm-btns span{width:13px;height:13px;border-radius:50%;display:inline-block}
+.wm-btns .c{background:#e95420}.wm-btns .m,.wm-btns .x{background:#8c8a85}
+.menubar{display:flex;gap:2px;padding:2px 4px;border-bottom:1px solid #c9c7c3;flex-wrap:wrap;position:relative}
+.menubar span{padding:3px 8px;cursor:pointer;border-radius:3px;user-select:none}
+.menubar span:hover,.menubar span.open{background:#e95420;color:#fff}
+.dropdown{position:absolute;background:#fff;border:1px solid #8c8a85;box-shadow:2px 2px 6px rgba(0,0,0,.3);z-index:20;min-width:190px}
+.dropdown div{padding:5px 14px;cursor:pointer}.dropdown div:hover{background:#e95420;color:#fff}
+.buddylist{width:280px;height:560px}
+.search{padding:6px;border-bottom:1px solid #c9c7c3;background:#e7e5e2}
+.search input,.statusbox input,.statusbox select,.entry,input[type=text]{font:12px Arial}
+.search input{width:100%;padding:5px;border:1px solid #b5b3ae;border-radius:3px}
+.tree{flex:1;overflow-y:auto;background:#fff;border-bottom:1px solid #c9c7c3}
+.group{padding:4px 6px;font-weight:bold;background:#f2f1f0;border-bottom:1px solid #e0dfdc;cursor:pointer;user-select:none}
+.buddy{display:flex;align-items:center;gap:8px;padding:4px 8px 4px 18px;cursor:pointer}
+.buddy:hover{background:#fbe3d8}.buddy.sel{background:#e95420;color:#fff}
+.avatar{width:28px;height:28px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:bold;flex-shrink:0}
+.bname{font-weight:bold}.bstatus{font-size:10px;color:#888}.buddy.sel .bstatus{color:#fde}
+.proto{margin-left:auto;font-size:9px;padding:1px 4px;border-radius:3px;background:#ddd;color:#333}
+.idle{opacity:.55}.unread-dot{width:8px;height:8px;border-radius:50%;background:#e95420;margin-left:4px}
+.statusbox{padding:6px;display:flex;flex-direction:column;gap:4px}
+.statusbox select,.statusbox input{width:100%;padding:4px;border:1px solid #b5b3ae;border-radius:3px}
+.convwin{width:500px;height:560px}
+.convtabs{display:flex;background:#dad8d4;padding:3px 3px 0;gap:2px;min-height:28px;overflow:auto}
+.ctab{padding:4px 10px;background:#e5e3df;border:1px solid #b5b3ae;border-bottom:none;border-radius:4px 4px 0 0;cursor:pointer;display:flex;gap:6px;white-space:nowrap}
+.ctab.active{background:#fff;font-weight:bold}.ctab.typing{color:#3465a4}.ctab.unseen{color:#c00}
+.infopane{padding:6px 8px;display:flex;gap:8px;align-items:center;background:#fff;border-bottom:1px solid #ddd}
+.history{flex:1;overflow-y:auto;padding:6px 8px;background:#fff;line-height:1.5}
+.history .ts{color:#888}.history .self{color:#16569e;font-weight:bold}.history .other{color:#a82f2f;font-weight:bold}
+.history .sys{color:#666;font-style:italic}
+.typingnote{height:18px;padding:0 8px;color:#3465a4;font-style:italic;background:#fff}
+.toolbar{display:flex;gap:2px;padding:3px;border-top:1px solid #ddd;flex-wrap:wrap}
+.toolbar button{background:none;border:1px solid transparent;border-radius:3px;padding:2px 6px;cursor:pointer;font-size:12px}
+.toolbar button:hover{border-color:#b5b3ae;background:#f5f5f5}
+.entry{height:74px;border:none;border-top:1px solid #ddd;padding:6px;resize:none;outline:none;font:12px Arial}
+.empty{margin:auto;color:#888;text-align:center;padding:40px}
+.info{width:280px;color:#eef3fb;line-height:1.6;font-size:13px}
+.info h1{font-size:28px;margin-bottom:6px}.otr{color:#4e9a06;font-weight:bold}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+.modal.show{display:flex}.modal .box{background:#edeceb;border:1px solid #8c8a85;border-radius:6px;width:min(420px,100%);box-shadow:0 10px 30px rgba(0,0,0,.4);overflow:hidden}
+.modal .body{padding:12px;background:#fff}.modal .row{margin-bottom:8px}.modal label{display:block;margin-bottom:4px;font-weight:bold}
+.modal input,.modal select{width:100%;padding:6px;border:1px solid #b5b3ae;border-radius:3px}
+.modal .actions{padding:10px;display:flex;justify-content:flex-end;gap:8px;background:#edeceb}
+.btn{padding:5px 10px;border:1px solid #8c8a85;background:#f5f4f2;border-radius:3px;cursor:pointer}.btn.primary{background:#e95420;color:#fff;border-color:#c74318}
+@media (max-width:1100px){body{flex-wrap:wrap}.info{width:100%;max-width:800px}}
+@media (max-width:760px){.buddylist,.convwin{width:100%;height:520px}}
 </style>
 </head>
 <body>
 <div class="gtk buddylist">
   <div class="wm-title"><span class="wm-btns"><span class="c"></span><span class="m"></span><span class="x"></span></span>Buddy List</div>
-  <div class="menubar"><span onclick="menu(event,'buddies')">Buddies</span><span onclick="menu(event,'accounts')">Accounts</span><span onclick="menu(event,'tools')">Tools</span><span onclick="menu(event,'help')">Help</span></div>
+  <div class="menubar" id="blMenu"><span onclick="menu(event,'buddies')">Buddies</span><span onclick="menu(event,'accounts')">Accounts</span><span onclick="menu(event,'tools')">Tools</span><span onclick="menu(event,'help')">Help</span></div>
+  <div class="search"><input id="buddySearch" placeholder="Search buddies..." oninput="renderTree()"></div>
   <div class="tree" id="tree"></div>
   <div class="statusbox">
-    <input id="statusMsg" placeholder="Status message..." onchange="sysAll('Status message: '+this.value)">
+    <input id="statusMsg" placeholder="Status message..." onchange="setStatusMsg(this.value)">
     <select id="status" onchange="setStatus(this.value)"><option>Available</option><option>Away</option><option>Do Not Disturb</option><option>Invisible</option><option>Offline</option></select>
   </div>
 </div>
@@ -88,145 +77,125 @@
 
 <div class="info">
   <h1>Pidgin</h1>
-  <p>Pidgin started as GAIM (1998), an open-source chat client for Linux. AOL's lawyers made it change its name in 2007. Like Trillian, it connected to AIM, MSN, Yahoo, ICQ, XMPP/Jabber and IRC from one buddy list. It also had a plugin system and <span class="otr">Off-the-Record</span> encryption.</p>
-  <p style="margin-top:8px"><b>Try:</b> double-click a buddy to chat, and watch for the "is typing" notice. Use OTR → Start private conversation. Plugins are under Tools, and you can add buddies from the Buddies menu.</p>
-  <p style="margin-top:8px">Pidgin is still maintained, but most of the networks it supported have shut down.</p>
+  <p>Pidgin (formerly GAIM) was the open-source multi-protocol chat client that brought AIM, MSN, Yahoo, ICQ, XMPP, and IRC into one buddy list.</p>
+  <p style="margin-top:8px"><b>Try these flows:</b> double-click a buddy to chat, change your status to Away/Offline and see behavior change, add a buddy, toggle plugins, and start an <span class="otr">OTR</span> private conversation.</p>
+  <p style="margin-top:8px">The networks faded, but the idea of one inbox for many identities still feels modern.</p>
+</div>
+
+<div class="modal" id="addModal">
+  <div class="box">
+    <div class="wm-title"><span>Add Buddy</span></div>
+    <div class="body">
+      <div class="row"><label>Buddy name</label><input id="addName" placeholder="username"></div>
+      <div class="row"><label>Protocol</label><select id="addProto"><option>XMPP</option><option>AIM</option><option>MSN</option><option>Yahoo</option><option>IRC</option></select></div>
+      <div class="row"><label>Group</label><select id="addGroup"><option>Buddies</option><option>Work</option><option>IRC</option></select></div>
+    </div>
+    <div class="actions"><button class="btn" onclick="closeAdd()">Cancel</button><button class="btn primary" onclick="submitAdd()">Add Buddy</button></div>
+  </div>
 </div>
 
 <script>
-const $ = id => document.getElementById(id);
-const colors = ['#e95420', '#3465a4', '#4e9a06', '#75507b', '#c4a000', '#cc0000'];
-const groups = { Buddies: true, Work: true, IRC: true };
-const buddies = [
-  { n: 'tux_lover', p: 'XMPP', g: 'Buddies', s: 'Available', msg: 'compiling kernel...' },
-  { n: 'gnome_fan', p: 'AIM', g: 'Buddies', s: 'Away', msg: 'lunch' },
-  { n: 'debian_dev', p: 'XMPP', g: 'Work', s: 'Available', msg: 'sid is broken again' },
-  { n: 'manager@corp', p: 'MSN', g: 'Work', s: 'Do Not Disturb', msg: 'in meetings' },
-  { n: 'ubuntu_newbie', p: 'Yahoo', g: 'Buddies', s: 'Available', msg: 'how do i install flash?' },
-  { n: '#pidgin', p: 'IRC', g: 'IRC', s: 'Available', msg: '312 users' },
+const $=id=>document.getElementById(id);
+const colors=['#e95420','#3465a4','#4e9a06','#75507b','#c4a000','#cc0000','#0b8a8f','#7a3e9d'];
+const groups={Buddies:true,Work:true,IRC:true};
+const buddies=[
+  {n:'tux_lover',p:'XMPP',g:'Buddies',s:'Available',msg:'compiling kernel...'},
+  {n:'gnome_fan',p:'AIM',g:'Buddies',s:'Away',msg:'lunch'},
+  {n:'debian_dev',p:'XMPP',g:'Work',s:'Available',msg:'sid is broken again'},
+  {n:'manager@corp',p:'MSN',g:'Work',s:'Do Not Disturb',msg:'in meetings'},
+  {n:'ubuntu_newbie',p:'Yahoo',g:'Buddies',s:'Available',msg:'how do i install flash?'},
+  {n:'#pidgin',p:'IRC',g:'IRC',s:'Available',msg:'312 users'}
 ];
-const replies = ['have you tried turning it off and on?', 'lol', 'just use vim', 'my compiz cube is spinning :D', 'sudo apt-get install happiness', 'brb, updating', 'nice', 'did you file a bug?'];
-const plugins = { 'Off-the-Record Messaging': true, 'Message Notification': true, 'Spell checker': false, 'Guifications': false, 'History': true };
-let sessions = [], active = -1, myStatus = 'Available', selBuddy = -1;
+const replies={
+  default:['have you tried turning it off and on?','lol','just use vim','sudo apt-get install happiness','brb, updating','nice','did you file a bug?'],
+  'manager@corp':['Please send an email.','Can we circle back after lunch?','I am in meetings all day.'],
+  '#pidgin':['<nickserv> identify yourself','join #ubuntu-offtopic','pastebin please']
+};
+const plugins={'Off-the-Record Messaging':true,'Message Notification':true,'Spell checker':false,'Guifications':false,'History':true};
+let sessions=[], active=-1, myStatus='Available', selBuddy=-1, myMsg='';
 
-function initials(n) { return n.replace(/[^a-z]/gi, '').slice(0, 2).toUpperCase(); }
-
-function renderTree() {
-  $('tree').innerHTML = Object.keys(groups).map(g => {
-    const list = buddies.map((b, i) => [b, i]).filter(([b]) => b.g === g);
-    const online = list.filter(([b]) => b.s !== 'Offline').length;
-    return `<div class="group" onclick="groups['${g}']=!groups['${g}'];renderTree()">${groups[g] ? '▾' : '▸'} ${g} (${online}/${list.length})</div>` +
-      (groups[g] ? list.map(([b, i]) => `<div class="buddy ${i === selBuddy ? 'sel' : ''} ${b.s !== 'Available' ? 'idle' : ''}" onclick="selBuddy=${i};renderTree()" ondblclick="openConv(${i})">
-        <div class="avatar" style="background:${colors[i % colors.length]}">${b.p === 'IRC' ? '#' : initials(b.n)}</div>
-        <div><div class="bname">${b.n}</div><div class="bstatus">${b.s}${b.msg ? ' - ' + b.msg : ''}</div></div>
-        <span class="proto">${b.p}</span></div>`).join('') : '');
+function initials(n){return n.replace(/[^a-z]/gi,'').slice(0,2).toUpperCase()||'#';}
+function esc(t){return String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+function now(){return new Date().toTimeString().slice(0,8);}
+function renderTree(){
+  const q=$('buddySearch').value.toLowerCase();
+  $('tree').innerHTML=Object.keys(groups).map(g=>{
+    const list=buddies.map((b,i)=>[b,i]).filter(([b])=>b.g===g && (!q || b.n.toLowerCase().includes(q) || b.p.toLowerCase().includes(q)));
+    const online=list.filter(([b])=>b.s!=='Offline').length;
+    return `<div class="group" onclick="groups['${g}']=!groups['${g}'];renderTree()">${groups[g]?'▾':'▸'} ${g} (${online}/${list.length})</div>` +
+      (groups[g]?list.map(([b,i])=>{const sess=sessions.find(s=>s.b===i);return `<div class="buddy ${i===selBuddy?'sel':''} ${b.s!=='Available'?'idle':''}" onclick="selBuddy=${i};renderTree()" ondblclick="openConv(${i})">
+        <div class="avatar" style="background:${colors[i%colors.length]}">${b.p==='IRC'?'#':initials(b.n)}</div>
+        <div style="min-width:0;flex:1"><div class="bname">${esc(b.n)}</div><div class="bstatus">${esc(b.s)}${b.msg?' - '+esc(b.msg):''}</div></div>
+        <span class="proto">${b.p}</span>${sess&&sess.unread?'<span class="unread-dot"></span>':''}
+      </div>`;}).join(''):'');
   }).join('');
 }
-
-function openConv(i) {
-  let idx = sessions.findIndex(s => s.b === i);
-  if (idx < 0) { sessions.push({ b: i, log: [], otr: false, unseen: false, typing: false }); idx = sessions.length - 1; }
-  active = idx; sessions[idx].unseen = false;
-  renderTabs(); renderConv();
+function openConv(i){
+  let idx=sessions.findIndex(s=>s.b===i);
+  if(idx<0){sessions.push({b:i,log:[],otr:false,unread:false,typing:false});idx=sessions.length-1;}
+  active=idx; sessions[idx].unread=false; renderTabs(); renderConv(); renderTree();
 }
-function renderTabs() {
-  $('tabs').innerHTML = sessions.map((s, i) => `<div class="ctab ${i === active ? 'active' : ''} ${s.typing ? 'typing' : ''} ${s.unseen ? 'unseen' : ''}" onclick="active=${i};sessions[${i}].unseen=false;renderTabs();renderConv()">${s.otr ? '🔒' : ''}${buddies[s.b].n} <span onclick="event.stopPropagation();closeConv(${i})">✕</span></div>`).join('');
+function renderTabs(){
+  $('tabs').innerHTML=sessions.map((s,i)=>`<div class="ctab ${i===active?'active':''} ${s.typing?'typing':''} ${s.unread?'unseen':''}" onclick="active=${i};sessions[${i}].unread=false;renderTabs();renderConv();renderTree()">${s.otr?'🔒':''}${esc(buddies[s.b].n)} <span onclick="event.stopPropagation();closeConv(${i})">✕</span></div>`).join('');
 }
-function closeConv(i) { sessions.splice(i, 1); active = Math.min(active, sessions.length - 1); renderTabs(); renderConv(); }
-
-function renderConv() {
-  const c = $('conv');
-  if (active < 0) { c.innerHTML = '<div class="empty">Double-click a buddy in the Buddy List<br>to start a conversation.</div>'; $('convTitle').textContent = 'Conversations'; return; }
-  const s = sessions[active], b = buddies[s.b];
-  $('convTitle').textContent = b.n;
-  c.innerHTML = `<div class="infopane"><div class="avatar" style="background:${colors[s.b % colors.length]}">${initials(b.n)}</div>
-      <div><b>${b.n}</b> <span class="proto">${b.p}</span><br><span style="color:#888">${b.s}${b.msg ? ': ' + b.msg : ''}</span></div>
-      <div style="margin-left:auto" class="${s.otr ? 'otr' : ''}">${s.otr ? '🔒 Private' : '🔓 Not private'}</div></div>
-    <div class="history" id="hist">${s.log.map(m => m.sys ? `<div class="sys">${m.t}</div>` : `<div><span class="ts">(${m.time})</span> <span class="${m.me ? 'self' : 'other'}">${m.me ? 'me' : b.n}:</span> ${m.t}</div>`).join('')}</div>
-    <div class="typingnote">${s.typing ? b.n + ' is typing...' : ''}</div>
-    <div class="toolbar"><button onclick="fmt('b')"><b>B</b></button><button onclick="fmt('i')"><i>I</i></button><button onclick="fmt('u')"><u>U</u></button><button onclick="smiley()">😊</button><button onclick="attention()">⚠ Attention</button></div>
-    <textarea class="entry" id="entry" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();send();}"></textarea>`;
-  $('hist').scrollTop = 1e6;
-  $('entry').focus();
+function closeConv(i){ sessions.splice(i,1); if(active>=sessions.length) active=sessions.length-1; renderTabs(); renderConv(); renderTree(); }
+function renderConv(){
+  const c=$('conv');
+  if(active<0){ c.innerHTML='<div class="empty">Double-click a buddy in the Buddy List<br>to start a conversation.</div>'; $('convTitle').textContent='Conversations'; return; }
+  const s=sessions[active], b=buddies[s.b]; $('convTitle').textContent=b.n;
+  c.innerHTML=`<div class="infopane"><div class="avatar" style="background:${colors[s.b%colors.length]}">${initials(b.n)}</div>
+    <div><b>${esc(b.n)}</b> <span class="proto">${b.p}</span><br><span style="color:#888">${esc(b.s)}${b.msg?': '+esc(b.msg):''}</span></div>
+    <div style="margin-left:auto" class="${s.otr?'otr':''}">${s.otr?'🔒 Private':'🔓 Not private'}</div></div>
+    <div class="history" id="hist">${s.log.map(m=>m.sys?`<div class="sys">${m.t}</div>`:`<div><span class="ts">(${m.time})</span> <span class="${m.me?'self':'other'}">${m.me?'me':esc(b.n)}:</span> ${m.t}</div>`).join('')}</div>
+    <div class="typingnote">${s.typing?esc(b.n)+' is typing...':''}</div>
+    <div class="toolbar"><button onclick="fmt('b')"><b>B</b></button><button onclick="fmt('i')"><i>I</i></button><button onclick="fmt('u')"><u>U</u></button><button onclick="insertSmiley()">😊</button><button onclick="attention()">⚠ Attention</button><button onclick="sendFile()">📎 Send File</button></div>
+    <textarea class="entry" id="entry" placeholder="Type a message..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();send()}"></textarea>`;
+  const h=$('hist'); h.scrollTop=h.scrollHeight; $('entry').focus();
 }
-
-function now() { const d = new Date(); return d.toTimeString().slice(0, 8); }
-function esc(t) { return t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])); }
-function fmt(tag) { const e = $('entry'); e.value = `<${tag}>${e.value}</${tag}>`; e.focus(); }
-function smiley() { $('entry').value += ' :-) '; $('entry').focus(); }
-
-function render(text) {
-  return esc(text).replace(/&lt;(\/?)(b|i|u)&gt;/g, '<$1$2>').replace(/:-?\)/g, '🙂').replace(/:-?D/g, '😃').replace(/;-?\)/g, '😉');
+function fmt(tag){const e=$('entry'); e.value += `<${tag}></${tag}>`; e.focus();}
+function insertSmiley(){ $('entry').value += ' :-) '; $('entry').focus(); }
+function renderMsg(text){ return esc(text).replace(/&lt;(\/?)(b|i|u)&gt;/g,'<$1$2>').replace(/:-?\)/g,'🙂').replace(/:-?D/g,'😃').replace(/;-?\)/g,'😉'); }
+function send(){
+  const e=$('entry'); const t=e.value.trim(); if(!t || active<0) return;
+  const s=sessions[active], b=buddies[s.b];
+  if(myStatus==='Offline'){ s.log.push({sys:true,t:'You are offline. Message not sent.'}); renderConv(); return; }
+  s.log.push({me:true,t:renderMsg(t)+(s.otr?' <span class="otr">🔒</span>':''),time:now()}); e.value=''; renderConv();
+  if(b.s==='Offline'){ s.log.push({sys:true,t:`${esc(b.n)} is offline. Message queued (simulated).`}); renderConv(); return; }
+  if(b.s==='Away' || b.s==='Do Not Disturb'){ setTimeout(()=>{ s.log.push({t:`<i>[auto-reply] ${esc(b.msg||'away')}</i>`,time:now()}); if(sessions[active]===s) renderConv(); },600); return; }
+  s.typing=true; renderTabs(); if(sessions[active]===s) renderConv();
+  setTimeout(()=>{ s.typing=false; const pool=replies[b.n]||replies.default; s.log.push({t:esc(pool[Math.floor(Math.random()*pool.length)]),time:now()}); if(sessions[active]===s) renderConv(); else {s.unread=true;} renderTabs(); renderTree(); }, 900+Math.random()*1400);
 }
+function attention(){ if(active<0) return; const s=sessions[active], b=buddies[s.b]; s.log.push({sys:true,t:`You sent ${esc(b.n)} an attention request (${b.p==='MSN'?'Nudge':b.p==='Yahoo'?'Buzz':'Attention'})!`}); document.querySelector('.convwin').animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}],{duration:150,iterations:3}); renderConv(); }
+function sendFile(){ if(active<0) return; const s=sessions[active], b=buddies[s.b]; s.log.push({sys:true,t:`File transfer offer to ${esc(b.n)}: screenshot.png (simulated, not supported in exhibit).`}); renderConv(); }
+function setStatusMsg(v){ myMsg=v; sysAll('Status message: '+esc(v||'(none)')); }
+function setStatus(s){ myStatus=s; sysAll('Your status changed to '+s); if(s==='Offline'){ sessions.forEach(sess=>sess.log.push({sys:true,t:'You appear offline to buddies.'})); } if(active>=0) renderConv(); }
+function sysAll(t){ sessions.forEach(s=>s.log.push({sys:true,t})); if(active>=0) renderConv(); }
+function otrStart(){ if(active<0) return alert('Open a conversation first.'); if(!plugins['Off-the-Record Messaging']) return alert('Enable the OTR plugin in Tools → Plugins.'); const s=sessions[active], b=buddies[s.b]; s.log.push({sys:true,t:'Attempting to start a private conversation with '+esc(b.n)+'...'}); renderConv(); setTimeout(()=>{ s.otr=true; s.log.push({sys:true,t:`<span class="otr">Private conversation with ${esc(b.n)} started. Fingerprint: 3A5F 9C21 77B0 E1D4 0F8A 2B6C 91DE 4470 C3A8 55F1</span>`}); renderTabs(); renderConv(); },1200); }
+function otrEnd(){ if(active<0) return; const s=sessions[active]; s.otr=false; s.log.push({sys:true,t:'Private conversation ended.'}); renderTabs(); renderConv(); }
+function openAdd(){ $('addModal').classList.add('show'); $('addName').focus(); }
+function closeAdd(){ $('addModal').classList.remove('show'); }
+function submitAdd(){ const n=$('addName').value.trim(); if(!n) return; const p=$('addProto').value; const g=$('addGroup').value; buddies.push({n,p,g,s:'Available',msg:''}); $('addName').value=''; closeAdd(); renderTree(); alert('Buddy added: '+n); }
 
-function send() {
-  const t = $('entry').value.trim();
-  if (!t) return;
-  const s = sessions[active], b = buddies[s.b];
-  if (myStatus === 'Offline') { s.log.push({ sys: true, t: 'You are offline. Message not sent.' }); renderConv(); return; }
-  s.log.push({ me: true, t: render(t) + (s.otr ? ' <span class="otr">🔒</span>' : ''), time: now() });
-  renderConv();
-  if (b.s === 'Away' || b.s === 'Do Not Disturb') {
-    setTimeout(() => { s.log.push({ t: `<i>[auto-reply] ${b.msg}</i>`, time: now() }); if (sessions[active] === s) renderConv(); }, 600);
-    return;
-  }
-  setTimeout(() => { s.typing = true; renderTabs(); if (sessions[active] === s) renderConv(); }, 600);
-  setTimeout(() => {
-    s.typing = false;
-    s.log.push({ t: esc(replies[Math.floor(Math.random() * replies.length)]), time: now() });
-    if (sessions[active] === s) renderConv(); else s.unseen = true;
-    renderTabs();
-  }, 1800 + Math.random() * 1800);
-}
-function attention() {
-  const s = sessions[active];
-  s.log.push({ sys: true, t: `You have just sent ${buddies[s.b].n} an attention request (${buddies[s.b].p === 'MSN' ? 'Nudge' : buddies[s.b].p === 'Yahoo' ? 'Buzz' : 'Attention'})!` });
-  document.querySelector('.convwin').animate([{ transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(0)' }], { duration: 150, iterations: 3 });
-  renderConv();
-}
-function sysAll(t) { sessions.forEach(s => s.log.push({ sys: true, t })); if (active >= 0) renderConv(); }
-function setStatus(s) { myStatus = s; sysAll('Your status changed to ' + s); }
-
-function otrStart() {
-  if (active < 0) return alert('Open a conversation first.');
-  if (!plugins['Off-the-Record Messaging']) return alert('Enable the OTR plugin in Tools → Plugins.');
-  const s = sessions[active];
-  s.log.push({ sys: true, t: 'Attempting to start a private conversation with ' + buddies[s.b].n + '...' });
-  renderConv();
-  setTimeout(() => {
-    s.otr = true;
-    s.log.push({ sys: true, t: '<span class="otr">Private conversation with ' + buddies[s.b].n + ' started. Fingerprint: 3A5F 9C21 77B0 E1D4 0F8A 2B6C 91DE 4470 C3A8 55F1</span>' });
-    renderTabs(); renderConv();
-  }, 1500);
-}
-
-function menu(e, which) {
-  document.querySelectorAll('.dropdown').forEach(d => d.remove());
-  const items = {
-    buddies: [['New Instant Message...', () => { const n = prompt('Name:'); const i = buddies.findIndex(b => b.n === n); if (i >= 0) openConv(i); else if (n) alert('Buddy not found.'); }],
-      ['Add Buddy...', () => { const n = prompt('Buddy\'s username:'); if (n) { buddies.push({ n, p: 'XMPP', g: 'Buddies', s: 'Available', msg: '' }); renderTree(); } }],
-      ['Show Offline Buddies', () => alert('All buddies are shown.')], ['Quit', () => alert('Pidgin cannot be quit in a museum 🙂')]],
-    accounts: [['Manage Accounts', () => alert('Accounts:\n✓ you@jabber.org (XMPP)\n✓ pidginfan (AIM)\n✓ you@hotmail.com (MSN)\n✓ you (Yahoo)\n✓ you (IRC: irc.freenode.net)')]],
-    tools: [['Plugins', () => { const list = Object.keys(plugins).map((p, i) => `${i + 1}. [${plugins[p] ? 'x' : ' '}] ${p}`).join('\n'); const n = prompt('Toggle plugin by number:\n\n' + list); const k = Object.keys(plugins)[+n - 1]; if (k) { plugins[k] = !plugins[k]; alert(k + (plugins[k] ? ' enabled' : ' disabled')); } }],
-      ['Preferences', () => alert('Preferences: Interface, Conversations, Smiley Themes, Sounds, Network, Proxy, Logging')], ['Debug Window', () => alert('(00:00:01) account: Connecting to account you@jabber.org.\n(00:00:02) jabber: XMPP connected.\n(00:00:02) blist: Updating buddy list...')]],
-    help: [['About', () => alert('Pidgin 2.x\nThe universal chat client.\nFormerly known as GAIM.')]],
-    conv: [['Send File...', () => alert('Choose a file to send. (Not available in this exhibit)')], ['View Log', () => alert('Logs are saved to ~/.purple/logs/')], ['Close', () => active >= 0 && closeConv(active)]],
-    options: [['Enable Logging ✓', () => alert('Logging enabled')], ['Show Formatting Toolbars ✓', () => {}]],
-    otr: [['Start private conversation', otrStart], ['End private conversation', () => { if (active >= 0) { sessions[active].otr = false; sessions[active].log.push({ sys: true, t: 'Private conversation ended.' }); renderTabs(); renderConv(); } }], ['Authenticate buddy', () => alert('Shared secret / question and answer authentication')]],
+function menu(e,which){
+  e.stopPropagation(); document.querySelectorAll('.dropdown').forEach(d=>d.remove()); document.querySelectorAll('.menubar span').forEach(s=>s.classList.remove('open')); e.target.classList.add('open');
+  const items={
+    buddies:[['New Instant Message...',()=>{ if(selBuddy>=0) openConv(selBuddy); else alert('Select a buddy first.'); }],['Add Buddy...',openAdd],['Show Offline Buddies',()=>alert('Offline buddies are shown (dimmed).')],['Remove Buddy',()=>{ if(selBuddy<0) return alert('Select a buddy.'); const name=buddies[selBuddy].n; if(confirm('Remove '+name+'?')){ sessions=sessions.filter(s=>s.b!==selBuddy).map(s=>({...s,b:s.b>selBuddy?s.b-1:s.b})); buddies.splice(selBuddy,1); selBuddy=-1; active=Math.min(active,sessions.length-1); renderTree(); renderTabs(); renderConv(); } }]],
+    accounts:[['Manage Accounts',()=>alert('Accounts:\n✓ you@jabber.org (XMPP)\n✓ pidginfan (AIM)\n✓ you@hotmail.com (MSN)\n✓ you (Yahoo)\n✓ you@irc.freenode.net (IRC)')],['Add/Edit Account',()=>alert('Account editor simulated in this exhibit.')]],
+    tools:[['Plugins',()=>{ const list=Object.keys(plugins).map((p,i)=>`${i+1}. [${plugins[p]?'x':' '}] ${p}`).join('\n'); const n=prompt('Toggle plugin by number:\n\n'+list); const k=Object.keys(plugins)[+n-1]; if(k){ plugins[k]=!plugins[k]; alert(k+(plugins[k]?' enabled':' disabled')); } }],['Preferences',()=>alert('Preferences: Interface, Sounds, Network, Logging, Themes.')],['Debug Window',()=>alert('(00:00:01) account: Connecting...\n(00:00:02) jabber: Connected\n(00:00:02) blist: Loaded 6 buddies')]],
+    help:[['About',()=>alert('Pidgin 2.x\nThe universal chat client.\nFormerly GAIM.')]],
+    conv:[['Clear Window',()=>{ if(active>=0){ sessions[active].log=[]; renderConv(); } }],['View Log',()=>alert('Logs saved to ~/.purple/logs/ (simulated).')],['Close',()=>active>=0&&closeConv(active)]],
+    options:[['Enable Logging',()=>alert('Logging is enabled.')],['Show Formatting Toolbars',()=>alert('Formatting toolbar is visible.')]],
+    otr:[['Start private conversation',otrStart],['End private conversation',otrEnd],['Authenticate buddy',()=>alert('Authentication methods: shared secret, question & answer, fingerprint verification.')]]
   }[which];
-  const d = document.createElement('div');
-  d.className = 'dropdown';
-  const r = e.target.getBoundingClientRect();
-  d.style.left = r.left + 'px'; d.style.top = r.bottom + 'px';
-  items.forEach(([label, fn]) => { const el = document.createElement('div'); el.textContent = label; el.onclick = () => { d.remove(); fn(); }; d.appendChild(el); });
-  document.body.appendChild(d);
-  setTimeout(() => document.addEventListener('click', function h() { d.remove(); document.removeEventListener('click', h); }), 0);
+  const d=document.createElement('div'); d.className='dropdown'; const r=e.target.getBoundingClientRect(); const mb=e.target.closest('.menubar').getBoundingClientRect(); d.style.left=(r.left-mb.left)+'px'; d.style.top=(r.bottom-mb.top)+'px';
+  items.forEach(([label,fn])=>{ const el=document.createElement('div'); el.textContent=label; el.onclick=(ev)=>{ev.stopPropagation(); d.remove(); document.querySelectorAll('.menubar span').forEach(s=>s.classList.remove('open')); fn(); }; d.appendChild(el); });
+  e.target.closest('.menubar').appendChild(d);
+  setTimeout(()=>document.addEventListener('click',function h(){ d.remove(); document.querySelectorAll('.menubar span').forEach(s=>s.classList.remove('open')); document.removeEventListener('click',h); },{once:true}),0);
 }
 
 renderTree(); renderTabs(); renderConv();
 </script>
 
-<!-- back-to-museum -->
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
 </body>
 </html>

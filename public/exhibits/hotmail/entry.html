@@ -1,244 +1,280 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Hotmail - Get Your Free Email</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: Verdana, Arial, sans-serif; background: #fff; overflow: hidden; }
-        .hotmail-window { width: 100%; height: 100vh; display: flex; flex-direction: column; }
-        .header { background: linear-gradient(to bottom, #fff, #e6e6e6); padding: 10px 20px; border-bottom: 2px solid #0066cc; display: flex; justify-content: space-between; align-items: center; }
-        .logo { font-size: 28px; font-weight: bold; color: #0066cc; }
-        .logo-hot { color: #ff6600; }
-        .nav { display: flex; gap: 20px; }
-        .nav-link { color: #0066cc; text-decoration: underline; cursor: pointer; font-size: 12px; }
-        .nav-link:hover { color: #0033aa; }
-        .toolbar { background: #f0f0f0; padding: 8px 20px; border-bottom: 1px solid #ccc; display: flex; gap: 10px; align-items: center; }
-        .btn { background: linear-gradient(to bottom, #fff, #e6e6e6); border: 1px solid #999; padding: 5px 15px; border-radius: 3px; cursor: pointer; font-size: 11px; }
-        .btn:hover { background: linear-gradient(to bottom, #f0f0f0, #d6d6d6); }
-        .btn-primary { background: linear-gradient(to bottom, #0066cc, #0055aa); color: white; border-color: #0033aa; }
-        .btn-primary:hover { background: linear-gradient(to bottom, #0077dd, #0066cc); }
-        .main-area { flex: 1; display: flex; }
-        .sidebar { width: 180px; background: #f9f9f9; border-right: 1px solid #ccc; padding: 10px; }
-        .folder { padding: 8px; margin-bottom: 2px; cursor: pointer; border-radius: 3px; font-size: 12px; display: flex; align-items: center; gap: 8px; }
-        .folder:hover { background: #e6e6e6; }
-        .folder.active { background: #0066cc; color: white; font-weight: bold; }
-        .folder-icon { font-size: 14px; }
-        .unread-count { background: #ff6600; color: white; padding: 1px 5px; border-radius: 10px; font-size: 10px; font-weight: bold; margin-left: auto; }
-        .inbox-area { flex: 1; display: flex; flex-direction: column; }
-        .inbox-header { background: #e6f2ff; padding: 10px 20px; border-bottom: 1px solid #0066cc; }
-        .inbox-title { font-size: 16px; font-weight: bold; color: #0066cc; }
-        .email-list { flex: 1; overflow-y: auto; }
-        .email-item { padding: 12px 20px; border-bottom: 1px solid #e6e6e6; cursor: pointer; display: flex; align-items: center; gap: 15px; }
-        .email-item:hover { background: #f9f9f9; }
-        .email-item.unread { background: #fffacd; font-weight: bold; }
-        .email-checkbox { width: 16px; height: 16px; }
-        .email-from { width: 180px; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        .email-subject { flex: 1; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-        .email-date { width: 100px; font-size: 11px; color: #666; text-align: right; }
-        .attachment-icon { color: #666; font-size: 14px; }
-        .ad-banner { background: linear-gradient(to right, #fff, #ffe6e6); border: 2px solid #ff6600; padding: 15px; text-align: center; margin: 10px 20px; border-radius: 5px; }
-        .ad-title { color: #ff6600; font-weight: bold; margin-bottom: 5px; }
-        .ad-text { font-size: 11px; color: #666; }
-        .storage-bar { background: #f0f0f0; padding: 10px 20px; border-top: 1px solid #ccc; font-size: 11px; color: #666; }
-        .storage-meter { height: 8px; background: #e6e6e6; border-radius: 4px; margin-top: 5px; overflow: hidden; }
-        .storage-fill { height: 100%; background: linear-gradient(to right, #00aa00, #008800); width: 23%; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MSN Hotmail - Inbox</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Verdana,Arial,sans-serif;background:#fff;min-height:100vh;color:#222}
+.hotmail-window{width:100%;min-height:100vh;display:flex;flex-direction:column}
+.header{background:linear-gradient(to bottom,#fff,#e6e6e6);padding:10px 16px;border-bottom:2px solid #06c;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-size:28px;font-weight:bold;color:#06c}.logo-hot{color:#f60}
+.nav{display:flex;gap:14px;flex-wrap:wrap}
+.nav-link{color:#06c;text-decoration:underline;cursor:pointer;font-size:12px;background:none;border:none;padding:0;font:inherit}
+.nav-link:hover{color:#03a}
+.toolbar{background:#f0f0f0;padding:8px 16px;border-bottom:1px solid #ccc;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{background:linear-gradient(to bottom,#fff,#e6e6e6);border:1px solid #999;padding:5px 12px;border-radius:3px;cursor:pointer;font-size:11px}
+.btn:hover{background:linear-gradient(to bottom,#f0f0f0,#d6d6d6)}
+.btn-primary{background:linear-gradient(to bottom,#06c,#05a);color:#fff;border-color:#03a}
+.btn-primary:hover{background:linear-gradient(to bottom,#07d,#06c)}
+.main-area{flex:1;display:flex;min-height:0}
+.sidebar{width:190px;background:#f9f9f9;border-right:1px solid #ccc;padding:10px;flex-shrink:0}
+.folder{padding:8px;margin-bottom:2px;cursor:pointer;border-radius:3px;font-size:12px;display:flex;align-items:center;gap:8px}
+.folder:hover{background:#e6e6e6}.folder.active{background:#06c;color:#fff;font-weight:bold}
+.folder-icon{font-size:14px;width:18px;text-align:center}
+.unread-count{background:#f60;color:#fff;padding:1px 5px;border-radius:10px;font-size:10px;font-weight:bold;margin-left:auto}
+.folder.active .unread-count{background:#fff;color:#06c}
+.content{flex:1;display:flex;flex-direction:column;min-width:0}
+.inbox-header{background:#e6f2ff;padding:10px 16px;border-bottom:1px solid #06c;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.inbox-title{font-size:16px;font-weight:bold;color:#06c}
+.small{font-size:11px;color:#666}
+.ad-banner{background:linear-gradient(to right,#fff,#ffe6e6);border:2px solid #f60;padding:12px;text-align:center;margin:10px 16px;border-radius:5px}
+.ad-title{color:#f60;font-weight:bold;margin-bottom:4px}.ad-text{font-size:11px;color:#666}
+.split{flex:1;display:flex;min-height:0}
+.email-list{width:52%;min-width:280px;border-right:1px solid #ddd;overflow-y:auto}
+.email-item{padding:11px 14px;border-bottom:1px solid #e6e6e6;cursor:pointer;display:grid;grid-template-columns:20px 170px 1fr 90px;gap:8px;align-items:center}
+.email-item:hover{background:#f9f9f9}.email-item.unread{background:#fffacd;font-weight:bold}
+.email-item.selected{outline:2px solid #06c;outline-offset:-2px;background:#eaf4ff}
+.email-checkbox{width:16px;height:16px}
+.email-from,.email-subject{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.email-date{font-size:11px;color:#666;text-align:right}
+.reader{flex:1;overflow-y:auto;background:#fff}
+.reader-empty{padding:30px;color:#777;font-size:13px}
+.reader-head{padding:16px;border-bottom:1px solid #ddd;background:#fafafa}
+.reader-subject{font-size:18px;font-weight:bold;margin-bottom:8px;color:#333}
+.reader-meta{font-size:12px;color:#555;line-height:1.6}
+.reader-body{padding:16px;font-size:13px;line-height:1.7;white-space:pre-wrap}
+.reader-actions{padding:0 16px 16px;display:flex;gap:8px;flex-wrap:wrap}
+.storage-bar{background:#f0f0f0;padding:10px 16px;border-top:1px solid #ccc;font-size:11px;color:#666}
+.storage-meter{height:8px;background:#e6e6e6;border-radius:4px;margin-top:5px;overflow:hidden}
+.storage-fill{height:100%;background:linear-gradient(to right,#0a0,#080);width:23%;transition:width .3s}
+.compose{padding:16px;overflow-y:auto}.compose h2{font-size:18px;color:#06c;margin-bottom:12px}
+.field{margin-bottom:10px}.field label{display:block;font-size:12px;font-weight:bold;margin-bottom:4px;color:#444}
+.field input,.field textarea{width:100%;padding:8px;border:1px solid #bbb;font:12px Verdana,Arial,sans-serif}
+.field textarea{min-height:220px;resize:vertical}
+.compose-actions{display:flex;gap:8px;flex-wrap:wrap}
+.toast{position:fixed;bottom:16px;right:16px;background:#333;color:#fff;padding:10px 14px;border-radius:4px;font-size:12px;z-index:200;box-shadow:0 4px 12px rgba(0,0,0,.3);display:none;max-width:320px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;align-items:center;justify-content:center;z-index:300;padding:16px}
+.modal.open{display:flex}.modal-card{background:#fff;border:2px solid #06c;max-width:520px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.modal-head{background:#e6f2ff;padding:10px 14px;font-weight:bold;color:#06c;border-bottom:1px solid #bcd}
+.modal-body{padding:14px;font-size:13px;line-height:1.6}.modal-foot{padding:0 14px 14px;display:flex;gap:8px;justify-content:flex-end}
+@media (max-width:980px){.split{flex-direction:column}.email-list{width:100%;max-height:280px;border-right:none;border-bottom:1px solid #ddd}}
+@media (max-width:720px){.main-area{flex-direction:column}.sidebar{width:100%;border-right:none;border-bottom:1px solid #ccc;display:flex;flex-wrap:wrap;gap:4px}.folder{margin:0}.email-item{grid-template-columns:20px 1fr 80px}.email-from{grid-column:2;grid-row:1}.email-subject{grid-column:2/4;grid-row:2;white-space:normal}.email-date{grid-column:3;grid-row:1}}
+</style>
 </head>
 <body>
-    <div class="hotmail-window">
-        <div class="header">
-            <div class="logo">
-                <span class="logo-hot">Hot</span><span>mail</span>
-            </div>
-            <div class="nav">
-                <div class="nav-link">Mail</div>
-                <div class="nav-link">Calendar</div>
-                <div class="nav-link">Contacts</div>
-                <div class="nav-link">Options</div>
-                <div class="nav-link" onclick="signOut()">Sign Out</div>
-            </div>
-        </div>
-
-        <div class="toolbar">
-            <button class="btn btn-primary" onclick="compose()">📝 New Message</button>
-            <button class="btn" onclick="deleteEmail()">🗑️ Delete</button>
-            <button class="btn">📂 Move to</button>
-            <button class="btn">🚫 Junk</button>
-            <button class="btn" onclick="markRead()">✓ Mark as Read</button>
-            <button class="btn" onclick="refresh()">↻ Refresh</button>
-        </div>
-
-        <div class="main-area">
-            <div class="sidebar">
-                <div class="folder active">
-                    <span class="folder-icon">📥</span>
-                    <span>Inbox</span>
-                    <span class="unread-count">24</span>
-                </div>
-                <div class="folder">
-                    <span class="folder-icon">📤</span>
-                    <span>Sent</span>
-                </div>
-                <div class="folder">
-                    <span class="folder-icon">📋</span>
-                    <span>Drafts</span>
-                    <span class="unread-count">3</span>
-                </div>
-                <div class="folder">
-                    <span class="folder-icon">🗑️</span>
-                    <span>Deleted</span>
-                </div>
-                <div class="folder">
-                    <span class="folder-icon">🚫</span>
-                    <span>Junk E-Mail</span>
-                    <span class="unread-count">156</span>
-                </div>
-                <div style="padding: 10px 0; margin-top: 10px; border-top: 1px solid #ccc;">
-                    <div style="font-size: 11px; color: #0066cc; cursor: pointer; padding: 5px 8px;">+ New Folder</div>
-                </div>
-            </div>
-
-            <div class="inbox-area">
-                <div class="inbox-header">
-                    <div class="inbox-title">Inbox (24 messages, 24 unread)</div>
-                </div>
-
-                <div class="ad-banner">
-                    <div class="ad-title">🎁 Get More Storage Space!</div>
-                    <div class="ad-text">Upgrade to Hotmail Plus for 2 GB of storage and no ads! Only $19.95/year</div>
-                </div>
-
-                <div class="email-list">
-                    <div class="email-item unread" onclick="openEmail(this)">
-                        <input type="checkbox" class="email-checkbox">
-                        <div class="email-from">sarah@email.com</div>
-                        <div class="email-subject">📎 Re: Meeting Tomorrow - See you at 3pm!</div>
-                        <div class="email-date">2:34 PM</div>
-                    </div>
-
-                    <div class="email-item unread" onclick="openEmail(this)">
-                        <input type="checkbox" class="email-checkbox">
-                        <div class="email-from">Amazon.com</div>
-                        <div class="email-subject">Your order has shipped!</div>
-                        <div class="email-date">1:15 PM</div>
-                    </div>
-
-                    <div class="email-item unread" onclick="openEmail(this)">
-                        <input type="checkbox" class="email-checkbox">
-                        <div class="email-from">mike.johnson@work.com</div>
-                        <div class="email-subject">📎 Budget Report Q4.xls</div>
-                        <div class="email-date">11:23 AM</div>
-                    </div>
-
-                    <div class="email-item unread" onclick="openEmail(this)">
-                        <input type="checkbox" class="email-checkbox">
-                        <div class="email-from">noreply@microsoft.com</div>
-                        <div class="email-subject">Your Hotmail account is expiring! [URGENT]</div>
-                        <div class="email-date">9:45 AM</div>
-                    </div>
-
-                    <div class="email-item unread" onclick="openEmail(this)">
-                        <input type="checkbox" class="email-checkbox">
-                        <div class="email-from">prince@nigeria.com</div>
-                        <div class="email-subject">💰 YOU WON $10,000,000!!!</div>
-                        <div class="email-date">Yesterday</div>
-                    </div>
-
-                    <div class="email-item unread" onclick="openEmail(this)">
-                        <input type="checkbox" class="email-checkbox">
-                        <div class="email-from">family_photos@photobucket.com</div>
-                        <div class="email-subject">📎 New photos uploaded (25 photos)</div>
-                        <div class="email-date">Yesterday</div>
-                    </div>
-
-                    <div class="email-item" onclick="openEmail(this)">
-                        <input type="checkbox" class="email-checkbox">
-                        <div class="email-from">newsletter@ebay.com</div>
-                        <div class="email-subject">Your watched items are ending soon!</div>
-                        <div class="email-date">Jan 10</div>
-                    </div>
-
-                    <div class="email-item unread" onclick="openEmail(this)">
-                        <input type="checkbox" class="email-checkbox">
-                        <div class="email-from">viagra_deals@pharmacy.ru</div>
-                        <div class="email-subject">🔥 V1AGRA 70% OFF - BUY NOW!!!</div>
-                        <div class="email-date">Jan 9</div>
-                    </div>
-
-                    <div class="email-item" onclick="openEmail(this)">
-                        <input type="checkbox" class="email-checkbox">
-                        <div class="email-from">support@paypal.com</div>
-                        <div class="email-subject">Please verify your account</div>
-                        <div class="email-date">Jan 8</div>
-                    </div>
-
-                    <div class="email-item unread" onclick="openEmail(this)">
-                        <input type="checkbox" class="email-checkbox">
-                        <div class="email-from">jessica@friendster.com</div>
-                        <div class="email-subject">Jessica added you as a friend on Friendster!</div>
-                        <div class="email-date">Jan 7</div>
-                    </div>
-                </div>
-
-                <div class="storage-bar">
-                    <div>Storage: 57 MB of 250 MB used</div>
-                    <div class="storage-meter">
-                        <div class="storage-fill"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
+<div class="hotmail-window">
+  <div class="header">
+    <div class="logo"><span class="logo-hot">Hot</span>mail</div>
+    <div class="nav">
+      <button class="nav-link" onclick="showInfo('mail')">Mail</button>
+      <button class="nav-link" onclick="showInfo('calendar')">Calendar</button>
+      <button class="nav-link" onclick="showInfo('contacts')">Contacts</button>
+      <button class="nav-link" onclick="showInfo('options')">Options</button>
+      <button class="nav-link" onclick="signOut()">Sign Out</button>
     </div>
+  </div>
 
-    <script>
-        function compose() {
-            alert('📝 New Message\n\nTo:\nSubject:\n\n───────────────────\n\nRemember when you had to click "Send" and hope it worked?\n\nHotmail: Where we learned about spam filters!');
-        }
+  <div class="toolbar">
+    <button class="btn btn-primary" onclick="openCompose()">📝 New Message</button>
+    <button class="btn" onclick="replyToSelected()">↩ Reply</button>
+    <button class="btn" onclick="deleteSelected()">🗑️ Delete</button>
+    <button class="btn" onclick="markSpam()">🚫 Junk</button>
+    <button class="btn" onclick="markRead()">✓ Mark as Read</button>
+    <button class="btn" onclick="refreshInbox()">↻ Check Mail</button>
+  </div>
 
-        function openEmail(item) {
-            item.classList.remove('unread');
-            const from = item.querySelector('.email-from').textContent;
-            const subject = item.querySelector('.email-subject').textContent;
-            
-            if (subject.includes('V1AGRA') || subject.includes('WON')) {
-                alert('⚠️ SPAM EMAIL!\n\nFrom: ' + from + '\nSubject: ' + subject + '\n\nThis is obvious spam/scam!\n\nHotmail\'s spam filter wasn\'t great in the early days.');
-            } else if (subject.includes('account is expiring')) {
-                alert('⚠️ PHISHING EMAIL!\n\n"Your Hotmail account is expiring!"\n\nThis is a phishing scam!\nMicrosoft never sent these emails.\n\nMany people fell for this in the 2000s.');
-            } else {
-                alert('📧 Email Opened\n\nFrom: ' + from + '\nSubject: ' + subject + '\n\nIn real Hotmail, this would open the full email with that classic Windows Live interface!');
-            }
-        }
+  <div class="main-area">
+    <div class="sidebar" id="folders"></div>
+    <div class="content">
+      <div class="inbox-header">
+        <div class="inbox-title" id="viewTitle">Inbox</div>
+        <div class="small" id="viewMeta"></div>
+      </div>
+      <div id="mainView" style="flex:1;display:flex;flex-direction:column;min-height:0"></div>
+      <div class="storage-bar">
+        <div id="storageText">Storage: 57 MB of 250 MB used</div>
+        <div class="storage-meter"><div class="storage-fill" id="storageFill"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="modal-card"><div class="modal-head" id="modalHead"></div><div class="modal-body" id="modalBody"></div><div class="modal-foot" id="modalFoot"></div></div></div>
 
-        function deleteEmail() {
-            alert('🗑️ Delete\n\nSelect emails to delete.\n\nDeleted items go to "Deleted Items" folder for 30 days.');
-        }
+<script>
+const FOLDERS=[
+  {id:'inbox',name:'Inbox',icon:'📥'},
+  {id:'sent',name:'Sent',icon:'📤'},
+  {id:'drafts',name:'Drafts',icon:'📋'},
+  {id:'deleted',name:'Deleted Items',icon:'🗑️'},
+  {id:'junk',name:'Junk E-Mail',icon:'🚫'}
+];
+let emails=[
+  mk('inbox','sarah@email.com','Re: Meeting Tomorrow - See you at 3pm!','2:34 PM',true,false,'Hey!\n\nMeeting is still on for 3pm tomorrow. I attached the agenda in my head because Hotmail attachments are scary.\n\nSee you then,\nSarah'),
+  mk('inbox','Amazon.com','Your order has shipped!','1:15 PM',true,false,'Your order #104-2291 has shipped.\n\nEstimated delivery: 3-5 business days.\n\nThank you for shopping with us.\n\n(Tracking links in 2004 felt like magic.)'),
+  mk('inbox','mike.johnson@work.com','Budget Report Q4.xls','11:23 AM',true,true,'Hi,\n\nPlease review the attached Q4 budget report before the meeting.\n\nAttachment: Budget_Report_Q4.xls (128 KB)\n\nThanks,\nMike'),
+  mk('inbox','noreply@microsoft.com','Your Hotmail account is expiring! [URGENT]','9:45 AM',true,false,'DEAR USER,\n\nYOUR HOTMAIL ACCOUNT WILL EXPIRE IN 24 HOURS.\n\nCLICK HERE TO VERIFY YOUR PASSWORD IMMEDIATELY.\n\nThis is definitely not suspicious at all.'),
+  mk('inbox','prince@nigeria.com','YOU WON $10,000,000!!!','Yesterday',true,false,'DEAR FRIEND,\n\nI AM A PRINCE AND I NEED YOUR HELP TRANSFERRING $10,000,000 USD.\n\nPLEASE SEND YOUR BANK DETAILS AND A SMALL PROCESSING FEE.\n\nYOURS TRULY,\nA VERY REAL PRINCE'),
+  mk('inbox','family_photos@photobucket.com','New photos uploaded (25 photos)','Yesterday',true,true,'Your friend shared 25 new photos!\n\nClick to view: Summer Vacation, Birthday Party, Blurry Concert Pics.\n\nPhotobucket: where every photo had a watermark.'),
+  mk('inbox','newsletter@ebay.com','Your watched items are ending soon!','Jan 10',false,false,'The following items you are watching end soon:\n- Vintage iPod (2nd Gen)\n- Dial-up modem, tested working\n- "Rare" Beanie Baby\n\nBid now!'),
+  mk('inbox','viagra_deals@pharmacy.ru','V1AGRA 70% OFF - BUY NOW!!!','Jan 9',true,false,'BEST DEALS!!!\n\nCLICK NOW FOR AMAZING SAVINGS!!!\n\nThis email has 47 exclamation points and zero legitimacy.'),
+  mk('inbox','support@paypal.com','Please verify your account','Jan 8',false,false,'Dear PayPal user,\n\nWe noticed unusual activity. Please verify your account by replying with your password.\n\n(Real PayPal would never ask this.)'),
+  mk('inbox','jessica@friendster.com','Jessica added you as a friend on Friendster!','Jan 7',true,false,'Jessica added you as a friend!\n\nClick here to view her profile, testimonials, and Top 8.\n\nFriendster: the social network before the social network.'),
+  mk('sent','you@hotmail.com','Fwd: funny cat pics!!!!','Jan 6',false,false,'you HAVE to see these!!!!\n\n(Forwarded 47 times with >>>>> arrows)'),
+  mk('drafts','boss@work.com','Resignation letter (draft 7)','Jan 5',false,false,'Dear Boss,\n\nI have decided to...\n\n[Draft saved. Never sent. Probably for the best.]'),
+  mk('junk','winner@lottery.int','FINAL NOTICE: CLAIM YOUR PRIZE','Jan 4',true,false,'FINAL NOTICE!!!\n\nYou have been selected.\n\nSend details now.')
+];
+let state={folder:'inbox',selectedId:emails[0].id,compose:false,storageMB:57,checked:new Set()};
+function mk(folder,from,subject,date,unread,attach,body){return{id:Math.random().toString(36).slice(2),folder,from,subject,date,unread,attach,body};}
+function $(id){return document.getElementById(id)}
+function toast(msg){const t=$('toast');t.textContent=msg;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',2600)}
+function openModal(title,body,foot){$('modalHead').textContent=title;$('modalBody').innerHTML=body;$('modalFoot').innerHTML=foot;$('modal').classList.add('open')}
+function closeModal(){$('modal').classList.remove('open')}
+$('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
 
-        function markRead() {
-            document.querySelectorAll('.email-item.unread').forEach(item => {
-                item.classList.remove('unread');
-            });
-            alert('✓ All emails marked as read!');
-        }
+function visibleEmails(){return emails.filter(e=>e.folder===state.folder).sort((a,b)=>emails.indexOf(a)-emails.indexOf(b))}
+function unread(folder){return emails.filter(e=>e.folder===folder&&e.unread).length}
+function selectedEmail(){return emails.find(e=>e.id===state.selectedId)}
 
-        function refresh() {
-            alert('↻ Checking for new mail...\n\n*dial-up modem sounds*\n\nYou have 3 new messages!\n\n(And 50 new spam emails)');
-        }
+function renderFolders(){
+  $('folders').innerHTML=FOLDERS.map(f=>{const u=unread(f.id);return `<div class="folder ${state.folder===f.id&&!state.compose?'active':''}" onclick="switchFolder('${f.id}')">
+    <span class="folder-icon">${f.icon}</span><span>${f.name}</span>${u?`<span class="unread-count">${u}</span>`:''}
+  </div>`;}).join('') + `<div style="padding:10px 0;margin-top:8px;border-top:1px solid #ccc;width:100%"><button class="nav-link" onclick="newFolder()">+ New Folder</button></div>`;
+}
 
-        function signOut() {
-            if (confirm('Sign out of Hotmail?\n\nYou will be redirected to MSN.com')) {
-                alert('👋 Signed out!\n\nThanks for using Hotmail!\n\nGet your free email at Hotmail.com');
-            }
-        }
+function switchFolder(id){state.folder=id;state.compose=false;state.checked.clear();const list=visibleEmails();state.selectedId=list[0]?list[0].id:null;render()}
+function openCompose(data={}){
+  state.compose=true;state.composeData=data;render();
+}
+function openEmail(id){
+  state.selectedId=id; const e=selectedEmail(); if(e&&e.unread){e.unread=false;} render();
+}
 
-        // Show Hotmail facts
-        setTimeout(() => {
-            if (confirm('📧 Hotmail (1996-2013)\n\n• First free web-based email\n• Founded by Sabeer Bhatia & Jack Smith\n• Sold to Microsoft for $400M (1997)\n• Peak: 350M+ users\n• Became Outlook.com (2013)\n• Original limit: 2 MB storage!\n\nRemember your @hotmail.com address?\n\nClick OK for more memories!')) {
-                alert('📧 Hotmail Memories:\n\n• "Get your free email at Hotmail"\n• Everyone had username@hotmail.com\n• 250 MB felt like unlimited space\n• Nigerian Prince scam emails\n• "Your account will expire" phishing\n• Hotmail → Windows Live Mail → Outlook\n• Checking email on school computers\n\n"From MSN Hotmail" signature on every email\n\nHotmail: Where we learned about spam! 📬');
-            }
-        }, 10000);
-    </script>
+function render(){
+  renderFolders();
+  const folder=FOLDERS.find(f=>f.id===state.folder);
+  const list=visibleEmails();
+  $('viewTitle').textContent=state.compose?'New Message':folder.name;
+  $('viewMeta').textContent=state.compose?'Compose a message':`${list.length} message${list.length!==1?'s':''}${unread(state.folder)?`, ${unread(state.folder)} unread`:''}`;
+  $('storageFill').style.width=Math.min(100,state.storageMB/250*100)+'%';
+  $('storageText').textContent=`Storage: ${state.storageMB} MB of 250 MB used`;
+  if(state.compose) return renderCompose();
+  const sel=selectedEmail();
+  $('mainView').innerHTML=`
+    <div class="ad-banner"><div class="ad-title">🎁 Get More Storage Space!</div><div class="ad-text">Upgrade to Hotmail Plus for 2 GB of storage and no ads! Only $19.95/year</div></div>
+    <div class="split">
+      <div class="email-list" id="emailList">${list.length?list.map(e=>`
+        <div class="email-item ${e.unread?'unread':''} ${e.id===state.selectedId?'selected':''}" onclick="openEmail('${e.id}')">
+          <input type="checkbox" class="email-checkbox" ${state.checked.has(e.id)?'checked':''} onclick="event.stopPropagation();toggleCheck('${e.id}')">
+          <div class="email-from">${esc(e.from)}</div>
+          <div class="email-subject">${e.attach?'📎 ':''}${esc(e.subject)}</div>
+          <div class="email-date">${esc(e.date)}</div>
+        </div>`).join(''):`<div class="reader-empty">This folder is empty.</div>`}
+      </div>
+      <div class="reader">${sel?renderReader(sel):`<div class="reader-empty">Select an email to read it.</div>`}</div>
+    </div>`;
+}
 
+function renderReader(e){
+  const warn = /expiring|verify your account|password/i.test(e.subject+e.body) ? `<div style="background:#fff3cd;border:1px solid #e0c36a;padding:10px;margin:16px 16px 0;font-size:12px;color:#664d03"><b>⚠️ Suspicious email:</b> This looks like classic Hotmail-era phishing. Don't give away your password.</div>` : '';
+  const spam = e.folder==='junk' || /WON|V1AGRA|PRIZE|CLICK NOW/i.test(e.subject) ? `<div style="background:#fdecea;border:1px solid #f5c2c0;padding:10px;margin:16px 16px 0;font-size:12px;color:#842029"><b>🚫 Spam/scam warning:</b> Hotmail's early spam filter would probably miss this one.</div>` : '';
+  return `${warn}${spam}
+    <div class="reader-head">
+      <div class="reader-subject">${esc(e.subject)}</div>
+      <div class="reader-meta"><b>From:</b> ${esc(e.from)}<br><b>Date:</b> ${esc(e.date)}<br><b>Folder:</b> ${esc(FOLDERS.find(f=>f.id===e.folder).name)}</div>
+    </div>
+    <div class="reader-body">${esc(e.body)}</div>
+    <div class="reader-actions">
+      <button class="btn" onclick="replyToSelected()">Reply</button>
+      <button class="btn" onclick="forwardSelected()">Forward</button>
+      <button class="btn" onclick="moveSelected('deleted')">Delete</button>
+      <button class="btn" onclick="moveSelected('inbox')">Move to Inbox</button>
+    </div>`;
+}
+
+function renderCompose(){
+  const d=state.composeData||{};
+  $('mainView').innerHTML=`<div class="compose">
+    <h2>New Message</h2>
+    <div class="field"><label>To</label><input id="cTo" value="${esc(d.to||'')}" placeholder="name@example.com"></div>
+    <div class="field"><label>Subject</label><input id="cSub" value="${esc(d.subject||'')}" placeholder="Subject"></div>
+    <div class="field"><label>Message</label><textarea id="cBody" placeholder="Write your message...">${esc(d.body||'')}</textarea></div>
+    <div class="compose-actions">
+      <button class="btn btn-primary" onclick="sendCompose()">Send</button>
+      <button class="btn" onclick="saveDraft()">Save Draft</button>
+      <button class="btn" onclick="state.compose=false;render()">Cancel</button>
+    </div>
+  </div>`;
+}
+
+function toggleCheck(id){if(state.checked.has(id))state.checked.delete(id);else state.checked.add(id)}
+function targetIds(){return state.checked.size?[...state.checked]:state.selectedId?[state.selectedId]:[]}
+function moveSelected(folder){
+  const ids=targetIds(); if(!ids.length) return toast('Select a message first.');
+  ids.forEach(id=>{const e=emails.find(x=>x.id===id); if(e) e.folder=folder;});
+  state.checked.clear();
+  const list=visibleEmails(); if(!list.find(e=>e.id===state.selectedId)) state.selectedId=list[0]?list[0].id:null;
+  toast(folder==='deleted'?'Moved to Deleted Items.':folder==='junk'?'Moved to Junk E-Mail.':'Moved to Inbox.');
+  render();
+}
+function deleteSelected(){moveSelected('deleted')}
+function markSpam(){moveSelected('junk')}
+function markRead(){
+  const ids=targetIds(); if(!ids.length) return toast('Select a message first.');
+  ids.forEach(id=>{const e=emails.find(x=>x.id===id); if(e) e.unread=false;});
+  state.checked.clear(); toast('Marked as read.'); render();
+}
+function replyToSelected(){
+  const e=selectedEmail(); if(!e) return toast('Select a message first.');
+  openCompose({to:e.from,subject:e.subject.startsWith('Re:')?e.subject:'Re: '+e.subject,body:`\n\n--- Original Message ---\nFrom: ${e.from}\nSubject: ${e.subject}\n\n${e.body}`});
+}
+function forwardSelected(){
+  const e=selectedEmail(); if(!e) return toast('Select a message first.');
+  openCompose({subject:e.subject.startsWith('Fwd:')?e.subject:'Fwd: '+e.subject,body:`\n\n--- Forwarded Message ---\nFrom: ${e.from}\nSubject: ${e.subject}\n\n${e.body}`});
+}
+function sendCompose(){
+  const to=$('cTo').value.trim(), subject=$('cSub').value.trim()||'(no subject)', body=$('cBody').value.trim();
+  if(!to){toast('Please enter a recipient.');return;}
+  emails.unshift(mk('sent','you@hotmail.com',subject,'Just now',false,false,`To: ${to}\n\n${body}`));
+  state.storageMB=Math.min(250,state.storageMB+1);
+  state.compose=false; state.folder='sent'; state.selectedId=emails[0].id;
+  toast('Message sent!'); render();
+}
+function saveDraft(){
+  const to=$('cTo').value.trim(), subject=$('cSub').value.trim()||'(draft)', body=$('cBody').value.trim();
+  emails.unshift(mk('drafts',to||'(no recipient)',subject,'Just now',false,false,body));
+  state.compose=false; state.folder='drafts'; state.selectedId=emails[0].id;
+  toast('Draft saved.'); render();
+}
+function refreshInbox(){
+  toast('Checking for new mail...');
+  setTimeout(()=>{
+    const n=mk('inbox','hotmail-team@msn.com','You have new MSN Messenger contacts!','Just now',true,false,'Your friends are online!\n\nOpen MSN Messenger to see who is available.\n\n- MSN Team');
+    emails.unshift(n); state.storageMB=Math.min(250,state.storageMB+1);
+    if(state.folder==='inbox') state.selectedId=n.id;
+    toast('1 new message, 12 new spam messages filtered.'); render();
+  },900);
+}
+function newFolder(){
+  openModal('New Folder','<label style="font-size:12px;font-weight:bold;display:block;margin-bottom:4px">Folder name</label><input id="newFolderName" style="width:100%;padding:8px;border:1px solid #bbb;font:12px Verdana">',`<button class="btn" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="createFolder()">Create</button>`);
+}
+function createFolder(){
+  const name=$('newFolderName').value.trim(); closeModal();
+  if(!name) return;
+  toast(`Folder "${name}" created (simulated).`);
+}
+function showInfo(which){
+  const msgs={mail:'You are in the classic Hotmail mail view.',calendar:'Calendar: Your 2004 schedule is full of "check email" reminders.',contacts:'Contacts: mom@hotmail.com, friendster-crush@email.com, boss@work.com',options:'Options: Storage 250 MB. Spam filter: optimistic. Theme: MSN blue.'};
+  openModal(which.charAt(0).toUpperCase()+which.slice(1),`<p>${msgs[which]}</p>`,`<button class="btn btn-primary" onclick="closeModal()">OK</button>`);
+}
+function signOut(){
+  openModal('Sign Out','<p>Sign out of Hotmail? You will miss at least 3 chain emails.</p>',`<button class="btn" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="closeModal();toast('Signed out. See you at MSN.com!')">Sign Out</button>`);
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+render();
+</script>
 <!-- back-to-museum -->
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
 </body>

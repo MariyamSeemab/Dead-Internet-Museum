@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yik Yak - Anonymous Local Posts (2013-2017)</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#1f7a3d;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:16px}
+.device{width:min(390px,100%);height:min(760px,92vh);background:#fff;border-radius:30px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5);position:relative}
+.status-bar{height:20px;background:#1f7a3d;display:flex;justify-content:space-between;padding:0 15px;align-items:center;font-size:11px;color:#fff}
+.header{background:#1f7a3d;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.logo{font-size:28px;font-weight:900;letter-spacing:-1px}
+.location{display:flex;align-items:center;gap:6px;font-size:12px;background:rgba(255,255,255,.2);padding:6px 10px;border-radius:15px;cursor:pointer}
+.tabs{display:flex;background:#eaf3ed;border-bottom:1px solid #d5e4da}
+.tabs button{flex:1;padding:10px;border:none;background:none;font:700 12px Arial;cursor:pointer;color:#456}
+.tabs button.active{color:#1f7a3d;border-bottom:3px solid #1f7a3d;background:#fff}
+.feed-container{height:calc(100% - 20px - 62px - 41px - 60px);overflow-y:auto;background:#f5f5f5;padding-bottom:10px}
+.yak{background:#fff;margin:10px;border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.yak-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:12px;color:#999;gap:8px}
+.yak-content{font-size:15px;line-height:1.5;color:#333;margin-bottom:12px;word-wrap:break-word}
+.yak-actions{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.vote-buttons{display:flex;gap:10px;align-items:center}
+.vote-btn{width:34px;height:34px;border-radius:50%;border:2px solid #e0e0e0;background:#fff;cursor:pointer;font-size:16px}
+.vote-btn.upvote.active{background:#1f7a3d;border-color:#1f7a3d;color:#fff}
+.vote-btn.downvote.active{background:#d32f2f;border-color:#d32f2f;color:#fff}
+.vote-count{font-size:17px;font-weight:700;min-width:34px;text-align:center}.vote-count.positive{color:#1f7a3d}.vote-count.negative{color:#d32f2f}
+.meta-actions button{background:none;border:none;color:#777;font-size:12px;cursor:pointer;margin-left:8px}
+.comments{margin-top:10px;background:#f7faf8;border-radius:8px;padding:8px;display:none}.comments.open{display:block}
+.comment{font-size:12px;padding:5px 0;border-bottom:1px solid #e5ece7}.comment:last-child{border-bottom:none}
+.comment b{color:#1f7a3d}
+.comment-input{display:flex;gap:6px;margin-top:6px}.comment-input input{flex:1;padding:7px;border:1px solid #ccd;border-radius:8px;font:12px Arial}
+.comment-input button{padding:7px 10px;border:none;border-radius:8px;background:#1f7a3d;color:#fff;font-weight:700;cursor:pointer}
+.fab{position:absolute;bottom:74px;right:18px;width:56px;height:56px;border-radius:50%;background:#1f7a3d;color:#fff;border:none;font-size:30px;cursor:pointer;box-shadow:0 4px 12px rgba(31,122,61,.4);z-index:5}
+.bottom-nav{position:absolute;bottom:0;left:0;right:0;height:60px;background:#fff;display:flex;border-top:1px solid #e0e0e0}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;font-size:10px;font-weight:600;color:#666}
+.nav-item.active{color:#1f7a3d}.nav-icon{font-size:20px}
+.modal{position:absolute;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+.modal.open{display:flex}.modal-content{background:#fff;border-radius:16px;padding:18px;width:100%;max-width:340px}
+.modal-title{font-size:20px;font-weight:700;color:#333;margin-bottom:10px;text-align:center}
+.anonymous-badge{display:inline-flex;align-items:center;gap:6px;background:#fff3cd;color:#856404;padding:4px 10px;border-radius:12px;font-size:11px;font-weight:600;margin-bottom:10px}
+.yak-input{width:100%;border:2px solid #e0e0e0;border-radius:12px;padding:12px;font-size:15px;resize:none;outline:none;font-family:inherit;margin-bottom:8px;min-height:110px}
+.yak-input:focus{border-color:#1f7a3d}
+.char-count{text-align:right;font-size:12px;color:#999;margin-bottom:12px}
+.modal-actions{display:flex;gap:10px}.modal-btn{flex:1;padding:11px;border-radius:25px;font-weight:700;font-size:14px;cursor:pointer;border:none}
+.btn-cancel{background:#f5f5f5;color:#333}.btn-post{background:#1f7a3d;color:#fff}.btn-post:disabled{background:#ccc;cursor:not-allowed}
+.trending-tag{display:inline-block;background:#1f7a3d;color:#fff;padding:2px 7px;border-radius:10px;font-size:10px;font-weight:700;margin-left:6px}
+.toast{position:absolute;top:74px;left:50%;transform:translateX(-50%);background:#1f7a3d;color:#fff;padding:10px 14px;border-radius:20px;font-size:13px;font-weight:600;opacity:0;transition:.2s;z-index:30}
+.toast.show{opacity:1}
+.empty{padding:30px 20px;text-align:center;color:#777;font-size:14px}
+</style>
+</head>
+<body>
+<div class="device">
+  <div class="status-bar"><div>9:41 AM</div><div>●●●●● 100%</div></div>
+  <div class="header">
+    <div class="logo">Yik Yak</div>
+    <div class="location" onclick="changeRadius()"><span>📍</span><span id="locText">Campus · 1.5 mi</span></div>
+  </div>
+  <div class="tabs">
+    <button class="active" data-tab="hot" onclick="setTab('hot')">Hot</button>
+    <button data-tab="new" onclick="setTab('new')">New</button>
+    <button data-tab="mine" onclick="setTab('mine')">My Yaks</button>
+  </div>
+  <div class="feed-container" id="feed"></div>
+  <button class="fab" onclick="openCompose()">✏️</button>
+  <div class="bottom-nav">
+    <div class="nav-item active" onclick="setTab('hot')"><div class="nav-icon">🏠</div><div>Feed</div></div>
+    <div class="nav-item" onclick="refreshFeed()"><div class="nav-icon">🔄</div><div>Refresh</div></div>
+    <div class="nav-item" onclick="setTab('mine')"><div class="nav-icon">👤</div><div>My Yaks</div></div>
+    <div class="nav-item" onclick="showPeek()"><div class="nav-icon">👀</div><div>Peek</div></div>
+  </div>
+
+  <div class="modal" id="composeModal"><div class="modal-content">
+    <div class="modal-title">Post a Yak</div>
+    <div class="anonymous-badge"><span>🎭</span><span>Posted Anonymously</span></div>
+    <textarea class="yak-input" id="yakInput" placeholder="Say something..." maxlength="200"></textarea>
+    <div class="char-count"><span id="charCount">0</span>/200</div>
+    <div class="modal-actions"><button class="modal-btn btn-cancel" onclick="closeCompose()">Cancel</button><button class="modal-btn btn-post" id="postBtn" disabled onclick="postYak()">Post</button></div>
+  </div></div>
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+let nextId=100;
+let tab='hot'; let radius=1.5;
+let yaks=[
+  {id:1,content:'Finals week is killing me 😭 Who else hasn\'t slept in 3 days?',time:'2m',distance:'0.1 mi',votes:47,comments:[['anon','same'],['anon','library gang']],mine:false,hot:47,ts:Date.now()-120000},
+  {id:2,content:'Free pizza in the student center RIGHT NOW! 🍕',time:'5m',distance:'0.3 mi',votes:189,comments:[['anon','RUNNING']],mine:false,hot:189,ts:Date.now()-300000},
+  {id:3,content:'Does anyone actually understand what the professor was talking about today?',time:'12m',distance:'0.5 mi',votes:73,comments:[['anon','not at all']],mine:false,hot:73,ts:Date.now()-720000},
+  {id:4,content:'I just saw a squirrel steal someone\'s bagel 🐿️ This campus is wild',time:'45m',distance:'0.7 mi',votes:142,comments:[['anon','legend']],mine:false,hot:142,ts:Date.now()-2700000},
+  {id:5,content:'The library is packed. Where else can I study?',time:'1h',distance:'0.4 mi',votes:38,comments:[],mine:false,hot:38,ts:Date.now()-3600000}
+];
+const votes={};
+const $=s=>document.querySelector(s);
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),1800);}
+function setTab(t){tab=t; document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===t)); document.querySelectorAll('.nav-item').forEach((n,i)=>n.classList.toggle('active',(t==='mine'&&i===2)||(t!=='mine'&&i===0))); render();}
+function visibleYaks(){ let list=[...yaks]; if(tab==='mine') list=list.filter(y=>y.mine); if(tab==='hot') list.sort((a,b)=>(b.votes+b.hot)-(a.votes+a.hot)); if(tab==='new') list.sort((a,b)=>b.ts-a.ts); return list; }
+function render(){
+  const list=visibleYaks(); const feed=$('#feed');
+  if(!list.length){ feed.innerHTML=`<div class="empty">${tab==='mine'?'You haven\'t posted any yaks yet.<br>Tap ✏️ to post anonymously.':'No yaks nearby. Try Refresh or Peek.'}</div>`; return; }
+  feed.innerHTML=list.map(y=>{
+    const uv=votes[y.id]; const score=y.votes+(uv==='up'?1:uv==='down'?-1:0);
+    const cls=score>0?'positive':score<0?'negative':'';
+    return `<div class="yak"><div class="yak-header"><div>🕐 ${y.time}${y.hot>100?'<span class="trending-tag">TRENDING</span>':''}</div><div>📍 ${y.distance}</div></div>
+      <div class="yak-content">${esc(y.content)}</div>
+      <div class="yak-actions"><div class="vote-buttons"><button class="vote-btn upvote ${uv==='up'?'active':''}" onclick="vote(${y.id},'up')">▲</button><div class="vote-count ${cls}">${score}</div><button class="vote-btn downvote ${uv==='down'?'active':''}" onclick="vote(${y.id},'down')">▼</button></div>
+      <div class="meta-actions"><button onclick="toggleComments(${y.id})">💬 ${y.comments.length}</button>${y.mine?`<button onclick="deleteYak(${y.id})">Delete</button>`:`<button onclick="reportYak(${y.id})">Report</button>`}</div></div>
+      <div class="comments" id="c-${y.id}">${y.comments.map(c=>`<div class="comment"><b>${esc(c[0])}</b> ${esc(c[1])}</div>`).join('')}<div class="comment-input"><input id="ci-${y.id}" placeholder="Add a comment..." onkeydown="if(event.key==='Enter')addComment(${y.id})"><button onclick="addComment(${y.id})">Send</button></div></div></div>`;
+  }).join('');
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function vote(id,dir){ votes[id]=votes[id]===dir?null:dir; render(); }
+function toggleComments(id){ const el=document.getElementById('c-'+id); el.classList.toggle('open'); if(el.classList.contains('open')) document.getElementById('ci-'+id).focus(); }
+function addComment(id){ const inp=document.getElementById('ci-'+id); const t=inp.value.trim(); if(!t) return; const y=yaks.find(x=>x.id===id); y.comments.push(['anon',t]); inp.value=''; render(); document.getElementById('c-'+id).classList.add('open'); }
+function deleteYak(id){ if(confirm('Delete your yak?')){ yaks=yaks.filter(y=>y.id!==id); render(); toast('Yak deleted.'); } }
+function reportYak(){ toast('Reported. Moderators will review.'); }
+function openCompose(){$('#composeModal').classList.add('open'); $('#yakInput').focus();}
+function closeCompose(){$('#composeModal').classList.remove('open'); $('#yakInput').value=''; $('#charCount').textContent='0'; $('#postBtn').disabled=true;}
+function postYak(){ const t=$('#yakInput').value.trim(); if(!t) return; yaks.unshift({id:nextId++,content:t,time:'Just now',distance:'0.0 mi',votes:0,comments:[],mine:true,hot:0,ts:Date.now()}); closeCompose(); tab='new'; setTab('new'); toast('Yak posted! 🎉'); }
+function refreshFeed(){ const msgs=['Anyone else procrastinating right now? 🙋','Best food on campus? Go!','Why is it so cold in the lecture halls?','Just aced a test I thought I failed!']; yaks.unshift({id:nextId++,content:msgs[Math.floor(Math.random()*msgs.length)],time:'Just now',distance:(Math.random()*radius).toFixed(1)+' mi',votes:Math.floor(Math.random()*15),comments:[],mine:false,hot:Math.floor(Math.random()*20),ts:Date.now()}); render(); toast('Feed refreshed.'); }
+function changeRadius(){ const r=prompt('Radius in miles (1-5):', String(radius)); if(!r) return; radius=Math.min(5,Math.max(1,parseFloat(r)||1.5)); $('#locText').textContent='Campus · '+radius.toFixed(1)+' mi'; toast('Radius set to '+radius.toFixed(1)+' mi'); }
+function showPeek(){ toast('Peeking at nearby campuses... (simulation)'); refreshFeed(); }
+$('#yakInput').addEventListener('input',e=>{ $('#charCount').textContent=e.target.value.length; $('#postBtn').disabled=e.target.value.trim().length===0; });
+$('#composeModal').addEventListener('click',e=>{ if(e.target.id==='composeModal') closeCompose(); });
+render();
+</script>
+
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

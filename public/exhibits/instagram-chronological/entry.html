@@ -5,64 +5,52 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Instagram (2012)</title>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { background: #e9e4dc; height: 100vh; display: flex; align-items: center; justify-content: center; gap: 50px; font-family: 'Helvetica Neue', Arial, sans-serif; }
-  .phone { width: 300px; height: 600px; background: #111; border-radius: 40px; padding: 14px; box-shadow: 0 25px 60px rgba(0,0,0,0.4); }
-  .screen { width: 100%; height: 100%; border-radius: 28px; overflow: hidden; background: #f3f0ea; display: flex; flex-direction: column; position: relative; }
-  .nav { background: linear-gradient(#5a87ac, #3b6386); padding: 30px 12px 8px; color: #fff; text-align: center; font-family: 'Billabong', 'Brush Script MT', cursive; font-size: 26px; border-bottom: 1px solid #2b4c6a; position: relative; }
-  .nav .refresh { position: absolute; right: 12px; bottom: 10px; font: 16px Arial; cursor: pointer; }
-  .feed { flex: 1; overflow-y: auto; }
-  .post { background: #fff; margin-bottom: 10px; }
-  .post-head { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid #eee; }
-  .av { width: 30px; height: 30px; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: bold; font-size: 12px; }
-  .post-head .user { color: #3b6386; font-weight: bold; font-size: 13px; }
-  .post-head .time { margin-left: auto; color: #999; font-size: 11px; }
-  .photo { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: 100px; position: relative; overflow: hidden; cursor: pointer; user-select: none; }
-  .photo .border { position: absolute; inset: 0; pointer-events: none; }
-  .bigheart { position: absolute; font-size: 90px; opacity: 0; transform: scale(0.4); transition: all 0.35s; pointer-events: none; }
-  .bigheart.pop { opacity: 0.9; transform: scale(1); }
-  .meta { padding: 8px 10px; font-size: 12px; }
-  .meta .likes { color: #3b6386; font-weight: bold; margin-bottom: 3px; }
-  .meta .cap b, .meta .cmt b { color: #3b6386; }
-  .meta .cmt { margin-top: 2px; }
-  .actions { display: flex; gap: 6px; padding: 0 10px 10px; }
-  .actions button { background: linear-gradient(#fff, #e6e6e6); border: 1px solid #bbb; border-radius: 4px; padding: 4px 10px; font-size: 12px; cursor: pointer; }
-  .actions button.liked { background: linear-gradient(#e46a6a, #b93b3b); color: #fff; border-color: #a33; }
-  .tabbar { display: flex; background: linear-gradient(#3d3d3d, #1e1e1e); border-top: 1px solid #000; }
-  .tabbar div { flex: 1; text-align: center; padding: 8px 0 12px; color: #aaa; cursor: pointer; font-size: 18px; }
-  .tabbar div.on { color: #fff; background: rgba(255,255,255,0.08); }
-  .tabbar .shoot { background: linear-gradient(#5a87ac, #3b6386); color: #fff; }
-  .end-feed { text-align: center; padding: 20px; color: #888; font-size: 12px; line-height: 1.6; }
-  .camera { position: absolute; inset: 0; background: #111; color: #fff; display: none; flex-direction: column; z-index: 10; }
-  .camera.on { display: flex; }
-  .cam-view { aspect-ratio: 1; margin-top: 60px; display: flex; align-items: center; justify-content: center; font-size: 110px; position: relative; overflow: hidden; }
-  .filters { display: flex; gap: 6px; overflow-x: auto; padding: 10px 8px; }
-  .filter { flex-shrink: 0; width: 56px; text-align: center; font-size: 10px; cursor: pointer; }
-  .filter .sw { width: 52px; height: 52px; border-radius: 4px; margin-bottom: 3px; display: flex; align-items: center; justify-content: center; font-size: 26px; border: 2px solid transparent; overflow: hidden; }
-  .filter.on .sw { border-color: #5a87ac; }
-  .cam-actions { display: flex; justify-content: space-between; padding: 10px 14px; margin-top: auto; }
-  .cam-actions button { background: #5a87ac; color: #fff; border: none; border-radius: 4px; padding: 8px 14px; cursor: pointer; font-weight: bold; }
-  .cam-actions button.ghost { background: #333; }
-  .cap-input { margin: 0 10px; padding: 8px; border-radius: 4px; border: none; font-size: 13px; }
-  .profile { padding: 14px; }
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 10px; }
-  .grid div { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: 34px; position: relative; overflow: hidden; }
-  .news div { padding: 10px; border-bottom: 1px solid #ddd; background: #fff; font-size: 12px; }
-  .info { max-width: 360px; color: #3d3d3d; line-height: 1.6; font-size: 14px; }
-  .info h1 { font-size: 34px; margin-bottom: 8px; }
-  .info .box { background: #fff; padding: 10px; border-radius: 8px; margin-top: 10px; }
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#e9e4dc;min-height:100vh;display:flex;align-items:center;justify-content:center;gap:40px;padding:24px;font-family:'Helvetica Neue',Arial,sans-serif;color:#333}
+.phone{width:320px;max-width:100%;height:640px;background:#111;border-radius:40px;padding:14px;box-shadow:0 25px 60px rgba(0,0,0,.4);flex-shrink:0}
+.screen{width:100%;height:100%;border-radius:28px;overflow:hidden;background:#f3f0ea;display:flex;flex-direction:column;position:relative}
+.nav{background:linear-gradient(#5a87ac,#3b6386);padding:30px 12px 8px;color:#fff;text-align:center;font-family:'Billabong','Brush Script MT',cursive;font-size:28px;border-bottom:1px solid #2b4c6a;position:relative}
+.nav .btn{position:absolute;bottom:10px;font:16px Arial;cursor:pointer;background:none;border:0;color:#fff}.nav .refresh{right:12px}.nav .back{left:12px;display:none}
+.feed{flex:1;overflow-y:auto;background:#efece6}
+.post{background:#fff;margin-bottom:10px;border-top:1px solid #eee;border-bottom:1px solid #ddd}
+.post-head{display:flex;align-items:center;gap:8px;padding:8px 10px}
+.av{width:32px;height:32px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:12px;flex-shrink:0}
+.user{color:#3b6386;font-weight:700;font-size:13px}.time{margin-left:auto;color:#999;font-size:11px}
+.photo{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:100px;position:relative;overflow:hidden;cursor:pointer;user-select:none}
+.border{position:absolute;inset:0;pointer-events:none}
+.bigheart{position:absolute;font-size:90px;opacity:0;transform:scale(.4);transition:all .35s;pointer-events:none}.bigheart.pop{opacity:.9;transform:scale(1)}
+.meta{padding:8px 10px;font-size:12px;line-height:1.45}.likes{color:#3b6386;font-weight:700;margin-bottom:3px}.meta b{color:#3b6386}.cmt{margin-top:2px}
+.actions{display:flex;gap:6px;padding:0 10px 10px}.actions button{background:linear-gradient(#fff,#e6e6e6);border:1px solid #bbb;border-radius:4px;padding:4px 10px;font-size:12px;cursor:pointer}.actions button.liked{background:linear-gradient(#e46a6a,#b93b3b);color:#fff;border-color:#a33}
+.tabbar{display:flex;background:linear-gradient(#3d3d3d,#1e1e1e);border-top:1px solid #000}
+.tabbar button{flex:1;background:none;border:0;padding:8px 0 12px;color:#aaa;cursor:pointer;font-size:18px}.tabbar button.on{color:#fff;background:rgba(255,255,255,.08)}.tabbar .shoot{background:linear-gradient(#5a87ac,#3b6386);color:#fff}
+.end-feed{text-align:center;padding:20px;color:#888;font-size:12px;line-height:1.6}
+.camera{position:absolute;inset:0;background:#111;color:#fff;display:none;flex-direction:column;z-index:20}.camera.on{display:flex}
+.cam-view{aspect-ratio:1;margin-top:56px;display:flex;align-items:center;justify-content:center;font-size:110px;position:relative;overflow:hidden}
+.filters{display:flex;gap:6px;overflow-x:auto;padding:10px 8px}
+.filter{flex-shrink:0;width:58px;text-align:center;font-size:10px;cursor:pointer;color:#ddd}.filter .sw{width:54px;height:54px;border-radius:4px;margin-bottom:3px;display:flex;align-items:center;justify-content:center;font-size:26px;border:2px solid transparent;overflow:hidden;position:relative}.filter.on .sw{border-color:#5a87ac}
+.cam-actions{display:flex;justify-content:space-between;gap:8px;padding:10px 14px;margin-top:auto}
+.cam-actions button,.primary{background:#5a87ac;color:#fff;border:0;border-radius:4px;padding:8px 12px;cursor:pointer;font-weight:700}.cam-actions .ghost{background:#333}
+.cap-input{margin:0 10px;padding:8px;border-radius:4px;border:0;font-size:13px}
+.searchbar{padding:8px;background:#fff;border-bottom:1px solid #ddd}.searchbar input{width:100%;padding:8px;border:1px solid #ccc;border-radius:4px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}.grid div{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:34px;position:relative;overflow:hidden;cursor:pointer}
+.news-item{padding:10px;border-bottom:1px solid #ddd;background:#fff;font-size:12px;line-height:1.4}
+.profile{padding:14px;background:#f3f0ea;min-height:100%}.profile-top{display:flex;gap:14px;align-items:center;margin-bottom:10px}.stats-row{display:flex;gap:12px;font-size:12px;color:#444;margin:8px 0}.stats-row b{color:#222}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #ccc;padding:12px;display:none;z-index:25}.sheet.show{display:block}.sheet input{width:100%;padding:8px;border:1px solid #ccc;border-radius:4px;margin:8px 0}
+.info{max-width:360px;line-height:1.6;font-size:14px}.info h1{font-size:34px;margin-bottom:8px}.info .box{background:#fff;padding:12px;border-radius:8px;margin-top:10px;border:1px solid #ddd}
+@media (max-width:860px){body{flex-direction:column;gap:20px}.info{max-width:640px}}
+@media (max-width:420px){body{padding:0;background:#111;gap:0}.info{display:none}.phone{width:100%;height:100vh;border-radius:0;padding:0}.screen{border-radius:0}}
 </style>
 </head>
 <body>
 <div class="phone"><div class="screen">
-  <div class="nav"><span id="navTitle">Instagram</span><span class="refresh" onclick="refresh()">↻</span></div>
+  <div class="nav"><button class="btn back" id="backBtn" onclick="go('home')">‹</button><span id="navTitle">Instagram</span><button class="btn refresh" onclick="refresh()">↻</button></div>
   <div class="feed" id="feed"></div>
   <div class="tabbar">
-    <div id="t-home" class="on" onclick="go('home')">🏠</div>
-    <div id="t-popular" onclick="go('popular')">⭐</div>
-    <div class="shoot" onclick="openCam()">📷</div>
-    <div id="t-news" onclick="go('news')">💬</div>
-    <div id="t-profile" onclick="go('profile')">👤</div>
+    <button id="t-home" class="on" onclick="go('home')">🏠</button>
+    <button id="t-popular" onclick="go('popular')">⭐</button>
+    <button class="shoot" onclick="openCam()">📷</button>
+    <button id="t-news" onclick="go('news')">💬</button>
+    <button id="t-profile" onclick="go('profile')">👤</button>
   </div>
   <div class="camera" id="cam">
     <div class="cam-view" id="camView"><span id="camEm">🌅</span><div class="border" id="camBorder"></div></div>
@@ -70,109 +58,73 @@
     <input class="cap-input" id="capIn" placeholder="Write a caption...">
     <div class="cam-actions"><button class="ghost" onclick="closeCam()">Cancel</button><button class="ghost" onclick="nextSubject()">🔄 New photo</button><button onclick="share()">Share ✓</button></div>
   </div>
+  <div class="sheet" id="commentSheet"><b id="commentTarget"></b><input id="commentInput" placeholder="Write a comment..."><div style="display:flex;gap:8px;justify-content:flex-end"><button class="ghost" style="background:#ddd;color:#333;border:0;padding:8px 12px;border-radius:4px;cursor:pointer" onclick="closeComment()">Cancel</button><button class="primary" onclick="submitComment()">Post</button></div></div>
 </div></div>
 
 <div class="info">
   <h1>Instagram, 2010-2016</h1>
-  <p>Original Instagram was a simple feed: square photos with retro filters such as X-Pro II, Valencia and Earlybird, shown <b>newest first, from people you follow</b>. When you caught up, you reached the end of the feed.</p>
-  <div class="box">📉 In 2016 Instagram replaced the chronological feed with an algorithm that decides what you see. Users protested with "turn on post notifications" posts, but the old feed stayed gone. Ads, Reels and suggested posts took its place.</div>
-  <p style="margin-top:10px"><b>Try:</b> double-tap a photo to like it, comment, take a photo and apply filters, then scroll down until you're "all caught up".</p>
+  <p>Original Instagram was a simple feed: square photos with retro filters like X-Pro II, Valencia and Earlybird, shown <b>newest first, from people you follow</b>. When you caught up, you reached the end.</p>
+  <div class="box">📉 In 2016 Instagram replaced the chronological feed with an algorithm. Users protested, but the old feed stayed gone. Ads, Reels and suggested posts took its place.</div>
+  <p style="margin-top:10px"><b>Try:</b> double-tap to like, comment, post with filters, search Popular, check News, and refresh until you're all caught up.</p>
 </div>
 
 <script>
-const $ = id => document.getElementById(id);
-const filters = {
-  Normal: { f: 'none', b: '' },
-  'X-Pro II': { f: 'contrast(1.3) saturate(1.4) sepia(0.2)', b: 'radial-gradient(circle, transparent 55%, rgba(0,0,0,0.6))' },
-  Valencia: { f: 'sepia(0.25) contrast(1.1) brightness(1.1)', b: 'linear-gradient(rgba(255,200,150,0.15),rgba(255,200,150,0.15))' },
-  Earlybird: { f: 'sepia(0.45) contrast(0.9) brightness(1.1)', b: 'radial-gradient(circle, transparent 50%, rgba(80,40,0,0.55))' },
-  'Lo-fi': { f: 'saturate(1.8) contrast(1.4)', b: 'radial-gradient(circle, transparent 60%, rgba(0,0,0,0.7))' },
-  Toaster: { f: 'sepia(0.4) saturate(1.5) hue-rotate(-20deg)', b: 'radial-gradient(circle, rgba(255,150,80,0.2), rgba(120,40,0,0.6))' },
-  Inkwell: { f: 'grayscale(1) contrast(1.2)', b: '' },
-  Nashville: { f: 'sepia(0.3) saturate(1.3) brightness(1.1) hue-rotate(-10deg)', b: 'linear-gradient(rgba(255,180,200,0.2),rgba(255,180,200,0.2))' },
-  '1977': { f: 'sepia(0.5) hue-rotate(-30deg) saturate(1.4)', b: 'linear-gradient(rgba(255,100,100,0.15),rgba(255,100,100,0.15))' },
+const $=id=>document.getElementById(id);
+const filters={
+  Normal:{f:'none',b:''},'X-Pro II':{f:'contrast(1.3) saturate(1.4) sepia(0.2)',b:'radial-gradient(circle, transparent 55%, rgba(0,0,0,0.6))'},Valencia:{f:'sepia(0.25) contrast(1.1) brightness(1.1)',b:'linear-gradient(rgba(255,200,150,0.15),rgba(255,200,150,0.15))'},Earlybird:{f:'sepia(0.45) contrast(0.9) brightness(1.1)',b:'radial-gradient(circle, transparent 50%, rgba(80,40,0,0.55))'},'Lo-fi':{f:'saturate(1.8) contrast(1.4)',b:'radial-gradient(circle, transparent 60%, rgba(0,0,0,0.7))'},Toaster:{f:'sepia(0.4) saturate(1.5) hue-rotate(-20deg)',b:'radial-gradient(circle, rgba(255,150,80,0.2), rgba(120,40,0,0.6))'},Inkwell:{f:'grayscale(1) contrast(1.2)',b:''},Nashville:{f:'sepia(0.3) saturate(1.3) brightness(1.1) hue-rotate(-10deg)',b:'linear-gradient(rgba(255,180,200,0.2),rgba(255,180,200,0.2))'},'1977':{f:'sepia(0.5) hue-rotate(-30deg) saturate(1.4)',b:'linear-gradient(rgba(255,100,100,0.15),rgba(255,100,100,0.15))'}
 };
-const bgs = ['linear-gradient(#f6d365,#fda085)', 'linear-gradient(#a1c4fd,#c2e9fb)', 'linear-gradient(#84fab0,#8fd3f4)', 'linear-gradient(#fccb90,#d57eeb)', 'linear-gradient(#e0c3fc,#8ec5fc)'];
-const subjects = ['🌅', '🍔', '☕', '🐶', '🌸', '🏙', '👟', '🍦', '🌊', '🚲'];
-const users = { kevin: '#3b6386', mike: '#c0392b', hipster_jen: '#8e44ad', coffeelover: '#a0522d', you: '#27ae60' };
-let posts = [
-  { u: 'kevin', em: '🐶', bg: 0, fil: 'X-Pro II', cap: 'First post! #instagood', likes: ['mike', 'hipster_jen'], c: [['mike', 'cute dog!']], t: 12 },
-  { u: 'hipster_jen', em: '☕', bg: 3, fil: 'Earlybird', cap: 'Sunday latte art #nofilter (jk)', likes: ['coffeelover'], c: [], t: 47 },
-  { u: 'mike', em: '🍔', bg: 0, fil: 'Valencia', cap: 'lunch', likes: [], c: [['kevin', 'where is this?']], t: 95 },
-  { u: 'coffeelover', em: '🌅', bg: 1, fil: 'Toaster', cap: 'sunset from my roof', likes: ['kevin', 'mike', 'hipster_jen'], c: [], t: 180 },
-  { u: 'kevin', em: '🏙', bg: 4, fil: 'Inkwell', cap: 'SF skyline', likes: ['hipster_jen'], c: [], t: 340 },
+const bgs=['linear-gradient(#f6d365,#fda085)','linear-gradient(#a1c4fd,#c2e9fb)','linear-gradient(#84fab0,#8fd3f4)','linear-gradient(#fccb90,#d57eeb)','linear-gradient(#e0c3fc,#8ec5fc)'];
+const subjects=['🌅','🍔','☕','🐶','🌸','🏙','👟','🍦','🌊','🚲'];
+const users={kevin:'#3b6386',mike:'#c0392b',hipster_jen:'#8e44ad',coffeelover:'#a0522d',you:'#27ae60'};
+let posts=[
+  {u:'kevin',em:'🐶',bg:0,fil:'X-Pro II',cap:'First post! #instagood',likes:['mike','hipster_jen'],c:[['mike','cute dog!']],t:12},
+  {u:'hipster_jen',em:'☕',bg:3,fil:'Earlybird',cap:'Sunday latte art #nofilter (jk)',likes:['coffeelover'],c:[],t:47},
+  {u:'mike',em:'🍔',bg:0,fil:'Valencia',cap:'lunch',likes:[],c:[['kevin','where is this?']],t:95},
+  {u:'coffeelover',em:'🌅',bg:1,fil:'Toaster',cap:'sunset from my roof',likes:['kevin','mike','hipster_jen'],c:[],t:180},
+  {u:'kevin',em:'🏙',bg:4,fil:'Inkwell',cap:'SF skyline',likes:['hipster_jen'],c:[],t:340}
 ];
-const news = ['<b>mike</b> started following you.', '<b>hipster_jen</b> liked your photo.'];
-let view = 'home', camFilter = 'Normal', camSubject = 0;
-
-function ago(m) { return m < 60 ? m + 'm' : Math.floor(m / 60) + 'h'; }
-function esc(t) { return t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])); }
-function photoStyle(p) { return `background:${bgs[p.bg]};filter:${filters[p.fil].f}`; }
-
-function go(v) {
-  view = v;
-  ['home', 'popular', 'news', 'profile'].forEach(k => $('t-' + k).classList.toggle('on', k === v));
-  $('navTitle').textContent = { home: 'Instagram', popular: 'Popular', news: 'News', profile: 'you' }[v];
-  render();
-}
-function render() {
-  const f = $('feed');
-  if (view === 'home') {
-    const sorted = [...posts].sort((a, b) => a.t - b.t);
-    f.innerHTML = sorted.map(p => postHtml(p, posts.indexOf(p))).join('') +
-      `<div class="end-feed">✓ <b>You're all caught up.</b><br>That's every photo from the ${Object.keys(users).length - 1} people you follow, newest first.<br>No algorithm. No ads. No suggested posts.</div>`;
-  } else if (view === 'popular') {
-    f.innerHTML = '<div class="grid">' + subjects.concat(subjects).slice(0, 15).map((s, i) => `<div style="background:${bgs[i % 5]};filter:${Object.values(filters)[i % 9].f}">${s}</div>`).join('') + '</div>';
-  } else if (view === 'news') {
-    f.innerHTML = '<div class="news">' + news.map(n => `<div>${n}</div>`).join('') + '</div>';
+let news=['<b>mike</b> started following you.','<b>hipster_jen</b> liked your photo.'];
+let view='home', camFilter='Normal', camSubject=0, commentIndex=null, popularQuery='';
+function ago(m){return m<60?m+'m':Math.floor(m/60)+'h';}
+function esc(t){return String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+function photoStyle(p){return `background:${bgs[p.bg]};filter:${filters[p.fil].f}`;}
+function go(v){view=v; ['home','popular','news','profile'].forEach(k=>$('t-'+k).classList.toggle('on',k===v)); $('navTitle').textContent={home:'Instagram',popular:'Popular',news:'News',profile:'you'}[v]; $('backBtn').style.display=v==='home'?'none':'block'; render();}
+function render(){
+  const f=$('feed');
+  if(view==='home'){
+    const sorted=[...posts].sort((a,b)=>a.t-b.t);
+    f.innerHTML=sorted.map(p=>postHtml(p,posts.indexOf(p))).join('')+`<div class="end-feed">✓ <b>You're all caught up.</b><br>That's every photo from the ${Object.keys(users).length-1} people you follow, newest first.<br>No algorithm. No ads. No suggested posts.</div>`;
+  } else if(view==='popular'){
+    const all=posts.filter(p=>!popularQuery||p.cap.toLowerCase().includes(popularQuery)||p.u.includes(popularQuery)||p.fil.toLowerCase().includes(popularQuery));
+    f.innerHTML=`<div class="searchbar"><input placeholder="Search photos, users, filters..." value="${esc(popularQuery)}" oninput="popularQuery=this.value.toLowerCase();render()"></div><div class="grid">${all.map((p)=>`<div style="${photoStyle(p)}" onclick="openFromPopular(${posts.indexOf(p)})">${p.em}<div class="border" style="background:${filters[p.fil].b}"></div></div>`).join('')||'<div style="grid-column:span 3;padding:20px;color:#777;background:#fff">No results.</div>'}</div>`;
+  } else if(view==='news'){
+    f.innerHTML='<div style="background:#fff">'+news.map(n=>`<div class="news-item">${n}</div>`).join('')+'</div>';
   } else {
-    const mine = posts.filter(p => p.u === 'you');
-    f.innerHTML = `<div class="profile"><div style="display:flex;gap:14px;align-items:center"><div class="av" style="background:${users.you};width:60px;height:60px;font-size:24px">Y</div>
-      <div><b>${mine.length}</b> photos · <b>4</b> followers · <b>4</b> following</div></div>
-      <div class="grid">${mine.map(p => `<div style="${photoStyle(p)}">${p.em}<div class="border" style="background:${filters[p.fil].b}"></div></div>`).join('') || '<p style="grid-column:span 3;color:#888">No photos yet. Tap 📷</p>'}</div></div>`;
+    const mine=posts.filter(p=>p.u==='you');
+    f.innerHTML=`<div class="profile"><div class="profile-top"><div class="av" style="background:${users.you};width:60px;height:60px;font-size:24px">Y</div><div><b>you</b><div class="stats-row"><span><b>${mine.length}</b> photos</span><span><b>4</b> followers</span><span><b>4</b> following</span></div><div style="font-size:12px;color:#666">Early Instagram, chronological and simple.</div></div></div><div class="grid">${mine.map(p=>`<div style="${photoStyle(p)}">${p.em}<div class="border" style="background:${filters[p.fil].b}"></div></div>`).join('')||'<div style="grid-column:span 3;padding:20px;color:#888;background:#fff">No photos yet. Tap 📷 to post.</div>'}</div></div>`;
   }
 }
-function postHtml(p, i) {
+function postHtml(p,i){
+  const liked=p.likes.includes('you');
   return `<div class="post"><div class="post-head"><div class="av" style="background:${users[p.u]}">${p.u[0].toUpperCase()}</div><span class="user">${p.u}</span><span class="time">🕒 ${ago(p.t)}</span></div>
-    <div class="photo" style="${photoStyle(p)}" ondblclick="dbl(${i},this)">${p.em}<div class="border" style="background:${filters[p.fil].b}"></div><span class="bigheart">❤️</span></div>
-    <div class="meta">${p.likes.length ? `<div class="likes">❤ ${p.likes.join(', ')}</div>` : ''}<div class="cap"><b>${p.u}</b> ${p.cap} <span style="color:#999">· ${p.fil}</span></div>
-      ${p.c.map(c => `<div class="cmt"><b>${c[0]}</b> ${c[1]}</div>`).join('')}</div>
-    <div class="actions"><button class="${p.likes.includes('you') ? 'liked' : ''}" onclick="like(${i})">❤ Like</button><button onclick="comment(${i})">💬 Comment</button><button onclick="alert('Share to Twitter / Facebook / Tumblr / Flickr / Foursquare')">•••</button></div></div>`;
+  <div class="photo" style="${photoStyle(p)}" ondblclick="dbl(${i},this)">${p.em}<div class="border" style="background:${filters[p.fil].b}"></div><span class="bigheart">❤️</span></div>
+  <div class="meta">${p.likes.length?`<div class="likes">❤ ${p.likes.length} likes</div>`:''}<div><b>${p.u}</b> ${esc(p.cap)} <span style="color:#999">· ${p.fil}</span></div>${p.c.map(c=>`<div class="cmt"><b>${c[0]}</b> ${esc(c[1])}</div>`).join('')}</div>
+  <div class="actions"><button class="${liked?'liked':''}" onclick="like(${i})">❤ ${liked?'Liked':'Like'}</button><button onclick="openComment(${i})">💬 Comment</button><button onclick="sharePost(${i})">•••</button></div></div>`;
 }
-function like(i) { const l = posts[i].likes; const k = l.indexOf('you'); k >= 0 ? l.splice(k, 1) : l.push('you'); render(); }
-function dbl(i, el) {
-  if (!posts[i].likes.includes('you')) posts[i].likes.push('you');
-  const h = el.querySelector('.bigheart'); h.classList.add('pop');
-  setTimeout(() => { h.classList.remove('pop'); render(); }, 600);
-}
-function comment(i) { const c = prompt('Add a comment:'); if (c) { posts[i].c.push(['you', esc(c)]); render(); } }
-function refresh() {
-  posts.forEach(p => p.t += 1);
-  if (Math.random() > 0.3) {
-    const u = ['kevin', 'mike', 'hipster_jen', 'coffeelover'][Math.floor(Math.random() * 4)];
-    const fil = Object.keys(filters)[1 + Math.floor(Math.random() * 8)];
-    posts.push({ u, em: subjects[Math.floor(Math.random() * subjects.length)], bg: Math.floor(Math.random() * 5), fil, cap: ['#tbt', 'so good', 'lol', 'weekend vibes', '#nofilter'][Math.floor(Math.random() * 5)], likes: [], c: [], t: 0 });
-  }
-  go('home'); $('feed').scrollTop = 0;
-}
-
-function openCam() { $('cam').classList.add('on'); camFilter = 'Normal'; renderCam(); }
-function closeCam() { $('cam').classList.remove('on'); }
-function nextSubject() { camSubject = (camSubject + 1) % subjects.length; renderCam(); }
-function renderCam() {
-  $('camEm').textContent = subjects[camSubject];
-  $('camView').style.background = bgs[camSubject % 5];
-  $('camView').style.filter = filters[camFilter].f;
-  $('camBorder').style.background = filters[camFilter].b;
-  $('filters').innerHTML = Object.keys(filters).map(k => `<div class="filter ${k === camFilter ? 'on' : ''}" onclick="camFilter='${k}';renderCam()"><div class="sw" style="background:${bgs[camSubject % 5]};filter:${filters[k].f}">${subjects[camSubject]}</div>${k}</div>`).join('');
-}
-function share() {
-  posts.push({ u: 'you', em: subjects[camSubject], bg: camSubject % 5, fil: camFilter, cap: esc($('capIn').value || ''), likes: [], c: [], t: 0 });
-  $('capIn').value = ''; closeCam(); go('home'); $('feed').scrollTop = 0;
-  const idx = posts.length - 1;
-  setTimeout(() => { posts[idx].likes.push('kevin'); news.unshift('<b>kevin</b> liked your photo.'); render(); }, 2000);
-  setTimeout(() => { posts[idx].c.push(['hipster_jen', 'love the ' + camFilter + ' filter 😍']); render(); }, 4000);
-}
+function like(i){const l=posts[i].likes; const k=l.indexOf('you'); if(k>=0) l.splice(k,1); else {l.push('you'); news.unshift(`<b>you</b> liked <b>${posts[i].u}</b>'s photo.`);} render();}
+function dbl(i,el){ if(!posts[i].likes.includes('you')){posts[i].likes.push('you'); news.unshift(`<b>you</b> liked <b>${posts[i].u}</b>'s photo.`);} const h=el.querySelector('.bigheart'); h.classList.add('pop'); setTimeout(()=>{h.classList.remove('pop'); render();},550); }
+function openComment(i){commentIndex=i; $('commentTarget').textContent='Comment on @'+posts[i].u+'\'s post'; $('commentInput').value=''; $('commentSheet').classList.add('show'); $('commentInput').focus();}
+function closeComment(){ $('commentSheet').classList.remove('show'); commentIndex=null; }
+function submitComment(){ if(commentIndex==null) return; const v=$('commentInput').value.trim(); if(!v) return; posts[commentIndex].c.push(['you',v]); news.unshift(`<b>you</b> commented: "${esc(v.slice(0,24))}${v.length>24?'…':''}"`); closeComment(); render(); }
+function sharePost(i){ const url=location.href.split('#')[0]+'#post-'+i; navigator.clipboard?.writeText(url); alert('Share options:\n• Copy link\n• Twitter\n• Facebook\n• Tumblr\n\n' + url); }
+function openFromPopular(i){ go('home'); setTimeout(()=>{ const feed=$('feed'); const nodes=[...feed.querySelectorAll('.post')]; const sorted=[...posts].sort((a,b)=>a.t-b.t); const pos=sorted.indexOf(posts[i]); if(nodes[pos]) nodes[pos].scrollIntoView({behavior:'smooth',block:'center'}); },40); }
+function refresh(){ posts.forEach(p=>p.t+=1); if(Math.random()>0.3){ const u=['kevin','mike','hipster_jen','coffeelover'][Math.floor(Math.random()*4)]; const fil=Object.keys(filters)[1+Math.floor(Math.random()*8)]; posts.push({u,em:subjects[Math.floor(Math.random()*subjects.length)],bg:Math.floor(Math.random()*5),fil,cap:['#tbt','so good','lol','weekend vibes','#nofilter'][Math.floor(Math.random()*5)],likes:[],c:[],t:0}); news.unshift(`<b>${u}</b> posted a new photo.`); } go('home'); $('feed').scrollTop=0; }
+function openCam(){ $('cam').classList.add('on'); camFilter='Normal'; renderCam(); }
+function closeCam(){ $('cam').classList.remove('on'); }
+function nextSubject(){ camSubject=(camSubject+1)%subjects.length; renderCam(); }
+function renderCam(){ $('camEm').textContent=subjects[camSubject]; $('camView').style.background=bgs[camSubject%5]; $('camView').style.filter=filters[camFilter].f; $('camBorder').style.background=filters[camFilter].b; $('filters').innerHTML=Object.keys(filters).map(k=>`<div class="filter ${k===camFilter?'on':''}" onclick="camFilter='${k}';renderCam()"><div class="sw" style="background:${bgs[camSubject%5]};filter:${filters[k].f}">${subjects[camSubject]}<div class="border" style="background:${filters[k].b}"></div></div>${k}</div>`).join(''); }
+function share(){ const p={u:'you',em:subjects[camSubject],bg:camSubject%5,fil:camFilter,cap:$('capIn').value||'',likes:[],c:[],t:0}; posts.push(p); $('capIn').value=''; closeCam(); go('home'); $('feed').scrollTop=0; news.unshift('<b>you</b> shared a photo.'); setTimeout(()=>{p.likes.push('kevin'); news.unshift('<b>kevin</b> liked your photo.'); render();},1800); setTimeout(()=>{p.c.push(['hipster_jen','love the '+p.fil+' filter 😍']); news.unshift('<b>hipster_jen</b> commented on your photo.'); render();},3600); }
+$('commentInput').addEventListener('keydown',e=>{if(e.key==='Enter') submitComment();});
 render();
 </script>
 

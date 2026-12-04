@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "tsc --noEmit && npm run validate:exhibits && vite build",
     "typecheck": "tsc --noEmit",
+    "validate:exhibits": "node scripts/validate-exhibits.mjs",
     "preview": "vite preview --port 5173",
     "deploy": "vite build && gh-pages -d dist"
   },

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Filters (2010-2012)</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #fafafa; display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 20px; color:#262626; }
+        .device { width: min(390px, 100%); background: white; border-radius: 30px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.2); border:1px solid #eee; }
+        .header { background: white; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #dbdbdb; }
+        .header-left { display: flex; align-items: center; gap: 10px; }
+        .logo { font-family: Georgia, "Times New Roman", serif; font-size: 30px; font-style:italic; letter-spacing:-.5px; background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; cursor:pointer; }
+        .camera-icon { font-size: 24px; cursor:pointer; }
+        .header-actions { display:flex; gap:10px; }
+        .hbtn { background:none; border:none; font-size:20px; cursor:pointer; }
+        .tabs { display:flex; border-bottom:1px solid #dbdbdb; background:#fff; }
+        .tabs button { flex:1; padding:10px; border:none; background:#fff; font:600 13px -apple-system,sans-serif; color:#888; cursor:pointer; }
+        .tabs button.active { color:#262626; box-shadow:inset 0 -2px 0 #262626; }
+        .view { display:none; } .view.active { display:block; }
+        .photo-container { position: relative; width: 100%; aspect-ratio:1; background: #000; overflow: hidden; }
+        canvas#mainCanvas { width: 100%; height: 100%; display: block; }
+        .retro-badge { position: absolute; top: 12px; right: 12px; background: rgba(0,0,0,0.55); color: white; padding: 7px 12px; border-radius: 20px; font-size: 11px; font-weight: 600; backdrop-filter: blur(6px); }
+        .source-row { display:flex; gap:8px; padding:12px 14px; border-bottom:1px solid #dbdbdb; overflow:auto; background:#fff; }
+        .source-row button, .small-btn, .share-btn, .post-action { font:600 13px -apple-system,sans-serif; cursor:pointer; }
+        .source-row button, .small-btn { border:1px solid #dbdbdb; background:#fff; padding:8px 10px; border-radius:8px; white-space:nowrap; }
+        .source-row button:hover, .small-btn:hover { background:#fafafa; }
+        .filters { background: #fff; padding: 14px 0; overflow-x: auto; white-space: nowrap; border-bottom: 1px solid #dbdbdb; }
+        .filters::-webkit-scrollbar { height: 0; }
+        .filter-option { display: inline-block; text-align: center; margin: 0 8px; cursor: pointer; vertical-align:top; }
+        .filter-option:first-child { margin-left: 14px; }
+        .filter-preview { width: 66px; height: 66px; border-radius: 8px; margin-bottom: 5px; overflow: hidden; border: 3px solid transparent; }
+        .filter-option.active .filter-preview { border-color: #0095f6; }
+        .filter-preview canvas { width: 100%; height: 100%; display:block; }
+        .filter-name { font-size: 11px; color: #262626; font-weight: 500; }
+        .controls { background: #fff; padding: 16px 18px; }
+        .control-group { margin-bottom: 16px; }
+        .control-label { font-size: 13px; font-weight: 600; color: #262626; margin-bottom: 8px; display: flex; justify-content: space-between; }
+        .control-value { color: #0095f6; }
+        input[type="range"] { width: 100%; height: 2px; background: #dbdbdb; outline: none; -webkit-appearance: none; }
+        input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; background: #0095f6; cursor: pointer; border-radius: 50%; }
+        .caption-area { padding: 14px 18px; border-top: 1px solid #dbdbdb; background:#fff; }
+        .caption-input { width: 100%; border: 1px solid #efefef; outline: none; font-size: 14px; resize: none; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; padding: 10px; background: #fafafa; border-radius: 8px; }
+        .share-btn { width: calc(100% - 36px); margin: 0 18px 18px; padding: 12px; background: #0095f6; color: white; border: none; border-radius: 8px; font-weight: 700; font-size: 14px; }
+        .share-btn:hover { background: #0084e0; }
+        .feed, .profile { max-height: 640px; overflow:auto; background:#fafafa; }
+        .post { background:#fff; border-bottom:1px solid #dbdbdb; margin-bottom:10px; }
+        .post-head { display:flex; align-items:center; gap:10px; padding:12px 14px; font-size:13px; }
+        .avatar { width:32px; height:32px; border-radius:50%; background:linear-gradient(45deg,#f09433,#bc1888); display:grid; place-items:center; color:#fff; font-weight:700; font-size:12px; }
+        .post-img { width:100%; aspect-ratio:1; object-fit:cover; display:block; background:#eee; }
+        .post-actions { padding:10px 14px; display:flex; gap:12px; font-size:20px; }
+        .post-action { background:none; border:none; font-size:20px; padding:0; }
+        .post-body { padding:0 14px 14px; font-size:14px; line-height:1.5; }
+        .likes { font-weight:700; margin-bottom:4px; font-size:13px; }
+        .comment { margin-top:6px; font-size:13px; }
+        .comment b { margin-right:4px; }
+        .comment-row { display:flex; gap:8px; padding:0 14px 14px; }
+        .comment-row input { flex:1; border:1px solid #efefef; background:#fafafa; border-radius:6px; padding:8px; font:13px -apple-system,sans-serif; }
+        .comment-row button { border:none; background:none; color:#0095f6; font-weight:700; cursor:pointer; }
+        .profile-top { background:#fff; padding:18px; border-bottom:1px solid #dbdbdb; }
+        .profile-stats { display:flex; gap:16px; margin:12px 0; font-size:13px; }
+        .profile-stats b { display:block; font-size:16px; }
+        .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; background:#fff; }
+        .grid img { width:100%; aspect-ratio:1; object-fit:cover; display:block; cursor:pointer; }
+        .empty { padding:30px 20px; text-align:center; color:#777; font-size:14px; background:#fff; }
+        .toast { position:fixed; bottom:18px; left:50%; transform:translateX(-50%) translateY(8px); background:rgba(0,0,0,.85); color:#fff; padding:10px 14px; border-radius:8px; font-size:13px; opacity:0; transition:.2s; z-index:1000; }
+        .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+        @media (max-width: 480px) { body{padding:8px;} .device{border-radius:22px;} .feed,.profile{max-height:68vh;} }
+    </style>
+</head>
+<body>
+    <div class="device">
+        <div class="header">
+            <div class="header-left">
+                <span class="camera-icon" onclick="setTab('camera')">📷</span>
+                <div class="logo" onclick="setTab('feed')">Instagram</div>
+            </div>
+            <div class="header-actions">
+                <button class="hbtn" onclick="setTab('profile')" title="Profile">👤</button>
+            </div>
+        </div>
+        <div class="tabs">
+            <button class="active" data-tab="camera" onclick="setTab('camera')">Camera</button>
+            <button data-tab="feed" onclick="setTab('feed')">Feed</button>
+            <button data-tab="profile" onclick="setTab('profile')">Profile</button>
+        </div>
+
+        <div class="view active" id="view-camera">
+            <div class="photo-container">
+                <canvas id="mainCanvas" width="1080" height="1080"></canvas>
+                <div class="retro-badge">Classic 2010-2012 Era</div>
+            </div>
+            <div class="source-row">
+                <button onclick="nextSample()">Next Sample</button>
+                <button onclick="$('fileInput').click()">Upload Photo</button>
+                <button onclick="randomizeScene()">Shuffle Scene</button>
+                <input type="file" id="fileInput" accept="image/*" style="display:none">
+            </div>
+            <div class="filters" id="filters"></div>
+            <div class="controls">
+                <div class="control-group">
+                    <div class="control-label"><span>Brightness</span><span class="control-value" id="brightnessValue">0</span></div>
+                    <input type="range" id="brightness" min="-50" max="50" value="0">
+                </div>
+                <div class="control-group">
+                    <div class="control-label"><span>Contrast</span><span class="control-value" id="contrastValue">0</span></div>
+                    <input type="range" id="contrast" min="-50" max="50" value="0">
+                </div>
+                <div class="control-group" style="margin-bottom:0">
+                    <div class="control-label"><span>Saturation</span><span class="control-value" id="saturationValue">0</span></div>
+                    <input type="range" id="saturation" min="-100" max="100" value="0">
+                </div>
+            </div>
+            <div class="caption-area">
+                <textarea class="caption-input" id="captionInput" placeholder="Write a caption..." rows="2" maxlength="140"></textarea>
+            </div>
+            <button class="share-btn" onclick="sharePost()">Share to Feed</button>
+        </div>
+
+        <div class="view" id="view-feed">
+            <div class="feed" id="feed"></div>
+        </div>
+
+        <div class="view" id="view-profile">
+            <div class="profile">
+                <div class="profile-top">
+                    <div style="display:flex;align-items:center;gap:14px;">
+                        <div class="avatar" style="width:64px;height:64px;font-size:24px">you</div>
+                        <div>
+                            <div style="font-weight:700;font-size:18px">you</div>
+                            <div style="font-size:13px;color:#666">Early Instagram era enthusiast</div>
+                        </div>
+                    </div>
+                    <div class="profile-stats">
+                        <div><b id="statPosts">0</b>posts</div>
+                        <div><b id="statLikes">0</b>likes</div>
+                        <div><b id="statFollowing">42</b>following</div>
+                    </div>
+                    <button class="small-btn" onclick="setTab('camera')">Create New Post</button>
+                </div>
+                <div class="grid" id="profileGrid"></div>
+            </div>
+        </div>
+    </div>
+    <div class="toast" id="toast"></div>
+
+    <script>
+        const mainCanvas = document.getElementById('mainCanvas');
+        const mainCtx = mainCanvas.getContext('2d');
+        const off = document.createElement('canvas'); off.width=1080; off.height=1080; const offCtx = off.getContext('2d');
+        const state = {
+            currentFilter:'normal', brightness:0, contrast:0, saturation:0, sample:0,
+            posts: []
+        };
+        const filters = {
+            normal:{brightness:0,contrast:0,saturation:0,sepia:0,vignette:0},
+            '1977':{brightness:10,contrast:15,saturation:-10,sepia:20,vignette:0.3},
+            toaster:{brightness:-10,contrast:25,saturation:20,sepia:15,vignette:0.4},
+            nashville:{brightness:20,contrast:-10,saturation:30,sepia:10,vignette:0.2},
+            kelvin:{brightness:15,contrast:20,saturation:40,sepia:0,vignette:0.3},
+            xpro2:{brightness:-15,contrast:35,saturation:25,sepia:0,vignette:0.5},
+            earlybird:{brightness:5,contrast:10,saturation:-20,sepia:30,vignette:0.4},
+            walden:{brightness:25,contrast:-5,saturation:50,sepia:5,vignette:0.1}
+        };
+        const filterNames = Object.keys(filters);
+        const samples = [
+            {sky1:'#87CEEB',sky2:'#98D8E8',sun:'#FFD700',mount:'#8B7355',ground1:'#90EE90',ground2:'#228B22',deco:'trees'},
+            {sky1:'#ff9966',sky2:'#ff5e62',sun:'#fff1a8',mount:'#6b4f4f',ground1:'#f4d35e',ground2:'#d4a373',deco:'city'},
+            {sky1:'#74ebd5',sky2:'#ACB6E5',sun:'#ffffff',mount:'#5f7a8a',ground1:'#b8e994',ground2:'#78e08f',deco:'flowers'}
+        ];
+
+        function $(id){ return document.getElementById(id); }
+        function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('show'),1700); }
+
+        function drawScene(idx){
+            const s = samples[idx % samples.length];
+            const c=offCtx, w=1080, h=1080;
+            const sky=c.createLinearGradient(0,0,0,620); sky.addColorStop(0,s.sky1); sky.addColorStop(1,s.sky2);
+            c.fillStyle=sky; c.fillRect(0,0,w,620);
+            c.fillStyle=s.sun; c.beginPath(); c.arc(860,190,95,0,Math.PI*2); c.fill();
+            c.fillStyle=s.mount; c.beginPath(); c.moveTo(0,620); c.lineTo(300,320); c.lineTo(560,520); c.lineTo(820,280); c.lineTo(1080,560); c.lineTo(1080,620); c.closePath(); c.fill();
+            const gnd=c.createLinearGradient(0,620,0,1080); gnd.addColorStop(0,s.ground1); gnd.addColorStop(1,s.ground2); c.fillStyle=gnd; c.fillRect(0,620,w,460);
+            if(s.deco==='trees'){
+                for(let i=0;i<7;i++){ const x=90+i*140, y=690+(i%3)*35; c.fillStyle='#654321'; c.fillRect(x-12,y,24,120); c.fillStyle='#2f7d32'; c.beginPath(); c.arc(x,y,60,0,Math.PI*2); c.fill(); }
+            } else if(s.deco==='city'){
+                for(let i=0;i<10;i++){ const bh=120+Math.random()*220, x=i*110; c.fillStyle='rgba(40,40,60,.75)'; c.fillRect(x+20,620-bh,70,bh); for(let j=0;j<6;j++){ c.fillStyle=Math.random()>.5?'#fff6a9':'rgba(255,255,255,.2)'; c.fillRect(x+32,620-bh+20+j*28,12,12); c.fillRect(x+56,620-bh+20+j*28,12,12); } }
+            } else {
+                for(let i=0;i<70;i++){ c.fillStyle=['#FF69B4','#FFD700','#FF4500','#9370DB','#fff'][i%5]; c.beginPath(); c.arc(Math.random()*1080,720+Math.random()*300,8,0,Math.PI*2); c.fill(); }
+            }
+            c.fillStyle='rgba(255,255,255,.15)'; c.font='bold 44px Georgia'; c.fillText('Shot on iPhone 4', 44, 1030);
+        }
+
+        function applyFilter(){
+            mainCtx.clearRect(0,0,1080,1080);
+            mainCtx.drawImage(off,0,0);
+            const f = filters[state.currentFilter];
+            const totalBrightness = f.brightness + state.brightness;
+            const totalContrast = f.contrast + state.contrast;
+            const totalSaturation = f.saturation + state.saturation;
+            const img = mainCtx.getImageData(0,0,1080,1080);
+            const d = img.data;
+            for(let i=0;i<d.length;i+=4){
+                let r=d[i], g=d[i+1], b=d[i+2];
+                r += totalBrightness*2.55; g += totalBrightness*2.55; b += totalBrightness*2.55;
+                const cf = (259*(totalContrast+255))/(255*(259-totalContrast));
+                r = cf*(r-128)+128; g = cf*(g-128)+128; b = cf*(b-128)+128;
+                const gray = 0.2989*r + 0.5870*g + 0.1140*b;
+                const sf = (totalSaturation+100)/100;
+                r = gray + (r-gray)*sf; g = gray + (g-gray)*sf; b = gray + (b-gray)*sf;
+                if(f.sepia>0){ const sr=r*.393+g*.769+b*.189, sg=r*.349+g*.686+b*.168, sb=r*.272+g*.534+b*.131, sp=f.sepia/100; r=r*(1-sp)+sr*sp; g=g*(1-sp)+sg*sp; b=b*(1-sp)+sb*sp; }
+                d[i]=Math.max(0,Math.min(255,r)); d[i+1]=Math.max(0,Math.min(255,g)); d[i+2]=Math.max(0,Math.min(255,b));
+            }
+            mainCtx.putImageData(img,0,0);
+            if(f.vignette>0){ const vg=mainCtx.createRadialGradient(540,540,120,540,540,760); vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(1,`rgba(0,0,0,${f.vignette})`); mainCtx.fillStyle=vg; mainCtx.fillRect(0,0,1080,1080); }
+            renderFilterPreviews();
+        }
+
+        function renderFilterOptions(){
+            $('filters').innerHTML = filterNames.map(name=>`
+                <div class="filter-option ${state.currentFilter===name?'active':''}" data-filter="${name}" onclick="selectFilter('${name}')">
+                    <div class="filter-preview"><canvas class="preview-canvas" width="66" height="66"></canvas></div>
+                    <div class="filter-name">${name==='normal'?'Normal':name.charAt(0).toUpperCase()+name.slice(1)}</div>
+                </div>`).join('');
+            renderFilterPreviews();
+        }
+        function renderFilterPreviews(){
+            document.querySelectorAll('.filter-option').forEach(opt=>{
+                const name = opt.dataset.filter;
+                const pc = opt.querySelector('preview-canvas'); // wrong selector fallback
+            });
+            document.querySelectorAll('.preview-canvas').forEach((pc, i)=>{
+                const name = filterNames[i];
+                const pctx = pc.getContext('2d');
+                // quick preview from current off canvas with simplified filter
+                pctx.clearRect(0,0,66,66);
+                pctx.drawImage(off,0,0,1080,1080,0,0,66,66);
+                // simple tint/contrast approximation for preview speed
+                const f=filters[name]; pctx.fillStyle=`rgba(255,220,180,${(f.sepia||0)/220})`; pctx.fillRect(0,0,66,66);
+                if(f.vignette>0){ const g=pctx.createRadialGradient(33,33,8,33,33,40); g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(1,`rgba(0,0,0,${Math.min(.35,f.vignette)})`); pctx.fillStyle=g; pctx.fillRect(0,0,66,66); }
+            });
+        }
+        window.selectFilter = function(name){ state.currentFilter=name; document.querySelectorAll('.filter-option').forEach(o=>o.classList.toggle('active', o.dataset.filter===name)); applyFilter(); };
+
+        function setTab(tab){
+            document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active', b.dataset.tab===tab));
+            document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active', v.id==='view-'+tab));
+            if(tab==='feed') renderFeed();
+            if(tab==='profile') renderProfile();
+        }
+        window.setTab = setTab;
+
+        function sharePost(){
+            const dataUrl = mainCanvas.toDataURL('image/jpeg', 0.88);
+            const caption = $('captionInput').value.trim() || 'No caption, just vibes.';
+            const post = { id:Date.now(), user:'you', avatar:'you', img:dataUrl, caption, filter:state.currentFilter, likes:0, liked:false, time:'Just now', comments:[{user:'retro_friend', text:'Sick filter choice!'}] };
+            state.posts.unshift(post);
+            $('captionInput').value='';
+            toast('Shared to your feed');
+            setTab('feed');
+            renderFeed(); renderProfile();
+        }
+        window.sharePost = sharePost;
+
+        function renderFeed(){
+            if(!state.posts.length){ $('feed').innerHTML = '<div class="empty">No posts yet. Take a photo, pick a filter, and share your first post.</div>'; return; }
+            $('feed').innerHTML = state.posts.map(p=>`
+                <article class="post">
+                    <div class="post-head"><div class="avatar">${esc(p.avatar)}</div><div style="flex:1"><b>${esc(p.user)}</b><div style="color:#888;font-size:11px">${esc(p.filter)} · ${esc(p.time)}</div></div></div>
+                    <img class="post-img" src="${p.img}" alt="Post image">
+                    <div class="post-actions">
+                        <button class="post-action" onclick="toggleLike(${p.id})">${p.liked?'❤️':'🤍'}</button>
+                        <button class="post-action" onclick="focusComment(${p.id})">💬</button>
+                        <button class="post-action" onclick="shareLink(${p.id})">📤</button>
+                    </div>
+                    <div class="post-body">
+                        <div class="likes" id="likes-${p.id}">${p.likes} likes</div>
+                        <div><b>${esc(p.user)}</b> ${esc(p.caption)}</div>
+                        <div id="comments-${p.id}">${p.comments.map(c=>`<div class="comment"><b>${esc(c.user)}</b>${esc(c.text)}</div>`).join('')}</div>
+                    </div>
+                    <div class="comment-row"><input id="comment-input-${p.id}" placeholder="Add a comment..." maxlength="120"><button onclick="addComment(${p.id})">Post</button></div>
+                </article>`).join('');
+        }
+        function toggleLike(id){ const p=state.posts.find(x=>x.id===id); if(!p) return; p.liked=!p.liked; p.likes += p.liked?1:-1; renderFeed(); renderProfile(); }
+        function focusComment(id){ const el=$('comment-input-'+id); if(el){ el.focus(); } }
+        function addComment(id){ const p=state.posts.find(x=>x.id===id); const inp=$('comment-input-'+id); if(!p||!inp) return; const text=inp.value.trim(); if(!text) return; p.comments.push({user:'you', text}); inp.value=''; renderFeed(); }
+        function shareLink(id){ const p=state.posts.find(x=>x.id===id); if(p) toast('Post link copied (simulated)'); }
+        window.toggleLike=toggleLike; window.focusComment=focusComment; window.addComment=addComment; window.shareLink=shareLink;
+
+        function renderProfile(){
+            const mine = state.posts.filter(p=>p.user==='you');
+            $('statPosts').textContent = mine.length;
+            $('statLikes').textContent = mine.reduce((a,p)=>a+p.likes,0);
+            $('profileGrid').innerHTML = mine.length ? mine.map(p=>`<img src="${p.img}" alt="Your post" onclick="openFromProfile(${p.id})">`).join('') : '<div class="empty" style="grid-column:1/-1">Your profile grid is empty.</div>';
+        }
+        function openFromProfile(id){ setTab('feed'); setTimeout(()=>{ const el=document.getElementById('likes-'+id); if(el) el.scrollIntoView({behavior:'smooth',block:'center'}); },50); }
+        window.openFromProfile=openFromProfile;
+
+        function nextSample(){ state.sample=(state.sample+1)%samples.length; drawScene(state.sample); applyFilter(); toast('Sample photo changed'); }
+        function randomizeScene(){ drawScene(Math.floor(Math.random()*samples.length)); applyFilter(); toast('Scene shuffled'); }
+        window.nextSample=nextSample; window.randomizeScene=randomizeScene;
+
+        $('fileInput').addEventListener('change', e=>{
+            const file=e.target.files[0]; if(!file) return;
+            const reader=new FileReader();
+            reader.onload = ev => {
+                const img=new Image();
+                img.onload = () => {
+                    const size=1080; offCtx.clearRect(0,0,size,size);
+                    const ratio = Math.max(size/img.width, size/img.height);
+                    const nw=img.width*ratio, nh=img.height*ratio;
+                    offCtx.drawImage(img,(size-nw)/2,(size-nh)/2,nw,nh);
+                    applyFilter(); toast('Photo loaded');
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+            e.target.value='';
+        });
+
+        ['brightness','contrast','saturation'].forEach(k=>{
+            $(k).addEventListener('input', e=>{ state[k]=parseInt(e.target.value,10); $(k+'Value').textContent=state[k]; applyFilter(); });
+        });
+
+        function esc(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+        // seed feed
+        function seed(){
+            drawScene(0); applyFilter();
+            // create a couple of seed posts by rendering sample variations
+            const mk = (scene, filter, user, cap, likes) => {
+                state.sample=scene; drawScene(scene); const prev={...state}; state.currentFilter=filter; state.brightness=0; state.contrast=0; state.saturation=0; applyFilter();
+                const img=mainCanvas.toDataURL('image/jpeg',0.82);
+                state.posts.push({id:Date.now()+Math.random(), user, avatar:user[0].toUpperCase(), img, caption:cap, filter, likes, liked:false, time:'2h ago', comments:[{user:'friend',text:'love this!'}]});
+                state.currentFilter=prev.currentFilter; state.brightness=prev.brightness; state.contrast=prev.contrast; state.saturation=prev.saturation;
+            };
+            mk(1,'toaster','jess','sunset over the city #nofilter', 18);
+            mk(2,'walden','mike','park day 🌿', 24);
+            state.sample=0; drawScene(0); state.currentFilter='normal'; applyFilter(); renderFilterOptions(); renderFeed(); renderProfile();
+        }
+        seed();
+    </script>
+
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

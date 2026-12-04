@@ -1,624 +1,295 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MEGAUPLOAD - The Leading Online Storage and File Delivery Service</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: #000;
-            color: #fff;
-            font-size: 13px;
-        }
-
-        .mega-header {
-            background: linear-gradient(to bottom, #1a1a1a, #000);
-            padding: 15px 0;
-            border-bottom: 3px solid #ff0000;
-        }
-
-        .header-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 20px;
-        }
-
-        .mega-logo {
-            font-size: 36px;
-            font-weight: bold;
-            color: #fff;
-            text-shadow: 0 0 10px #ff0000;
-            letter-spacing: 2px;
-        }
-
-        .mega-logo .mega {
-            color: #ff0000;
-        }
-
-        .header-nav {
-            display: flex;
-            gap: 20px;
-        }
-
-        .header-nav a {
-            color: #fff;
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: bold;
-            padding: 8px 15px;
-            border-radius: 5px;
-            transition: all 0.3s;
-            border: 1px solid transparent;
-        }
-
-        .header-nav a:hover {
-            border-color: #ff0000;
-            background: rgba(255,0,0,0.1);
-        }
-
-        .premium-btn {
-            background: linear-gradient(to bottom, #ff0000, #cc0000);
-            color: white;
-            padding: 10px 25px;
-            border: none;
-            border-radius: 5px;
-            font-weight: bold;
-            cursor: pointer;
-            font-size: 14px;
-            transition: all 0.3s;
-            box-shadow: 0 0 10px rgba(255,0,0,0.5);
-        }
-
-        .premium-btn:hover {
-            transform: scale(1.05);
-            box-shadow: 0 0 20px rgba(255,0,0,0.8);
-        }
-
-        .hero-section {
-            background: linear-gradient(135deg, #1a1a1a 0%, #000 100%);
-            padding: 60px 20px;
-            text-align: center;
-            border-bottom: 2px solid #333;
-        }
-
-        .hero-title {
-            font-size: 42px;
-            font-weight: bold;
-            color: #fff;
-            margin-bottom: 15px;
-            text-shadow: 0 0 20px #ff0000;
-        }
-
-        .hero-subtitle {
-            font-size: 18px;
-            color: #ccc;
-            margin-bottom: 30px;
-        }
-
-        .upload-box {
-            background: #1a1a1a;
-            border: 3px dashed #ff0000;
-            border-radius: 10px;
-            padding: 50px;
-            max-width: 700px;
-            margin: 0 auto;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-
-        .upload-box:hover {
-            background: #222;
-            border-color: #ff3333;
-            box-shadow: 0 0 30px rgba(255,0,0,0.3);
-        }
-
-        .upload-icon {
-            font-size: 72px;
-            margin-bottom: 20px;
-        }
-
-        .upload-text {
-            font-size: 24px;
-            font-weight: bold;
-            color: #fff;
-            margin-bottom: 10px;
-        }
-
-        .upload-subtext {
-            font-size: 14px;
-            color: #999;
-        }
-
-        .main-container {
-            max-width: 1200px;
-            margin: 40px auto;
-            padding: 0 20px;
-        }
-
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
-            margin-bottom: 40px;
-        }
-
-        .feature-card {
-            background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
-            border: 1px solid #333;
-            border-radius: 10px;
-            padding: 30px;
-            text-align: center;
-            transition: all 0.3s;
-        }
-
-        .feature-card:hover {
-            border-color: #ff0000;
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(255,0,0,0.3);
-        }
-
-        .feature-icon {
-            font-size: 56px;
-            margin-bottom: 15px;
-        }
-
-        .feature-title {
-            font-size: 20px;
-            font-weight: bold;
-            color: #fff;
-            margin-bottom: 10px;
-        }
-
-        .feature-text {
-            font-size: 13px;
-            color: #999;
-            line-height: 1.6;
-        }
-
-        .files-section {
-            background: #1a1a1a;
-            border: 1px solid #333;
-            border-radius: 10px;
-            padding: 30px;
-            margin-bottom: 40px;
-        }
-
-        .section-title {
-            font-size: 28px;
-            font-weight: bold;
-            color: #fff;
-            margin-bottom: 20px;
-            padding-bottom: 15px;
-            border-bottom: 2px solid #ff0000;
-        }
-
-        .file-list {
-            list-style: none;
-        }
-
-        .file-item {
-            background: #0d0d0d;
-            border: 1px solid #333;
-            border-radius: 8px;
-            padding: 20px;
-            margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            transition: all 0.3s;
-            cursor: pointer;
-        }
-
-        .file-item:hover {
-            border-color: #ff0000;
-            background: #1a1a1a;
-        }
-
-        .file-icon {
-            font-size: 48px;
-            width: 60px;
-            text-align: center;
-        }
-
-        .file-info {
-            flex: 1;
-        }
-
-        .file-name {
-            font-size: 16px;
-            font-weight: bold;
-            color: #fff;
-            margin-bottom: 5px;
-        }
-
-        .file-meta {
-            font-size: 12px;
-            color: #999;
-        }
-
-        .file-actions {
-            display: flex;
-            gap: 10px;
-        }
-
-        .file-btn {
-            background: #ff0000;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-weight: bold;
-            font-size: 12px;
-            transition: all 0.3s;
-        }
-
-        .file-btn:hover {
-            background: #cc0000;
-            transform: scale(1.05);
-        }
-
-        .file-btn.secondary {
-            background: #333;
-        }
-
-        .file-btn.secondary:hover {
-            background: #444;
-        }
-
-        .download-progress {
-            width: 100%;
-            height: 25px;
-            background: #0d0d0d;
-            border-radius: 15px;
-            overflow: hidden;
-            margin-top: 10px;
-            border: 1px solid #333;
-        }
-
-        .progress-bar {
-            height: 100%;
-            background: linear-gradient(to right, #ff0000, #ff6666);
-            width: 0%;
-            transition: width 0.3s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-weight: bold;
-            font-size: 11px;
-        }
-
-        .premium-banner {
-            background: linear-gradient(135deg, #ff0000 0%, #cc0000 100%);
-            border-radius: 10px;
-            padding: 40px;
-            text-align: center;
-            margin-bottom: 40px;
-            box-shadow: 0 0 30px rgba(255,0,0,0.5);
-        }
-
-        .premium-title {
-            font-size: 32px;
-            font-weight: bold;
-            color: white;
-            margin-bottom: 15px;
-        }
-
-        .premium-text {
-            font-size: 16px;
-            color: #fff;
-            margin-bottom: 25px;
-            opacity: 0.9;
-        }
-
-        .premium-features {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px;
-            margin-bottom: 25px;
-        }
-
-        .premium-feature {
-            background: rgba(0,0,0,0.3);
-            padding: 15px;
-            border-radius: 8px;
-            font-size: 14px;
-        }
-
-        .premium-upgrade-btn {
-            background: white;
-            color: #ff0000;
-            padding: 15px 40px;
-            border: none;
-            border-radius: 8px;
-            font-weight: bold;
-            font-size: 18px;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-
-        .premium-upgrade-btn:hover {
-            transform: scale(1.05);
-            box-shadow: 0 5px 20px rgba(255,255,255,0.3);
-        }
-
-        .stats-bar {
-            display: flex;
-            justify-content: space-around;
-            background: #1a1a1a;
-            border: 1px solid #333;
-            border-radius: 10px;
-            padding: 30px;
-            margin-bottom: 40px;
-        }
-
-        .stat {
-            text-align: center;
-        }
-
-        .stat-number {
-            font-size: 36px;
-            font-weight: bold;
-            color: #ff0000;
-            margin-bottom: 5px;
-        }
-
-        .stat-label {
-            font-size: 14px;
-            color: #999;
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.5; }
-        }
-
-        .mega-logo {
-            animation: pulse 3s infinite;
-        }
-
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .feature-card {
-            animation: slideUp 0.5s ease-out;
-        }
-
-        .feature-card:nth-child(1) { animation-delay: 0.1s; }
-        .feature-card:nth-child(2) { animation-delay: 0.2s; }
-        .feature-card:nth-child(3) { animation-delay: 0.3s; }
-        .feature-card:nth-child(4) { animation-delay: 0.4s; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEGAUPLOAD - The Leading Online Storage and File Delivery Service</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#000;color:#fff;font-size:13px}
+.header{background:linear-gradient(to bottom,#1a1a1a,#000);padding:14px 0;border-bottom:3px solid #f00;position:sticky;top:0;z-index:50}
+.header-inner{max-width:1200px;margin:0 auto;padding:0 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{font-size:34px;font-weight:bold;text-shadow:0 0 10px #f00;letter-spacing:2px}.logo .mega{color:#f00}
+.nav{display:flex;gap:10px;flex-wrap:wrap}
+.nav button{color:#fff;background:transparent;font-size:13px;font-weight:bold;padding:8px 12px;border-radius:5px;border:1px solid transparent;cursor:pointer}
+.nav button.active,.nav button:hover{border-color:#f00;background:rgba(255,0,0,.12)}
+.premium-btn{background:linear-gradient(to bottom,#f00,#c00);color:#fff;padding:10px 18px;border:0;border-radius:5px;font-weight:bold;cursor:pointer}
+.premium-btn.on{background:linear-gradient(to bottom,#ffd700,#d4a700);color:#2a1a00}
+.hero{background:linear-gradient(135deg,#1a1a1a 0%,#000 100%);padding:48px 18px;text-align:center;border-bottom:2px solid #333}
+.hero h1{font-size:clamp(28px,4vw,42px);margin-bottom:10px;text-shadow:0 0 20px #f00}
+.hero p{font-size:16px;color:#ccc;margin-bottom:24px}
+.upload-box{background:#1a1a1a;border:3px dashed #f00;border-radius:10px;padding:38px 20px;max-width:720px;margin:0 auto}
+.upload-box .icon{font-size:60px;margin-bottom:10px}.upload-box .big{font-size:24px;font-weight:bold;margin-bottom:6px}.upload-box .small{color:#999}
+.upload-row{display:flex;gap:10px;max-width:720px;margin:14px auto 0;flex-wrap:wrap}
+.upload-row input,.upload-row select{flex:1;min-width:160px;padding:11px;border-radius:6px;border:1px solid #444;background:#111;color:#fff}
+.upload-row button,.file-btn,.btn{background:#f00;color:#fff;border:0;padding:10px 16px;border-radius:5px;cursor:pointer;font-weight:bold}
+.upload-row button:hover,.file-btn:hover,.btn:hover{background:#c00}
+.wrap{max-width:1200px;margin:28px auto;padding:0 18px 90px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+.stat{background:#1a1a1a;border:1px solid #333;border-radius:10px;padding:20px;text-align:center}
+.stat .n{font-size:30px;color:#f00;font-weight:bold}.stat .l{color:#999;margin-top:4px}
+.panel{display:none}.panel.active{display:block}
+.section{background:#1a1a1a;border:1px solid #333;border-radius:10px;padding:24px;margin-bottom:20px}
+.section h2{font-size:26px;margin-bottom:16px;padding-bottom:12px;border-bottom:2px solid #f00}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.toolbar input,.toolbar select{padding:10px;border-radius:6px;border:1px solid #444;background:#111;color:#fff}
+.toolbar input{flex:1;min-width:180px}
+.file-list{list-style:none;display:grid;gap:12px}
+.file-item{background:#0d0d0d;border:1px solid #333;border-radius:8px;padding:16px;display:flex;gap:14px;align-items:center}
+.file-icon{font-size:40px;width:52px;text-align:center}
+.file-info{flex:1;min-width:0}.file-name{font-size:16px;font-weight:bold;margin-bottom:4px;word-break:break-word}.file-meta{font-size:12px;color:#999}
+.file-actions{display:flex;gap:8px;flex-wrap:wrap}
+.file-btn.secondary{background:#333}.file-btn.secondary:hover{background:#444}
+.progress{width:100%;height:14px;background:#050505;border:1px solid #333;border-radius:999px;overflow:hidden;margin-top:10px}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(to right,#f00,#ff6666)}
+.dl-box{margin-top:12px;padding:12px;background:#140000;border:1px solid #522;border-radius:8px}
+.dl-box .row{display:flex;justify-content:space-between;font-size:12px;color:#ddd;margin-top:6px;gap:10px}
+.storage{margin-top:12px}.bar{height:16px;background:#090909;border:1px solid #333;border-radius:999px;overflow:hidden}.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#f00,#ff7b7b)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:#111;border:1px solid #333;border-radius:10px;padding:18px}.card h3{margin-bottom:8px;color:#ff6666}.card p,.card li{color:#ccc;line-height:1.6}
+.card ul{padding-left:18px}
+.note{font-size:12px;color:#bbb;margin-top:10px;min-height:18px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:18px;z-index:100}
+.modal.show{display:flex}.modal-card{width:min(520px,100%);background:#171717;border:1px solid #444;border-radius:12px;padding:20px}
+.modal-card h3{margin-bottom:10px}.modal-card input{width:100%;padding:10px;border-radius:6px;border:1px solid #444;background:#0f0f0f;color:#fff;margin:10px 0}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+@media (max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}.file-item{flex-direction:column;align-items:flex-start}.file-actions{width:100%}.file-actions button{flex:1}}
+@media (max-width:480px){body{padding-top:0}.header-inner{padding-top:4px}.stats{grid-template-columns:1fr 1fr}.section{padding:16px}}
+</style>
 </head>
 <body>
-    <div class="mega-header">
-        <div class="header-content">
-            <div class="mega-logo">
-                <span class="mega">MEGA</span>UPLOAD
-            </div>
-            <div class="header-nav">
-                <a href="#" onclick="navigate('upload')">Upload</a>
-                <a href="#" onclick="navigate('files')">My Files</a>
-                <a href="#" onclick="navigate('rewards')">Rewards</a>
-                <a href="#" onclick="navigate('tools')">Tools</a>
-            </div>
-            <button class="premium-btn" onclick="upgradePremium()">⭐ GO PREMIUM</button>
-        </div>
+<div class="header">
+  <div class="header-inner">
+    <div class="logo"><span class="mega">MEGA</span>UPLOAD</div>
+    <div class="nav">
+      <button class="active" data-panel="filesPanel">My Files</button>
+      <button data-panel="uploadPanel">Upload</button>
+      <button data-panel="rewardsPanel">Rewards</button>
     </div>
+    <button class="premium-btn" id="premiumBtn">⭐ GO PREMIUM</button>
+  </div>
+</div>
 
-    <div class="hero-section">
-        <div class="hero-title">The World's Largest File Hosting Service</div>
-        <div class="hero-subtitle">Upload, store, and share your files with lightning-fast speeds</div>
-        
-        <div class="upload-box" onclick="startUpload()">
-            <div class="upload-icon">📤</div>
-            <div class="upload-text">Drop files here or click to upload</div>
-            <div class="upload-subtext">Free users: 200 MB per file | Premium: Unlimited</div>
-        </div>
+<div class="hero">
+  <h1>The World's Largest File Hosting Service</h1>
+  <p>Upload, manage, and download files with that unmistakable 2007 energy.</p>
+  <div class="upload-box">
+    <div class="icon">📤</div>
+    <div class="big">Drop into the queue</div>
+    <div class="small" id="planText">Free plan: 200 MB per file • 45s wait on downloads</div>
+  </div>
+  <div class="upload-row">
+    <input id="uploadName" placeholder="filename.zip" aria-label="File name">
+    <select id="uploadType" aria-label="File type"><option value="📦">Archive</option><option value="🎬">Video</option><option value="🎵">Audio</option><option value="🖼️">Image</option><option value="📄">Document</option></select>
+    <select id="uploadSize" aria-label="File size"><option value="45">45 MB</option><option value="120">120 MB</option><option value="350">350 MB</option><option value="800">800 MB</option></select>
+    <button id="uploadBtn">Upload</button>
+  </div>
+  <div class="note" id="uploadNote"></div>
+</div>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><div class="n" id="statFiles">5</div><div class="l">Files</div></div>
+    <div class="stat"><div class="n" id="statStorage">3.29 GB</div><div class="l">Used</div></div>
+    <div class="stat"><div class="n" id="statDownloads">6,383</div><div class="l">Downloads</div></div>
+    <div class="stat"><div class="n" id="statPlan">FREE</div><div class="l">Plan</div></div>
+  </div>
+
+  <section class="panel active" id="filesPanel">
+    <div class="section">
+      <h2>📂 File Manager</h2>
+      <div class="toolbar">
+        <input id="search" placeholder="Search files..." aria-label="Search files">
+        <select id="filter"><option value="all">All types</option><option value="🎬">Video</option><option value="🎵">Audio</option><option value="📦">Archive</option><option value="📄">Document</option><option value="🖼️">Image</option></select>
+        <select id="sort"><option value="new">Newest</option><option value="name">Name</option><option value="size">Size</option></select>
+      </div>
+      <ul class="file-list" id="fileList"></ul>
+      <div class="storage">
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:#bbb;margin-bottom:6px"><span>Storage</span><span id="storageText"></span></div>
+        <div class="bar"><span id="storageBar"></span></div>
+      </div>
     </div>
+  </section>
 
-    <div class="main-container">
-        <div class="stats-bar">
-            <div class="stat">
-                <div class="stat-number">50M+</div>
-                <div class="stat-label">Users Worldwide</div>
-            </div>
-            <div class="stat">
-                <div class="stat-number">25 PB</div>
-                <div class="stat-label">Files Stored</div>
-            </div>
-            <div class="stat">
-                <div class="stat-number">99.9%</div>
-                <div class="stat-label">Uptime</div>
-            </div>
-            <div class="stat">
-                <div class="stat-number">1 Gbps</div>
-                <div class="stat-label">Download Speed</div>
-            </div>
-        </div>
-
-        <div class="features-grid">
-            <div class="feature-card">
-                <div class="feature-icon">⚡</div>
-                <div class="feature-title">Lightning Fast</div>
-                <div class="feature-text">
-                    Experience blazing-fast upload and download speeds with our premium servers worldwide
-                </div>
-            </div>
-
-            <div class="feature-card">
-                <div class="feature-icon">🔒</div>
-                <div class="feature-title">Secure Storage</div>
-                <div class="feature-text">
-                    Your files are encrypted and stored securely on our redundant server infrastructure
-                </div>
-            </div>
-
-            <div class="feature-card">
-                <div class="feature-icon">🌍</div>
-                <div class="feature-title">Global Access</div>
-                <div class="feature-text">
-                    Access your files from anywhere in the world with our distributed server network
-                </div>
-            </div>
-
-            <div class="feature-card">
-                <div class="feature-icon">💎</div>
-                <div class="feature-title">Premium Benefits</div>
-                <div class="feature-text">
-                    Upgrade to Premium for unlimited storage, faster speeds, and exclusive features
-                </div>
-            </div>
-        </div>
-
-        <div class="premium-banner">
-            <div class="premium-title">🌟 Upgrade to MEGAUPLOAD Premium 🌟</div>
-            <div class="premium-text">Get the ultimate file hosting experience with Premium membership</div>
-            
-            <div class="premium-features">
-                <div class="premium-feature">✓ Unlimited File Size</div>
-                <div class="premium-feature">✓ 10x Faster Downloads</div>
-                <div class="premium-feature">✓ No Wait Times</div>
-                <div class="premium-feature">✓ Priority Support</div>
-                <div class="premium-feature">✓ Resume Downloads</div>
-                <div class="premium-feature">✓ Direct Downloads</div>
-            </div>
-
-            <button class="premium-upgrade-btn" onclick="upgradePremium()">Upgrade Now - Only $9.99/month</button>
-        </div>
-
-        <div class="files-section">
-            <div class="section-title">📂 Your Recent Files</div>
-            
-            <ul class="file-list">
-                <li class="file-item" onclick="selectFile(1)">
-                    <div class="file-icon">🎬</div>
-                    <div class="file-info">
-                        <div class="file-name">vacation_video_2007.avi</div>
-                        <div class="file-meta">Size: 847 MB | Uploaded: 2 days ago | Downloads: 1,234</div>
-                    </div>
-                    <div class="file-actions">
-                        <button class="file-btn" onclick="event.stopPropagation(); downloadFile(1)">Download</button>
-                        <button class="file-btn secondary" onclick="event.stopPropagation(); shareFile(1)">Share</button>
-                        <button class="file-btn secondary" onclick="event.stopPropagation(); deleteFile(1)">Delete</button>
-                    </div>
-                </li>
-
-                <li class="file-item" onclick="selectFile(2)">
-                    <div class="file-icon">🎵</div>
-                    <div class="file-info">
-                        <div class="file-name">album_collection.zip</div>
-                        <div class="file-meta">Size: 523 MB | Uploaded: 5 days ago | Downloads: 3,456</div>
-                    </div>
-                    <div class="file-actions">
-                        <button class="file-btn" onclick="event.stopPropagation(); downloadFile(2)">Download</button>
-                        <button class="file-btn secondary" onclick="event.stopPropagation(); shareFile(2)">Share</button>
-                        <button class="file-btn secondary" onclick="event.stopPropagation(); deleteFile(2)">Delete</button>
-                    </div>
-                </li>
-
-                <li class="file-item" onclick="selectFile(3)">
-                    <div class="file-icon">📦</div>
-                    <div class="file-info">
-                        <div class="file-name">software_package.rar</div>
-                        <div class="file-meta">Size: 1.2 GB | Uploaded: 1 week ago | Downloads: 892</div>
-                    </div>
-                    <div class="file-actions">
-                        <button class="file-btn" onclick="event.stopPropagation(); downloadFile(3)">Download</button>
-                        <button class="file-btn secondary" onclick="event.stopPropagation(); shareFile(3)">Share</button>
-                        <button class="file-btn secondary" onclick="event.stopPropagation(); deleteFile(3)">Delete</button>
-                    </div>
-                </li>
-
-                <li class="file-item" onclick="selectFile(4)">
-                    <div class="file-icon">📄</div>
-                    <div class="file-info">
-                        <div class="file-name">important_documents.pdf</div>
-                        <div class="file-meta">Size: 45 MB | Uploaded: 2 weeks ago | Downloads: 234</div>
-                    </div>
-                    <div class="file-actions">
-                        <button class="file-btn" onclick="event.stopPropagation(); downloadFile(4)">Download</button>
-                        <button class="file-btn secondary" onclick="event.stopPropagation(); shareFile(4)">Share</button>
-                        <button class="file-btn secondary" onclick="event.stopPropagation(); deleteFile(4)">Delete</button>
-                    </div>
-                </li>
-
-                <li class="file-item" onclick="selectFile(5)">
-                    <div class="file-icon">🖼️</div>
-                    <div class="file-info">
-                        <div class="file-name">photo_archive_2007.zip</div>
-                        <div class="file-meta">Size: 678 MB | Uploaded: 3 weeks ago | Downloads: 567</div>
-                    </div>
-                    <div class="file-actions">
-                        <button class="file-btn" onclick="event.stopPropagation(); downloadFile(5)">Download</button>
-                        <button class="file-btn secondary" onclick="event.stopPropagation(); shareFile(5)">Share</button>
-                        <button class="file-btn secondary" onclick="event.stopPropagation(); deleteFile(5)">Delete</button>
-                    </div>
-                </li>
-            </ul>
-        </div>
+  <section class="panel" id="uploadPanel">
+    <div class="section">
+      <h2>🚀 Upload Center</h2>
+      <div class="grid">
+        <div class="card"><h3>Upload Queue</h3><p id="queueText">No active uploads.</p><div class="progress"><span id="uploadBar"></span></div><div class="note" id="queueNote">Use the form above to simulate an upload.</div></div>
+        <div class="card"><h3>Plan Limits</h3><ul id="limitList"><li>Max file size: 200 MB</li><li>Download wait: 45 seconds</li><li>Parallel downloads: 1</li><li>Ads: everywhere (simulated)</li></ul></div>
+      </div>
     </div>
+  </section>
 
-    <script>
-        function navigate(section) {
-            alert(`Navigating to ${section}...`);
+  <section class="panel" id="rewardsPanel">
+    <div class="section">
+      <h2>⭐ Rewards & Premium</h2>
+      <div class="grid">
+        <div class="card"><h3>Premium Benefits</h3><ul><li>Unlimited file size</li><li>No wait timer</li><li>Faster downloads</li><li>Priority bandwidth</li></ul><button class="btn" id="premiumBtn2" style="margin-top:12px">Toggle Premium</button></div>
+        <div class="card"><h3>Reward Points</h3><p>Earn points from downloads and shares.</p><p style="font-size:28px;color:#ff6666;font-weight:bold;margin:10px 0" id="points">120</p><button class="btn" id="claimBtn">Claim Daily Bonus</button><div class="note" id="rewardNote"></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="modal" id="modal">
+  <div class="modal-card">
+    <h3>Share Link</h3>
+    <p style="color:#bbb;font-size:12px">Copy this classic MEGAUPLOAD link.</p>
+    <input id="shareInput" readonly>
+    <div class="modal-actions">
+      <button class="file-btn secondary" id="copyShare">Copy</button>
+      <button class="file-btn" id="closeModal">Close</button>
+    </div>
+    <div class="note" id="shareNote"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  let premium=false, points=120, nextId=6, activeDownload=null, uploadTimer=null;
+  const files=[
+    {id:1,icon:'🎬',name:'vacation_video_2007.avi',size:847,date:'2 days ago',downloads:1234,type:'🎬',created:5},
+    {id:2,icon:'🎵',name:'album_collection.zip',size:523,date:'5 days ago',downloads:3456,type:'📦',created:4},
+    {id:3,icon:'📦',name:'software_package.rar',size:1228,date:'1 week ago',downloads:892,type:'📦',created:3},
+    {id:4,icon:'📄',name:'important_documents.pdf',size:45,date:'2 weeks ago',downloads:234,type:'📄',created:2},
+    {id:5,icon:'🖼️',name:'photo_archive_2007.zip',size:678,date:'3 weeks ago',downloads:567,type:'🖼️',created:1}
+  ];
+  const $=id=>document.getElementById(id);
+  const list=$('fileList');
+
+  function fmtSize(mb){ return mb>=1024?(mb/1024).toFixed(2)+' GB':mb+' MB'; }
+  function totalMB(){ return files.reduce((a,f)=>a+f.size,0); }
+  function updateStats(){
+    $('statFiles').textContent=files.length;
+    $('statStorage').textContent=(totalMB()/1024).toFixed(2)+' GB';
+    $('statDownloads').textContent=files.reduce((a,f)=>a+f.downloads,0).toLocaleString();
+    $('statPlan').textContent=premium?'PREMIUM':'FREE';
+    $('planText').textContent=premium?'Premium plan: Unlimited file size • No wait timer':'Free plan: 200 MB per file • 45s wait on downloads';
+    $('premiumBtn').textContent=premium?'💎 PREMIUM ACTIVE':'⭐ GO PREMIUM';
+    $('premiumBtn').classList.toggle('on',premium);
+    $('limitList').innerHTML=premium?'<li>Max file size: Unlimited</li><li>Download wait: None</li><li>Parallel downloads: 4</li><li>Ads: removed</li>':'<li>Max file size: 200 MB</li><li>Download wait: 45 seconds</li><li>Parallel downloads: 1</li><li>Ads: everywhere (simulated)</li>';
+    const cap=premium?10240:5120; const pct=Math.min(100,totalMB()/cap*100);
+    $('storageBar').style.width=pct+'%'; $('storageText').textContent=(totalMB()/1024).toFixed(2)+' GB / '+(cap/1024)+' GB';
+  }
+  function render(){
+    const q=$('search').value.toLowerCase().trim(); const f=$('filter').value; const s=$('sort').value;
+    let rows=files.filter(x=>(!q||x.name.toLowerCase().includes(q)) && (f==='all'||x.type===f));
+    rows.sort((a,b)=> s==='name'?a.name.localeCompare(b.name): s==='size'?b.size-a.size : b.created-a.created);
+    list.innerHTML=rows.map(x=>`
+      <li class="file-item">
+        <div class="file-icon">${x.icon}</div>
+        <div class="file-info">
+          <div class="file-name">${escapeHtml(x.name)}</div>
+          <div class="file-meta">Size: ${fmtSize(x.size)} | Uploaded: ${x.date} | Downloads: ${x.downloads.toLocaleString()}</div>
+          <div class="dl-box" id="dl-${x.id}" style="display:${activeDownload&&activeDownload.id===x.id?'block':'none'}">
+            <div style="font-size:12px;color:#ffb3b3" id="dlstatus-${x.id}"></div>
+            <div class="progress"><span id="dlbar-${x.id}"></span></div>
+            <div class="row"><span id="dlpct-${x.id}">0%</span><span id="dleta-${x.id}"></span></div>
+          </div>
+        </div>
+        <div class="file-actions">
+          <button class="file-btn" data-dl="${x.id}">Download</button>
+          <button class="file-btn secondary" data-share="${x.id}">Share</button>
+          <button class="file-btn secondary" data-del="${x.id}">Delete</button>
+        </div>
+      </li>`).join('') || '<li class="file-item"><div class="file-info"><div class="file-name">No files found</div><div class="file-meta">Try a different search or upload something.</div></div></li>';
+    list.querySelectorAll('[data-dl]').forEach(b=>b.onclick=()=>startDownload(+b.dataset.dl));
+    list.querySelectorAll('[data-share]').forEach(b=>b.onclick=()=>shareFile(+b.dataset.share));
+    list.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>deleteFile(+b.dataset.del));
+    if(activeDownload) updateDownloadUI();
+    updateStats();
+  }
+  function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+  function switchPanel(id){
+    document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));
+    document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.panel===id));
+  }
+  document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>switchPanel(b.dataset.panel));
+
+  function simulateUpload(){
+    const name=$('uploadName').value.trim()||'untitled_upload.bin';
+    const icon=$('uploadType').value; const size=+$('uploadSize').value;
+    if(!premium && size>200){ $('uploadNote').textContent='Free plan limit: 200 MB per file. Toggle Premium for larger uploads.'; switchPanel('uploadPanel'); return; }
+    if(uploadTimer) return;
+    $('uploadNote').textContent='Uploading '+name+'...'; switchPanel('uploadPanel'); $('queueText').textContent='Uploading: '+name+' ('+fmtSize(size)+')';
+    let p=0; $('uploadBar').style.width='0%';
+    uploadTimer=setInterval(()=>{
+      p=Math.min(100,p+Math.random()*18); $('uploadBar').style.width=p+'%'; $('queueNote').textContent='Progress: '+Math.floor(p)+'%';
+      if(p>=100){
+        clearInterval(uploadTimer); uploadTimer=null;
+        files.unshift({id:nextId++,icon,name,size,date:'just now',downloads:0,type:icon,created:Date.now()});
+        $('queueText').textContent='Upload complete: '+name; $('queueNote').textContent='File added to your library.'; $('uploadNote').textContent='Upload complete!';
+        $('uploadName').value=''; render(); switchPanel('filesPanel');
+      }
+    },250);
+  }
+  $('uploadBtn').onclick=simulateUpload;
+
+  function startDownload(id){
+    const file=files.find(f=>f.id===id); if(!file) return;
+    if(activeDownload){ $('uploadNote').textContent='Only one download at a time on this classic interface.'; return; }
+    activeDownload={id,phase:premium?'downloading':'waiting',wait:premium?0:45,progress:0,file};
+    render(); switchPanel('filesPanel'); runDownload();
+  }
+  function updateDownloadUI(){
+    const d=activeDownload; if(!d) return;
+    const box=$('dl-'+d.id); if(!box) return;
+    box.style.display='block';
+    $('dlstatus-'+d.id).textContent=d.phase==='waiting'?`Free user wait: ${d.wait}s remaining...`:'Downloading '+d.file.name+'...';
+    $('dlbar-'+d.id).style.width=d.progress+'%';
+    $('dlpct-'+d.id).textContent=Math.floor(d.progress)+'%';
+    $('dleta-'+d.id).textContent=d.phase==='waiting'?'Premium removes this wait':(Math.ceil((100-d.progress)/8)+'s left');
+  }
+  function runDownload(){
+    const d=activeDownload; if(!d) return;
+    const timer=setInterval(()=>{
+      if(!activeDownload || activeDownload.id!==d.id){ clearInterval(timer); return; }
+      if(d.phase==='waiting'){
+        d.wait--; if(d.wait<=0) d.phase='downloading';
+      } else {
+        d.progress=Math.min(100,d.progress+(premium?14:8));
+        if(d.progress>=100){
+          clearInterval(timer); d.file.downloads++; points+=5; $('points').textContent=points;
+          $('uploadNote').textContent='Download complete: '+d.file.name; activeDownload=null; render(); return;
         }
+      }
+      updateDownloadUI();
+    },300);
+  }
 
-        function startUpload() {
-            alert('Opening file upload dialog...\n\nSelect files to upload to MEGAUPLOAD!\n\nFree: 200 MB per file\nPremium: Unlimited size');
-        }
+  function shareFile(id){
+    const file=files.find(f=>f.id===id); if(!file) return;
+    $('shareInput').value='http://www.megaupload.com/?d='+id+'ABCXYZ'; $('shareNote').textContent='';
+    $('modal').classList.add('show');
+  }
+  $('closeModal').onclick=()=>$('modal').classList.remove('show');
+  $('modal').onclick=e=>{ if(e.target.id==='modal') $('modal').classList.remove('show'); };
+  $('copyShare').onclick=async()=>{
+    const val=$('shareInput').value;
+    try{ await navigator.clipboard.writeText(val); $('shareNote').textContent='Link copied to clipboard.'; }
+    catch{ $('shareInput').select(); document.execCommand('copy'); $('shareNote').textContent='Link copied.'; }
+  };
 
-        function upgradePremium() {
-            alert('🌟 MEGAUPLOAD Premium 🌟\n\n' +
-                  '✓ Unlimited file size\n' +
-                  '✓ 10x faster downloads\n' +
-                  '✓ No wait times\n' +
-                  '✓ Priority support\n' +
-                  '✓ Resume downloads\n' +
-                  '✓ Direct downloads\n\n' +
-                  'Only $9.99/month or $79.99/year!');
-        }
+  function deleteFile(id){
+    const idx=files.findIndex(f=>f.id===id); if(idx<0) return;
+    if(!confirm('Delete '+files[idx].name+'?')) return;
+    if(activeDownload && activeDownload.id===id) activeDownload=null;
+    files.splice(idx,1); render();
+  }
 
-        function selectFile(id) {
-            console.log(`Selected file ${id}`);
-        }
+  function togglePremium(){
+    premium=!premium; if(activeDownload && premium && activeDownload.phase==='waiting'){ activeDownload.phase='downloading'; activeDownload.wait=0; }
+    $('rewardNote').textContent=premium?'Premium activated. Downloads are instant.':'Back to free mode. Enjoy the wait timer.'; render();
+  }
+  $('premiumBtn').onclick=togglePremium; $('premiumBtn2').onclick=togglePremium;
+  $('claimBtn').onclick=()=>{ points+=25; $('points').textContent=points; $('rewardNote').textContent='Daily bonus claimed: +25 points.'; };
+  $('search').oninput=render; $('filter').onchange=render; $('sort').onchange=render;
 
-        function downloadFile(id) {
-            const progressHTML = '<div class="download-progress"><div class="progress-bar" style="width: 0%">0%</div></div>';
-            alert(`Starting download for file #${id}...\n\nDownload will begin shortly!`);
-            
-            // Simulate download progress
-            setTimeout(() => {
-                alert('Download complete! ✓');
-            }, 2000);
-        }
-
-        function shareFile(id) {
-            const link = `http://www.megaupload.com/?d=ABC${id}XYZ123`;
-            alert(`Share this link:\n\n${link}\n\nAnyone with this link can download the file!`);
-        }
-
-        function deleteFile(id) {
-            if (confirm(`Delete file #${id}?\n\nThis action cannot be undone.`)) {
-                alert('File deleted successfully!');
-            }
-        }
-    </script>
-
-<!-- back-to-museum -->
+  render();
+})();
+</script>
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
 </body>
 </html>

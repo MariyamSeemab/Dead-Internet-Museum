@@ -3,7 +3,7 @@
 This steering file gives Kiro the context for every session in this repo.
 
 ## What this project is
-A Kiroween 2026 **Resurrection** entry. Dead internet platforms are rebuilt as working browser recreations and displayed in a haunted Three.js museum. The spec is in `.kiro/specs/project-spec.md`.
+A Kiroween 2026 **Resurrection** entry. Dead internet platforms are rebuilt as working browser recreations and displayed in a haunted Three.js museum. Specs live in `.kiro/specs/dead-internet-museum/` (`requirements.md`, `design.md`, `tasks.md`, `implementation.md`).
 
 ## Scope rules
 - Exhibits are dead or obsolete **internet technologies** only (websites, messengers, players, browsers, plugins, hardware of the dial-up/early-broadband era).
@@ -11,10 +11,10 @@ A Kiroween 2026 **Resurrection** entry. Dead internet platforms are rebuilt as w
 - Keep the haunted theme: dark palette, fog, ghosts, "The Internet Never Forgets".
 
 ## How features are built with Kiro
-1. Requirements go in `.kiro/specs/project-spec.md` first (numbered R-items).
-2. Kiro implements against those requirements, following `development-guidelines.md`.
-3. New exhibits follow the exhibit workflow below.
-4. Changes are checked by running `npm run build` (TypeScript + Vite) and walking the museum with `npm run dev`.
+1. Requirements/design/tasks are maintained in `.kiro/specs/dead-internet-museum/`.
+2. Implement against those specs, following `.kiro/steering/development-guidelines.md`.
+3. New exhibits follow the exhibit workflow below (or use `.kiro/agents/exhibit-curator.md`).
+4. Verify changes with `npm run typecheck`, `npm run build`, and a manual `npm run dev` smoke test.
 
 ## Adding a resurrected platform
 1. Create `public/exhibits/<id>/entry.html`, self-contained with inline CSS/JS.
@@ -27,4 +27,4 @@ A Kiroween 2026 **Resurrection** entry. Dead internet platforms are rebuilt as w
 - `src/main.ts`: exhibit manifests, mapping, input handling, day/night
 - `src/gallery.ts`: scene construction
 - `src/controls.ts`: movement, intro, minimap, plaques
-- `vite.config.ts`: `base` must stay `/dead-internet-museum/` for GitHub Pages
+- `vite.config.ts`: `base` is `/Dead-Internet-Museum/` for GitHub Pages (or `/` on Vercel via `process.env.VERCEL`)

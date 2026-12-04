@@ -5,78 +5,54 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Windows Mobile 6</title>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    background: linear-gradient(135deg, #1e3c72, #0b1a33);
-    height: 100vh; display: flex; align-items: center; justify-content: center; gap: 50px;
-    font-family: Tahoma, 'Segoe UI', sans-serif;
-  }
-  .device {
-    width: 280px; height: 540px;
-    background: linear-gradient(160deg, #2e2e2e, #0e0e0e);
-    border-radius: 18px; padding: 26px 18px;
-    box-shadow: 0 25px 60px rgba(0,0,0,0.7), inset 0 1px 0 #555;
-    position: relative;
-  }
-  .stylus { position: absolute; right: -10px; top: 40px; width: 6px; height: 200px; background: linear-gradient(90deg, #999, #555); border-radius: 3px; cursor: pointer; }
-  .screen { width: 244px; height: 326px; background: #fff; border: 2px solid #000; display: flex; flex-direction: column; overflow: hidden; font-size: 11px; }
-  .taskbar { height: 22px; background: linear-gradient(#3a6fd8, #1b3f9c); color: #fff; display: flex; align-items: center; padding: 0 4px; gap: 6px; }
-  .start { font-weight: bold; cursor: pointer; padding: 0 4px; border-radius: 2px; }
-  .start:hover { background: rgba(255,255,255,0.2); }
-  .taskbar .right { margin-left: auto; display: flex; gap: 5px; }
-  .content { flex: 1; overflow-y: auto; position: relative; background: #fff; }
-  .today-banner { background: linear-gradient(#e6eefc, #fff); padding: 6px; border-bottom: 1px solid #b8c8e8; }
-  .today-banner .date { font-weight: bold; color: #1b3f9c; }
-  .today-item { display: flex; align-items: center; gap: 8px; padding: 7px 6px; border-bottom: 1px solid #e3e9f5; cursor: pointer; }
-  .today-item:hover { background: #dbe6fb; }
-  .today-item .ic { font-size: 18px; width: 22px; text-align: center; }
-  .softbar { height: 24px; background: linear-gradient(#3a6fd8, #1b3f9c); color: #fff; display: flex; justify-content: space-between; align-items: center; padding: 0 10px; font-weight: bold; }
-  .softbar span { cursor: pointer; }
-  .startmenu { position: absolute; top: 0; left: 0; width: 170px; background: #fff; border: 1px solid #1b3f9c; box-shadow: 3px 3px 8px rgba(0,0,0,0.3); display: none; z-index: 5; }
-  .startmenu.show { display: block; }
-  .startmenu div { padding: 6px 8px; cursor: pointer; display: flex; gap: 8px; }
-  .startmenu div:hover { background: #316ac5; color: #fff; }
-  .startmenu hr { border: none; border-top: 1px solid #ccc; }
-  .list-item { padding: 6px; border-bottom: 1px solid #eee; cursor: pointer; }
-  .list-item:hover { background: #dbe6fb; }
-  .list-item.unread { font-weight: bold; }
-  .list-item small { display: block; color: #777; font-weight: normal; }
-  .form { padding: 6px; }
-  .form input, .form textarea { width: 100%; border: 1px solid #7f9db9; font: 11px Tahoma; padding: 2px; margin-bottom: 4px; }
-  .ie-bar { display: flex; gap: 2px; padding: 3px; background: #ece9d8; border-bottom: 1px solid #aaa; }
-  .ie-bar input { flex: 1; font: 11px Tahoma; border: 1px solid #7f9db9; }
-  .page { padding: 6px; }
-  .page h3 { color: #1b3f9c; margin-bottom: 4px; }
-  .page a { color: #00c; cursor: pointer; text-decoration: underline; display: block; margin: 3px 0; }
-  .sip { background: #d4d0c8; padding: 2px; display: none; }
-  .sip.show { display: grid; grid-template-columns: repeat(10, 1fr); gap: 1px; }
-  .sip button { font: 10px Tahoma; padding: 3px 0; border: 1px solid #888; background: #f4f4f4; cursor: pointer; }
-  .hw { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; }
-  .hwb { width: 54px; height: 26px; border-radius: 13px; background: linear-gradient(#555, #222); border: 1px solid #000; color: #ccc; cursor: pointer; font-size: 12px; }
-  .dpad { width: 70px; height: 70px; border-radius: 50%; background: radial-gradient(#666, #222); border: 1px solid #000; position: relative; }
-  .dpad button { position: absolute; background: none; border: none; color: #ccc; cursor: pointer; width: 22px; height: 22px; font-size: 10px; }
-  .dpad .u { top: 0; left: 24px; } .dpad .d { bottom: 0; left: 24px; } .dpad .l { left: 0; top: 24px; } .dpad .r { right: 0; top: 24px; }
-  .dpad .c { top: 22px; left: 22px; width: 26px; height: 26px; background: #888; border-radius: 50%; }
-  .info { max-width: 360px; color: #dbe6fb; line-height: 1.6; font-size: 14px; }
-  .info h1 { font-size: 30px; margin-bottom: 8px; }
-  .busy { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(255,255,255,0.6); font-size: 30px; }
-  .busy.show { display: flex; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  .busy span { animation: spin 1s linear infinite; display: inline-block; }
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:linear-gradient(135deg,#1e3c72,#0b1a33);min-height:100vh;display:flex;align-items:center;justify-content:center;gap:40px;padding:24px 16px 90px;font-family:Tahoma,'Segoe UI',sans-serif}
+.device{width:300px;max-width:100%;height:560px;background:linear-gradient(160deg,#2e2e2e,#0e0e0e);border-radius:18px;padding:26px 18px;box-shadow:0 25px 60px rgba(0,0,0,.7),inset 0 1px 0 #555;position:relative}
+.stylus{position:absolute;right:-10px;top:40px;width:6px;height:200px;background:linear-gradient(90deg,#999,#555);border-radius:3px}
+.screen{width:100%;height:340px;background:#fff;border:2px solid #000;display:flex;flex-direction:column;overflow:hidden;font-size:11px}
+.taskbar{height:22px;background:linear-gradient(#3a6fd8,#1b3f9c);color:#fff;display:flex;align-items:center;padding:0 4px;gap:6px}
+.start{font-weight:bold;cursor:pointer;padding:0 4px;border-radius:2px}.start:hover{background:rgba(255,255,255,.2)}
+.taskbar .right{margin-left:auto;display:flex;gap:5px;align-items:center}
+.content{flex:1;overflow-y:auto;position:relative;background:#fff}
+.today-banner{background:linear-gradient(#e6eefc,#fff);padding:6px;border-bottom:1px solid #b8c8e8}
+.today-banner .date{font-weight:bold;color:#1b3f9c}
+.today-item{display:flex;align-items:center;gap:8px;padding:7px 6px;border-bottom:1px solid #e3e9f5;cursor:pointer}
+.today-item:hover,.list-item:hover{background:#dbe6fb}
+.today-item .ic{font-size:18px;width:22px;text-align:center}
+.softbar{height:24px;background:linear-gradient(#3a6fd8,#1b3f9c);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:0 10px;font-weight:bold}
+.softbar span{cursor:pointer}
+.startmenu{position:absolute;top:0;left:0;width:180px;background:#fff;border:1px solid #1b3f9c;box-shadow:3px 3px 8px rgba(0,0,0,.3);display:none;z-index:5}
+.startmenu.show{display:block}
+.startmenu div{padding:6px 8px;cursor:pointer;display:flex;gap:8px}.startmenu div:hover{background:#316ac5;color:#fff}
+.startmenu hr{border:none;border-top:1px solid #ccc}
+.list-item{padding:6px;border-bottom:1px solid #eee;cursor:pointer}.list-item.unread{font-weight:bold}.list-item small{display:block;color:#777;font-weight:normal}
+.form{padding:6px}.form input,.form textarea{width:100%;border:1px solid #7f9db9;font:11px Tahoma;padding:3px;margin-bottom:4px}
+.ie-bar{display:flex;gap:2px;padding:3px;background:#ece9d8;border-bottom:1px solid #aaa}.ie-bar input{flex:1;font:11px Tahoma;border:1px solid #7f9db9;padding:2px}
+.page{padding:6px;line-height:1.5}.page h3{color:#1b3f9c;margin-bottom:4px}.page a{color:#00c;cursor:pointer;text-decoration:underline;display:block;margin:3px 0}
+.sip{background:#d4d0c8;padding:2px;display:none}.sip.show{display:grid;grid-template-columns:repeat(10,1fr);gap:1px}
+.sip button{font:10px Tahoma;padding:3px 0;border:1px solid #888;background:#f4f4f4;cursor:pointer}
+.hw{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.hwb{width:54px;height:26px;border-radius:13px;background:linear-gradient(#555,#222);border:1px solid #000;color:#ccc;cursor:pointer;font-size:12px}
+.dpad{width:70px;height:70px;border-radius:50%;background:radial-gradient(#666,#222);border:1px solid #000;position:relative}
+.dpad button{position:absolute;background:none;border:none;color:#ccc;cursor:pointer;width:22px;height:22px;font-size:10px}
+.dpad .u{top:0;left:24px}.dpad .d{bottom:0;left:24px}.dpad .l{left:0;top:24px}.dpad .r{right:0;top:24px}.dpad .c{top:22px;left:22px;width:26px;height:26px;background:#888;border-radius:50%}
+.info{max-width:360px;color:#dbe6fb;line-height:1.6;font-size:14px}.info h1{font-size:30px;margin-bottom:8px}
+.busy{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(255,255,255,.6);font-size:30px;z-index:4}.busy.show{display:flex}
+.busy span{animation:spin 1s linear infinite;display:inline-block}@keyframes spin{to{transform:rotate(360deg)}}
+.toast{position:absolute;left:10px;right:10px;bottom:10px;background:#ffffe1;border:1px solid #000;padding:6px;z-index:9}
+@media (max-width:760px){body{flex-direction:column;gap:20px}.info{max-width:520px}}
 </style>
 </head>
 <body>
 <div class="device">
-  <div class="stylus" title="Stylus" onclick="toast('Stylus ready. Tap the screen!')"></div>
+  <div class="stylus"></div>
   <div class="screen">
     <div class="taskbar">
       <span class="start" onclick="toggleStart()">⊞ Start</span>
       <span id="appName">Today</span>
       <span class="right">📶 🔊 <span id="clock">12:00</span> <span style="cursor:pointer" onclick="closeApp()">ok</span></span>
     </div>
-    <div class="content" id="content">
-      <div class="startmenu" id="startmenu"></div>
-    </div>
+    <div class="content" id="content"><div class="startmenu" id="startmenu"></div></div>
     <div class="sip" id="sip"></div>
     <div class="softbar"><span id="lsk" onclick="soft('l')">Calendar</span><span onclick="toggleSip()">⌨</span><span id="rsk" onclick="soft('r')">Contacts</span></div>
   </div>
@@ -90,171 +66,89 @@
     <button class="hwb" onclick="openApp('today')">⊞</button>
   </div>
 </div>
-
 <div class="info">
   <h1>Windows Mobile</h1>
   <p>Microsoft's phone OS from 2000 to 2010 shrank the Windows desktop onto a stylus-driven touchscreen. It had a Start menu, Pocket Outlook, Pocket IE, and an on-screen keyboard (the "SIP").</p>
-  <p style="margin-top:10px">Tap <b>Start</b> to launch apps. Try sending a text in Messaging, browsing in Internet Explorer, or opening Calendar.</p>
-  <p style="margin-top:10px">Windows Phone 7 replaced it in 2010, and Microsoft left the phone market entirely in 2017.</p>
+  <p style="margin-top:10px"><b>Try flows:</b> send a text in Messaging, browse in Internet Explorer, add a calendar appointment, or call a contact.</p>
 </div>
-
 <script>
-const $ = id => document.getElementById(id);
-const apps = [
-  ['today', '🏠', 'Today'], ['calendar', '📅', 'Calendar'], ['contacts', '👥', 'Contacts'],
-  ['messaging', '✉', 'Messaging'], ['ie', '🌐', 'Internet Explorer'], ['phone', '📞', 'Phone'],
-  ['media', '🎵', 'Windows Media'], ['settings', '⚙', 'Settings'],
-];
-const contacts = ['Alice Jones', 'Bob Smith', 'Carol White', 'Dan Black', 'Eve Green'];
-const inbox = [
-  { f: 'Bob Smith', s: 'Meeting moved to 3pm', u: true },
-  { f: 'Carol White', s: 'Lunch tomorrow?', u: true },
-  { f: 'Alice Jones', s: 'Re: Quarterly report', u: false },
-];
-const events = [['9:00 AM', 'Team standup'], ['1:00 PM', 'Client call'], ['3:00 PM', 'Meeting with Bob']];
-let app = 'today', sel = 0, history = [];
-
-function toggleStart() {
-  const m = $('startmenu');
-  m.innerHTML = apps.map(a => `<div onclick="openApp('${a[0]}')">${a[1]} ${a[2]}</div>`).join('') + '<hr><div onclick="toast(\'Help: tap Start to launch apps\')">❓ Help</div>';
-  m.classList.toggle('show');
-}
-function openApp(a) { app = a; sel = 0; history.push(a); $('startmenu').classList.remove('show'); render(); }
-function closeApp() { history.pop(); app = history.pop() || 'today'; history.push(app); render(); }
-
-function busy(ms, cb) {
-  let b = document.querySelector('.busy');
-  if (!b) { b = document.createElement('div'); b.className = 'busy'; b.innerHTML = '<span>⏳</span>'; $('content').appendChild(b); }
-  b.classList.add('show');
-  setTimeout(() => { b.classList.remove('show'); cb(); }, ms);
-}
-
-function render() {
-  const c = $('content');
-  const menu = $('startmenu');
-  const name = (apps.find(a => a[0] === app) || [0, 0, 'Today'])[2];
-  $('appName').textContent = name;
-  let html = '';
-  let l = 'Menu', r = 'Back';
-  if (app === 'today') {
-    const unread = inbox.filter(m => m.u).length;
-    html = `<div class="today-banner"><div class="date">${new Date().toDateString()}</div>Owner: Pocket PC User</div>
+const $=id=>document.getElementById(id);
+const apps=[['today','🏠','Today'],['calendar','📅','Calendar'],['contacts','👥','Contacts'],['messaging','✉','Messaging'],['ie','🌐','Internet Explorer'],['phone','📞','Phone'],['media','🎵','Windows Media'],['settings','⚙','Settings']];
+const contacts=['Alice Jones','Bob Smith','Carol White','Dan Black','Eve Green'];
+const inbox=[{f:'Bob Smith',s:'Meeting moved to 3pm',u:true,b:'Hi, meeting moved to 3pm. - Bob'},{f:'Carol White',s:'Lunch tomorrow?',u:true,b:'Want to grab lunch tomorrow? - Carol'},{f:'Alice Jones',s:'Re: Quarterly report',u:false,b:'Report looks good. Thanks! - Alice'}];
+const events=[['9:00 AM','Team standup'],['1:00 PM','Client call'],['3:00 PM','Meeting with Bob']];
+let app='today', sel=0, history=[], sipFocus=null;
+function toggleStart(){const m=$('startmenu'); m.innerHTML=apps.map(a=>`<div onclick="openApp('${a[0]}')">${a[1]} ${a[2]}</div>`).join('')+'<hr><div onclick="toast(\'Tap Start to launch apps\')">❓ Help</div>'; m.classList.toggle('show');}
+function openApp(a){app=a; sel=0; history.push(a); $('startmenu').classList.remove('show'); render();}
+function closeApp(){history.pop(); app=history.pop()||'today'; history.push(app); render();}
+function busy(ms,cb){let b=document.querySelector('.busy'); if(!b){b=document.createElement('div'); b.className='busy'; b.innerHTML='<span>⏳</span>'; $('content').appendChild(b);} b.classList.add('show'); setTimeout(()=>{b.classList.remove('show'); cb();},ms);}
+function render(){
+  const c=$('content'); const menu=$('startmenu'); const name=(apps.find(a=>a[0]===app)||[0,0,'Today'])[2];
+  $('appName').textContent=name; let html=''; let l='Menu', r='Back';
+  if(app==='today'){
+    const unread=inbox.filter(m=>m.u).length;
+    html=`<div class="today-banner"><div class="date">${new Date().toDateString()}</div>Owner: Pocket PC User</div>
       <div class="today-item" onclick="openApp('messaging')"><span class="ic">✉</span>${unread} Unread Messages</div>
       <div class="today-item" onclick="openApp('calendar')"><span class="ic">📅</span>${events[0][1]} ${events[0][0]}</div>
-      <div class="today-item" onclick="toast('No tasks due today')"><span class="ic">☑</span>No Active Tasks</div>
+      <div class="today-item" onclick="openApp('contacts')"><span class="ic">👥</span>${contacts.length} Contacts</div>
       <div class="today-item" onclick="openApp('settings')"><span class="ic">🔒</span>Device unlocked</div>
-      <div class="today-item" onclick="openApp('media')"><span class="ic">🎵</span>Windows Media: Stopped</div>`;
-    l = 'Calendar'; r = 'Contacts';
-  } else if (app === 'calendar') {
-    html = events.map((e, i) => `<div class="list-item ${i === sel ? 'unread' : ''}">${e[0]}<small>${e[1]}</small></div>`).join('') +
-      `<div class="form"><input id="evTime" placeholder="Time e.g. 5:00 PM"><input id="evName" placeholder="Subject"></div>`;
-    l = 'New';
-  } else if (app === 'contacts') {
-    html = contacts.map((n, i) => `<div class="list-item ${i === sel ? 'unread' : ''}" onclick="sel=${i};dial()">👤 ${n}<small>Mobile: 555-01${10 + i}</small></div>`).join('');
-    l = 'Call';
-  } else if (app === 'messaging') {
-    html = inbox.map((m, i) => `<div class="list-item ${m.u ? 'unread' : ''}" onclick="readMsg(${i})">${m.f}<small>${m.s}</small></div>`).join('');
-    l = 'New';
-  } else if (app === 'compose') {
-    html = `<div class="form">To:<input id="to" value="Bob Smith">Subject:<input id="subj"><textarea id="body" rows="7" onfocus="showSip()"></textarea></div>`;
-    l = 'Send'; r = 'Cancel';
-  } else if (app === 'read') {
-    const m = inbox[sel];
-    html = `<div class="form"><b>From:</b> ${m.f}<br><b>Subject:</b> ${m.s}<br><br>Hi, just a quick note about "${m.s.toLowerCase()}". Let me know.<br><br>Sent from my Windows Mobile device</div>`;
-    l = 'Reply';
-  } else if (app === 'ie') {
-    html = `<div class="ie-bar"><input id="url" value="http://mobile.msn.com"><button onclick="browse()">Go</button></div><div class="page" id="page"></div>`;
-    l = 'Favorites';
-  } else if (app === 'phone') {
-    html = `<div class="form" style="text-align:center"><input id="dial" style="font-size:18px;text-align:center"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:3px">` +
-      ['1', '2', '3', '4', '5', '6', '7', '8', '9', '*', '0', '#'].map(k => `<button style="padding:8px;font-size:14px" onclick="$('dial').value+='${k}'">${k}</button>`).join('') + '</div></div>';
-    l = 'Talk'; r = 'End';
-  } else if (app === 'media') {
-    html = `<div style="background:#000;color:#9cf;height:100%;padding:10px;text-align:center"><div style="font-size:50px;margin:20px 0">🎵</div>
-      <div id="track">Stopped</div><br><button onclick="mediaPlay()">▶ Play</button> <button onclick="$('track').textContent='Stopped'">■ Stop</button></div>`;
-  } else if (app === 'settings') {
-    html = ['🔒 Lock', '📡 Connections', '🔋 Power (82%)', '🔊 Sounds', '⏰ Clock & Alarms', '💾 Memory: 21 MB free', 'ℹ About: Windows Mobile 6.1'].map(s => `<div class="list-item" onclick="toast('${s}')">${s}</div>`).join('');
-  } else if (app === 'calling') {
-    html = `<div style="text-align:center;padding-top:60px"><div style="font-size:40px">📞</div><b>${contacts[sel]}</b><br>Dialing...</div>`;
-    r = 'End';
+      <div class="today-item" onclick="openApp('media')"><span class="ic">🎵</span>Windows Media</div>`;
+    l='Calendar'; r='Contacts';
+  } else if(app==='calendar'){
+    html=events.map((e,i)=>`<div class="list-item ${i===sel?'unread':''}" onclick="sel=${i};render()">${e[0]}<small>${e[1]}</small></div>`).join('')+`<div class="form"><input id="evTime" placeholder="Time e.g. 5:00 PM" onfocus="sipFocus=this"><input id="evName" placeholder="Subject" onfocus="sipFocus=this"></div>`;
+    l='New';
+  } else if(app==='contacts'){
+    html=contacts.map((n,i)=>`<div class="list-item ${i===sel?'unread':''}" onclick="sel=${i};dial()">👤 ${n}<small>Mobile: 555-01${10+i}</small></div>`).join('')+`<div class="form"><input id="newContact" placeholder="Add contact name" onfocus="sipFocus=this"></div>`;
+    l='Call';
+  } else if(app==='messaging'){
+    html=inbox.map((m,i)=>`<div class="list-item ${m.u?'unread':''}" onclick="readMsg(${i})">${m.f}<small>${m.s}</small></div>`).join(''); l='New';
+  } else if(app==='compose'){
+    html=`<div class="form">To:<input id="to" value="Bob Smith" onfocus="sipFocus=this">Subject:<input id="subj" onfocus="sipFocus=this"><textarea id="body" rows="7" onfocus="sipFocus=this;showSip()"></textarea></div>`;
+    l='Send'; r='Cancel';
+  } else if(app==='read'){
+    const m=inbox[sel]; html=`<div class="form"><b>From:</b> ${m.f}<br><b>Subject:</b> ${m.s}<br><br>${m.b}<br><br><small>Sent from my Windows Mobile device</small></div>`; l='Reply';
+  } else if(app==='ie'){
+    html=`<div class="ie-bar"><input id="url" value="http://mobile.msn.com" onfocus="sipFocus=this"><button onclick="browse()">Go</button></div><div class="page" id="page"></div>`;
+    l='Favorites';
+  } else if(app==='phone'){
+    html=`<div class="form" style="text-align:center"><input id="dial" style="font-size:18px;text-align:center" onfocus="sipFocus=this"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:3px">${['1','2','3','4','5','6','7','8','9','*','0','#'].map(k=>`<button style="padding:8px;font-size:14px" onclick="$('dial').value+='${k}'">${k}</button>`).join('')}</div></div>`;
+    l='Talk'; r='End';
+  } else if(app==='media'){
+    html=`<div style="background:#000;color:#9cf;height:100%;padding:10px;text-align:center"><div style="font-size:50px;margin:20px 0">🎵</div><div id="track">Stopped</div><div style="margin-top:10px"><button onclick="mediaPlay()">▶ Play</button> <button onclick="$('track').textContent='Stopped'">■ Stop</button></div><div style="margin-top:12px;font-size:10px;color:#7ab">Playlist: Ringtone Medley, Startup Sound, Voicemail</div></div>`;
+  } else if(app==='settings'){
+    html=['🔒 Lock device','📡 Connections: GPRS','🔋 Power: 82%','🔊 Sounds: On','⏰ Clock & Alarms','💾 Memory: 21 MB free','ℹ About: Windows Mobile 6.1'].map((s,i)=>`<div class="list-item" onclick="settingAction(${i})">${s}</div>`).join('');
+  } else if(app==='calling'){
+    const name=contacts[sel]||$('dial')?.value||'Unknown'; html=`<div style="text-align:center;padding-top:60px"><div style="font-size:40px">📞</div><b>${name}</b><br><span id="callStatus">Dialing...</span></div>`; r='End';
   }
-  c.innerHTML = html;
-  c.appendChild(menu);
-  $('lsk').textContent = l; $('rsk').textContent = r;
-  if (app === 'ie') browse();
+  c.innerHTML=html; c.appendChild(menu); $('lsk').textContent=l; $('rsk').textContent=r;
+  if(app==='ie') browse();
 }
-
-function soft(side) {
-  if (side === 'r') {
-    if (app === 'today') openApp('contacts'); else closeApp();
-    return;
-  }
-  if (app === 'today') openApp('calendar');
-  else if (app === 'calendar') {
-    const t = $('evTime').value.trim(), n = $('evName').value.trim();
-    if (t && n) { events.push([t, n]); toast('Appointment saved'); render(); }
-  }
-  else if (app === 'contacts') dial();
-  else if (app === 'messaging') openApp('compose');
-  else if (app === 'compose') {
-    const to = $('to').value;
-    busy(1200, () => { toast('Message sent to ' + to); closeApp(); });
-  }
-  else if (app === 'read') { openApp('compose'); $('to').value = inbox[sel].f; $('subj').value = 'RE: ' + inbox[sel].s; }
-  else if (app === 'ie') toast('Favorites: MSN Mobile, Weather, News');
-  else if (app === 'phone') { const n = $('dial').value; if (n) { contacts.push(n); sel = contacts.length - 1; openApp('calling'); } }
+function soft(side){
+  if(side==='r'){ if(app==='today') openApp('contacts'); else if(app==='compose') openApp('messaging'); else if(app==='calling') {toast('Call ended'); closeApp();} else closeApp(); return; }
+  if(app==='today') openApp('calendar');
+  else if(app==='calendar'){const t=$('evTime').value.trim(), n=$('evName').value.trim(); if(t&&n){events.push([t,n]); $('evTime').value=''; $('evName').value=''; toast('Appointment saved'); render();} else toast('Enter time and subject');}
+  else if(app==='contacts'){const n=$('newContact')?$('newContact').value.trim():''; if(n){contacts.push(n); $('newContact').value=''; toast('Contact added'); render();} else dial();}
+  else if(app==='messaging') openApp('compose');
+  else if(app==='compose'){const to=$('to').value; busy(1000,()=>{inbox.unshift({f:to,s:$('subj').value||'(no subject)',u:false,b:$('body').value||'(empty)'}); toast('Message sent to '+to); openApp('messaging');});}
+  else if(app==='read'){openApp('compose'); $('to').value=inbox[sel].f; $('subj').value='RE: '+inbox[sel].s;}
+  else if(app==='ie') toast('Favorites: MSN Mobile, Weather, News');
+  else if(app==='phone'){const n=$('dial').value; if(n){openApp('calling'); setTimeout(()=>{const s=$('callStatus'); if(s) s.textContent='Connected 00:12';},1200);} }
   else toast('Menu');
 }
-
-function readMsg(i) { sel = i; inbox[i].u = false; openApp('read'); }
-function dial() { openApp('calling'); setTimeout(() => { if (app === 'calling') { $('content').querySelector('div').innerHTML += '<br><br>Connected 00:01'; } }, 1500); }
-function mediaPlay() { $('track').textContent = 'Now Playing: Ringtone Medley (0:32)'; }
-
-function browse() {
-  const u = $('url').value.toLowerCase();
-  const p = $('page');
-  p.innerHTML = '<i>Loading...</i>';
-  setTimeout(() => {
-    if (u.includes('msn')) p.innerHTML = '<h3>MSN Mobile</h3><a onclick="goUrl(\'news\')">📰 News</a><a onclick="goUrl(\'weather\')">☀ Weather</a><a onclick="goUrl(\'hotmail\')">✉ Hotmail</a><a onclick="goUrl(\'msn\')">🔄 Refresh</a>';
-    else if (u.includes('weather')) p.innerHTML = '<h3>Weather</h3>Seattle, WA<br>☁ 54°F, Showers<br><br><a onclick="goUrl(\'msn\')">« Back to MSN</a>';
-    else if (u.includes('news')) p.innerHTML = '<h3>Top Stories</h3>• Apple unveils iPhone<br>• Windows Vista launches<br>• Zune sales update<br><br><a onclick="goUrl(\'msn\')">« Back to MSN</a>';
-    else p.innerHTML = '<h3>Cannot display page</h3>This page is not formatted for mobile devices.<br><br><a onclick="goUrl(\'msn\')">Go to MSN Mobile</a>';
-  }, 700);
-}
-function goUrl(u) { $('url').value = 'http://' + u + '.mobile.msn.com'; browse(); }
-
-function nav(d) {
-  if (d === 0) {
-    const items = $('content').querySelectorAll('.list-item, .today-item');
-    if (items[sel]) items[sel].click();
-    return;
-  }
-  const items = $('content').querySelectorAll('.list-item, .today-item');
-  if (!items.length) return;
-  sel = (sel + d + items.length) % items.length;
-  items.forEach((el, i) => el.style.background = i === sel ? '#dbe6fb' : '');
-}
-
-function toggleSip() { $('sip').classList.toggle('show'); }
-function showSip() { $('sip').classList.add('show'); }
-$('sip').innerHTML = 'qwertyuiopasdfghjkl⌫zxcvbnm,. ␣'.split('').map(k => `<button onclick="sipKey('${k}')">${k}</button>`).join('');
-function sipKey(k) {
-  const el = $('body') || $('subj') || $('url') || $('evName') || $('dial');
-  if (!el) return;
-  if (k === '⌫') el.value = el.value.slice(0, -1); else el.value += k === '␣' ? ' ' : k;
-}
-
-function toast(msg) {
-  const t = document.createElement('div');
-  t.textContent = msg;
-  t.style.cssText = 'position:absolute;left:10px;right:10px;bottom:10px;background:#ffffe1;border:1px solid #000;padding:6px;z-index:9;';
-  $('content').appendChild(t);
-  setTimeout(() => t.remove(), 1600);
-}
-
-setInterval(() => { const d = new Date(); $('clock').textContent = d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0'); }, 1000);
-history.push('today');
-render();
+function readMsg(i){sel=i; inbox[i].u=false; openApp('read');}
+function dial(){openApp('calling'); setTimeout(()=>{const s=$('callStatus'); if(s) s.textContent='Connected 00:08';},1200);}
+function mediaPlay(){$('track').textContent='Now Playing: Ringtone Medley (0:32)'; toast('♫ Playing...');}
+function settingAction(i){const msgs=['Device locked (simulation)','GPRS connected','Battery saver off','Sounds enabled','Alarm set for 7:00 AM','Storage optimized','Windows Mobile 6.1 Professional']; toast(msgs[i]);}
+function browse(){const u=($('url').value||'').toLowerCase(); const p=$('page'); p.innerHTML='<i>Loading...</i>'; setTimeout(()=>{ if(u.includes('msn')||u.includes('home')) p.innerHTML='<h3>MSN Mobile</h3><a onclick="goUrl(\'news\')">📰 News</a><a onclick="goUrl(\'weather\')">☀ Weather</a><a onclick="goUrl(\'sports\')">🏈 Sports</a>'; else if(u.includes('weather')) p.innerHTML='<h3>Weather</h3>Seattle, WA<br>☁ 54°F, Showers<br><br><a onclick="goUrl(\'msn\')">« Back to MSN</a>'; else if(u.includes('news')) p.innerHTML='<h3>Top Stories</h3>• Apple unveils iPhone<br>• Windows Vista launches<br>• Zune sales update<br><br><a onclick="goUrl(\'msn\')">« Back to MSN</a>'; else if(u.includes('sports')) p.innerHTML='<h3>Sports</h3>Mariners 5 - Angels 3<br>Sonics update: rumors swirl<br><br><a onclick="goUrl(\'msn\')">« Back to MSN</a>'; else p.innerHTML='<h3>Cannot display page</h3>This page is not formatted for mobile devices.<br><br><a onclick="goUrl(\'msn\')">Go to MSN Mobile</a>'; },500);}
+function goUrl(u){$('url').value='http://'+u+'.mobile.msn.com'; browse();}
+function nav(d){if(d===0){const items=$('content').querySelectorAll('.list-item,.today-item'); if(items[sel]) items[sel].click(); return;} const items=$('content').querySelectorAll('.list-item,.today-item'); if(!items.length) return; sel=(sel+d+items.length)%items.length; items.forEach((el,i)=>el.style.background=i===sel?'#dbe6fb':'');}
+function toggleSip(){$('sip').classList.toggle('show');}
+function showSip(){$('sip').classList.add('show');}
+$('sip').innerHTML='qwertyuiopasdfghjkl⌫zxcvbnm,. ␣'.split('').map(k=>`<button onclick="sipKey('${k}')">${k}</button>`).join('');
+function sipKey(k){const el=sipFocus||$('body')||$('subj')||$('url')||$('evName')||$('dial')||$('newContact'); if(!el) return; if(k==='⌫') el.value=el.value.slice(0,-1); else el.value+=k==='␣'?' ':k; el.focus();}
+function toast(msg){const t=document.createElement('div'); t.className='toast'; t.textContent=msg; $('content').appendChild(t); setTimeout(()=>t.remove(),1600);}
+setInterval(()=>{const d=new Date(); $('clock').textContent=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');},1000);
+history.push('today'); render();
 </script>
 
 <!-- back-to-museum -->

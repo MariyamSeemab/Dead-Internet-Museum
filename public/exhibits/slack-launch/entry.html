@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slack Launch Era (2013-2015)</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Lato','Segoe UI',Tahoma,sans-serif;background:#f9f9f9;height:100vh;overflow:hidden}
+.app-container{display:flex;height:100vh}
+.sidebar{width:240px;background:#4d394b;color:#fff;display:flex;flex-direction:column;flex:0 0 240px}
+.workspace-header{padding:15px;border-bottom:1px solid rgba(255,255,255,.1);font-weight:700;font-size:18px;display:flex;justify-content:space-between;align-items:center}
+.beta-badge{background:#0a7abc;color:#fff;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700}
+.channels-section{flex:1;overflow-y:auto;padding:12px 0}
+.channel-category{margin-bottom:14px}
+.category-header{padding:5px 15px;font-size:12px;font-weight:700;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.5px;display:flex;justify-content:space-between;align-items:center}
+.category-header button{background:none;border:0;color:rgba(255,255,255,.7);cursor:pointer;font-size:14px}
+.channel-item{padding:6px 15px 6px 26px;font-size:14px;cursor:pointer;color:rgba(255,255,255,.75);display:flex;align-items:center;gap:8px}
+.channel-item:hover{background:rgba(255,255,255,.1)}.channel-item.active{background:#3e313c;color:#fff}
+.unread-badge{margin-left:auto;background:#e01e5a;color:#fff;padding:1px 6px;border-radius:10px;font-size:11px;font-weight:700}
+.dm-status{width:8px;height:8px;border-radius:50%;background:#38978d;flex:0 0 8px}.dm-status.away{background:rgba(255,255,255,.3)}
+.main-content{flex:1;display:flex;flex-direction:column;background:#fff;min-width:0}
+.channel-header{padding:14px 20px;border-bottom:1px solid #e0e0e0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.channel-title{font-size:18px;font-weight:700;color:#1d1c1d}.channel-meta{font-size:12px;color:#616061}
+.header-actions{margin-left:auto;display:flex;gap:8px;align-items:center}
+.search{border:1px solid #ccc;border-radius:4px;padding:6px 8px;font-size:12px;width:180px}
+.messages-container{flex:1;overflow-y:auto;padding:20px;background:#fff}
+.message{display:flex;gap:12px;margin-bottom:18px;padding:8px;border-radius:4px}
+.message:hover{background:#f8f8f8}
+.message-avatar{width:36px;height:36px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:16px;flex:0 0 36px}
+.message-content{flex:1;min-width:0}
+.message-header{display:flex;align-items:baseline;gap:8px;margin-bottom:4px;flex-wrap:wrap}
+.message-author{font-weight:700;color:#1d1c1d;font-size:15px}.message-time{font-size:12px;color:#616061}
+.message-text{color:#1d1c1d;font-size:15px;line-height:1.5;word-wrap:break-word}
+.message-reactions{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.reaction,.react-add,.thread-btn{background:#fff;border:1px solid #e0e0e0;border-radius:12px;padding:3px 8px;font-size:12px;cursor:pointer}
+.reaction.active{background:#e8f5fa;border-color:#0a7abc}
+.thread{margin-top:8px;padding:8px 10px;background:#f7f7f7;border-left:3px solid #ddd;border-radius:4px}
+.thread .reply{font-size:13px;margin-top:4px;color:#333}
+.input-container{padding:16px 20px;border-top:1px solid #e0e0e0}
+.message-input{border:1px solid #ccc;border-radius:6px;padding:12px 15px;width:100%;font-size:14px;font-family:inherit;outline:none}
+.message-input:focus{border-color:#0a7abc;box-shadow:0 0 0 1px #0a7abc}
+.input-toolbar{display:flex;gap:8px;margin-top:10px;font-size:13px;color:#616061;align-items:center;flex-wrap:wrap}
+.toolbar-btn{cursor:pointer;padding:4px 8px;border-radius:4px;border:1px solid #ddd;background:#fff}
+.toolbar-btn:hover{background:#f8f8f8}
+.typing{font-size:12px;color:#777;padding:0 20px 8px;min-height:20px}
+.emoji-picker{display:none;gap:4px;flex-wrap:wrap;margin-top:8px}.emoji-picker.show{display:flex}
+.emoji-picker button{border:1px solid #ddd;background:#fff;border-radius:4px;padding:4px 6px;cursor:pointer}
+.notification{position:fixed;top:20px;right:20px;background:#fff;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.15);padding:14px;min-width:280px;z-index:1000;animation:slideIn .25s ease-out}
+@keyframes slideIn{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+.notif-channel{font-weight:700;color:#0a7abc;font-size:13px;margin-bottom:4px}.notif-message{font-size:13px;color:#616061}
+.mobile-bar{display:none;padding:8px 12px;background:#4d394b;color:#fff;align-items:center;gap:10px}
+.mobile-bar button{background:#6a4f67;border:0;color:#fff;padding:6px 10px;border-radius:4px}
+@media (max-width:760px){
+  body{overflow:auto}.app-container{height:auto;min-height:100vh}
+  .sidebar{position:fixed;left:0;top:0;bottom:0;z-index:30;transform:translateX(-100%);transition:.2s}.sidebar.open{transform:none}
+  .main-content{min-height:100vh}.mobile-bar{display:flex}.search{width:120px}.messages-container{padding:14px}.input-container{padding:12px}
+}
+</style>
+</head>
+<body>
+<div class="app-container">
+  <aside class="sidebar" id="sidebar">
+    <div class="workspace-header"><span>Acme Corp</span><span class="beta-badge">BETA</span></div>
+    <div class="channels-section">
+      <div class="channel-category">
+        <div class="category-header"><span>Channels</span><button id="addChanBtn" title="Add channel">+</button></div>
+        <div id="channelList"></div>
+      </div>
+      <div class="channel-category">
+        <div class="category-header"><span>Direct Messages</span></div>
+        <div id="dmList"></div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div class="mobile-bar"><button id="menuBtn">☰ Channels</button><div style="font-weight:700">Slack</div></div>
+    <div class="channel-header">
+      <span style="font-size:20px" id="roomIcon">#</span>
+      <div><div class="channel-title" id="roomTitle">general</div><div class="channel-meta" id="roomMeta">12 members • Company-wide announcements and work-based matters</div></div>
+      <div class="header-actions"><input class="search" id="search" placeholder="Search messages"><button class="toolbar-btn" id="clearUnread">Mark read</button></div>
+    </div>
+    <div class="messages-container" id="messages"></div>
+    <div class="typing" id="typing"></div>
+    <div class="input-container">
+      <input type="text" class="message-input" id="messageInput" placeholder="Message #general">
+      <div class="input-toolbar">
+        <button class="toolbar-btn" id="emojiBtn">😊 Emoji</button>
+        <button class="toolbar-btn" id="attachBtn">📎 Attach</button>
+        <button class="toolbar-btn" id="mentionBtn">@ Mention</button>
+        <span style="font-size:12px;color:#888">Enter to send</span>
+      </div>
+      <div class="emoji-picker" id="emojiPicker"></div>
+    </div>
+  </main>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const colors=['linear-gradient(135deg,#667eea,#764ba2)','linear-gradient(135deg,#f093fb,#f5576c)','linear-gradient(135deg,#4facfe,#00f2fe)','linear-gradient(135deg,#43e97b,#38f9d7)','linear-gradient(135deg,#fa709a,#fee140)'];
+const emojiSet=['👍','🎉','❤️','😂','🔥','👀','✅','🍕'];
+let current='c-general';
+let rooms=[
+  room('c-general','#','general','12 members • Company-wide announcements and work-based matters',[
+    msg('Sarah Johnson','S',0,'9:42 AM','Hey everyone! Just wanted to share that we hit our Q4 goals 🎉',[{e:'🎉',n:5,me:true},{e:'👏',n:3,me:false}]),
+    msg('Mike Chen','M',1,'9:45 AM','That\'s awesome! Great work team 💪',[{e:'❤️',n:2,me:false}]),
+    msg('Emily Rodriguez','E',2,'9:48 AM','Anyone free for lunch today? 🍕',[{e:'🍕',n:4,me:false},{e:'✅',n:2,me:false}]),
+    msg('David Kim','D',3,'10:12 AM','Quick reminder: team standup at 2pm')
+  ]),
+  room('c-random','#','random','8 members • Non-work banter and water cooler conversation',[
+    msg('Lisa Park','L',4,'8:15 AM','Anyone watching the new season this weekend?'),
+    msg('Tom','T',1,'8:20 AM','No spoilers please 🙏',[{e:'🙏',n:3,me:false}])
+  ]),
+  room('c-dev','#','dev','6 members • Engineering discussion',[
+    msg('Anna Dev','A',2,'10:05 AM','Just pushed the new feature to staging.',[{e:'🚀',n:2,me:false}]),
+    msg('James','J',3,'10:18 AM','CI is green. Ready for review.')
+  ],1),
+  room('c-design','#','design','4 members • Design critiques and assets',[msg('Maya','M',0,'Yesterday','Uploaded the new mockups to Drive.')]),
+  dm('d-sarah','Sarah Johnson','S',0,true,[]),
+  dm('d-mike','Mike Chen','M',1,true,[msg('Mike Chen','M',1,'10:30 AM','Can you review my PR?')],2),
+  dm('d-emily','Emily Rodriguez','E',2,false,[msg('Emily Rodriguez','E',2,'Yesterday','Lunch was great!')])
+];
+function room(id,icon,name,meta,messages,unread=0){return {id,icon,name,meta,messages,unread,type:'channel'};}
+function dm(id,name,initial,colorIdx,online,messages,unread=0){return {id,icon:'●',name,meta:`Direct message • ${online?'active':'away'}`,messages,unread,type:'dm',initial,colorIdx,online};}
+function msg(author,initial,colorIdx,time,text,reactions=[],thread=[]){return {id:Math.random().toString(36).slice(2),author,initial,colorIdx,time,text,reactions,thread};}
+function currentRoom(){return rooms.find(r=>r.id===current);}
+function renderSidebar(){
+  $('channelList').innerHTML=rooms.filter(r=>r.type==='channel').map(r=>`<div class="channel-item ${r.id===current?'active':''}" data-room="${r.id}"><span>${r.icon}</span><span>${esc(r.name)}</span>${r.unread?`<span class="unread-badge">${r.unread}</span>`:''}</div>`).join('');
+  $('dmList').innerHTML=rooms.filter(r=>r.type==='dm').map(r=>`<div class="channel-item ${r.id===current?'active':''}" data-room="${r.id}"><span class="dm-status ${r.online?'':'away'}"></span><span>${esc(r.name)}</span>${r.unread?`<span class="unread-badge">${r.unread}</span>`:''}</div>`).join('');
+  document.querySelectorAll('[data-room]').forEach(el=>el.onclick=()=>switchRoom(el.dataset.room));
+}
+function switchRoom(id){
+  current=id; const r=currentRoom(); r.unread=0;
+  $('roomIcon').textContent=r.icon==='●'?'●':r.icon;
+  $('roomTitle').textContent=r.name;
+  $('roomMeta').textContent=r.meta;
+  $('messageInput').placeholder=r.type==='channel'?`Message #${r.name}`:`Message ${r.name}`;
+  renderSidebar(); renderMessages();
+  if(window.innerWidth<=760) $('sidebar').classList.remove('open');
+}
+function renderMessages(){
+  const r=currentRoom(); const q=$('search').value.trim().toLowerCase();
+  const list=r.messages.filter(m=>!q || (m.author+m.text+m.thread.map(t=>t.text).join(' ')).toLowerCase().includes(q));
+  $('messages').innerHTML=list.length?list.map(m=>`<div class="message"><div class="message-avatar" style="background:${colors[m.colorIdx%colors.length]}">${esc(m.initial)}</div><div class="message-content">
+    <div class="message-header"><span class="message-author">${esc(m.author)}</span><span class="message-time">${esc(m.time)}</span></div>
+    <div class="message-text">${esc(m.text)}</div>
+    <div class="message-reactions">${m.reactions.map((rct,i)=>`<button class="reaction ${rct.me?'active':''}" data-react="${m.id}" data-r="${i}">${rct.e} ${rct.n}</button>`).join('')}<button class="react-add" data-react-add="${m.id}">+ react</button><button class="thread-btn" data-thread="${m.id}">💬 reply</button></div>
+    ${m.thread.length?`<div class="thread"><div style="font-size:12px;color:#0a7abc;font-weight:700">${m.thread.length} repl${m.thread.length>1?'ies':'y'}</div>${m.thread.map(t=>`<div class="reply"><b>${esc(t.author)}:</b> ${esc(t.text)}</div>`).join('')}</div>`:''}
+    <div class="thread-reply" id="tr-${m.id}" style="display:none;margin-top:8px"><div style="display:flex;gap:8px"><input class="message-input" style="padding:8px;font-size:13px" id="tri-${m.id}" placeholder="Reply in thread..."><button class="toolbar-btn" data-send-thread="${m.id}">Send</button></div></div>
+  </div></div>`).join(''):`<div style="color:#777;padding:20px">No messages found.</div>`;
+  bindMessageActions();
+  $('messages').scrollTop=$('messages').scrollHeight;
+}
+function bindMessageActions(){
+  document.querySelectorAll('[data-react]').forEach(b=>b.onclick=()=>{const r=currentRoom(); const m=r.messages.find(x=>x.id===b.dataset.react); const rc=m.reactions[+b.dataset.r]; rc.me=!rc.me; rc.n+=rc.me?1:-1; renderMessages();});
+  document.querySelectorAll('[data-react-add]').forEach(b=>b.onclick=()=>{addReactionPrompt(b.dataset.reactAdd);});
+  document.querySelectorAll('[data-thread]').forEach(b=>b.onclick=()=>{const el=$('tr-'+b.dataset.thread); el.style.display=el.style.display==='none'?'block':'none';});
+  document.querySelectorAll('[data-send-thread]').forEach(b=>b.onclick=()=>{const id=b.dataset.sendThread; const inp=$('tri-'+id); const text=inp.value.trim(); if(!text) return; const m=currentRoom().messages.find(x=>x.id===id); m.thread.push({author:'You',text}); inp.value=''; renderMessages();});
+}
+function addReactionPrompt(msgId){
+  const e=prompt('Add reaction emoji (e.g. 👍, 🔥, ✅):','👍');
+  if(!e) return; const m=currentRoom().messages.find(x=>x.id===msgId); const ex=m.reactions.find(r=>r.e===e); if(ex){ if(!ex.me){ex.me=true; ex.n++;}} else m.reactions.push({e,n:1,me:true}); renderMessages();
+}
+function sendMessage(text){
+  const r=currentRoom();
+  const now=new Date();
+  const time=now.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+  r.messages.push(msg('You','Y',0,time,text));
+  renderMessages();
+  simulateReply(r);
+}
+function simulateReply(room){
+  const replies=['Got it!','Nice point.','I can take a look.','Makes sense to me.','Thanks for the update!'];
+  const names=room.type==='dm'?[room.name]:['Mike Chen','Sarah Johnson','Lisa Park','Anna Dev'];
+  $('typing').textContent=`${names[0]} is typing...`;
+  setTimeout(()=>{
+    $('typing').textContent='';
+    const author=names[Math.floor(Math.random()*names.length)];
+    const time=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+    room.messages.push(msg(author,author[0],Math.floor(Math.random()*5),time,replies[Math.floor(Math.random()*replies.length)]));
+    if(room.id!==current){room.unread=(room.unread||0)+1; notify(room,author+': '+room.messages[room.messages.length-1].text);}
+    renderSidebar(); if(room.id===current) renderMessages();
+  },900+Math.random()*900);
+}
+function notify(room,text){
+  const n=document.createElement('div'); n.className='notification'; n.innerHTML=`<div class="notif-channel">${room.type==='channel'?'#':''}${esc(room.name)}</div><div class="notif-message">${esc(text)}</div>`; document.body.appendChild(n);
+  setTimeout(()=>{n.remove();},2800);
+}
+$('messageInput').addEventListener('keydown',e=>{ if(e.key==='Enter' && $('messageInput').value.trim()){ sendMessage($('messageInput').value.trim()); $('messageInput').value=''; $('emojiPicker').classList.remove('show'); }});
+$('search').oninput=renderMessages;
+$('clearUnread').onclick=()=>{currentRoom().unread=0; renderSidebar();};
+$('emojiBtn').onclick=()=>{$('emojiPicker').classList.toggle('show');};
+$('attachBtn').onclick=()=>{sendMessage('📎 Attached: Q4-plan.pdf (mock attachment)');};
+$('mentionBtn').onclick=()=>{const inp=$('messageInput'); inp.value+=' @channel '; inp.focus();};
+$('addChanBtn').onclick=()=>{
+  const name=prompt('New channel name (letters/numbers/dashes):','launch');
+  if(!name) return; const clean=name.toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,20); if(!clean) return;
+  const id='c-'+clean; if(rooms.some(r=>r.id===id)) return alert('Channel already exists');
+  rooms.splice(rooms.filter(r=>r.type==='channel').length,0,room(id,'#',clean,'0 members • Newly created channel',[msg('Slackbot','🤖',4,'Now',`Welcome to #${clean}! This channel was just created.`)]));
+  renderSidebar(); switchRoom(id);
+};
+$('menuBtn').onclick=()=>{$('sidebar').classList.toggle('open');};
+$('emojiPicker').innerHTML=emojiSet.map(e=>`<button data-emoji="${e}">${e}</button>`).join('');
+$('emojiPicker').querySelectorAll('[data-emoji]').forEach(b=>b.onclick=()=>{const inp=$('messageInput'); inp.value+=b.dataset.emoji; inp.focus();});
+document.addEventListener('click',e=>{ if(window.innerWidth<=760 && $('sidebar').classList.contains('open') && !$('sidebar').contains(e.target) && e.target!==$('menuBtn')) $('sidebar').classList.remove('open'); });
+
+setInterval(()=>{
+  if(Math.random()>0.72){
+    const ch=rooms.filter(r=>r.type==='channel');
+    const r=ch[Math.floor(Math.random()*ch.length)];
+    const names=['Lisa','James','Tom','Anna','Maya'];
+    const texts=['Coffee break in 5? ☕','Anyone seen the latest design mockups?','Standup notes are posted.','Deploy finished successfully.','LOL at this bug report.'];
+    const author=names[Math.floor(Math.random()*names.length)];
+    const text=texts[Math.floor(Math.random()*texts.length)];
+    const time=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+    r.messages.push(msg(author,author[0],Math.floor(Math.random()*5),time,text));
+    if(r.id!==current){r.unread=(r.unread||0)+1; notify(r,author+': '+text); renderSidebar();}
+    else renderMessages();
+  }
+},11000);
+
+renderSidebar(); switchRoom(current);
+</script>
+
+<!-- back-to-museum -->
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

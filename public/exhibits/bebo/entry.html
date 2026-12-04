@@ -1,564 +1,218 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bebo - Luv My Profile</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: linear-gradient(to bottom, #ff6b9d 0%, #c94b8b 50%, #8b2e5f 100%);
-            min-height: 100vh;
-            padding: 20px;
-        }
-
-        .bebo-container {
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .header {
-            background: white;
-            padding: 15px;
-            border-radius: 10px 10px 0 0;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
-        }
-
-        .logo {
-            font-size: 36px;
-            font-weight: bold;
-            color: #ff6b9d;
-            font-style: italic;
-        }
-
-        .nav {
-            display: flex;
-            gap: 20px;
-        }
-
-        .nav-link {
-            color: #666;
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        .nav-link:hover {
-            color: #ff6b9d;
-        }
-
-        .profile-header {
-            background: white;
-            padding: 20px;
-            display: flex;
-            gap: 20px;
-            border-bottom: 3px solid #ff6b9d;
-        }
-
-        .profile-pic {
-            width: 150px;
-            height: 150px;
-            background: linear-gradient(135deg, #ff6b9d, #c94b8b);
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 60px;
-            border: 5px solid #fff;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-        }
-
-        .profile-info {
-            flex: 1;
-        }
-
-        .profile-name {
-            font-size: 28px;
-            font-weight: bold;
-            color: #333;
-            margin-bottom: 10px;
-        }
-
-        .profile-status {
-            background: #fffacd;
-            padding: 10px;
-            border-left: 4px solid #ff6b9d;
-            margin: 10px 0;
-            font-style: italic;
-        }
-
-        .profile-stats {
-            display: flex;
-            gap: 20px;
-            margin-top: 15px;
-        }
-
-        .stat {
-            background: #f0f0f0;
-            padding: 8px 15px;
-            border-radius: 5px;
-            font-size: 12px;
-        }
-
-        .stat-number {
-            font-weight: bold;
-            color: #ff6b9d;
-            font-size: 16px;
-        }
-
-        .content-area {
-            background: white;
-            display: flex;
-            gap: 15px;
-            padding: 15px;
-        }
-
-        .sidebar {
-            width: 250px;
-        }
-
-        .main-content {
-            flex: 1;
-        }
-
-        .module {
-            background: #f9f9f9;
-            border: 2px solid #e0e0e0;
-            border-radius: 8px;
-            margin-bottom: 15px;
-            overflow: hidden;
-        }
-
-        .module-header {
-            background: linear-gradient(to bottom, #ff6b9d, #c94b8b);
-            color: white;
-            padding: 10px;
-            font-weight: bold;
-            font-size: 14px;
-        }
-
-        .module-content {
-            padding: 10px;
-        }
-
-        .about-me {
-            font-size: 13px;
-            line-height: 1.6;
-        }
-
-        .interests {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 5px;
-        }
-
-        .interest-tag {
-            background: #ff6b9d;
-            color: white;
-            padding: 4px 10px;
-            border-radius: 15px;
-            font-size: 11px;
-        }
-
-        .friends-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 10px;
-        }
-
-        .friend-item {
-            text-align: center;
-            cursor: pointer;
-        }
-
-        .friend-avatar {
-            width: 50px;
-            height: 50px;
-            background: linear-gradient(135deg, #ff6b9d, #8b2e5f);
-            border-radius: 5px;
-            margin: 0 auto 5px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 24px;
-        }
-
-        .friend-name {
-            font-size: 10px;
-            color: #666;
-        }
-
-        .whiteboard {
-            background: white;
-        }
-
-        .whiteboard-entry {
-            padding: 10px;
-            border-bottom: 1px solid #e0e0e0;
-            font-size: 12px;
-        }
-
-        .whiteboard-author {
-            font-weight: bold;
-            color: #ff6b9d;
-            margin-bottom: 5px;
-        }
-
-        .whiteboard-time {
-            color: #999;
-            font-size: 10px;
-            margin-bottom: 5px;
-        }
-
-        .luv-button {
-            background: linear-gradient(to bottom, #ff6b9d, #c94b8b);
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 20px;
-            font-weight: bold;
-            cursor: pointer;
-            margin: 10px 0;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            font-size: 14px;
-        }
-
-        .luv-button:hover {
-            background: linear-gradient(to bottom, #ff7ba9, #d95b9b);
-        }
-
-        .luv-count {
-            background: white;
-            color: #ff6b9d;
-            padding: 5px 10px;
-            border-radius: 10px;
-            font-weight: bold;
-        }
-
-        .quiz-results {
-            padding: 10px;
-        }
-
-        .quiz-item {
-            background: white;
-            padding: 8px;
-            margin-bottom: 8px;
-            border-radius: 5px;
-            border-left: 3px solid #ff6b9d;
-            font-size: 12px;
-        }
-
-        .poll {
-            background: white;
-            padding: 10px;
-        }
-
-        .poll-option {
-            padding: 8px;
-            background: #f0f0f0;
-            margin-bottom: 5px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 12px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .poll-option:hover {
-            background: #ffe6f0;
-        }
-
-        .poll-bar {
-            position: absolute;
-            left: 0;
-            top: 0;
-            height: 100%;
-            background: rgba(255, 107, 157, 0.3);
-            transition: width 0.3s;
-        }
-
-        .poll-text {
-            position: relative;
-            z-index: 1;
-        }
-
-        .skin-selector {
-            padding: 10px;
-            text-align: center;
-        }
-
-        .skin-preview {
-            display: flex;
-            gap: 10px;
-            justify-content: center;
-            margin-top: 10px;
-        }
-
-        .skin-option {
-            width: 40px;
-            height: 40px;
-            border-radius: 5px;
-            cursor: pointer;
-            border: 2px solid #ccc;
-        }
-
-        .skin-option:hover {
-            border-color: #ff6b9d;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bebo - Luv My Profile</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:linear-gradient(to bottom,#ff6b9d 0%,#c94b8b 50%,#8b2e5f 100%);min-height:100vh;padding:16px;color:#333}
+button,input,textarea,select{font:inherit}
+.container{max-width:940px;margin:0 auto}
+.header{background:#fff;padding:14px;border-radius:10px 10px 0 0;display:flex;justify-content:space-between;align-items:center;gap:10px;box-shadow:0 2px 10px rgba(0,0,0,.2);flex-wrap:wrap}
+.logo{font-size:36px;font-weight:700;color:#ff6b9d;font-style:italic}
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+.nav button{background:none;border:none;color:#666;font-size:14px;font-weight:bold;cursor:pointer;padding:6px 8px;border-radius:6px}
+.nav button.active,.nav button:hover{color:#ff6b9d;background:#fff0f5}
+.profile-header{background:#fff;padding:20px;display:flex;gap:20px;border-bottom:3px solid #ff6b9d}
+.profile-pic{width:150px;height:150px;background:linear-gradient(135deg,#ff6b9d,#c94b8b);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:60px;border:5px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.2);flex-shrink:0}
+.profile-name{font-size:28px;font-weight:bold;color:#333;margin-bottom:8px}
+.profile-status{background:#fffacd;padding:10px;border-left:4px solid #ff6b9d;margin:10px 0;font-style:italic}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+.stat{background:#f0f0f0;padding:8px 14px;border-radius:6px;font-size:12px}.stat .n{font-weight:bold;color:#ff6b9d;font-size:16px}
+.content{background:#fff;display:grid;grid-template-columns:260px 1fr;gap:14px;padding:14px;border-radius:0 0 10px 10px}
+.module{background:#f9f9f9;border:2px solid #e0e0e0;border-radius:8px;margin-bottom:14px;overflow:hidden}
+.module h3{background:linear-gradient(to bottom,#ff6b9d,#c94b8b);color:#fff;padding:10px;font-size:14px}
+.module .in{padding:10px;font-size:13px}
+.about p{margin-bottom:4px}
+.tags{display:flex;flex-wrap:wrap;gap:5px}.tag{background:#ff6b9d;color:#fff;padding:4px 10px;border-radius:15px;font-size:11px}
+.friends{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.friend{text-align:center;cursor:pointer;padding:4px;border-radius:6px}.friend:hover{background:#ffe6f0}
+.friend .av{width:50px;height:50px;background:linear-gradient(135deg,#ff6b9d,#8b2e5f);border-radius:6px;margin:0 auto 4px;display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff}
+.friend .nm{font-size:10px;color:#666;word-break:break-word}
+.luv-btn{background:linear-gradient(to bottom,#ff6b9d,#c94b8b);color:#fff;border:none;padding:10px 18px;border-radius:20px;font-weight:bold;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.luv-count{background:#fff;color:#ff6b9d;padding:4px 10px;border-radius:10px;font-weight:bold}
+.poll-option{padding:8px;background:#f0f0f0;margin-bottom:6px;border-radius:5px;cursor:pointer;position:relative;overflow:hidden}
+.poll-option:hover{background:#ffe6f0}
+.poll-bar{position:absolute;left:0;top:0;bottom:0;background:rgba(255,107,157,.28)}.poll-text{position:relative;z-index:1}
+.wb-entry{padding:10px;border-bottom:1px solid #e0e0e0}.wb-entry:last-child{border-bottom:none}
+.wb-author{font-weight:bold;color:#ff6b9d}.wb-time{color:#999;font-size:10px;margin:2px 0 4px}
+.wb-form{display:flex;gap:8px;margin-top:10px}.wb-form input{flex:1;padding:8px;border:1px solid #ccc;border-radius:6px}
+.wb-form button,.btn{background:#ff6b9d;color:#fff;border:none;padding:8px 12px;border-radius:6px;cursor:pointer;font-weight:bold}
+.btn.grey{background:#888}
+.skin-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.skin{width:42px;height:42px;border-radius:6px;border:2px solid #ccc;cursor:pointer}.skin:hover{border-color:#ff6b9d}
+.quiz-q{font-weight:bold;margin-bottom:8px}.quiz-opt{display:block;width:100%;text-align:left;padding:8px;margin-bottom:6px;border:1px solid #ddd;background:#fff;border-radius:6px;cursor:pointer}
+.quiz-opt:hover{background:#ffe6f0}.quiz-result{margin-top:8px;padding:8px;background:#fff0f5;border-radius:6px;color:#a02d62;font-weight:bold}
+.edit-row{display:flex;gap:8px;margin-top:8px}.edit-row input{flex:1;padding:8px;border:1px solid #ccc;border-radius:6px}
+.view{display:none}.view.active{display:block}
+.msg{padding:8px;border-bottom:1px solid #eee}.msg b{color:#ff6b9d}
+.toast{position:fixed;bottom:16px;right:16px;background:#333;color:#fff;padding:10px 14px;border-radius:8px;font-size:13px;opacity:0;transition:.2s;z-index:50}
+.toast.show{opacity:1}
+@media (max-width:760px){.content{grid-template-columns:1fr}.profile-header{flex-direction:column;align-items:flex-start}.profile-pic{width:120px;height:120px;font-size:48px}}
+</style>
 </head>
 <body>
-    <div class="bebo-container">
-        <div class="header">
-            <div class="logo">bebo</div>
-            <div class="nav">
-                <div class="nav-link">Home</div>
-                <div class="nav-link">Profile</div>
-                <div class="nav-link">Friends</div>
-                <div class="nav-link">Messages</div>
-                <div class="nav-link">Apps</div>
-            </div>
-        </div>
-
-        <div class="profile-header">
-            <div class="profile-pic">👤</div>
-            <div class="profile-info">
-                <div class="profile-name">Emma_2007 ✨</div>
-                <div class="profile-status">
-                    "Living my best life! 💕 Check out my new skin! Luv all my friends! xoxo"
-                </div>
-                <div class="profile-stats">
-                    <div class="stat">
-                        <div class="stat-number">247</div>
-                        <div>Friends</div>
-                    </div>
-                    <div class="stat">
-                        <div class="stat-number">1,523</div>
-                        <div>Profile Luvs</div>
-                    </div>
-                    <div class="stat">
-                        <div class="stat-number">89</div>
-                        <div>Whiteboard Posts</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="content-area">
-            <div class="sidebar">
-                <div class="module">
-                    <div class="module-header">About Me</div>
-                    <div class="module-content about-me">
-                        <strong>Name:</strong> Emma<br>
-                        <strong>Age:</strong> 16<br>
-                        <strong>Location:</strong> London, UK<br>
-                        <strong>School:</strong> Greenfield High<br>
-                        <strong>Status:</strong> Single 💔
-                    </div>
-                </div>
-
-                <div class="module">
-                    <div class="module-header">Interests</div>
-                    <div class="module-content">
-                        <div class="interests">
-                            <span class="interest-tag">Music 🎵</span>
-                            <span class="interest-tag">Shopping 🛍️</span>
-                            <span class="interest-tag">MySpace</span>
-                            <span class="interest-tag">Photography 📸</span>
-                            <span class="interest-tag">Dance 💃</span>
-                            <span class="interest-tag">Fashion</span>
-                            <span class="interest-tag">Friends</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="module">
-                    <div class="module-header">Top Friends (12)</div>
-                    <div class="module-content">
-                        <div class="friends-grid">
-                            <div class="friend-item">
-                                <div class="friend-avatar">👧</div>
-                                <div class="friend-name">Sarah</div>
-                            </div>
-                            <div class="friend-item">
-                                <div class="friend-avatar">👦</div>
-                                <div class="friend-name">Mike</div>
-                            </div>
-                            <div class="friend-item">
-                                <div class="friend-avatar">👩</div>
-                                <div class="friend-name">Jessica</div>
-                            </div>
-                            <div class="friend-item">
-                                <div class="friend-avatar">👨</div>
-                                <div class="friend-name">Tom</div>
-                            </div>
-                            <div class="friend-item">
-                                <div class="friend-avatar">👧</div>
-                                <div class="friend-name">Katie</div>
-                            </div>
-                            <div class="friend-item">
-                                <div class="friend-avatar">👦</div>
-                                <div class="friend-name">Chris</div>
-                            </div>
-                            <div class="friend-item">
-                                <div class="friend-avatar">👩</div>
-                                <div class="friend-name">Amy</div>
-                            </div>
-                            <div class="friend-item">
-                                <div class="friend-avatar">👨</div>
-                                <div class="friend-name">Dan</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="module">
-                    <div class="module-header">Quiz Results</div>
-                    <div class="quiz-results">
-                        <div class="quiz-item">
-                            <strong>What type of friend are you?</strong><br>
-                            Result: The Loyal BFF! 💖
-                        </div>
-                        <div class="quiz-item">
-                            <strong>Your perfect date?</strong><br>
-                            Result: Cinema & Dinner 🎬
-                        </div>
-                        <div class="quiz-item">
-                            <strong>Celebrity twin?</strong><br>
-                            Result: Hilary Duff ⭐
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="main-content">
-                <div class="module">
-                    <div class="module-header">Luv My Profile! 💕</div>
-                    <div class="module-content">
-                        <button class="luv-button" onclick="addLuv()">
-                            ❤️ Luv This Profile!
-                            <span class="luv-count" id="luvCount">1,523</span>
-                        </button>
-                        <div style="font-size: 11px; color: #999;">
-                            Show Emma some luv by clicking the button!
-                        </div>
-                    </div>
-                </div>
-
-                <div class="module">
-                    <div class="module-header">Profile Poll 📊</div>
-                    <div class="poll">
-                        <strong style="font-size: 13px;">What's your favorite social network?</strong>
-                        <div style="margin-top: 10px;">
-                            <div class="poll-option" onclick="vote(0)">
-                                <div class="poll-bar" style="width: 45%"></div>
-                                <div class="poll-text">📱 Bebo (45%)</div>
-                            </div>
-                            <div class="poll-option" onclick="vote(1)">
-                                <div class="poll-bar" style="width: 30%"></div>
-                                <div class="poll-text">🎨 MySpace (30%)</div>
-                            </div>
-                            <div class="poll-option" onclick="vote(2)">
-                                <div class="poll-bar" style="width: 15%"></div>
-                                <div class="poll-text">📘 Facebook (15%)</div>
-                            </div>
-                            <div class="poll-option" onclick="vote(3)">
-                                <div class="poll-bar" style="width: 10%"></div>
-                                <div class="poll-text">🐦 Twitter (10%)</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="module">
-                    <div class="module-header">Whiteboard (Sign the guestbook!) ✍️</div>
-                    <div class="whiteboard">
-                        <div class="whiteboard-entry">
-                            <div class="whiteboard-author">Sarah_xoxo</div>
-                            <div class="whiteboard-time">2 hours ago</div>
-                            <div>OMG your profile is so cute! Luv the new skin! 💕💕</div>
-                        </div>
-                        <div class="whiteboard-entry">
-                            <div class="whiteboard-author">MikeTheMan</div>
-                            <div class="whiteboard-time">5 hours ago</div>
-                            <div>See you at school tomorrow! Party on Saturday? 🎉</div>
-                        </div>
-                        <div class="whiteboard-entry">
-                            <div class="whiteboard-author">Jessica_UK</div>
-                            <div class="whiteboard-time">1 day ago</div>
-                            <div>Thanks for the add! Your profile rocks! Check out mine xo</div>
-                        </div>
-                        <div class="whiteboard-entry">
-                            <div class="whiteboard-author">Tom_Skater</div>
-                            <div class="whiteboard-time">1 day ago</div>
-                            <div>Cool pics! Want to chat later? 😊</div>
-                        </div>
-                        <div class="whiteboard-entry">
-                            <div class="whiteboard-author">Katie_Princess</div>
-                            <div class="whiteboard-time">2 days ago</div>
-                            <div>BFF forever! Miss you! Call me! 📞💖</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="module">
-                    <div class="module-header">Customize Profile Skin 🎨</div>
-                    <div class="skin-selector">
-                        <div>Choose your profile color theme:</div>
-                        <div class="skin-preview">
-                            <div class="skin-option" style="background: linear-gradient(135deg, #ff6b9d, #c94b8b);" onclick="changeSkin(0)"></div>
-                            <div class="skin-option" style="background: linear-gradient(135deg, #6b9dff, #4b8bc9);" onclick="changeSkin(1)"></div>
-                            <div class="skin-option" style="background: linear-gradient(135deg, #9dff6b, #8bc94b);" onclick="changeSkin(2)"></div>
-                            <div class="skin-option" style="background: linear-gradient(135deg, #ff6bff, #c94bc9);" onclick="changeSkin(3)"></div>
-                            <div class="skin-option" style="background: linear-gradient(135deg, #ffff6b, #c9c94b);" onclick="changeSkin(4)"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+<div class="container">
+  <div class="header">
+    <div class="logo">bebo</div>
+    <div class="nav">
+      <button class="active" data-view="home" onclick="showView('home')">Home</button>
+      <button data-view="profile" onclick="showView('profile')">Profile</button>
+      <button data-view="friends" onclick="showView('friends')">Friends</button>
+      <button data-view="messages" onclick="showView('messages')">Messages</button>
     </div>
+  </div>
 
-    <script>
-        let luvCount = 1523;
+  <div class="profile-header">
+    <div class="profile-pic">👤</div>
+    <div style="flex:1">
+      <div class="profile-name">Emma_2007 ✨</div>
+      <div class="profile-status" id="statusText">"Living my best life! 💕 Check out my new skin! Luv all my friends! xoxo"</div>
+      <div class="edit-row">
+        <input id="statusInput" placeholder="Update your status..." maxlength="90">
+        <button class="btn" onclick="updateStatus()">Update</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="n" id="friendCount">247</div>Friends</div>
+        <div class="stat"><div class="n" id="luvCount">1523</div>Profile Luvs</div>
+        <div class="stat"><div class="n" id="wbCount">5</div>Whiteboard Posts</div>
+      </div>
+    </div>
+  </div>
 
-        function addLuv() {
-            luvCount++;
-            document.getElementById('luvCount').textContent = luvCount.toLocaleString();
-            
-            const btn = event.target.closest('.luv-button');
-            btn.style.transform = 'scale(1.1)';
-            setTimeout(() => btn.style.transform = 'scale(1)', 200);
-        }
+  <div class="content">
+    <aside>
+      <div class="module"><h3>About Me</h3><div class="in about"><p><b>Name:</b> Emma</p><p><b>Age:</b> 16</p><p><b>Location:</b> London, UK</p><p><b>School:</b> Greenfield High</p><p><b>Status:</b> Single 💔</p></div></div>
+      <div class="module"><h3>Interests</h3><div class="in"><div class="tags"><span class="tag">Music 🎵</span><span class="tag">Shopping 🛍️</span><span class="tag">Photography 📸</span><span class="tag">Dance 💃</span><span class="tag">Fashion</span><span class="tag">Friends</span></div></div></div>
+      <div class="module"><h3>Top Friends</h3><div class="in"><div class="friends" id="topFriends"></div></div></div>
+      <div class="module"><h3>Quiz: What 2007 vibe are you?</h3><div class="in"><div class="quiz-q">Pick a Friday night plan:</div><button class="quiz-opt" onclick="takeQuiz('BFF Loyalist')">Customizing my Bebo skin and posting on whiteboards</button><button class="quiz-opt" onclick="takeQuiz('Music Scout')">Making a playlist and finding new bands</button><button class="quiz-opt" onclick="takeQuiz('Party Starter')">Taking camera pics and going out with friends</button><div class="quiz-result" id="quizResult">Take the quiz to get your vibe.</div></div></div>
+    </aside>
 
-        function vote(option) {
-            alert('Thanks for voting! Bebo is the best social network! 💕');
-        }
+    <main>
+      <div id="view-home" class="view active">
+        <div class="module"><h3>Luv My Profile! 💕</h3><div class="in">
+          <button class="luv-btn" onclick="addLuv()">❤️ Luv This Profile! <span class="luv-count" id="luvBtnCount">1523</span></button>
+          <div style="font-size:11px;color:#888;margin-top:8px">One click = one luv. Very 2007.</div>
+        </div></div>
 
-        function changeSkin(index) {
-            const gradients = [
-                'linear-gradient(to bottom, #ff6b9d 0%, #c94b8b 50%, #8b2e5f 100%)',
-                'linear-gradient(to bottom, #6b9dff 0%, #4b8bc9 50%, #2e5f8b 100%)',
-                'linear-gradient(to bottom, #9dff6b 0%, #8bc94b 50%, #5f8b2e 100%)',
-                'linear-gradient(to bottom, #ff6bff 0%, #c94bc9 50%, #8b2e8b 100%)',
-                'linear-gradient(to bottom, #ffff6b 0%, #c9c94b 50%, #8b8b2e 100%)'
-            ];
-            document.body.style.background = gradients[index];
-        }
-    </script>
+        <div class="module"><h3>Profile Poll 📊</h3><div class="in"><div style="font-weight:bold;margin-bottom:8px">What's your favorite social network?</div><div id="poll"></div></div></div>
 
-<!-- back-to-museum -->
+        <div class="module"><h3>Whiteboard ✍️</h3><div class="in">
+          <div id="whiteboard"></div>
+          <div class="wb-form"><input id="wbInput" placeholder="Write on Emma's whiteboard..." maxlength="120"><button onclick="postWhiteboard()">Post</button></div>
+        </div></div>
+
+        <div class="module"><h3>Customize Profile Skin 🎨</h3><div class="in">
+          <div>Pick a skin to change the whole vibe.</div>
+          <div class="skin-row">
+            <div class="skin" style="background:linear-gradient(135deg,#ff6b9d,#c94b8b)" onclick="changeSkin(0)"></div>
+            <div class="skin" style="background:linear-gradient(135deg,#6b9dff,#4b8bc9)" onclick="changeSkin(1)"></div>
+            <div class="skin" style="background:linear-gradient(135deg,#9dff6b,#8bc94b)" onclick="changeSkin(2)"></div>
+            <div class="skin" style="background:linear-gradient(135deg,#ff6bff,#c94bc9)" onclick="changeSkin(3)"></div>
+            <div class="skin" style="background:linear-gradient(135deg,#ffb347,#ffcc33)" onclick="changeSkin(4)"></div>
+          </div>
+        </div></div>
+      </div>
+
+      <div id="view-profile" class="view">
+        <div class="module"><h3>Profile Settings</h3><div class="in">
+          <p style="margin-bottom:8px">Edit how your profile feels.</p>
+          <label style="display:block;font-weight:bold;margin-bottom:4px">Display name</label>
+          <input id="nameInput" value="Emma_2007 ✨" style="width:100%;padding:8px;border:1px solid #ccc;border-radius:6px;margin-bottom:8px">
+          <label style="display:block;font-weight:bold;margin-bottom:4px">Mood</label>
+          <select id="moodInput" style="width:100%;padding:8px;border:1px solid #ccc;border-radius:6px;margin-bottom:8px"><option>✨ feeling iconic</option><option>🎵 listening to tunes</option><option>📸 taking pics</option><option>💤 tired after school</option></select>
+          <button class="btn" onclick="saveProfile()">Save Profile</button>
+          <div id="profileSaved" style="margin-top:8px;color:#888"></div>
+        </div></div>
+        <div class="module"><h3>Recent Activity</h3><div class="in" id="activity"></div></div>
+      </div>
+
+      <div id="view-friends" class="view">
+        <div class="module"><h3>All Friends</h3><div class="in" id="allFriends"></div></div>
+        <div class="module"><h3>Friend Requests</h3><div class="in" id="requests"></div></div>
+      </div>
+
+      <div id="view-messages" class="view">
+        <div class="module"><h3>Messages</h3><div class="in" id="messages"></div></div>
+        <div class="module"><h3>Send Message</h3><div class="in">
+          <select id="msgTo" style="width:100%;padding:8px;border:1px solid #ccc;border-radius:6px;margin-bottom:8px"></select>
+          <textarea id="msgBody" style="width:100%;min-height:70px;padding:8px;border:1px solid #ccc;border-radius:6px" placeholder="Write a message..."></textarea>
+          <div style="margin-top:8px"><button class="btn" onclick="sendMsg()">Send</button></div>
+        </div></div>
+      </div>
+    </main>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let luvs=1523;
+let pollVotes=[45,30,15,10];
+let votedPoll=false;
+let friends=[
+  {n:'Sarah',a:'👧',top:true},{n:'Mike',a:'👦',top:true},{n:'Jessica',a:'👩',top:true},{n:'Tom',a:'👨',top:true},
+  {n:'Katie',a:'👧',top:true},{n:'Chris',a:'👦',top:true},{n:'Amy',a:'👩',top:true},{n:'Dan',a:'👨',top:true},
+  {n:'Liam',a:'🧑',top:false},{n:'Zoe',a:'👩',top:false}
+];
+let requests=[{n:'NewKid99',a:'🧑'},{n:'Sk8rBoi',a:'👦'}];
+let whiteboard=[
+  {u:'Sarah_xoxo',t:'2 hours ago',m:'OMG your profile is so cute! Luv the new skin! 💕💕'},
+  {u:'MikeTheMan',t:'5 hours ago',m:'See you at school tomorrow! Party on Saturday? 🎉'},
+  {u:'Jessica_UK',t:'1 day ago',m:'Thanks for the add! Your profile rocks! Check out mine xo'},
+  {u:'Tom_Skater',t:'1 day ago',m:'Cool pics! Want to chat later? 😊'},
+  {u:'Katie_Princess',t:'2 days ago',m:'BFF forever! Miss you! Call me! 📞💖'}
+];
+let messages=[
+  {from:'Sarah',text:'Are you changing your skin again? 😄'},
+  {from:'Mike',text:'Football after school?'}
+];
+let activity=['You logged into Bebo.'];
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2000);}
+function showView(v){document.querySelectorAll('.view').forEach(e=>e.classList.remove('active')); $('view-'+v).classList.add('active'); document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===v)); render();}
+function addLuv(){luvs++; $('luvCount').textContent=luvs.toLocaleString(); $('luvBtnCount').textContent=luvs.toLocaleString(); activity.unshift('Someone gave your profile luv.'); toast('Luv sent! 💕'); renderActivity();}
+function renderPoll(){
+  const opts=['Bebo','MySpace','Facebook','Twitter'];
+  const total=pollVotes.reduce((a,b)=>a+b,0);
+  $('poll').innerHTML=opts.map((o,i)=>{const pct=Math.round(pollVotes[i]/total*100); return `<div class="poll-option" onclick="votePoll(${i})"><div class="poll-bar" style="width:${pct}%"></div><div class="poll-text">${['📱','🎨','📘','🐦'][i]} ${o} (${pct}%)</div></div>`;}).join('');
+}
+function votePoll(i){ if(votedPoll){toast('You already voted.'); return;} pollVotes[i]++; votedPoll=true; activity.unshift('You voted in the profile poll.'); renderPoll(); renderActivity(); toast('Vote counted!'); }
+function renderWhiteboard(){
+  $('whiteboard').innerHTML=whiteboard.map(w=>`<div class="wb-entry"><div class="wb-author">${esc(w.u)}</div><div class="wb-time">${esc(w.t)}</div><div>${esc(w.m)}</div></div>`).join('');
+  $('wbCount').textContent=whiteboard.length;
+}
+function postWhiteboard(){
+  const t=$('wbInput').value.trim(); if(!t) return;
+  whiteboard.unshift({u:'You',t:'just now',m:t}); $('wbInput').value=''; activity.unshift('You posted on the whiteboard.'); renderWhiteboard(); renderActivity(); toast('Whiteboard post added');
+}
+function changeSkin(i){
+  const grads=['linear-gradient(to bottom,#ff6b9d 0%,#c94b8b 50%,#8b2e5f 100%)','linear-gradient(to bottom,#6b9dff 0%,#4b8bc9 50%,#2e5f8b 100%)','linear-gradient(to bottom,#9dff6b 0%,#8bc94b 50%,#5f8b2e 100%)','linear-gradient(to bottom,#ff6bff 0%,#c94bc9 50%,#8b2e8b 100%)','linear-gradient(to bottom,#ffb347 0%,#ffcc33 50%,#d48a00 100%)'];
+  document.body.style.background=grads[i]; activity.unshift('You changed your profile skin.'); renderActivity(); toast('Skin updated');
+}
+function takeQuiz(result){ $('quizResult').textContent='Your vibe: '+result+'!'; activity.unshift('You took a profile quiz: '+result); renderActivity(); toast('Quiz complete'); }
+function updateStatus(){ const t=$('statusInput').value.trim(); if(!t) return; $('statusText').textContent=`"${t}"`; $('statusInput').value=''; activity.unshift('You updated your status.'); renderActivity(); toast('Status updated'); }
+function saveProfile(){ const name=$('nameInput').value.trim()||'Emma_2007 ✨'; document.querySelector('.profile-name').textContent=name; $('profileSaved').textContent='Saved: '+$('moodInput').value; activity.unshift('You edited your profile.'); renderActivity(); toast('Profile saved'); }
+function renderFriends(){
+  const top=friends.filter(f=>f.top).slice(0,8);
+  $('topFriends').innerHTML=top.map(f=>`<div class="friend" onclick="pokeFriend('${esc(f.n)}')"><div class="av">${f.a}</div><div class="nm">${esc(f.n)}</div></div>`).join('');
+  $('allFriends').innerHTML=friends.map((f,i)=>`<div class="msg" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span><b>${f.a} ${esc(f.n)}</b> ${f.top?'<span style="color:#999">(Top Friend)</span>':''}</span><button class="btn ${f.top?'grey':''}" onclick="toggleTop(${i})">${f.top?'Remove Top':'Make Top'}</button></div>`).join('');
+  $('requests').innerHTML=requests.length?requests.map((r,i)=>`<div class="msg" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span><b>${r.a} ${esc(r.n)}</b> wants to be friends</span><span><button class="btn" onclick="acceptReq(${i})">Accept</button> <button class="btn grey" onclick="declineReq(${i})">Decline</button></span></div>`).join(''):'<div style="color:#888">No pending requests.</div>';
+  $('friendCount').textContent=friends.length;
+  $('msgTo').innerHTML=friends.map(f=>`<option>${esc(f.n)}</option>`).join('');
+}
+function pokeFriend(n){activity.unshift(`You visited ${n}'s profile.`); renderActivity(); toast(`You checked out ${n}'s profile`);}
+function toggleTop(i){friends[i].top=!friends[i].top; activity.unshift(`${friends[i].top?'Added':'Removed'} ${friends[i].n} as Top Friend.`); renderFriends(); renderActivity();}
+function acceptReq(i){const r=requests.splice(i,1)[0]; friends.push({n:r.n,a:r.a,top:false}); activity.unshift(`You accepted ${r.n}'s friend request.`); renderFriends(); renderActivity(); toast('Friend added');}
+function declineReq(i){const r=requests.splice(i,1)[0]; activity.unshift(`You declined ${r.n}'s request.`); renderFriends(); renderActivity();}
+function renderMessages(){$('messages').innerHTML=messages.map(m=>`<div class="msg"><b>${esc(m.from)}</b><div>${esc(m.text)}</div></div>`).join('');}
+function sendMsg(){const to=$('msgTo').value; const body=$('msgBody').value.trim(); if(!body) return; messages.unshift({from:'You → '+to,text:body}); $('msgBody').value=''; activity.unshift(`You messaged ${to}.`); renderMessages(); renderActivity(); toast('Message sent'); setTimeout(()=>{messages.unshift({from:to,text:'lol ok!! ttyl 💕'}); renderMessages(); renderActivity();},1400);}
+function renderActivity(){$('activity').innerHTML=activity.slice(0,8).map(a=>`<div class="msg">${esc(a)}</div>`).join('');}
+function render(){renderPoll(); renderWhiteboard(); renderFriends(); renderMessages(); renderActivity();}
+render();
+</script>
+
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
 </body>
 </html>

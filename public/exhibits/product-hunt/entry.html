@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Hunt (2013-2016)</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f6f6f6;color:#333;padding:20px}
+.container{max-width:980px;margin:0 auto}
+.header{background:#fff;padding:20px;border-radius:8px 8px 0 0;box-shadow:0 2px 8px rgba(0,0,0,.05);display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e8e8e8;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:700;color:#da552f}.cat{font-size:32px}
+.nav{display:flex;gap:10px;flex-wrap:wrap}.nav button{background:none;border:none;font:600 14px inherit;color:#666;cursor:pointer;padding:6px 8px;border-radius:6px}.nav button.active,.nav button:hover{color:#da552f;background:#fff1ec}
+.tools{display:flex;gap:10px;margin:16px 0;flex-wrap:wrap}
+.tools input,.tools select,.modal input,.modal textarea{padding:10px 12px;border:1px solid #ddd;border-radius:6px;font:14px inherit}
+.tools input{flex:1;min-width:200px}
+.btn{background:#da552f;color:#fff;border:none;padding:10px 14px;border-radius:6px;font:700 13px inherit;cursor:pointer}.btn.light{background:#fff;color:#da552f;border:1px solid #e7b3a3}
+.date-header{background:#fff;padding:20px;border-bottom:1px solid #e8e8e8;text-align:center}
+.date{font-size:18px;font-weight:700;margin-bottom:4px}.tagline{font-size:13px;color:#999}
+.list{background:#fff;border-radius:0 0 8px 8px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.product{padding:20px;border-bottom:1px solid #e8e8e8;display:flex;gap:18px}
+.product:last-child{border-bottom:none}
+.vote-col{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:64px}
+.rank{font-size:18px;font-weight:700;color:#da552f}
+.upvote{width:60px;height:60px;border:2px solid #e8e8e8;border-radius:8px;background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-weight:700}
+.upvote.upvoted{background:#da552f;border-color:#da552f;color:#fff}
+.upvote .icon{font-size:16px;color:#999}.upvote.upvoted .icon,.upvote.upvoted .count{color:#fff}.count{font-size:14px;color:#333}
+.content{flex:1;min-width:0}
+.head{display:flex;gap:14px;align-items:center;margin-bottom:8px}
+.iconbox{width:58px;height:58px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:30px;flex-shrink:0}
+.name{font-size:18px;font-weight:700;margin-bottom:4px}.ptag{font-size:14px;color:#666;line-height:1.4}
+.meta{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:#888}
+.badges{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.badge{padding:4px 10px;border-radius:12px;font-size:11px;font-weight:700;text-transform:uppercase}.featured{background:#fff3cd;color:#856404}.maker{background:#e8f5e9;color:#2e7d32}.trending{background:#fce4ec;color:#c2185b}
+.comments{margin-top:12px;padding-top:12px;border-top:1px solid #f0f0f0}
+.comment{font-size:13px;color:#555;padding:6px 0}.comment b{color:#333}
+.comment-form{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.comment-form input{flex:1;min-width:160px;padding:8px 10px;border:1px solid #ddd;border-radius:6px}
+.empty{padding:28px;text-align:center;color:#888;font-size:14px}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
+.modal-bg.show{display:flex}
+.modal{background:#fff;border-radius:10px;max-width:560px;width:100%;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.modal h2{color:#da552f;margin-bottom:12px}.modal .grid{display:grid;gap:10px}.modal textarea{min-height:80px;resize:vertical}
+.modal .row{display:flex;gap:10px;justify-content:flex-end;margin-top:12px}
+.toast{position:fixed;top:20px;right:20px;background:#da552f;color:#fff;padding:12px 16px;border-radius:8px;font-weight:600;opacity:0;transform:translateY(-10px);transition:.2s;z-index:60}
+.toast.show{opacity:1;transform:none}
+@media (max-width:700px){.product{flex-direction:column}.vote-col{flex-direction:row;min-width:0}.head{align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="logo"><span class="cat">😺</span>Product Hunt</div>
+    <div class="nav" id="nav">
+      <button data-view="today" class="active">Today</button>
+      <button data-view="week">Week</button>
+      <button data-view="month">Month</button>
+      <button data-view="jobs">Jobs</button>
+    </div>
+  </div>
+
+  <div class="tools">
+    <input id="search" placeholder="Search products, taglines, makers...">
+    <select id="sort"><option value="rank">Sort: Featured</option><option value="votes">Sort: Most upvoted</option><option value="comments">Sort: Most discussed</option></select>
+    <button class="btn" id="openSubmit">+ Submit Product</button>
+  </div>
+
+  <div class="date-header"><div class="date" id="dateLine"></div><div class="tagline" id="taglineLine">Today's top products, hand-picked by the community</div></div>
+  <div class="list" id="list"></div>
+</div>
+
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <h2>Submit a Product</h2>
+    <div class="grid">
+      <input id="pName" placeholder="Product name" maxlength="40">
+      <input id="pTag" placeholder="Tagline" maxlength="90">
+      <input id="pMaker" placeholder="Maker / hunter name" maxlength="40">
+      <textarea id="pDesc" placeholder="Why should the community care?"></textarea>
+    </div>
+    <div class="row"><button class="btn light" id="closeSubmit">Cancel</button><button class="btn" id="submitProduct">Ship it</button></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const base=[
+  {id:'p1',name:'Notion',tagline:'The all-in-one workspace for your notes, tasks, wikis, and databases',icon:'📝',votes:487,comments:[{who:'Sarah J.',text:'This is a game-changer for our team!'}],badges:['featured','trending'],hunter:'Ryan Hoover',color:'linear-gradient(135deg,#667eea,#764ba2)',period:'today'},
+  {id:'p2',name:'Figma',tagline:'The collaborative interface design tool for teams',icon:'🎨',votes:423,comments:[{who:'DesignLead',text:'Multiplayer design changed everything.'}],badges:['maker'],hunter:'Dylan Field',color:'linear-gradient(135deg,#f093fb,#f5576c)',period:'today'},
+  {id:'p3',name:'Superhuman',tagline:'The fastest email experience ever made',icon:'⚡',votes:391,comments:[{who:'InboxZero',text:'Keyboard shortcuts are addictive.'}],badges:['featured'],hunter:'Rahul Vohra',color:'linear-gradient(135deg,#4facfe,#00f2fe)',period:'today'},
+  {id:'p4',name:'Zoom',tagline:'Video conferencing that actually works',icon:'📹',votes:348,comments:[{who:'RemoteTeam',text:'It just works.'}],badges:['trending'],hunter:'Eric Yuan',color:'linear-gradient(135deg,#43e97b,#38f9d7)',period:'week'},
+  {id:'p5',name:'Loom',tagline:'Video messaging for work',icon:'🎥',votes:312,comments:[{who:'PM',text:'Killed half my meetings.'}],badges:['maker'],hunter:'Joe Thomas',color:'linear-gradient(135deg,#fa709a,#fee140)',period:'week'},
+  {id:'p6',name:'Linear',tagline:'Issue tracking tool you\'ll enjoy using',icon:'📐',votes:289,comments:[{who:'Engineer',text:'Fast, clean, opinionated.'}],badges:['featured'],hunter:'Karri Saarinen',color:'linear-gradient(135deg,#30cfd0,#330867)',period:'month'},
+  {id:'p7',name:'Zapier',tagline:'Connect your apps and automate workflows',icon:'🔗',votes:265,comments:[{who:'Ops',text:'Glue of the internet.'}],badges:['trending'],hunter:'Wade Foster',color:'linear-gradient(135deg,#f6d365,#fda085)',period:'month'}
+];
+const jobs=[
+  {id:'j1',name:'Community Manager @ Product Hunt',tagline:'Help makers launch great products to the world',icon:'😺',votes:122,comments:[{who:'Team',text:'We love curious builders.'}],badges:['featured'],hunter:'PH Team',color:'linear-gradient(135deg,#da552f,#ff7a59)',period:'jobs'},
+  {id:'j2',name:'Designer @ Figma',tagline:'Build tools for collaborative creation',icon:'🧩',votes:98,comments:[{who:'Recruiter',text:'Remote friendly.'}],badges:['maker'],hunter:'Figma',color:'linear-gradient(135deg,#a18cd1,#fbc2eb)',period:'jobs'}
+];
+const state={view:'today',q:'',sort:'rank',upvoted:new Set(JSON.parse(localStorage.getItem('ph-up')||'[]')),extra:JSON.parse(localStorage.getItem('ph-extra')||'[]')};
+const $=s=>document.querySelector(s);
+function allItems(){return [...base,...jobs,...state.extra];}
+function save(){localStorage.setItem('ph-up',JSON.stringify([...state.upvoted])); localStorage.setItem('ph-extra',JSON.stringify(state.extra));}
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1600);}
+function filtered(){
+  let items=allItems().filter(p=>state.view==='today'?p.period==='today':state.view==='week'?['today','week'].includes(p.period):state.view==='month'?['today','week','month'].includes(p.period):p.period==='jobs');
+  if(state.q){const q=state.q.toLowerCase(); items=items.filter(p=>(p.name+p.tagline+p.hunter+(p.badges||[]).join(' ')).toLowerCase().includes(q));}
+  items=items.map(p=>({...p,score:p.votes+(state.upvoted.has(p.id)?1:0)}));
+  if(state.sort==='votes') items.sort((a,b)=>b.score-a.score);
+  else if(state.sort==='comments') items.sort((a,b)=>b.comments.length-a.comments.length);
+  else items.sort((a,b)=>b.score-a.score);
+  return items;
+}
+function render(){
+  const items=filtered();
+  const labels={today:'Today',week:'This Week',month:'This Month',jobs:'Jobs'};
+  $('#dateLine').textContent = state.view==='jobs' ? 'Jobs for Makers' : new Date().toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  $('#taglineLine').textContent = state.view==='jobs' ? 'Roles at companies the community loves' : `${labels[state.view]}’s top products, hand-picked by the community`;
+  $('#list').innerHTML = items.length ? items.map((p,i)=>`
+    <div class="product">
+      <div class="vote-col">
+        <div class="rank">#${i+1}</div>
+        <button class="upvote ${state.upvoted.has(p.id)?'upvoted':''}" data-id="${p.id}"><div class="icon">▲</div><div class="count">${p.score}</div></button>
+      </div>
+      <div class="content">
+        <div class="head"><div class="iconbox" style="background:${p.color}">${p.icon}</div><div><div class="name">${p.name}</div><div class="ptag">${p.tagline}</div></div></div>
+        <div class="meta"><span>💬 ${p.comments.length} comments</span><span>🎯 Hunted by ${p.hunter}</span><span>📦 ${p.period.toUpperCase()}</span></div>
+        <div class="badges">${(p.badges||[]).map(b=>`<span class="badge ${b}">${b}</span>`).join('')}</div>
+        <div class="comments" id="comments-${p.id}">
+          ${p.comments.slice(-2).map(c=>`<div class="comment"><b>${escapeHtml(c.who)}:</b> ${escapeHtml(c.text)}</div>`).join('')}
+          <div class="comment-form"><input placeholder="Add a comment..." id="ci-${p.id}" maxlength="120"><button class="btn light" data-comment="${p.id}">Comment</button></div>
+        </div>
+      </div>
+    </div>`).join('') : '<div class="empty">No products match that search.</div>';
+  document.querySelectorAll('.upvote').forEach(b=>b.onclick=()=>{const id=b.dataset.id; if(state.upvoted.has(id)){state.upvoted.delete(id);} else {state.upvoted.add(id); toast('Upvoted! 🎉');} save(); render();});
+  document.querySelectorAll('[data-comment]').forEach(b=>b.onclick=()=>{const id=b.dataset.comment; const input=$('#ci-'+id); const text=input.value.trim(); if(!text) return; const p=allItems().find(x=>x.id===id); p.comments.push({who:'You',text}); if(state.extra.find(x=>x.id===id)) save(); input.value=''; render(); });
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+$('#nav').addEventListener('click',e=>{const btn=e.target.closest('button[data-view]'); if(!btn) return; state.view=btn.dataset.view; document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b===btn)); render();});
+$('#search').oninput=e=>{state.q=e.target.value; render();};
+$('#sort').onchange=e=>{state.sort=e.target.value; render();};
+$('#openSubmit').onclick=()=>$('#modalBg').classList.add('show');
+$('#closeSubmit').onclick=()=>$('#modalBg').classList.remove('show');
+$('#modalBg').onclick=e=>{if(e.target.id==='modalBg')$('#modalBg').classList.remove('show');};
+$('#submitProduct').onclick=()=>{const name=$('#pName').value.trim(), tagline=$('#pTag').value.trim(), maker=$('#pMaker').value.trim()||'Community'; if(!name||!tagline){toast('Name and tagline required');return;} const p={id:'u'+Date.now(),name,tagline,icon:['🚀','✨','📱','🧠','🛠️'][Math.floor(Math.random()*5)],votes:1,comments:[{who:maker,text:$('#pDesc').value.trim()||'Excited to launch this!'}],badges:['maker'],hunter:maker,color:'linear-gradient(135deg,#ff9966,#ff5e62)',period:'today'}; state.extra.unshift(p); state.upvoted.add(p.id); save(); $('#pName').value='';$('#pTag').value='';$('#pMaker').value='';$('#pDesc').value=''; $('#modalBg').classList.remove('show'); state.view='today'; document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.view==='today')); toast('Product shipped!'); render(); };
+render();
+</script>
+
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

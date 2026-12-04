@@ -6,42 +6,43 @@
 <title>Twitter / Home</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { background: #9ae4e8 url() ; font-family: 'Lucida Grande', Arial, sans-serif; font-size: 13px; color: #333; min-height: 100vh; }
-  .wrap { width: 760px; margin: 0 auto; padding-top: 14px; }
-  .logo { font: bold 40px 'Pico', 'Arial Rounded MT Bold', Arial; color: #fff; text-shadow: 0 2px 0 #2a7f9c, 0 4px 6px rgba(0,0,0,0.2); letter-spacing: -1px; }
+  body { background: #9ae4e8; font-family: 'Lucida Grande', Arial, sans-serif; font-size: 13px; color: #333; min-height: 100vh; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 14px 10px 40px; }
+  .logo { font: bold 40px 'Arial Rounded MT Bold', Arial, sans-serif; color: #fff; text-shadow: 0 2px 0 #2a7f9c, 0 4px 6px rgba(0,0,0,0.2); letter-spacing: -1px; }
   .logo span { font-size: 12px; color: #2a7f9c; text-shadow: none; letter-spacing: 0; margin-left: 6px; }
-  .topnav { float: right; margin-top: -36px; } .topnav a { color: #0084b4; margin-left: 12px; cursor: pointer; }
-  .container { display: grid; grid-template-columns: 1fr 200px; background: #fff; border-radius: 6px; margin-top: 10px; overflow: hidden; }
-  .main { padding: 16px; }
+  .topnav { float: right; margin-top: -34px; display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end; }
+  .topnav a { color: #0084b4; cursor: pointer; font-size:12px; }
+  .topnav a:hover{text-decoration:underline}
+  .container { display: grid; grid-template-columns: 1fr 220px; background: #fff; border-radius: 6px; margin-top: 10px; overflow: hidden; min-height:500px; }
+  .main { padding: 16px; min-width:0; }
   .side { background: #ddfffc; border-left: 1px solid #87bc44; padding: 12px; font-size: 12px; }
   .side h4 { margin: 10px 0 4px; }
-  .side .stat { display: inline-block; margin-right: 10px; } .side .stat b { display: block; font-size: 16px; color: #0084b4; }
-  .doing { font-size: 20px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: flex-end; }
+  .side .stat { display: inline-block; margin-right: 10px; margin-bottom:6px; } .side .stat b { display: block; font-size: 16px; color: #0084b4; }
+  .doing { font-size: 20px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: flex-end; gap:8px; }
   .counter { font-size: 24px; color: #ccc; font-weight: bold; } .counter.warn { color: #5c0002; } .counter.over { color: #d40d12; }
   textarea { width: 100%; height: 56px; border: 1px solid #aaa; padding: 6px; font: 14px 'Lucida Grande', Arial; resize: none; border-radius: 3px; }
-  .update-row { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
-  .latest { color: #999; font-size: 11px; max-width: 70%; }
+  .update-row { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; gap:8px; }
+  .latest { color: #999; font-size: 11px; max-width: 70%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .update { background: linear-gradient(#ddd, #bbb); border: 1px solid #999; border-radius: 4px; padding: 5px 16px; font-weight: bold; cursor: pointer; }
-  .tabs { margin: 16px 0 0; border-bottom: 1px solid #ccc; }
+  .tabs { margin: 16px 0 0; border-bottom: 1px solid #ccc; display:flex; flex-wrap:wrap; }
   .tabs span { display: inline-block; padding: 5px 10px; cursor: pointer; color: #0084b4; }
   .tabs span.on { background: #fff; border: 1px solid #ccc; border-bottom-color: #fff; margin-bottom: -1px; border-radius: 4px 4px 0 0; color: #333; font-weight: bold; }
   .tweet { display: flex; gap: 10px; padding: 10px 4px; border-bottom: 1px dashed #d2dada; }
   .tweet:hover { background: #f7f7f7; }
-  .tweet .av { width: 48px; height: 48px; border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 26px; flex-shrink: 0; }
+  .tweet .av { width: 48px; height: 48px; border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 26px; flex-shrink: 0; cursor:pointer; }
   .tweet .user { font-weight: bold; color: #0084b4; cursor: pointer; }
   .tweet .meta { color: #999; font-size: 11px; margin-top: 3px; }
   .tweet .meta a { color: #999; cursor: pointer; margin-left: 6px; } .tweet .meta a:hover { color: #0084b4; }
-  .tweet .text a { color: #0084b4; }
+  .tweet .text a { color: #0084b4; cursor:pointer; }
   .whale-page { display: none; text-align: center; padding: 30px 10px; }
   .whale-page.on { display: block; }
   .whale-page h2 { font: bold 26px Georgia, serif; color: #333; margin-bottom: 4px; }
   .whale-page p { color: #666; }
-  .whale-scene { position: relative; width: 420px; height: 280px; margin: 16px auto; background: linear-gradient(#bfe9f5, #9ae4e8); border-radius: 8px; overflow: hidden; }
-  .whale { position: absolute; left: 110px; top: 120px; font-size: 140px; line-height: 1; animation: lift 3s ease-in-out infinite; }
-  .birds { position: absolute; left: 90px; top: 10px; width: 240px; height: 120px; animation: lift 3s ease-in-out infinite; }
+  .whale-scene { position: relative; width: min(420px,100%); height: 280px; margin: 16px auto; background: linear-gradient(#bfe9f5, #9ae4e8); border-radius: 8px; overflow: hidden; }
+  .whale { position: absolute; left: 50%; top: 120px; font-size: 140px; line-height: 1; transform:translateX(-50%); animation: lift 3s ease-in-out infinite; }
+  .birds { position: absolute; left: 50%; top: 10px; width: 240px; height: 120px; transform:translateX(-50%); animation: lift 3s ease-in-out infinite; }
   .bird { position: absolute; font-size: 22px; animation: flap 0.4s ease-in-out infinite alternate; }
-  .rope { position: absolute; width: 1px; background: #555; transform-origin: top; }
-  @keyframes lift { 50% { transform: translateY(-14px); } }
+  @keyframes lift { 50% { transform: translate(-50%,-14px); } }
   @keyframes flap { to { transform: translateY(-4px) scaleY(0.8); } }
   .wave { position: absolute; bottom: -10px; left: 0; right: 0; height: 40px; background: #4ab8d8; border-radius: 50% 50% 0 0; animation: wave 2s ease-in-out infinite; }
   @keyframes wave { 50% { transform: translateX(-12px); } }
@@ -51,16 +52,24 @@
   .load-meter { height: 14px; background: #eee; border-radius: 7px; overflow: hidden; border: 1px solid #ccc; }
   .load-meter div { height: 100%; background: linear-gradient(90deg, #87bc44, #f2b400, #d40d12); transition: width 0.3s; }
   .info { background: #fff; margin: 14px 0; border-radius: 6px; padding: 12px 16px; line-height: 1.6; }
+  .trend { color:#0084b4; cursor:pointer; display:block; margin:2px 0; } .trend:hover{text-decoration:underline}
+  .mini-btn{background:#fff;border:1px solid #ccc;border-radius:3px;padding:2px 6px;font-size:11px;cursor:pointer;color:#0084b4;margin-top:6px}
+  .dm-panel{background:#f7f7f7;border:1px solid #ddd;padding:8px;margin-top:8px;border-radius:4px}
+  .dm-panel input{width:100%;padding:5px;border:1px solid #ccc;margin-bottom:4px;font-size:12px}
+  .notif{background:#fff3cd;border:1px solid #e0c36a;padding:6px 8px;margin-bottom:10px;font-size:12px;border-radius:3px}
+  .profile-card{background:#f7fbff;border:1px solid #d8edf3;padding:10px;margin-bottom:10px;border-radius:4px}
+  @media (max-width:760px){.container{grid-template-columns:1fr}.side{border-left:none;border-top:1px solid #87bc44}.topnav{float:none;margin:8px 0 0}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="logo">twitter<span>BETA</span></div>
-  <div class="topnav"><a onclick="tab('home')">Home</a><a onclick="tab('profile')">Profile</a><a onclick="tab('public')">Everyone</a><a>Settings</a><a>Help</a><a>Sign out</a></div>
+  <div class="topnav"><a onclick="tab('home')">Home</a><a onclick="tab('profile')">Profile</a><a onclick="tab('public')">Everyone</a><a onclick="tab('messages')">Messages <span id="msgCount"></span></a><a onclick="alert('Settings are simulated in this exhibit.')">Settings</a><a onclick="alert('Signed out? Not from the museum timeline.')">Sign out</a></div>
 
   <div class="container">
     <div class="main">
       <div id="app">
+        <div id="notif"></div>
         <div class="doing"><span>What are you doing?</span><span class="counter" id="counter">140</span></div>
         <textarea id="box" oninput="count()" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();post()}"></textarea>
         <div class="update-row"><span class="latest" id="latest">Latest: <i>just setting up my twttr</i></span><button class="update" onclick="post()">update</button></div>
@@ -93,98 +102,106 @@
       <div class="load">
         <label>⚙ Server load <span id="loadPct">20%</span></label>
         <div class="load-meter"><div id="loadBar" style="width:20%"></div></div>
-        <label style="margin-top:8px"><input type="checkbox" id="event" onchange="toggleEvent()"> Simulate big event (Steve Jobs keynote / World Cup)</label>
+        <label style="margin-top:8px;display:block"><input type="checkbox" id="event" onchange="toggleEvent()"> Simulate big event (Steve Jobs keynote / World Cup)</label>
       </div>
-      <h4>Trending</h4><div id="trends">#iphone<br>#wwdc<br>#followfriday<br>#swineflu</div>
+      <h4>Trending</h4><div id="trends"></div>
+      <h4>Following</h4><div id="followList" style="font-size:11px;line-height:1.7"></div>
     </div>
   </div>
 
-  <div class="info"><b>The Fail Whale (2008-2013).</b> Twitter's early Ruby on Rails servers often buckled under traffic spikes such as Apple keynotes, the World Cup and Michael Jackson's death. When they did, users saw Yiying Lu's drawing of a whale lifted by tiny birds. It became an internet icon and a symbol of growing pains. Twitter rebuilt its systems, mostly on the JVM, and quietly retired the whale around 2013.<br><b>Try:</b> tweet normally (140 characters max!). Then switch on "big event" and watch the server load rise until the whale appears.</div>
+  <div class="info"><b>The Fail Whale (2008-2013).</b> Twitter's early infrastructure buckled during spikes — Apple keynotes, World Cup goals, breaking news. Yiying Lu's whale lifted by birds became the icon of growing pains. <b>Try:</b> post (140 chars), switch tabs, reply/fav/retweet, follow people, click trends, send a DM, and turn on "big event" until the whale appears.</div>
 </div>
 
 <script>
 const $ = id => document.getElementById(id);
-const people = { jack: ['🧢', '#c0deed'], biz: ['😃', '#ffe7a3'], ev: ['🤓', '#d6f5d6'], scobleizer: ['📸', '#f5d6e8'], barackobama: ['🇺🇸', '#d6e4f5'], you: ['🙂', '#e8e8e8'] };
+const people = { jack: ['🧢', '#c0deed'], biz: ['😃', '#ffe7a3'], ev: ['🤓', '#d6f5d6'], scobleizer: ['📸', '#f5d6e8'], barackobama: ['🇺🇸', '#d6e4f5'], you: ['🙂', '#e8e8e8'], failwhale: ['🐋', '#dff4ff'] };
 let tweets = [
-  { u: 'jack', t: 'just setting up my twttr', m: 900000 },
-  { u: 'biz', t: 'Eating a sandwich. It is delicious.', m: 120 },
-  { u: 'ev', t: 'Working on making Twitter more stable. Sorry for the whale sightings!', m: 64 },
-  { u: 'scobleizer', t: 'Live-tweeting the keynote! #wwdc', m: 12 },
-  { u: 'barackobama', t: 'Thinking we\'re going to win Wisconsin. Thanks to everyone who voted!', m: 5 },
+  { id:1,u: 'jack', t: 'just setting up my twttr', m: 900000, fav:false, rt:0 },
+  { id:2,u: 'biz', t: 'Eating a sandwich. It is delicious.', m: 120, fav:false, rt:2 },
+  { id:3,u: 'ev', t: 'Working on making Twitter more stable. Sorry for the whale sightings!', m: 64, fav:false, rt:5 },
+  { id:4,u: 'scobleizer', t: 'Live-tweeting the keynote! #wwdc', m: 12, fav:false, rt:1 },
+  { id:5,u: 'barackobama', t: 'Thinking we\'re going to win Wisconsin. Thanks to everyone who voted!', m: 5, fav:false, rt:12 },
 ];
-let view = 'home', load = 20, eventOn = false, updates = 1, down = false;
-const fake = ['OMG new iPhone!!!', 'is twitter down again?', 'watching the game #worldcup', 'GOAL!!!!!!', 'RT @scobleizer: keynote starting', 'F5 F5 F5 F5', '#fail', 'fail whale again lol', 'can\'t believe it', 'RIP MJ 😢'];
-
-function ago(m) { if (m < 1) return 'less than a minute ago'; if (m < 60) return `about ${m} minutes ago`; if (m < 1440) return `about ${Math.floor(m / 60)} hours ago`; return 'March 21, 2006'; }
-function linkify(t) { return t.replace(/@(\w+)/g, '@<a>$1</a>').replace(/#(\w+)/g, '<a>#$1</a>').replace(/(https?:\/\/\S+)/g, '<a>$1</a>'); }
-function esc(t) { return t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])); }
-
-function count() {
-  const n = 140 - $('box').value.length, c = $('counter');
-  c.textContent = n; c.className = 'counter' + (n < 0 ? ' over' : n < 20 ? ' warn' : '');
-}
+let view = 'home', load = 20, eventOn = false, updates = 1, down = false, nextId=6, activeTrend='';
+let follows = new Set(['jack','biz','ev','scobleizer']);
+let dms=[{from:'ev',text:'Sorry about the whale again.'},{from:'biz',text:'Lunch tweet performing surprisingly well.'}];
+let notifs=[];
+const fake = ['OMG new iPhone!!! #keynote', 'is twitter down again? #failwhale', 'watching the game #worldcup', 'GOAL!!!!!! #worldcup', 'RT @scobleizer: keynote starting', 'F5 F5 F5 F5 #twitterdown', '#fail', 'fail whale again lol', 'can\'t believe it', 'refreshing... still whale'];
+function esc(t) { return String(t).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])); }
+function ago(m) { if (m < 1) return 'less than a minute ago'; if (m < 60) return `about ${Math.floor(m)} minutes ago`; if (m < 1440) return `about ${Math.floor(m / 60)} hours ago`; return 'March 21, 2006'; }
+function linkify(t) { return esc(t).replace(/@(\w+)/g, '<a onclick="openProfile(\'$1\')">@$1</a>').replace(/#(\w+)/g, '<a onclick="setTrend(\'#$1\')">#$1</a>'); }
+function count() { const n = 140 - $('box').value.length, c = $('counter'); c.textContent = n; c.className = 'counter' + (n < 0 ? ' over' : n < 20 ? ' warn' : ''); }
 function tab(v) { view = v; render(); }
+function setTrend(t){activeTrend=(activeTrend===t?'':t); if(view!=='home'&&view!=='public') view='public'; render();}
+function toggleFollow(u){ if(u==='you')return; if(follows.has(u)){follows.delete(u);notifs.unshift(`You unfollowed @${u}.`);} else {follows.add(u);notifs.unshift(`You followed @${u}.`);} updateSide(); render(); }
+function updateSide(){
+  $('following').textContent = 8 + follows.size; $('followers').textContent = 9 + Math.max(0,updates-1); $('updates').textContent = updates;
+  $('msgCount').textContent = dms.length?`(${dms.length})`:'';
+  $('followList').innerHTML = [...follows].map(u=>`<div><a onclick="openProfile('${u}')" style="color:#0084b4;cursor:pointer">@${u}</a> <a onclick="toggleFollow('${u}')" style="color:#999;cursor:pointer">[unfollow]</a></div>`).join('') || '<span style="color:#999">Not following anyone</span>';
+  const trends = eventOn?['#keynote','#iphone','#worldcup','#failwhale','#twitterdown']:['#iphone','#wwdc','#followfriday','#swineflu','#rubyrails'];
+  $('trends').innerHTML = trends.map(t=>`<span class="trend" onclick="setTrend('${t}')">${t}${activeTrend===t?' ✓':''}</span>`).join('');
+  $('notif').innerHTML = notifs.slice(0,2).map(n=>`<div class="notif">${esc(n)}</div>`).join('');
+}
 function render() {
-  $('tabs').innerHTML = [['home', 'Home'], ['replies', '@Replies'], ['profile', 'Your tweets'], ['public', 'Everyone']].map(([k, n]) => `<span class="${k === view ? 'on' : ''}" onclick="tab('${k}')">${n}</span>`).join('');
-  let list = tweets;
-  if (view === 'profile') list = tweets.filter(t => t.u === 'you');
-  if (view === 'replies') list = tweets.filter(t => t.t.includes('@you'));
-  $('timeline').innerHTML = [...list].sort((a, b) => a.m - b.m).map(t => `<div class="tweet"><div class="av" style="background:${people[t.u] ? people[t.u][1] : '#eee'}">${people[t.u] ? people[t.u][0] : '🐦'}</div>
-    <div><span class="user">${t.u}</span> <span class="text">${linkify(t.t)}</span>
-    <div class="meta">${ago(t.m)} from web<a onclick="reply('${t.u}')">↩ reply</a><a onclick="fav(this)">☆</a></div></div></div>`).join('') || '<p style="padding:10px;color:#999">Nothing here yet.</p>';
+  updateSide();
+  $('tabs').innerHTML = [['home', 'Home'], ['replies', '@Replies'], ['profile', 'Your tweets'], ['public', 'Everyone'], ['messages','Messages']].map(([k, n]) => `<span class="${k === view ? 'on' : ''}" onclick="tab('${k}')">${n}</span>`).join('');
+  let list = [...tweets].sort((a, b) => a.m - b.m);
+  if (view === 'profile') list = list.filter(t => t.u === 'you');
+  if (view === 'replies') list = list.filter(t => /@you\b/.test(t.t));
+  if (view === 'home') list = list.filter(t => t.u==='you' || follows.has(t.u));
+  if (activeTrend) list = list.filter(t => t.t.toLowerCase().includes(activeTrend.toLowerCase()));
+  if (view === 'messages') {
+    $('timeline').innerHTML = `<div class="profile-card"><b>Direct Messages</b><div style="color:#666;font-size:11px;margin-top:4px">A tiny 2008-era inbox simulation.</div></div>
+    ${dms.map((d,i)=>`<div class="tweet"><div class="av" style="background:${people[d.from]?people[d.from][1]:'#eee'}">${people[d.from]?people[d.from][0]:'✉️'}</div><div><span class="user" onclick="openProfile('${d.from}')">@${d.from}</span><div class="text">${esc(d.text)}</div><div class="meta">direct message<a onclick="reply('${d.from}')">reply</a><a onclick="dms.splice(${i},1);render()">delete</a></div></div></div>`).join('')}
+    <div class="dm-panel"><b style="font-size:12px">New message</b><input id="dmTo" placeholder="to (e.g. ev)"><input id="dmText" placeholder="message" maxlength="140"><button class="mini" onclick="sendDm()">Send DM</button></div>`;
+    return;
+  }
+  const head = activeTrend ? `<div class="profile-card">Filtering timeline by <b>${esc(activeTrend)}</b> <a onclick="setTrend('${activeTrend}')" style="color:#0084b4;cursor:pointer">[clear]</a></div>` : '';
+  $('timeline').innerHTML = head + (list.map(t => `<div class="tweet"><div class="av" style="background:${people[t.u] ? people[t.u][1] : '#eee'}" onclick="openProfile('${t.u}')">${people[t.u] ? people[t.u][0] : '🐦'}</div>
+    <div style="flex:1;min-width:0"><span class="user" onclick="openProfile('${t.u}')">${t.u}</span> <span class="text">${linkify(t.t)}</span>
+    <div class="meta">${ago(t.m)} from web<a onclick="reply('${t.u}')">↩ reply</a><a onclick="retweet(${t.id})">♻ ${t.rt||''}</a><a onclick="fav(${t.id})" style="${t.fav?'color:#f2b400':''}">${t.fav?'★':'☆'}</a>${t.u==='you'?`<a onclick="delTweet(${t.id})">delete</a>`:''}</div></div></div>`).join('') || '<p style="padding:10px;color:#999">Nothing here yet.</p>');
 }
 function post() {
-  const t = $('box').value.trim();
-  if (!t) return;
-  if (t.length > 140) { alert('Sorry, your update is over 140 characters. Please make it shorter.'); return; }
+  const raw = $('box').value.trim(); if (!raw) return;
+  if (raw.length > 140) { alert('Sorry, your update is over 140 characters. Please make it shorter.'); return; }
   if (down) return;
-  load += eventOn ? 12 : 4;
-  setLoad();
-  if (load >= 100) return;
-  tweets.push({ u: 'you', t: esc(t), m: 0 });
-  updates++; $('updates').textContent = updates;
-  $('latest').innerHTML = 'Latest: <i>' + esc(t) + '</i> less than a minute ago';
-  $('box').value = ''; count(); render();
-  if (/@\w+/.test(t)) setTimeout(() => { tweets.push({ u: t.match(/@(\w+)/)[1], t: '@you haha totally', m: 0 }); render(); }, 2500);
+  load += eventOn ? 12 : 4; setLoad(); if (load >= 100) return;
+  const t={id:nextId++,u:'you',t:raw,m:0,fav:false,rt:0}; tweets.push(t);
+  updates++; $('latest').innerHTML = 'Latest: <i>' + esc(raw) + '</i> less than a minute ago';
+  $('box').value = ''; count(); notifs.unshift('Your tweet was posted.'); render();
+  if (/@(\w+)/.test(raw)) { const u=raw.match(/@(\w+)/)[1]; setTimeout(() => { if(people[u]||follows.has(u)){tweets.push({id:nextId++,u,t:`@you haha totally`,m:0,fav:false,rt:0}); notifs.unshift(`@${u} replied to you.`); render();} }, 2500); }
 }
 function reply(u) { $('box').value = '@' + u + ' '; $('box').focus(); count(); }
-function fav(a) { a.textContent = a.textContent === '☆' ? '★' : '☆'; a.style.color = a.textContent === '★' ? '#f2b400' : ''; }
-function setLoad() {
-  load = Math.max(5, Math.min(100, load));
-  $('loadBar').style.width = load + '%'; $('loadPct').textContent = Math.round(load) + '%';
-  if (load >= 100 && !down) whale();
+function retweet(id){ const t=tweets.find(x=>x.id===id); if(!t)return; t.rt=(t.rt||0)+1; if(t.u!=='you'){tweets.unshift({id:nextId++,u:'you',t:`RT @${t.u}: ${t.t}`.slice(0,140),m:0,fav:false,rt:0}); updates++; $('latest').innerHTML='Latest: <i>'+esc(tweets[0].t)+'</i> less than a minute ago'; notifs.unshift('You retweeted @'+t.u+'.'); load+=eventOn?8:3; setLoad(); } render(); }
+function fav(id){ const t=tweets.find(x=>x.id===id); if(!t)return; t.fav=!t.fav; render(); }
+function delTweet(id){ tweets=tweets.filter(t=>t.id!==id); notifs.unshift('Tweet deleted.'); render(); }
+function openProfile(u){
+  if(u==='you'){tab('profile');return;}
+  view='public'; activeTrend='';
+  $('tabs').innerHTML = [['home', 'Home'], ['replies', '@Replies'], ['profile', 'Your tweets'], ['public', 'Everyone'], ['messages','Messages']].map(([k, n]) => `<span class="${k === view ? 'on' : ''}" onclick="tab('${k}')">${n}</span>`).join('');
+  const list=tweets.filter(t=>t.u===u).sort((a,b)=>a.m-b.m);
+  $('timeline').innerHTML = `<div class="profile-card"><b>@${esc(u)}</b> ${people[u]?people[u][0]:''}<div style="color:#666;font-size:11px;margin:4px 0">${follows.has(u)?'You follow this account.':'You are not following this account.'}</div><button class="mini" onclick="toggleFollow('${esc(u)}')">${follows.has(u)?'Unfollow':'Follow'}</button> <button class="mini" onclick="reply('${esc(u)}')">Reply</button></div>` + (list.map(t=>`<div class="tweet"><div class="av" style="background:${people[t.u]?people[t.u][1]:'#eee'}">${people[t.u]?people[t.u][0]:'🐦'}</div><div><span class="user">@${t.u}</span> <span class="text">${linkify(t.t)}</span><div class="meta">${ago(t.m)} from web</div></div></div>`).join('') || '<p style="padding:10px;color:#999">No tweets yet.</p>');
 }
-function whale() {
-  down = true;
-  $('app').style.display = 'none'; $('whale').classList.add('on'); $('retryNote').textContent = '';
-}
+function sendDm(){ const to=$('dmTo').value.trim().replace(/^@/,''), text=$('dmText').value.trim(); if(!to||!text) return; dms.unshift({from:'you → @'+to,text}); $('dmText').value=''; notifs.unshift(`DM sent to @${to}.`); render(); }
+function setLoad() { load = Math.max(5, Math.min(100, load)); $('loadBar').style.width = load + '%'; $('loadPct').textContent = Math.round(load) + '%'; if (load >= 100 && !down) whale(); }
+function whale() { down = true; $('app').style.display = 'none'; $('whale').classList.add('on'); $('retryNote').textContent = ''; }
 let tries = 0;
-function retry() {
-  tries++;
-  if (eventOn && tries < 3) { $('retryNote').textContent = `Still over capacity (attempt ${tries}). Everyone else is refreshing too...`; return; }
-  down = false; tries = 0; load = eventOn ? 70 : 30; setLoad();
-  $('whale').classList.remove('on'); $('app').style.display = 'block';
-  tweets.forEach(t => t.m += 2); render();
-}
-function toggleEvent() {
-  eventOn = $('event').checked;
-  $('trends').innerHTML = eventOn ? '#keynote<br>#iphone<br>#worldcup<br>#failwhale<br>#twitterdown' : '#iphone<br>#wwdc<br>#followfriday<br>#swineflu';
-}
+function retry() { tries++; if (eventOn && tries < 3) { $('retryNote').textContent = `Still over capacity (attempt ${tries}). Everyone else is refreshing too...`; return; } down = false; tries = 0; load = eventOn ? 70 : 30; setLoad(); $('whale').classList.remove('on'); $('app').style.display = 'block'; tweets.forEach(t => t.m += 2); render(); }
+function toggleEvent() { eventOn = $('event').checked; if(eventOn) notifs.unshift('Big event mode: traffic spike incoming.'); updateSide(); render(); }
 setInterval(() => {
   if (down) return;
-  load += eventOn ? 6 + Math.random() * 6 : -3;
+  load += eventOn ? 6 + Math.random() * 6 : -2 - Math.random()*2;
   setLoad();
-  if (eventOn && !down) {
+  if (eventOn && !down && Math.random() > 0.45) {
     const u = ['scobleizer', 'biz', 'ev', 'jack'][Math.floor(Math.random() * 4)];
-    tweets.push({ u, t: fake[Math.floor(Math.random() * fake.length)], m: 0 });
+    tweets.push({ id:nextId++,u, t: fake[Math.floor(Math.random() * fake.length)], m: 0, fav:false, rt:Math.floor(Math.random()*3) });
     tweets.forEach(t => t.m += 0.2);
     render();
-  }
-}, 1500);
+  } else if(!eventOn && Math.random()>0.92){ const u=['biz','ev'][Math.floor(Math.random()*2)]; tweets.push({id:nextId++,u,t:'quiet afternoon on twitter dot com',m:0,fav:false,rt:0}); render(); }
+}, 1800);
 render(); count();
 </script>
 
-<!-- back-to-museum -->
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
 </body>
 </html>

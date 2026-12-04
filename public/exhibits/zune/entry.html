@@ -5,82 +5,49 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Microsoft Zune</title>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    background: radial-gradient(circle at 30% 20%, #3a2a1a, #0d0d0d 70%);
-    height: 100vh;
-    display: flex; align-items: center; justify-content: center; gap: 60px;
-    font-family: 'Segoe UI', Tahoma, sans-serif;
-    color: #fff;
-  }
-  .zune {
-    width: 260px; height: 480px;
-    background: linear-gradient(160deg, #6b4b2a, #3d2914 60%, #2a1b0c);
-    border-radius: 22px;
-    padding: 22px 18px;
-    box-shadow: 0 25px 60px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.2);
-    display: flex; flex-direction: column; align-items: center;
-  }
-  .screen {
-    width: 224px; height: 280px;
-    background: #000;
-    border-radius: 4px;
-    border: 3px solid #111;
-    overflow: hidden;
-    position: relative;
-  }
-  .status-bar { display: flex; justify-content: space-between; font-size: 10px; padding: 4px 8px; color: #aaa; }
-  .menu { padding: 6px 0 0 6px; transition: transform 0.25s ease; }
-  .menu-item {
-    font-size: 30px; font-weight: 300; text-transform: lowercase;
-    color: #555; line-height: 40px; white-space: nowrap;
-    transition: color 0.2s, transform 0.2s;
-  }
-  .menu-item.active { color: #fff; transform: translateX(4px); }
-  .sub { position: absolute; inset: 22px 0 0 0; padding: 8px 10px; display: none; background: #000; }
-  .sub.show { display: block; }
-  .sub h2 { font-size: 22px; font-weight: 300; color: #f26522; margin-bottom: 6px; text-transform: lowercase; }
-  .row { font-size: 15px; padding: 5px 4px; color: #888; border-radius: 3px; }
-  .row.active { color: #fff; background: #222; }
-  .row small { display: block; font-size: 10px; color: #666; }
-  .np { text-align: center; padding-top: 4px; }
-  .np .art {
-    width: 140px; height: 140px; margin: 6px auto 10px;
-    border-radius: 2px;
-    display: flex; align-items: center; justify-content: center; font-size: 60px;
-  }
-  .np .t { font-size: 15px; } .np .a { font-size: 11px; color: #f26522; }
-  .np .bar { height: 3px; background: #333; margin: 10px 14px 4px; }
-  .np .bar div { height: 100%; background: #f26522; width: 0; }
-  .np .times { display: flex; justify-content: space-between; font-size: 9px; color: #777; padding: 0 14px; }
-  .squircle {
-    margin-top: 30px;
-    width: 110px; height: 110px;
-    border-radius: 34px;
-    background: linear-gradient(145deg, #2a1b0c, #4a331b);
-    border: 2px solid #1a1007;
-    position: relative;
-    box-shadow: inset 0 2px 6px rgba(0,0,0,0.6);
-  }
-  .pad { position: absolute; background: transparent; border: none; color: #c9a77a; font-size: 12px; cursor: pointer; width: 36px; height: 36px; }
-  .pad.up { top: 0; left: 37px; } .pad.down { bottom: 0; left: 37px; }
-  .pad.left { left: 0; top: 37px; } .pad.right { right: 0; top: 37px; }
-  .pad.center { top: 32px; left: 32px; width: 42px; height: 42px; border-radius: 14px; background: rgba(0,0,0,0.25); }
-  .pad:active { color: #fff; }
-  .side-btns { display: flex; justify-content: space-between; width: 200px; margin-top: -70px; pointer-events: none; }
-  .side-btns button { pointer-events: auto; background: none; border: none; color: #c9a77a; font-size: 16px; cursor: pointer; }
-  .info { max-width: 340px; line-height: 1.6; color: #ccc; font-size: 14px; }
-  .info h1 { color: #f26522; font-weight: 300; font-size: 40px; text-transform: lowercase; }
-  .info kbd { background: #333; padding: 1px 6px; border-radius: 3px; font-size: 12px; }
-  .social { margin-top: 14px; padding: 12px; border: 1px solid #333; border-radius: 6px; font-size: 13px; }
-  .social button { margin-top: 8px; padding: 6px 12px; background: #f26522; color: #fff; border: none; border-radius: 3px; cursor: pointer; }
-  #log { margin-top: 8px; font-size: 12px; color: #999; min-height: 40px; }
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:radial-gradient(circle at 30% 20%,#3a2a1a,#0d0d0d 70%);min-height:100vh;display:flex;align-items:center;justify-content:center;gap:28px;padding:72px 16px 24px;font-family:'Segoe UI',Tahoma,sans-serif;color:#fff}
+.zune{width:260px;height:500px;background:linear-gradient(160deg,#6b4b2a,#3d2914 60%,#2a1b0c);border-radius:22px;padding:22px 18px;box-shadow:0 25px 60px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.2);display:flex;flex-direction:column;align-items:center;flex:0 0 auto}
+.screen{width:224px;height:300px;background:#000;border-radius:4px;border:3px solid #111;overflow:hidden;position:relative}
+.status-bar{display:flex;justify-content:space-between;font-size:10px;padding:4px 8px;color:#aaa}
+.menu{padding:6px 0 0 6px;transition:transform .25s ease}
+.menu-item{font-size:28px;font-weight:300;text-transform:lowercase;color:#555;line-height:38px;white-space:nowrap;transition:color .2s,transform .2s}
+.menu-item.active{color:#fff;transform:translateX(4px)}
+.sub{position:absolute;inset:22px 0 0 0;padding:8px 10px;display:none;background:#000;overflow:auto}
+.sub.show{display:block}
+.sub h2{font-size:22px;font-weight:300;color:#f26522;margin-bottom:6px;text-transform:lowercase}
+.row{font-size:14px;padding:6px 4px;color:#888;border-radius:3px;cursor:pointer}
+.row.active{color:#fff;background:#222}
+.row small{display:block;font-size:10px;color:#666}
+.np{text-align:center;padding-top:4px}
+.np .art{width:128px;height:128px;margin:6px auto 10px;border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:56px}
+.np .t{font-size:15px}.np .a{font-size:11px;color:#f26522}
+.np .bar{height:3px;background:#333;margin:10px 14px 4px;cursor:pointer}
+.np .bar div{height:100%;background:#f26522;width:0}
+.np .times{display:flex;justify-content:space-between;font-size:9px;color:#777;padding:0 14px}
+.squircle{margin-top:26px;width:110px;height:110px;border-radius:34px;background:linear-gradient(145deg,#2a1b0c,#4a331b);border:2px solid #1a1007;position:relative;box-shadow:inset 0 2px 6px rgba(0,0,0,.6)}
+.pad{position:absolute;background:transparent;border:none;color:#c9a77a;font-size:12px;cursor:pointer;width:36px;height:36px}
+.pad.up{top:0;left:37px}.pad.down{bottom:0;left:37px}.pad.left{left:0;top:37px}.pad.right{right:0;top:37px}
+.pad.center{top:32px;left:32px;width:42px;height:42px;border-radius:14px;background:rgba(0,0,0,.25)}
+.pad:active{color:#fff}
+.side-btns{display:flex;justify-content:space-between;width:200px;margin-top:18px}
+.side-btns button{background:none;border:none;color:#c9a77a;font-size:16px;cursor:pointer}
+.info{max-width:360px;line-height:1.6;color:#ccc;font-size:14px}
+.info h1{color:#f26522;font-weight:300;font-size:42px;text-transform:lowercase}
+.info kbd{background:#333;padding:1px 6px;border-radius:3px;font-size:12px}
+.panel{margin-top:14px;padding:12px;border:1px solid #333;border-radius:6px;font-size:13px;background:rgba(255,255,255,.02)}
+.panel button{margin-top:8px;margin-right:6px;padding:6px 10px;background:#f26522;color:#fff;border:none;border-radius:3px;cursor:pointer;font-size:12px}
+.panel button.alt{background:#333}
+#log{margin-top:8px;font-size:12px;color:#9a9a9a;min-height:36px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.pill{padding:8px;background:#111;border:1px solid #2a2a2a;border-radius:4px;color:#bbb;font-size:12px}
+@media (max-width:760px){body{flex-direction:column;gap:18px;padding-top:72px}.info{max-width:320px}}
 </style>
 </head>
 <body>
 <div class="zune">
   <div class="screen">
-    <div class="status-bar"><span id="clock">12:00</span><span>📶 🔋</span></div>
+    <div class="status-bar"><span id="clock">12:00</span><span id="statusIcons">📶 🔋</span></div>
     <div class="menu" id="menu"></div>
     <div class="sub" id="sub"></div>
   </div>
@@ -91,7 +58,7 @@
     <button class="pad right" onclick="input('right')">⏭</button>
     <button class="pad center" onclick="input('select')"></button>
   </div>
-  <div class="side-btns" style="margin-top: 20px;">
+  <div class="side-btns">
     <button onclick="input('back')">↩</button>
     <button onclick="input('play')">⏯</button>
   </div>
@@ -99,121 +66,120 @@
 
 <div class="info">
   <h1>zune</h1>
-  <p>Microsoft's answer to the iPod (2006-2011). Known for its "squircle" touch pad, the brown model, Metro-style typography and wireless song "squirting".</p>
-  <p style="margin-top:10px">Controls: <kbd>↑</kbd><kbd>↓</kbd> move, <kbd>Enter</kbd> select, <kbd>Backspace</kbd> back, <kbd>Space</kbd> play/pause, <kbd>←</kbd><kbd>→</kbd> skip.</p>
-  <div class="social">
-    <b>Wireless sharing</b><br>
-    Send the current song to a nearby Zune. Received songs play 3 times or for 3 days.
-    <br><button onclick="squirt()">Squirt to nearby Zune</button>
+  <p>Microsoft's music player (2006-2011): squircle pad, bold typography, wireless "squirting," and a UI that felt cooler than its market share.</p>
+  <p style="margin-top:10px">Controls: <kbd>↑</kbd><kbd>↓</kbd> move, <kbd>Enter</kbd> select, <kbd>Backspace</kbd> back, <kbd>Space</kbd> play/pause, <kbd>←</kbd><kbd>→</kbd> skip/tune.</p>
+  <div class="panel">
+    <b>Wireless sharing</b><br>Send the current track to a nearby Zune. Received songs expire after 3 plays or 3 days.
+    <div><button onclick="squirt()">Squirt song</button><button class="alt" onclick="checkInbox()">Check inbox</button></div>
     <div id="log"></div>
+  </div>
+  <div class="panel">
+    <b>Now playing stats</b>
+    <div class="grid2">
+      <div class="pill">Plays: <span id="plays">0</span></div>
+      <div class="pill">Favorites: <span id="favCount">0</span></div>
+      <div class="pill">Theme: <span id="themeName">brown</span></div>
+      <div class="pill">EQ: <span id="eqName">flat</span></div>
+    </div>
   </div>
 </div>
 
 <script>
-const songs = [
-  { t: 'Crazy', a: 'Gnarls Barkley', al: 'St. Elsewhere', e: '🎤', c: '#e52d27', len: 178 },
-  { t: 'Chasing Cars', a: 'Snow Patrol', al: 'Eyes Open', e: '🚗', c: '#2b5876', len: 268 },
-  { t: 'SexyBack', a: 'Justin Timberlake', al: 'FutureSex', e: '🕺', c: '#141e30', len: 242 },
-  { t: 'Welcome to the Black Parade', a: 'My Chemical Romance', al: 'The Black Parade', e: '🖤', c: '#333', len: 311 },
-  { t: 'Steady, As She Goes', a: 'The Raconteurs', al: 'Broken Boy Soldiers', e: '🎸', c: '#8e2de2', len: 215 },
+const songs=[
+  {id:1,t:'Crazy',a:'Gnarls Barkley',al:'St. Elsewhere',e:'🎤',c:'#e52d27',len:178},
+  {id:2,t:'Chasing Cars',a:'Snow Patrol',al:'Eyes Open',e:'🚗',c:'#2b5876',len:268},
+  {id:3,t:'SexyBack',a:'Justin Timberlake',al:'FutureSex',e:'🕺',c:'#141e30',len:242},
+  {id:4,t:'Welcome to the Black Parade',a:'My Chemical Romance',al:'The Black Parade',e:'🖤',c:'#333',len:311},
+  {id:5,t:'Steady, As She Goes',a:'The Raconteurs',al:'Broken Boy Soldiers',e:'🎸',c:'#8e2de2',len:215}
 ];
-const menus = {
-  main: ['music', 'videos', 'pictures', 'radio', 'podcasts', 'social', 'settings'],
-  music: ['songs', 'artists', 'albums', 'genres', 'playlists'],
-};
-let stack = [{ type: 'main', idx: 0 }];
-let current = -1, playing = false, pos = 0, timer;
-let radio = 98.5;
-
-function top() { return stack[stack.length - 1]; }
-
-function render() {
-  const s = top();
-  const menu = document.getElementById('menu');
-  const sub = document.getElementById('sub');
-  if (s.type === 'main') {
+const videos=[{t:'Crazy (Music Video)',d:'3:02'},{t:'Zune Intro',d:'0:20'},{t:'Concert Clip',d:'1:44'}];
+const photos=[{t:'Concert',e:'📸'},{t:'Album Art',e:'🎨'},{t:'Friends',e:'🧑‍🤝‍🧑'},{t:'City Night',e:'🌃'}];
+const podcasts=[{t:'Tech Weekly',d:'New episode'},{t:'Indie Mixcast',d:'2 new'},{t:'Gadget Talk',d:'Played'}];
+const settingsList=['theme: brown','eq: flat','wifi: on','backlight: 10s','about zune'];
+let favorites=[], inbox=[], plays=0, eq='flat', theme='brown';
+const menus={main:['music','videos','pictures','radio','podcasts','social','settings'],music:['songs','artists','albums','favorites','playlists']};
+let stack=[{type:'main',idx:0}], current=-1, playing=false, pos=0, timer, radio=98.5;
+const $=id=>document.getElementById(id);
+function top(){return stack[stack.length-1];}
+function fmt(s){return Math.floor(s/60)+':' + String(Math.floor(s%60)).padStart(2,'0');}
+function currentSong(){return songs[current];}
+function render(){
+  const s=top(); const menu=$('menu'), sub=$('sub');
+  if(s.type==='main'){
     sub.classList.remove('show');
-    menu.innerHTML = menus.main.map((m, i) => `<div class="menu-item ${i === s.idx ? 'active' : ''}">${m}</div>`).join('');
-    menu.style.transform = `translateY(${-Math.max(0, s.idx - 3) * 40}px)`;
-    return;
+    menu.innerHTML=menus.main.map((m,i)=>`<div class="menu-item ${i===s.idx?'active':''}">${m}</div>`).join('');
+    menu.style.transform=`translateY(${-Math.max(0,s.idx-3)*38}px)`; return;
   }
   sub.classList.add('show');
-  let html = '';
-  if (s.type === 'music') {
-    html = '<h2>music</h2>' + menus.music.map((m, i) => `<div class="row ${i === s.idx ? 'active' : ''}">${m}</div>`).join('');
-  } else if (s.type === 'songs') {
-    html = '<h2>songs</h2>' + songs.map((g, i) => `<div class="row ${i === s.idx ? 'active' : ''}">${g.t}<small>${g.a}</small></div>`).join('');
-  } else if (s.type === 'np') {
-    const g = songs[current];
-    html = `<div class="np"><div class="art" style="background:${g.c}">${g.e}</div>
-      <div class="t">${g.t}</div><div class="a">${g.a} — ${g.al}</div>
-      <div class="bar"><div id="npbar" style="width:${pos / g.len * 100}%"></div></div>
-      <div class="times"><span>${fmt(pos)}</span><span>${playing ? '▶' : '❚❚'}</span><span>-${fmt(g.len - pos)}</span></div></div>`;
-  } else if (s.type === 'radio') {
-    html = `<h2>radio</h2><div style="font-size:48px;font-weight:200;text-align:center;margin-top:30px">${radio.toFixed(1)}</div>
-      <div style="text-align:center;color:#f26522">FM · ${['KZUN Hits', 'Classic Rock', 'Smooth Jazz', 'Talk'][Math.floor(radio) % 4]}</div>
-      <div style="text-align:center;color:#666;font-size:11px;margin-top:20px">◀ ▶ to tune</div>`;
-  } else {
-    html = `<h2>${s.type}</h2><div class="row">nothing here yet</div><div class="row"><small>sync with the Zune software to add ${s.type}</small></div>`;
+  let html='';
+  if(s.type==='music') html=`<h2>music</h2>`+menus.music.map((m,i)=>`<div class="row ${i===s.idx?'active':''}">${m}</div>`).join('');
+  else if(s.type==='songs') html=`<h2>songs</h2>`+songs.map((g,i)=>`<div class="row ${i===s.idx?'active':''}">${g.t}<small>${g.a}${favorites.includes(g.id)?' · ★':''}</small></div>`).join('');
+  else if(s.type==='artists') html=`<h2>artists</h2>`+[...new Set(songs.map(s=>s.a))].map((a,i)=>`<div class="row ${i===s.idx?'active':''}">${a}</div>`).join('');
+  else if(s.type==='albums') html=`<h2>albums</h2>`+[...new Set(songs.map(s=>s.al))].map((a,i)=>`<div class="row ${i===s.idx?'active':''}">${a}</div>`).join('');
+  else if(s.type==='favorites') html=`<h2>favorites</h2>`+(favorites.length?favorites.map(id=>songs.find(s=>s.id===id)).map((g,i)=>`<div class="row ${i===s.idx?'active':''}">${g.t}<small>${g.a}</small></div>`).join(''):`<div class="row">No favorites yet<small>Select a song in Now Playing to add ★</small></div>`);
+  else if(s.type==='playlists') html=`<h2>playlists</h2><div class="row ${s.idx===0?'active':''}">On The Go<small>${favorites.length} songs</small></div><div class="row ${s.idx===1?'active':''}">2006 Hits<small>5 songs</small></div>`;
+  else if(s.type==='videos') html=`<h2>videos</h2>`+videos.map((v,i)=>`<div class="row ${i===s.idx?'active':''}">${v.t}<small>${v.d}</small></div>`).join('');
+  else if(s.type==='pictures') html=`<h2>pictures</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">`+photos.map((p,i)=>`<div class="row ${i===s.idx?'active':''}" style="text-align:center"><div style="font-size:28px">${p.e}</div><small>${p.t}</small></div>`).join('')+`</div>`;
+  else if(s.type==='radio') html=`<h2>radio</h2><div style="font-size:46px;font-weight:200;text-align:center;margin-top:28px">${radio.toFixed(1)}</div><div style="text-align:center;color:#f26522">FM · ${['KZUN Hits','Alt Rock','Indie Hour','Late Night'][Math.floor(radio)%4]}</div><div style="text-align:center;color:#666;font-size:11px;margin-top:18px">◀ ▶ tune · Enter adds preset</div><div class="row ${s.idx===0?'active':''}" style="margin-top:18px">Save preset<small>${radio.toFixed(1)} FM</small></div>`;
+  else if(s.type==='podcasts') html=`<h2>podcasts</h2>`+podcasts.map((p,i)=>`<div class="row ${i===s.idx?'active':''}">${p.t}<small>${p.d}</small></div>`).join('');
+  else if(s.type==='social') html=`<h2>social</h2><div class="row ${s.idx===0?'active':''}">Nearby Zunes<small>${['Brown_Zune_Dave','Pink_Zune_Maya'][s.idx%2]}</small></div><div class="row ${s.idx===1?'active':''}">Inbox<small>${inbox.length} received</small></div><div class="row ${s.idx===2?'active':''}">Send now playing<small>${current>=0?currentSong().t:'No song selected'}</small></div>`;
+  else if(s.type==='settings') html=`<h2>settings</h2>`+settingsList.map((t,i)=>`<div class="row ${i===s.idx?'active':''}">${t}</div>`).join('');
+  else if(s.type==='np'){
+    const g=currentSong(); const fav=favorites.includes(g.id);
+    html=`<div class="np"><div class="art" style="background:${g.c}">${g.e}</div><div class="t">${g.t}</div><div class="a">${g.a} — ${g.al}</div><div class="bar" onclick="seek(event)"><div id="npbar" style="width:${(pos/g.len)*100}%"></div></div><div class="times"><span>${fmt(pos)}</span><span>${playing?'▶':'❚❚'}</span><span>-${fmt(g.len-pos)}</span></div><div class="row active" style="margin-top:10px;text-align:center">${fav?'★ Remove favorite':'☆ Add favorite'}<small>Press Enter</small></div></div>`;
   }
-  sub.innerHTML = html;
+  else if(s.type==='detail') html=`<h2>${s.title}</h2><div class="row active">${s.body}<small>${s.sub||''}</small></div>`;
+  sub.innerHTML=html;
 }
-
-function fmt(s) { return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
-
-function play(i) {
-  current = i; pos = 0; playing = true;
-  clearInterval(timer);
-  timer = setInterval(() => {
-    if (!playing) return;
-    pos++;
-    if (pos >= songs[current].len) { play((current + 1) % songs.length); return; }
-    if (top().type === 'np') render();
-  }, 1000);
-}
-
-function input(k) {
-  const s = top();
-  const lists = { main: menus.main.length, music: menus.music.length, songs: songs.length };
-  if (k === 'up' && lists[s.type]) s.idx = (s.idx - 1 + lists[s.type]) % lists[s.type];
-  else if (k === 'down' && lists[s.type]) s.idx = (s.idx + 1) % lists[s.type];
-  else if (k === 'back') { if (stack.length > 1) stack.pop(); }
-  else if (k === 'play') { if (current >= 0) playing = !playing; }
-  else if (k === 'left' || k === 'right') {
-    const d = k === 'left' ? -1 : 1;
-    if (s.type === 'radio') radio = Math.min(107.9, Math.max(87.5, radio + d * 0.2));
-    else if (current >= 0) play((current + d + songs.length) % songs.length);
+function play(i){current=i; pos=0; playing=true; plays++; $('plays').textContent=plays; clearInterval(timer); timer=setInterval(()=>{if(!playing||current<0) return; pos++; if(pos>=songs[current].len){play((current+1)%songs.length); return;} if(top().type==='np') render();},1000);}
+function seek(e){if(current<0) return; const r=e.currentTarget.getBoundingClientRect(); pos=Math.floor(((e.clientX-r.left)/r.width)*songs[current].len); render();}
+function openDetail(title,body,subText=''){stack.push({type:'detail',idx:0,title,body,sub:subText});}
+function input(k){
+  const s=top();
+  const counts={main:menus.main.length,music:menus.music.length,songs:songs.length,artists:new Set(songs.map(x=>x.a)).size,albums:new Set(songs.map(x=>x.al)).size,favorites:Math.max(1,favorites.length),playlists:2,videos:videos.length,pictures:photos.length,radio:1,podcasts:podcasts.length,social:3,settings:settingsList.length,np:1,detail:1};
+  if(k==='up' && counts[s.type]>1) s.idx=(s.idx-1+counts[s.type])%counts[s.type];
+  else if(k==='down' && counts[s.type]>1) s.idx=(s.idx+1)%counts[s.type];
+  else if(k==='back'){if(stack.length>1) stack.pop();}
+  else if(k==='play'){if(current>=0) playing=!playing; else if(s.type==='songs'){play(s.idx); stack.push({type:'np',idx:0});}}
+  else if(k==='left' || k==='right'){
+    const d=k==='left'?-1:1;
+    if(s.type==='radio') radio=Math.min(107.9,Math.max(87.5,+(radio+d*0.2).toFixed(1)));
+    else if(current>=0) play((current+d+songs.length)%songs.length);
   }
-  else if (k === 'select') {
-    if (s.type === 'main') {
-      const m = menus.main[s.idx];
-      stack.push({ type: m === 'music' ? 'music' : m, idx: 0 });
-    } else if (s.type === 'music') {
-      stack.push({ type: s.idx === 0 ? 'songs' : menus.music[s.idx], idx: 0 });
-    } else if (s.type === 'songs') {
-      play(s.idx); stack.push({ type: 'np', idx: 0 });
-    } else if (s.type === 'np') playing = !playing;
+  else if(k==='select'){
+    if(s.type==='main') stack.push({type:menus.main[s.idx],idx:0});
+    else if(s.type==='music'){const next=['songs','artists','albums','favorites','playlists'][s.idx]; stack.push({type:next,idx:0});}
+    else if(s.type==='songs'){play(s.idx); stack.push({type:'np',idx:0});}
+    else if(s.type==='artists'){const name=[...new Set(songs.map(x=>x.a))][s.idx]; const i=songs.findIndex(x=>x.a===name); play(i); stack.push({type:'np',idx:0});}
+    else if(s.type==='albums'){const name=[...new Set(songs.map(x=>x.al))][s.idx]; const i=songs.findIndex(x=>x.al===name); play(i); stack.push({type:'np',idx:0});}
+    else if(s.type==='favorites'){if(favorites.length){const id=favorites[s.idx]; play(songs.findIndex(x=>x.id===id)); stack.push({type:'np',idx:0});}}
+    else if(s.type==='playlists'){if(s.idx===0 && favorites.length){play(songs.findIndex(x=>x.id===favorites[0])); stack.push({type:'np',idx:0});} else openDetail('playlist','2006 Hits loaded','5 songs ready to play');}
+    else if(s.type==='videos') openDetail('video',videos[s.idx].t,'Preview unavailable in museum mode, but the library works.');
+    else if(s.type==='pictures') openDetail('picture',photos[s.idx].t,'Full-screen photo viewer simulated.');
+    else if(s.type==='radio'){logMsg(`Preset saved: ${radio.toFixed(1)} FM.`);}
+    else if(s.type==='podcasts') openDetail('podcast',podcasts[s.idx].t,'Episode queued for sync.');
+    else if(s.type==='social'){ if(s.idx===0) logMsg('Nearby: Brown_Zune_Dave, Pink_Zune_Maya.'); if(s.idx===1) checkInbox(); if(s.idx===2) squirt(); }
+    else if(s.type==='settings') applySetting(s.idx);
+    else if(s.type==='np'){const g=currentSong(); const idx=favorites.indexOf(g.id); if(idx>=0) favorites.splice(idx,1); else favorites.push(g.id); $('favCount').textContent=favorites.length; logMsg(idx>=0?`Removed ${g.t} from favorites.`:`Added ${g.t} to favorites.`);} 
   }
   render();
 }
-
-function squirt() {
-  const log = document.getElementById('log');
-  if (current < 0) { log.textContent = 'Play a song first (music → songs).'; return; }
-  log.textContent = 'Searching for nearby Zunes...';
-  setTimeout(() => log.textContent = 'Found: "Brown_Zune_Dave". Sending...', 900);
-  setTimeout(() => log.textContent = `✓ "${songs[current].t}" sent. Dave can play it 3 times within 3 days.`, 2200);
+function applySetting(i){
+  if(i===0){theme=theme==='brown'?'black':'brown'; document.querySelector('.zune').style.background=theme==='brown'?'linear-gradient(160deg,#6b4b2a,#3d2914 60%,#2a1b0c)':'linear-gradient(160deg,#2b2b2b,#141414 60%,#050505)'; settingsList[0]='theme: '+theme; $('themeName').textContent=theme; logMsg('Theme changed to '+theme+'.');}
+  if(i===1){eq=eq==='flat'?'bass boost':eq==='bass boost'?'acoustic':'flat'; settingsList[1]='eq: '+eq; $('eqName').textContent=eq; logMsg('EQ set to '+eq+'.');}
+  if(i===2){settingsList[2]=settingsList[2].includes('on')?'wifi: off':'wifi: on'; logMsg('Wireless '+(settingsList[2].includes('on')?'enabled.':'disabled.')); $('statusIcons').textContent=settingsList[2].includes('on')?'📶 🔋':'✈️ 🔋';}
+  if(i===3){settingsList[3]=settingsList[3].includes('10s')?'backlight: 30s':'backlight: 10s'; logMsg('Backlight set to '+settingsList[3].split(': ')[1]+'.');}
+  if(i===4){openDetail('about zune','Zune 30GB','Firmware 3.0 · Brown edition');}
 }
+function squirt(){if(current<0){logMsg('Play a song first.'); return;} if(settingsList[2].includes('off')){logMsg('Turn WiFi on to squirt songs.'); return;} const song=currentSong(); logMsg('Searching for nearby Zunes...'); setTimeout(()=>logMsg('Found: Brown_Zune_Dave. Sending...'),800); setTimeout(()=>{logMsg(`✓ "${song.t}" sent. Dave can play it 3 times within 3 days.`); inbox.push({t:song.t,from:'You',note:'Sent'});},1800);} 
+function checkInbox(){if(!inbox.length){inbox.push({t:'Steady, As She Goes',from:'Maya',note:'3 plays left'});} const m=inbox[inbox.length-1]; logMsg(`Inbox: "${m.t}" from ${m.from} (${m.note}).`); openDetail('inbox',m.t,`From ${m.from} · ${m.note}`);} 
+function logMsg(m){$('log').textContent=m;}
 
-document.addEventListener('keydown', e => {
-  const map = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', Enter: 'select', Backspace: 'back', ' ': 'play' };
-  if (map[e.key]) { e.preventDefault(); input(map[e.key]); }
-});
-setInterval(() => { const d = new Date(); document.getElementById('clock').textContent = d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0'); }, 1000);
-render();
+document.addEventListener('keydown',e=>{const map={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',Enter:'select',Backspace:'back',' ':'play'}; if(map[e.key]){e.preventDefault(); input(map[e.key]);}});
+setInterval(()=>{const d=new Date(); $('clock').textContent=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');},1000);
+$('favCount').textContent=0; render();
 </script>
 
-<!-- back-to-museum -->
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
 </body>
 </html>

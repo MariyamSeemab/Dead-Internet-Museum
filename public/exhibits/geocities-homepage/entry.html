@@ -1,224 +1,253 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <meta charset="UTF-8">
-  <title>Welcome to My Homepage!!!</title>
-  <style>
-    body {
-      background: #000080;
-      color: #FFFF00;
-      font-family: "Comic Sans MS", cursive;
-      margin: 0;
-      padding: 20px;
-      background-image: url('data:image/gif;base64,R0lGODlhCgAKAIABAAAAAP///yH5BAEKAAEALAAAAAAKAAoAAAIRjI+py+0NhJq03ou21ovzjxQAOw==');
-    }
-    h1 {
-      text-align: center;
-      color: #FF00FF;
-      text-shadow: 2px 2px #00FFFF;
-      animation: rainbow 2s infinite;
-    }
-    @keyframes rainbow {
-      0% { color: #FF00FF; }
-      25% { color: #00FFFF; }
-      50% { color: #FFFF00; }
-      75% { color: #00FF00; }
-      100% { color: #FF00FF; }
-    }
-    .container {
-      background: white;
-      color: black;
-      padding: 20px;
-      border: 5px ridge gold;
-      max-width: 800px;
-      margin: 0 auto;
-    }
-    .construction {
-      text-align: center;
-      animation: blink 1s infinite;
-    }
-    @keyframes blink {
-      0%, 50% { opacity: 1; }
-      51%, 100% { opacity: 0; }
-    }
-    .counter {
-      background: #000;
-      color: #0f0;
-      padding: 10px;
-      font-family: "Courier New", monospace;
-      text-align: center;
-      border: 2px solid #0f0;
-      display: inline-block;
-    }
-    marquee {
-      background: yellow;
-      padding: 10px;
-      font-weight: bold;
-      color: red;
-    }
-    .guestbook {
-      background: #ffffcc;
-      padding: 15px;
-      margin: 20px 0;
-      border: 2px dashed #000;
-    }
-    .guestbook input, .guestbook textarea {
-      width: 100%;
-      margin: 5px 0;
-      padding: 5px;
-      font-family: "Comic Sans MS", cursive;
-    }
-    .guestbook button {
-      background: #ff69b4;
-      color: white;
-      border: 3px outset #ff1493;
-      padding: 10px 20px;
-      font-family: "Comic Sans MS", cursive;
-      font-weight: bold;
-      cursor: pointer;
-      font-size: 14px;
-    }
-    .guestbook button:active {
-      border-style: inset;
-    }
-    .entry {
-      background: #fff;
-      border: 2px solid #000;
-      padding: 10px;
-      margin: 10px 0;
-    }
-    img {
-      image-rendering: pixelated;
-    }
-    hr {
-      border: none;
-      height: 10px;
-      background: linear-gradient(to right, red, orange, yellow, green, blue, indigo, violet);
-    }
-    .flame {
-      display: inline-block;
-      animation: flicker 0.3s infinite;
-    }
-    @keyframes flicker {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.7; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>J3NNY's Cyber Space!!!</title>
+<style>
+*{box-sizing:border-box}
+body{background:#000080;color:#FFFF00;font-family:"Comic Sans MS","Trebuchet MS",cursive;margin:0;padding:20px;background-image:radial-gradient(#1a1ad1 1px,transparent 1px);background-size:12px 12px}
+h1{text-align:center;color:#FF00FF;text-shadow:2px 2px #00FFFF;animation:rainbow 2s infinite;margin:0 0 8px;font-size:clamp(28px,5vw,44px)}
+@keyframes rainbow{0%{color:#FF00FF}25%{color:#00FFFF}50%{color:#FFFF00}75%{color:#00FF00}100%{color:#FF00FF}}
+@keyframes blink{0%,50%{opacity:1}51%,100%{opacity:0}}
+@keyframes flicker{0%,100%{opacity:1}50%{opacity:.7}}
+.container{background:#fff;color:#000;padding:20px;border:5px ridge gold;max-width:980px;margin:0 auto;box-shadow:0 0 0 4px #ff69b4,0 12px 30px rgba(0,0,0,.45)}
+.marq{background:yellow;padding:10px;font-weight:bold;color:red;border:2px inset #ff0;margin:10px 0}
+.construction{text-align:center;animation:blink 1s infinite;margin:12px 0;font-weight:bold}
+.counter{background:#000;color:#0f0;padding:10px;font-family:"Courier New",monospace;text-align:center;border:2px solid #0f0;display:inline-block;min-width:120px}
+hr{border:none;height:10px;background:linear-gradient(to right,red,orange,yellow,green,blue,indigo,violet);margin:18px 0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.tabs button{font-family:"Comic Sans MS",cursive;font-weight:bold;border:3px outset #ff69b4;background:#ffe3f2;padding:8px 12px;cursor:pointer}
+.tabs button.active,.tabs button:hover{background:#ff69b4;color:#fff;border-style:inset}
+.panel{display:none}.panel.active{display:block}
+.card{background:#fffceb;border:2px dashed #000;padding:14px;margin:12px 0}
+.guestbook input,.guestbook textarea,.mini input,.mini select{width:100%;margin:5px 0;padding:7px;font-family:"Comic Sans MS",cursive;border:2px inset #ccc}
+.guestbook button,.mini button,.btn{background:#ff69b4;color:#fff;border:3px outset #ff1493;padding:10px 16px;font-family:"Comic Sans MS",cursive;font-weight:bold;cursor:pointer;font-size:14px}
+.guestbook button:active,.mini button:active,.btn:active{border-style:inset}
+.entry{background:#fff;border:2px solid #000;padding:10px;margin:10px 0}
+.flame{display:inline-block;animation:flicker .3s infinite}
+.webring{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.webring a,.webring button{background:#00ffff;color:#000;padding:6px 10px;border:2px outset #009999;text-decoration:none;font-weight:bold;cursor:pointer;font-family:"Comic Sans MS",cursive}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sticker-board{min-height:180px;background:linear-gradient(180deg,#fff,#ffeef8);border:3px ridge #ff69b4;position:relative;overflow:hidden}
+.sticker{position:absolute;font-size:28px;cursor:grab;user-select:none}
+.pet{font-size:56px;text-align:center;margin:8px 0}.status{font-weight:bold;text-align:center;margin-bottom:8px}
+.meter{height:14px;background:#ddd;border:2px inset #bbb;margin:6px 0}.meter span{display:block;height:100%;background:linear-gradient(90deg,#00cc44,#7dff9a);width:50%}
+.small{font-size:12px;color:#333}
+.footer{text-align:center;font-size:11px;margin-top:18px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px}.badge{background:#000;color:#0f0;padding:4px 8px;border:2px solid #0f0;font-family:"Courier New",monospace;font-size:11px}
+ul{margin:8px 0 0 22px}
+@media (max-width:720px){.grid{grid-template-columns:1fr}.container{padding:14px}body{padding:12px;padding-top:64px}}
+</style>
 </head>
 <body>
-  <div class="container">
-    <h1>🌟 Welcome to J3NNY's Cyber Space!!! 🌟</h1>
-    
-    <marquee>⭐ NEW! Check out my Tamagotchi tips below! ⭐ Last updated: Never LOL ⭐</marquee>
-    
-    <div class="construction" style="margin: 20px 0;">
-      <img src="data:image/gif;base64,R0lGODlhPAAWAPcAAAAAAAAAMwAAZgAAmQAAzAAA/wArAAArMwArZgArmQArzAAr/wBVAABVMwBVZgBVmQBVzABV/wCAAACAMwCAZgCAmQCAzACA/wCqAACqMwCqZgCqmQCqzACq/wDVAADVMwDVZgDVmQDVzADV/wD/AAD/MwD/ZgD/mQD/zAD//zMAADMAMzMAZjMAmTMAzDMA/zMrADMrMzMrZjMrmTMrzDMr/zNVADNVMzNVZjNVmTNVzDNV/zOAADOAMzOAZjOAmTOAzDOA/zOqADOqMzOqZjOqmTOqzDOq/zPVADPVMzPVZjPVmTPVzDPV/zP/ADP/MzP/ZjP/mTP/zDP//2YAAGYAM2YAZmYAmWYAzGYA/2YrAGYrM2YrZmYrmWYrzGYr/2ZVAGZVM2ZVZmZVmWZVzGZV/2aAAGaAM2aAZmaAmWaAzGaA/2aqAGaqM2aqZmaqmWaqzGaq/2bVAGbVM2bVZmbVmWbVzGbV/2b/AGb/M2b/Zmb/mWb/zGb//5kAAJkAM5kAZpkAmZkAzJkA/5krAJkrM5krZpkrmZkrzJkr/5lVAJlVM5lVZplVmZlVzJlV/5mAAJmAM5mAZpmAmZmAzJmA/5mqAJmqM5mqZpmqmZmqzJmq/5nVAJnVM5nVZpnVmZnVzJnV/5n/AJn/M5n/Zpn/mZn/zJn//8wAAMwAM8wAZswAmcwAzMwA/8wrAMwrM8wrZswrmcwrzMwr/8xVAMxVM8xVZsxVmcxVzMxV/8yAAMyAM8yAZsyAmcyAzMyA/8yqAMyqM8yqZsyqmcyqzMyq/8zVAMzVM8zVZszVmczVzMzV/8z/AMz/M8z/Zsz/mcz/zMz///8AAP8AM/8AZv8Amf8AzP8A//8rAP8rM/8rZv8rmf8rzP8r//9VAP9VM/9VZv9Vmf9VzP9V//+AAP+AM/+AZv+Amf+AzP+A//+qAP+qM/+qZv+qmf+qzP+q///VAP/VM//VZv/Vmf/VzP/V////AP//M///Zv//mf//zP///wAAAAAAAAAAAAAAACH/C05FVFNDQVBFMi4wAwEAAAAh+QQAAAAAACwAAAAAPAAWAAAI/wD/CRxIsKDBgwgTKlzIsKHDhxAjSpxIsaLFixgzatzIsaPHjyBDihxJsqTJkyhTqlzJsqXLlzBjypxJs6bNmzhz6tzJs6fPn0CDCh1KtKjRo0iTKl3KtKnTp1CjSp1KtarVq1izat3KtavXr2DDih1LtqzZs2jTql3Ltq3bt3Djyp1Lt67du3jz6t3Lt6/fv4ADCx5MuLDhw4gTK17MuLHjx5AjS55MubLly5gza97MubPnz6BDix5NurTp06hTq17NurXr17Bjy55Nu7bt27hz697Nu7fv38CDCx9OvLjx48iTK1/OvLnz59CjS59Ovbr169iza9/Ovbv37+DDi/8fT768+fPo06tfz769+/fw48ufT7++/fv48+vfz7+///8ABijggAQWaOCBCCao4IIMNujggxBGKOGEFFZo4YUYZqjhhhx26OGHIIYo4ogklmjiiSimqOKKLLbo4oswxijjjDTWaOONOOao44489ujjj0AGKeSQRBZp5JFIJqnkkkw26eSTUEYp5ZRUVmnllVhmqeWWXHbp5ZdghinmmGSWaeaZaKap5ppstunmm3DGKeecdNZp55145qnnnnz26eefgAYq6KCEFmrooYgmquiijDbq6KOQRirppJRWaumlmGaq6aacdurpp6CGKuqopJZq6qmopqrqqqy26uqrsMYq66y01mrrrbjmquuuvPbq66/ABivssMQWa+yxyCar7LLMNuvss9BGK+201FZr7bXYZqvtttx26+234IYr7rjklmvuueimq+667Lbr7rvwxivvvPTWa++9+Oar77789uvvvwAHLPDABBds8MEIJ6zwwgw37PDDEEcs8cQUV2zxxRhnrPHGHHfs8ccghyzyyCSXbPLJKKes8sost+zyyzDHLPPMNNds880456zzzjz37PPPQAct9NBEF2300UgnrfTSTDft9NNQRy311FRXbfXVWGet9dZcd+3112CHLfbYZJdt9tlop6322my37fbbcMct99x012333XjnrffefPft99+ABy744IQXbvjhiCeu+OKMN+7445BHLvnklFdu+eWYZ6755px37vnnoIcu+uiklw4IACH5BAAAAAALAAAAAAAAAAAACwALAAAII/8AS3DgQQJAhBYsuDCGQhsOFyIk6KPgQAJAhgYlKFBiRIEAACH5BAAAAAALAC0AAAAJABYAAAQ+kCSRGhqKOqmFzEhREJ1WMEhlFI3DGgRBKMzSFa7xYIUoBocZwc6jNYy2hgsUAiVkRodtxyP5fD4fDEEgADs=" alt="UNDER CONSTRUCTION" style="width: 60px; height: 22px;">
-      <br>
-      <strong>🚧 UNDER CONSTRUCTION 🚧</strong>
+<div class="container">
+  <h1>🌟 Welcome to J3NNY's Cyber Space!!! 🌟</h1>
+  <div class="marq"><marquee scrollamount="6">⭐ NEW! Sign my guestbook! ⭐ Feed Blobby the Tamagotchi! ⭐ Add stickers to my shrine! ⭐ Last updated: whenever Mom gets off the phone ⭐</marquee></div>
+  <div class="construction">🚧 UNDER CONSTRUCTION 🚧 <span class="small">(forever)</span></div>
+  <p style="text-align:center"><strong>You are visitor number:</strong><br><span class="counter" id="counter">000042</span></p>
+
+  <div class="tabs" aria-label="Site sections">
+    <button class="active" data-tab="home">🏠 Home</button>
+    <button data-tab="about">💖 About Me</button>
+    <button data-tab="shrine">✨ Sticker Shrine</button>
+    <button data-tab="pet">🐣 Tamagotchi</button>
+    <button data-tab="guestbook">📖 Guestbook</button>
+  </div>
+
+  <section class="panel active" id="home">
+    <hr>
+    <div class="card">
+      <h2>Welcome 2 my homepage!!!</h2>
+      <p>Hi!! I'm Jenny and this is my lil corner of the World Wide Web. Grab a virtual soda, sign the guestbook, and please don't steal my gifs.</p>
+      <div class="webring">
+        <button class="btn" onclick="showTab('guestbook')">Sign Guestbook</button>
+        <button class="btn" onclick="showTab('pet')">Feed Blobby</button>
+        <button class="btn" onclick="randomAlert()">Mystery Button</button>
+      </div>
+      <div class="badges"><span class="badge">BEST IN 800x600</span><span class="badge">NETSCAPE FRIENDLY</span><span class="badge">MADE W/ NOTEPAD</span></div>
     </div>
-    
+    <div class="card">
+      <h2>🔗 Cool Links</h2>
+      <div class="webring">
+        <a href="#" onclick="event.preventDefault();linkMsg('Best Friend\'s Page')">My Best Friend's Page</a>
+        <a href="#" onclick="event.preventDefault();linkMsg('Pokemon Fansite')">Pokemon Fansite</a>
+        <a href="#" onclick="event.preventDefault();linkMsg('Free Clipart')">Free Clipart!!!</a>
+      </div>
+      <p class="small" id="linkMsg">Click a link to surf the web ring.</p>
+    </div>
+  </section>
+
+  <section class="panel" id="about">
     <hr>
-    
-    <p style="text-align: center;">
-      <strong>You are visitor number:</strong><br>
-      <span class="counter" id="counter">000042</span>
-    </p>
-    
+    <div class="grid">
+      <div class="card">
+        <h2>📝 About Me</h2>
+        <p>My name is Jenny and I'm 14 years old! I love <span class="flame">🔥</span> Backstreet Boys <span class="flame">🔥</span>, Pokemon, and my Tamagotchi (his name is Blobby and he's doing GREAT!).</p>
+        <p><strong>Mood:</strong> <span id="moodText">totally online</span></p>
+        <button class="btn" id="moodBtn">Change Mood</button>
+      </div>
+      <div class="card">
+        <h2>💖 My Faves</h2>
+        <ul>
+          <li>NSYNC</li><li>Sailor Moon</li><li>Neopets</li><li>AIM (IM me: xXxJ3NNYxXx)</li><li>Harry Potter (I'M IN GRYFFINDOR!!!)</li>
+        </ul>
+        <p style="margin-top:10px"><strong>Now playing:</strong> <span id="songName">Everybody (Backstreet's Back)</span></p>
+        <button class="btn" id="songBtn">Change Song</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="shrine">
     <hr>
-    
-    <h2>📝 About Me</h2>
-    <p>Hi!!! My name is Jenny and I'm 14 years old! I love <span class="flame">🔥</span> Backstreet Boys <span class="flame">🔥</span>, pokemon, and my tamagotchi (his name is Blobby and he's doing GREAT!).</p>
-    
-    <h2>💖 My Faves</h2>
-    <ul>
-      <li><blink>NSYNC</blink></li>
-      <li>Sailor Moon</li>
-      <li>Neopets</li>
-      <li>AIM (IM me: xXxJ3NNYxXx)</li>
-      <li>Harry Potter (I'M IN GRYFFINDOR!!!)</li>
-    </ul>
-    
-    <h2>🔗 Cool Links</h2>
-    <p>
-      <a href="#" style="color: blue;">My Best Friend's Page</a> |
-      <a href="#" style="color: blue;">Pokemon Fansite</a> |
-      <a href="#" style="color: blue;">Free Clipart!!!</a>
-    </p>
-    
+    <div class="card mini">
+      <h2>✨ Sticker Shrine</h2>
+      <p>Decorate my page!! Pick a sticker and click the board to place it. Drag stickers around to make it PERFECT.</p>
+      <div class="grid">
+        <div>
+          <label><strong>Sticker</strong></label>
+          <select id="stickerSelect"><option>⭐</option><option>💖</option><option>🐸</option><option>🌈</option><option>🔥</option><option>👽</option><option>🎀</option></select>
+          <label><strong>Your name</strong></label>
+          <input id="stickerName" placeholder="who left this sticker?">
+          <button id="clearStickers">Clear Shrine</button>
+          <p class="small" id="stickerStatus">No stickers yet... be the first!</p>
+        </div>
+        <div>
+          <div class="sticker-board" id="board" aria-label="Sticker board"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="pet">
     <hr>
-    
-    <div class="guestbook">
+    <div class="grid">
+      <div class="card">
+        <h2>🐣 Blobby the Tamagotchi</h2>
+        <div class="pet" id="petFace">(^_^)</div>
+        <div class="status" id="petStatus">Blobby is vibing.</div>
+        <label><strong>Hunger</strong></label><div class="meter"><span id="hungerBar"></span></div>
+        <label><strong>Happiness</strong></label><div class="meter"><span id="happyBar"></span></div>
+        <div class="webring" style="justify-content:flex-start">
+          <button class="btn" id="feedBtn">Feed 🍪</button>
+          <button class="btn" id="playBtn">Play 🎮</button>
+          <button class="btn" id="napBtn">Nap 😴</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Blobby's Diary</h2>
+        <p class="small">Keep him alive or he will get dramatic.</p>
+        <div id="petLog" class="small" style="line-height:1.7"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="guestbook">
+    <hr>
+    <div class="card guestbook">
       <h2>📖 Sign My Guestbook!</h2>
       <input type="text" id="name" placeholder="Your Name">
       <input type="text" id="website" placeholder="Your Website (optional)">
       <textarea id="message" rows="3" placeholder="Leave a message!"></textarea>
       <button onclick="signGuestbook()">Sign It!</button>
-      
+      <p class="small" id="gbStatus"></p>
       <div id="entries">
-        <div class="entry">
-          <strong>CoolDude99:</strong> awesome site!!! check out mine too!<br>
-          <small>Posted: 11/23/1999</small>
-        </div>
-        <div class="entry">
-          <strong>AngelGirl:</strong> omg i love BSB too!!! KTBSPA 💖<br>
-          <small>Posted: 11/20/1999</small>
-        </div>
+        <div class="entry"><strong>CoolDude99:</strong> awesome site!!! check out mine too!<br><small>Posted: 11/23/1999</small></div>
+        <div class="entry"><strong>AngelGirl:</strong> omg i love BSB too!!! KTBSPA 💖<br><small>Posted: 11/20/1999</small></div>
       </div>
     </div>
-    
-    <hr>
-    
-    <p style="text-align: center; font-size: 10px;">
-      <em>Best viewed in Netscape Navigator 4.0+ at 800x600 resolution</em><br>
-      <img src="data:image/gif;base64,R0lGODlhLAALAPcAAAAAAP///8zMzJmZmWZmZjMzMwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACH5BAEAAAQALAAAAAAsAAsAAAgkAAcIHEiwoMGDCBMqXBghwAYAECJEmGBg4oQJAgZQqABhwgICADs=" alt="Made with Notepad" style="width: 44px; height: 11px;">
-    </p>
-  </div>
-  
-  <script>
-    // Animated counter
-    let count = 42;
-    setInterval(() => {
-      count++;
-      document.getElementById('counter').textContent = String(count).padStart(6, '0');
-    }, 3000);
-    
-    // Guestbook
-    function signGuestbook() {
-      const name = document.getElementById('name').value || 'Anonymous';
-      const website = document.getElementById('website').value;
-      const message = document.getElementById('message').value || 'No message';
-      
-      const entry = document.createElement('div');
-      entry.className = 'entry';
-      
-      const now = new Date();
-      const dateStr = (now.getMonth() + 1) + '/' + now.getDate() + '/' + now.getFullYear();
-      
-      entry.innerHTML = `<strong>${name}:</strong> ${message}${website ? ` - <a href="#">${website}</a>` : ''}<br><small>Posted: ${dateStr}</small>`;
-      
-      document.getElementById('entries').prepend(entry);
-      
-      // Clear form
-      document.getElementById('name').value = '';
-      document.getElementById('website').value = '';
-      document.getElementById('message').value = '';
-      
-      alert('Thanks for signing my guestbook!!! :D');
-    }
-    
-    // Easter egg: Konami code
-    let konamiCode = [];
-    const konamiPattern = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
-    document.addEventListener('keydown', (e) => {
-      konamiCode.push(e.key);
-      konamiCode = konamiCode.slice(-10);
-      if (konamiCode.join(',') === konamiPattern.join(',')) {
-        alert('🎮 YOU FOUND THE SECRET CODE! +30 lives!!! 🎮');
-      }
-    });
-  </script>
+  </section>
 
-<!-- back-to-museum -->
+  <hr>
+  <div class="footer">
+    <em>Best viewed in Netscape Navigator 4.0+ at 800x600 resolution</em><br>
+    <span class="small">© 1999-2001 J3NNY's Cyber Space. No hotlinking!!</span>
+  </div>
+</div>
+
+<script>
+let count=42;
+setInterval(()=>{count++; document.getElementById('counter').textContent=String(count).padStart(6,'0');},3000);
+
+function showTab(id){
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+window.showTab=showTab;
+
+function linkMsg(name){document.getElementById('linkMsg').textContent='You clicked '+name+'! It loads after 56k screams for 3 minutes.';}
+window.linkMsg=linkMsg;
+function randomAlert(){const msgs=['You are the 1,000,000th visitor!* (*not really)','AOL sent you a CD in the mail!','You won a FREE CURSOR TRAIL!!!']; alert(msgs[Math.floor(Math.random()*msgs.length)]);} 
+window.randomAlert=randomAlert;
+
+const moods=['totally online','bored in computer class','listening to Winamp','waiting for AIM buddy','sparkle powered'];
+document.getElementById('moodBtn').onclick=()=>{document.getElementById('moodText').textContent=moods[Math.floor(Math.random()*moods.length)];};
+const songs=['Everybody (Backstreet\'s Back)','Bye Bye Bye','...Baby One More Time','All Star','Sk8er Boi (early demo vibes)'];
+document.getElementById('songBtn').onclick=()=>{document.getElementById('songName').textContent=songs[Math.floor(Math.random()*songs.length)];};
+
+function signGuestbook(){
+  const name=document.getElementById('name').value.trim()||'Anonymous';
+  const website=document.getElementById('website').value.trim();
+  const message=document.getElementById('message').value.trim()||'No message';
+  const entry=document.createElement('div');
+  entry.className='entry';
+  const now=new Date();
+  const dateStr=(now.getMonth()+1)+'/'+now.getDate()+'/'+now.getFullYear();
+  const safe=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  entry.innerHTML='<strong>'+safe(name)+':</strong> '+safe(message)+(website?' - <span style="color:blue;text-decoration:underline">'+safe(website)+'</span>':'')+'<br><small>Posted: '+dateStr+'</small>';
+  document.getElementById('entries').prepend(entry);
+  document.getElementById('name').value=''; document.getElementById('website').value=''; document.getElementById('message').value='';
+  document.getElementById('gbStatus').textContent='Thanks for signing my guestbook!!! :D';
+}
+window.signGuestbook=signGuestbook;
+
+// Sticker shrine
+const board=document.getElementById('board');
+function placeSticker(x,y,emoji,label){
+  const s=document.createElement('div'); s.className='sticker'; s.textContent=emoji; s.title=label||'sticker';
+  s.style.left=x+'px'; s.style.top=y+'px'; board.appendChild(s); makeDrag(s);
+  document.getElementById('stickerStatus').textContent=(label?label+' left ':'')+'a sticker! Total: '+board.children.length;
+}
+function makeDrag(el){
+  let dragging=false, ox=0, oy=0;
+  el.addEventListener('pointerdown',e=>{dragging=true; ox=e.clientX-el.offsetLeft; oy=e.clientY-el.offsetTop; el.setPointerCapture(e.pointerId);});
+  el.addEventListener('pointermove',e=>{if(!dragging) return; const r=board.getBoundingClientRect(); let x=e.clientX-r.left-ox; let y=e.clientY-r.top-oy; x=Math.max(0,Math.min(r.width-28,x)); y=Math.max(0,Math.min(r.height-28,y)); el.style.left=x+'px'; el.style.top=y+'px';});
+  el.addEventListener('pointerup',()=>dragging=false); el.addEventListener('pointercancel',()=>dragging=false);
+}
+board.addEventListener('click',e=>{
+  if(e.target.classList.contains('sticker')) return;
+  const r=board.getBoundingClientRect(); const emoji=document.getElementById('stickerSelect').value; const name=document.getElementById('stickerName').value.trim()||'Anonymous';
+  placeSticker(e.clientX-r.left-14,e.clientY-r.top-14,emoji,name);
+});
+document.getElementById('clearStickers').onclick=()=>{board.innerHTML=''; document.getElementById('stickerStatus').textContent='Shrine cleared. Fresh glitter canvas!';};
+placeSticker(30,30,'⭐','Jenny'); placeSticker(120,80,'💖','Jenny');
+
+// Tamagotchi
+let hunger=60, happy=65;
+const face=document.getElementById('petFace'), status=document.getElementById('petStatus'), log=document.getElementById('petLog');
+function clamp(v){return Math.max(0,Math.min(100,v));}
+function petRender(){
+  hunger=clamp(hunger); happy=clamp(happy);
+  document.getElementById('hungerBar').style.width=hunger+'%';
+  document.getElementById('happyBar').style.width=happy+'%';
+  let f='(^_^)', t='Blobby is vibing.';
+  if(hunger<25||happy<25){f='(T_T)'; t='Blobby needs attention!!';}
+  if(hunger<10||happy<10){f='(x_x)'; t='Blobby is being SUPER dramatic!';}
+  if(hunger>80&&happy>80){f='(★‿★)'; t='Blobby is THRIVING!';}
+  face.textContent=f; status.textContent=t;
+}
+function addLog(msg){const d=new Date(); const time=d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}); log.innerHTML='<div>['+time+'] '+msg+'</div>'+log.innerHTML;}
+document.getElementById('feedBtn').onclick=()=>{hunger+=18; happy+=4; addLog('You fed Blobby a cookie.'); petRender();};
+document.getElementById('playBtn').onclick=()=>{happy+=18; hunger-=8; addLog('You played Snake on a Nokia with Blobby.'); petRender();};
+document.getElementById('napBtn').onclick=()=>{happy+=8; hunger-=5; addLog('Blobby took a tiny pixel nap.'); petRender();};
+setInterval(()=>{hunger-=4; happy-=3; petRender(); if(hunger<20) addLog('Blobby is hungry...'); else if(happy<20) addLog('Blobby wants to play!');},6000);
+addLog('Blobby hatched on your homepage!'); petRender();
+
+// Konami
+let konami=[]; const pattern=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+document.addEventListener('keydown',e=>{konami.push(e.key); konami=konami.slice(-10); if(konami.join(',')===pattern.join(',')) alert('🎮 YOU FOUND THE SECRET CODE! +30 lives!!! 🎮');});
+</script>
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
 </body>
 </html>

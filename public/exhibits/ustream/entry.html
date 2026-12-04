@@ -1,31 +1,253 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Ustream - You're On</title>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Ustream - You're On</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}body{background:#e8edf2;font-family:Arial,Helvetica,sans-serif;color:#223}
-.hdr{background:#fff;border-bottom:1px solid #cfd8e1;padding:10px 18px;display:flex;align-items:center;gap:16px}
-.logo{font-size:34px;font-weight:900;color:#1a73b8;letter-spacing:-1px}.logo span{color:#67b3e8}
-.nav a{color:#4a6072;text-decoration:none;margin-right:14px;font-size:13px;font-weight:bold}.search{margin-left:auto}.search input{padding:7px 10px;border:1px solid #c9d4de;width:220px}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--blue:#1a73b8;--blue2:#67b3e8;--bg:#e8edf2;--line:#cfdae3;--muted:#687f91}
+body{background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:#223;min-width:320px}
+.hdr{background:#fff;border-bottom:1px solid var(--line);padding:10px 18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font-size:34px;font-weight:900;color:var(--blue);letter-spacing:-1px;cursor:pointer}.logo span{color:var(--blue2)}
+.nav{display:flex;gap:14px;flex-wrap:wrap}.nav a{color:#4a6072;text-decoration:none;font-size:13px;font-weight:bold;padding:4px 0;border-bottom:2px solid transparent}.nav a.active,.nav a:hover{color:var(--blue);border-bottom-color:var(--blue)}
+.search{margin-left:auto;display:flex;gap:6px}.search input{padding:7px 10px;border:1px solid #c9d4de;width:220px;max-width:100%}.search button{padding:7px 10px;border:1px solid #c9d4de;background:#f7fafc;cursor:pointer;font-weight:bold}
 .wrap{max-width:1200px;margin:16px auto;display:grid;grid-template-columns:1fr 320px;gap:16px;padding:0 12px}
-.main,.box{background:#fff;border:1px solid #cfdae3}
-.player{aspect-ratio:16/9;background:#0c1218;color:#fff;position:relative;display:flex;align-items:center;justify-content:center}
-.live{position:absolute;left:12px;top:12px;background:#d40000;color:#fff;font-size:12px;font-weight:bold;padding:4px 8px;border-radius:2px}
-.play{width:74px;height:74px;border-radius:50%;background:rgba(26,115,184,.9);display:flex;align-items:center;justify-content:center;font-size:30px;cursor:pointer}
-.info{padding:14px}.info h1{font-size:26px;margin-bottom:6px}.meta{font-size:12px;color:#687f91;display:flex;gap:14px}
-.bar{padding:10px 14px;border-top:1px solid #e5ecf1;display:flex;gap:8px}.bar button{padding:7px 12px;border:1px solid #cfdbe5;background:#f7fafc;font-weight:bold;font-size:12px;cursor:pointer}
-.box h3{padding:10px 12px;border-bottom:1px solid #e5ecf1;font-size:14px;color:#1a73b8}
-.item{padding:9px 12px;border-bottom:1px solid #eef3f7;font-size:13px}.item:last-child{border:0}.item small{display:block;color:#73899a;margin-top:2px}
-.chat{height:360px;padding:10px 12px;font-size:13px;overflow:auto}.chat p{margin-bottom:7px}.u{color:#1a73b8;font-weight:bold}
-</style></head>
+.main,.box{background:#fff;border:1px solid var(--line)}
+.player{aspect-ratio:16/9;background:#0c1218;color:#fff;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.live{position:absolute;left:12px;top:12px;background:#d40000;color:#fff;font-size:12px;font-weight:bold;padding:4px 8px;border-radius:2px;z-index:2}
+.viewer-pill{position:absolute;right:12px;top:12px;background:rgba(0,0,0,.55);padding:4px 8px;border-radius:2px;font-size:12px;z-index:2}
+.play{width:74px;height:74px;border-radius:50%;background:rgba(26,115,184,.92);display:flex;align-items:center;justify-content:center;font-size:30px;cursor:pointer;border:0;color:#fff;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+.play:hover{transform:scale(1.04)}
+.stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;background:radial-gradient(circle at 50% 30%,#1a3248,#091018 70%)}
+.stage .icon{font-size:56px;margin-bottom:10px;filter:drop-shadow(0 4px 12px rgba(0,0,0,.5))}
+.stage h2{font-size:24px;margin-bottom:6px}.stage p{color:#8ec6f0;font-size:13px}
+.bars{display:flex;gap:4px;align-items:flex-end;height:40px;margin-top:18px}.bars span{width:8px;background:#67b3e8;border-radius:2px;animation:bar .8s ease-in-out infinite alternate}
+.bars span:nth-child(2){animation-delay:.1s}.bars span:nth-child(3){animation-delay:.2s}.bars span:nth-child(4){animation-delay:.3s}.bars span:nth-child(5){animation-delay:.4s}
+@keyframes bar{from{height:8px;opacity:.5}to{height:38px;opacity:1}}
+.controls{display:flex;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid #e5ecf1;background:#f9fbfd}
+.controls button{padding:7px 10px;border:1px solid #cfdbe5;background:#fff;font-weight:bold;font-size:12px;cursor:pointer;border-radius:3px}.controls button.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.vol{display:flex;align-items:center;gap:6px;margin-left:auto;font-size:12px;color:#556}.vol input{width:110px}
+.info{padding:14px}.info h1{font-size:26px;margin-bottom:6px;line-height:1.2}.meta{font-size:12px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+.bar{padding:10px 14px;border-top:1px solid #e5ecf1;display:flex;gap:8px;flex-wrap:wrap}.bar button{padding:7px 12px;border:1px solid #cfdbe5;background:#f7fafc;font-weight:bold;font-size:12px;cursor:pointer;border-radius:3px}.bar button.on{background:#e8f4fd;color:var(--blue);border-color:#9dcaf0}
+.desc{padding:14px;border-top:1px solid #e5ecf1;font-size:13px;line-height:1.6;color:#445}
+.box h3{padding:10px 12px;border-bottom:1px solid #e5ecf1;font-size:14px;color:var(--blue);display:flex;justify-content:space-between;align-items:center}
+.item{padding:9px 12px;border-bottom:1px solid #eef3f7;font-size:13px;cursor:pointer}.item:last-child{border:0}.item:hover{background:#f7fbff}.item.active{background:#edf6fd;border-left:3px solid var(--blue)}.item small{display:block;color:#73899a;margin-top:2px}
+.chat{height:320px;padding:10px 12px;font-size:13px;overflow:auto;background:#fcfdff}.chat p{margin-bottom:7px;line-height:1.4}.u{color:var(--blue);font-weight:bold}.sys{color:#788;font-style:italic}
+.chat-input{display:flex;border-top:1px solid #e5ecf1}.chat-input input{flex:1;padding:10px;border:0;font-size:13px}.chat-input button{padding:10px 14px;border:0;background:var(--blue);color:#fff;font-weight:bold;cursor:pointer}
+.pill{font-size:11px;background:#eef5fb;color:var(--blue);padding:2px 7px;border-radius:999px}
+.toast{position:fixed;bottom:18px;right:18px;background:#16324a;color:#fff;padding:10px 14px;border-radius:6px;font-size:13px;opacity:0;transform:translateY(8px);transition:.2s;z-index:9999;max-width:280px}.toast.show{opacity:1;transform:none}
+@media (max-width:900px){.wrap{grid-template-columns:1fr}.search{margin-left:0;width:100%}.search input{flex:1;width:auto}}
+@media (max-width:520px){.logo{font-size:28px}.info h1{font-size:22px}.controls{flex-wrap:wrap}.vol{margin-left:0;width:100%}.vol input{flex:1}}
+</style>
+</head>
 <body>
-<div class="hdr"><div class="logo">u<span>stream</span></div><div class="nav"><a href="#">Home</a><a href="#">Live</a><a href="#">Events</a><a href="#">Broadcast</a></div><div class="search"><input placeholder="Search Ustream"></div></div>
-<div class="wrap">
-  <main class="main"><div class="player" id="up"><div class="live">● LIVE</div><div class="play" onclick="document.getElementById('up').innerHTML='<div style=\'text-align:center\'><div style=\'font-size:52px\'>📡</div><div style=\'font-weight:bold;margin-top:8px;font-size:20px\'>Live Event Broadcast</div><div style=\'color:#8ec6f0;font-size:12px;margin-top:6px\'>Ustream live player</div></div>'">▶</div></div>
-  <div class="info"><h1>Live Product Launch Event</h1><div class="meta"><span>Ustream Official</span><span>3,210 viewers</span><span>Started 2:00 PM</span></div></div>
-  <div class="bar"><button>Follow</button><button>Share</button><button>Embed</button></div></main>
-  <aside><div class="box"><h3>Live Chat</h3><div class="chat"><p><span class="u">viewer88:</span> audio is clear!</p><p><span class="u">techfan:</span> Ustream was everywhere for live events.</p><p><span class="u">mod:</span> Welcome to the official broadcast.</p><p><span class="u">guest21:</span> no lag on my side</p></div></div>
-  <div class="box"><h3>Upcoming</h3><div class="item">Community Q&A<small>Tomorrow 5:00 PM</small></div><div class="item">Concert Livestream<small>Friday 8:00 PM</small></div></div></aside>
+<div class="hdr">
+  <div class="logo" onclick="goHome()">u<span>stream</span></div>
+  <div class="nav" id="nav">
+    <a href="#" data-view="home" class="active">Home</a>
+    <a href="#" data-view="live">Live</a>
+    <a href="#" data-view="events">Events</a>
+    <a href="#" data-view="broadcast">Broadcast</a>
+  </div>
+  <div class="search"><input id="searchInput" placeholder="Search channels or events"><button id="searchBtn">Search</button></div>
 </div>
+<div class="wrap">
+  <main class="main">
+    <div class="player" id="player">
+      <div class="live" id="liveBadge">● LIVE</div>
+      <div class="viewer-pill" id="viewerPill">3,210 watching</div>
+      <button class="play" id="playBtn" aria-label="Play">▶</button>
+    </div>
+    <div class="controls">
+      <button id="playToggle">▶ Play</button>
+      <button id="muteBtn">🔊 Sound</button>
+      <button id="qualityBtn">HD 720p</button>
+      <div class="vol"><span>Vol</span><input type="range" id="vol" min="0" max="100" value="70"><span id="volLabel">70%</span></div>
+    </div>
+    <div class="info">
+      <h1 id="title">Live Product Launch Event</h1>
+      <div class="meta"><span id="channelName">Ustream Official</span><span id="metaViewers">3,210 viewers</span><span id="metaTime">Started 2:00 PM</span></div>
+    </div>
+    <div class="bar">
+      <button id="followBtn">Follow</button>
+      <button id="shareBtn">Share</button>
+      <button id="embedBtn">Embed</button>
+      <button id="reportBtn">Report</button>
+    </div>
+    <div class="desc" id="desc">Join us for a live product launch broadcast. Ustream brought live events, Q&As, and breaking moments to viewers around the world in real time.</div>
+  </main>
+  <aside>
+    <div class="box">
+      <h3>Live Chat <span class="pill" id="chatCount">4</span></h3>
+      <div class="chat" id="chat"></div>
+      <div class="chat-input"><input id="chatInput" placeholder="Say something..." maxlength="140"><button id="sendChat">Send</button></div>
+    </div>
+    <div class="box" style="margin-top:16px">
+      <h3 id="listTitle">Upcoming</h3>
+      <div id="sideList"></div>
+    </div>
+  </aside>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const channels = [
+  {id:'launch', icon:'📡', title:'Live Product Launch Event', channel:'Ustream Official', viewers:3210, time:'Started 2:00 PM', desc:'Join us for a live product launch broadcast. Ustream brought live events, Q&As, and breaking moments to viewers around the world in real time.', chat:[['viewer88','audio is clear!'],['techfan','Ustream was everywhere for live events.'],['mod','Welcome to the official broadcast.'],['guest21','no lag on my side']], live:true},
+  {id:'qa', icon:'🎤', title:'Community Q&A', channel:'Ustream Studio', viewers:842, time:'Tomorrow 5:00 PM', desc:'A live question-and-answer session with the community team. Submit questions in chat and vote on topics.', chat:[['alex','Can we ask about mobile apps?'],['mod','Q&A starts soon — drop questions here!']], live:false},
+  {id:'concert', icon:'🎸', title:'Concert Livestream', channel:'Indie Stage', viewers:12840, time:'Friday 8:00 PM', desc:'An exclusive live concert stream from the Indie Stage. Experience the show from anywhere with real-time chat.', chat:[['musiclover','Can\'t wait for this set!'],['stagecrew','Soundcheck underway.']], live:false},
+  {id:'gaming', icon:'🎮', title:'Pro Gaming Finals', channel:'GameArena', viewers:6540, time:'Live now', desc:'Watch the finals live with commentary, instant replays, and a buzzing chat room.', chat:[['ggwp','that play was insane'],['caster','What a clutch!'],['fan2','go blue team!']], live:true},
+  {id:'news', icon:'📰', title:'Breaking News Desk', channel:'Ustream News', viewers:11900, time:'Live now', desc:'Rolling live coverage with reporters in the field and real-time viewer questions.', chat:[['reporter','We\'re live on the scene.'],['viewer5','thanks for the coverage']], live:true}
+];
+let current = channels[0];
+let playing = false;
+let muted = false;
+let volume = 70;
+let followed = new Set();
+let chatTimer = null;
+let viewerTimer = null;
+const chatEl = document.getElementById('chat');
+const toastEl = document.getElementById('toast');
+
+function toast(msg){ toastEl.textContent=msg; toastEl.classList.add('show'); clearTimeout(toastEl._t); toastEl._t=setTimeout(()=>toastEl.classList.remove('show'),2200); }
+function fmt(n){ return n.toLocaleString(); }
+
+function renderList(filter=''){
+  const list = document.getElementById('sideList');
+  const q = filter.toLowerCase();
+  const items = channels.filter(c=>c.id!==current.id && (!q || c.title.toLowerCase().includes(q) || c.channel.toLowerCase().includes(q)));
+  document.getElementById('listTitle').textContent = q ? 'Search Results' : 'More Channels';
+  list.innerHTML = items.map(c=>`<div class="item ${c.id===current.id?'active':''}" data-id="${c.id}"><strong>${c.live?'● ':''}${c.title}</strong><small>${c.channel} · ${fmt(c.viewers)} viewers · ${c.time}</small></div>`).join('') || '<div class="item"><small>No channels found.</small></div>';
+  list.querySelectorAll('.item[data-id]').forEach(el=>el.addEventListener('click',()=>loadChannel(el.dataset.id,true)));
+}
+
+function renderChat(){
+  chatEl.innerHTML = current.chat.map(m=>`<p><span class="u">${escapeHtml(m[0])}:</span> ${escapeHtml(m[1])}</p>`).join('');
+  chatEl.scrollTop = chatEl.scrollHeight;
+  document.getElementById('chatCount').textContent = current.chat.length;
+}
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c])); }
+
+function updatePlayer(){
+  const p = document.getElementById('player');
+  document.getElementById('liveBadge').style.display = current.live ? 'block':'none';
+  document.getElementById('liveBadge').textContent = current.live ? '● LIVE' : 'OFF AIR';
+  document.getElementById('viewerPill').textContent = fmt(current.viewers) + (current.live?' watching':' waiting');
+  if(playing){
+    p.innerHTML = `<div class="live">${current.live?'● LIVE':'OFF AIR'}</div><div class="viewer-pill" id="viewerPill">${fmt(current.viewers)} ${current.live?'watching':'waiting'}</div><div class="stage"><div class="icon">${current.icon}</div><h2>${escapeHtml(current.title)}</h2><p>${escapeHtml(current.channel)} ${muted?'· muted':'· audio on'}</p><div class="bars"><span></span><span></span><span></span><span></span><span></span></div></div>`;
+  } else {
+    p.innerHTML = `<div class="live" id="liveBadge">${current.live?'● LIVE':'OFF AIR'}</div><div class="viewer-pill" id="viewerPill">${fmt(current.viewers)} ${current.live?'watching':'waiting'}</div><button class="play" id="playBtn" aria-label="Play">▶</button>`;
+    document.getElementById('playBtn').addEventListener('click', togglePlay);
+  }
+}
+
+function loadChannel(id, autoplay=false){
+  current = channels.find(c=>c.id===id) || channels[0];
+  document.getElementById('title').textContent = current.title;
+  document.getElementById('channelName').textContent = current.channel;
+  document.getElementById('metaViewers').textContent = fmt(current.viewers) + ' viewers';
+  document.getElementById('metaTime').textContent = current.time;
+  document.getElementById('desc').textContent = current.desc;
+  document.getElementById('followBtn').textContent = followed.has(current.id)?'Following':'Follow';
+  document.getElementById('followBtn').classList.toggle('on', followed.has(current.id));
+  renderChat();
+  renderList(document.getElementById('searchInput').value.trim());
+  if(autoplay){ playing = true; }
+  syncPlayUI();
+  updatePlayer();
+}
+
+function syncPlayUI(){
+  const btn = document.getElementById('playToggle');
+  btn.textContent = playing ? '⏸ Pause' : '▶ Play';
+  btn.classList.toggle('active', playing);
+}
+
+function togglePlay(){
+  playing = !playing;
+  syncPlayUI();
+  updatePlayer();
+  if(playing) toast(current.live ? 'Live stream playing' : 'Preview playing');
+}
+
+document.getElementById('playToggle').addEventListener('click', togglePlay);
+document.getElementById('muteBtn').addEventListener('click', ()=>{
+  muted = !muted;
+  document.getElementById('muteBtn').textContent = muted ? '🔇 Muted' : '🔊 Sound';
+  document.getElementById('muteBtn').classList.toggle('active', muted);
+  if(playing) updatePlayer();
+  toast(muted?'Sound muted':'Sound on');
+});
+document.getElementById('qualityBtn').addEventListener('click', (e)=>{
+  const opts=['HD 720p','SD 480p','Auto']; const i=opts.indexOf(e.target.textContent); e.target.textContent=opts[(i+1)%opts.length]; toast('Quality: '+e.target.textContent);
+});
+document.getElementById('vol').addEventListener('input',(e)=>{ volume=+e.target.value; document.getElementById('volLabel').textContent=volume+'%'; if(volume===0){ muted=true; document.getElementById('muteBtn').textContent='🔇 Muted'; } else if(muted){ muted=false; document.getElementById('muteBtn').textContent='🔊 Sound'; } });
+document.getElementById('followBtn').addEventListener('click',()=>{
+  if(followed.has(current.id)){ followed.delete(current.id); toast('Unfollowed '+current.channel); }
+  else { followed.add(current.id); toast('Following '+current.channel); }
+  loadChannel(current.id);
+});
+document.getElementById('shareBtn').addEventListener('click', async ()=>{
+  const url = location.href.split('#')[0] + '#'+current.id;
+  try { await navigator.clipboard.writeText(url); toast('Share link copied'); }
+  catch { toast('Share: '+url); }
+});
+document.getElementById('embedBtn').addEventListener('click',()=>{
+  const code = `<iframe src="${location.href.split('#')[0]}#${current.id}" width="560" height="315"></iframe>`;
+  prompt('Embed code:', code);
+});
+document.getElementById('reportBtn').addEventListener('click',()=>toast('Report submitted. Thanks for the feedback.'));
+
+function sendChat(){
+  const input=document.getElementById('chatInput');
+  const text=input.value.trim();
+  if(!text) return;
+  current.chat.push(['you', text]);
+  input.value='';
+  renderChat();
+  setTimeout(()=>{
+    const replies=['Nice!','Good point.','Welcome to the stream!','Can confirm.','🔥'];
+    const users=['mod','viewer'+Math.floor(Math.random()*90+10),'guest'+Math.floor(Math.random()*90+10)];
+    current.chat.push([users[Math.floor(Math.random()*users.length)], replies[Math.floor(Math.random()*replies.length)]]);
+    renderChat();
+  }, 900);
+}
+document.getElementById('sendChat').addEventListener('click', sendChat);
+document.getElementById('chatInput').addEventListener('keydown',(e)=>{ if(e.key==='Enter') sendChat(); });
+
+document.getElementById('searchBtn').addEventListener('click',()=>{ renderList(document.getElementById('searchInput').value.trim()); toast('Search updated'); });
+document.getElementById('searchInput').addEventListener('input', (e)=>renderList(e.target.value.trim()));
+
+document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',(e)=>{
+  e.preventDefault();
+  document.querySelectorAll('#nav a').forEach(n=>n.classList.remove('active'));
+  a.classList.add('active');
+  const view=a.dataset.view;
+  if(view==='broadcast'){ toast('Broadcast studio: camera check complete. You are ready to go live.'); }
+  else if(view==='events'){ renderList(''); toast('Showing live events and channels'); }
+  else if(view==='live'){ loadChannel(channels.find(c=>c.live && c.id!==current.id)?.id || current.id, true); }
+  else { renderList(''); toast('Home feed'); }
+}));
+
+function goHome(){ document.querySelector('[data-view="home"]').click(); loadChannel('launch'); }
+window.goHome=goHome;
+
+viewerTimer = setInterval(()=>{
+  if(current.live && playing){ current.viewers += Math.floor(Math.random()*11)-3; if(current.viewers<100) current.viewers=100; document.getElementById('metaViewers').textContent=fmt(current.viewers)+' viewers'; const pill=document.getElementById('viewerPill'); if(pill) pill.textContent=fmt(current.viewers)+' watching'; }
+}, 2500);
+chatTimer = setInterval(()=>{
+  if(playing && Math.random()>0.55){
+    const pool=[['viewer'+Math.floor(Math.random()*90+10),'this stream is great'],['guest'+Math.floor(Math.random()*90+10),'hello from chat'],['mod','Remember to follow the channel!'],['techfan','loving the live vibe']];
+    const m=pool[Math.floor(Math.random()*pool.length)];
+    current.chat.push(m); if(current.chat.length>40) current.chat.shift(); renderChat();
+  }
+}, 4500);
+
+const hash = location.hash.replace('#','');
+loadChannel(channels.some(c=>c.id===hash)?hash:'launch');
+</script>
 
 <!-- back-to-museum -->
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
-</body></html>
+</body>
+</html>

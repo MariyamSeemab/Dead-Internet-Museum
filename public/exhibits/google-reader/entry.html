@@ -6,165 +6,264 @@
     <title>Google Reader - Your RSS Feed Reader</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: Arial, sans-serif; background: #f7f7f7; overflow: hidden; }
+        body { font-family: Arial, sans-serif; background: #f7f7f7; color:#222; }
         .reader-container { width: 100%; height: 100vh; display: flex; flex-direction: column; }
-        .header { background: linear-gradient(to bottom, #d84a38, #c03221); color: white; padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
-        .logo { font-size: 24px; font-weight: bold; display: flex; align-items: center; gap: 10px; }
-        .search-bar { flex: 1; max-width: 500px; margin: 0 20px; }
-        .search-input { width: 100%; padding: 8px; border: none; border-radius: 3px; }
-        .nav { display: flex; gap: 15px; color: white; }
-        .nav-link { cursor: pointer; padding: 5px 10px; border-radius: 3px; }
-        .nav-link:hover { background: rgba(255,255,255,0.2); }
-        .main-content { flex: 1; display: flex; overflow: hidden; }
-        .sidebar { width: 250px; background: #f0f0f0; border-right: 1px solid #ddd; overflow-y: auto; }
+        .header { background: linear-gradient(to bottom, #d84a38, #c03221); color: white; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap:12px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); flex-wrap:wrap; }
+        .logo { font-size: 24px; font-weight: bold; display: flex; align-items: center; gap: 10px; cursor:pointer; white-space:nowrap; }
+        .search-bar { flex: 1; max-width: 520px; min-width:180px; display:flex; gap:6px; }
+        .search-input { width: 100%; padding: 8px; border: none; border-radius: 3px; font:13px Arial; }
+        .search-bar button,.toolbar-btn,.small-btn { background: white; border: 1px solid #ddd; padding: 6px 12px; border-radius: 3px; cursor: pointer; font-size: 12px; font-family:Arial; }
+        .search-bar button { border:none; }
+        .toolbar-btn:hover,.small-btn:hover { background: #f0f0f0; }
+        .nav { display: flex; gap: 8px; color: white; flex-wrap:wrap; }
+        .nav-link { cursor: pointer; padding: 6px 10px; border-radius: 3px; font-size:13px; user-select:none; }
+        .nav-link:hover,.nav-link.active { background: rgba(255,255,255,0.2); }
+        .toolbar { background: #f9f9f9; padding: 10px 16px; border-bottom: 1px solid #ddd; display: flex; gap: 8px; flex-wrap:wrap; align-items:center; }
+        .toolbar .spacer { flex:1; }
+        .status { font-size:12px; color:#666; }
+        .main-content { flex: 1; display: flex; overflow: hidden; min-height:0; }
+        .sidebar { width: 250px; background: #f0f0f0; border-right: 1px solid #ddd; overflow-y: auto; flex:0 0 250px; }
         .feed-list { padding: 10px; }
-        .feed-category { font-weight: bold; padding: 8px 10px; color: #333; cursor: pointer; }
-        .feed-item { padding: 8px 15px; cursor: pointer; font-size: 13px; display: flex; justify-content: space-between; align-items: center; }
+        .feed-category { font-weight: bold; padding: 8px 10px; color: #333; font-size:12px; text-transform:uppercase; letter-spacing:.3px; }
+        .feed-item { padding: 8px 12px; cursor: pointer; font-size: 13px; display: flex; justify-content: space-between; align-items: center; border-radius:3px; gap:8px; }
         .feed-item:hover { background: #e0e0e0; }
-        .feed-item.unread { font-weight: bold; }
-        .unread-count { background: #d84a38; color: white; padding: 2px 6px; border-radius: 10px; font-size: 11px; }
-        .article-list { width: 350px; background: white; border-right: 1px solid #ddd; overflow-y: auto; }
-        .article { padding: 15px; border-bottom: 1px solid #eee; cursor: pointer; }
+        .feed-item.active { background:#fff; box-shadow:inset 3px 0 0 #d84a38; }
+        .feed-item .name { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+        .unread-count { background: #d84a38; color: white; padding: 2px 6px; border-radius: 10px; font-size: 11px; min-width:22px; text-align:center; }
+        .unread-count.zero { background:#bbb; }
+        .article-list { width: 360px; background: white; border-right: 1px solid #ddd; overflow-y: auto; flex:0 0 360px; }
+        .article { padding: 14px 15px; border-bottom: 1px solid #eee; cursor: pointer; }
         .article:hover { background: #f9f9f9; }
-        .article.unread { background: #fffacd; }
-        .article-title { font-weight: bold; font-size: 14px; margin-bottom: 5px; }
-        .article-meta { font-size: 11px; color: #666; margin-bottom: 5px; }
-        .article-snippet { font-size: 12px; color: #333; }
-        .article-view { flex: 1; background: white; overflow-y: auto; padding: 30px; }
-        .article-full-title { font-size: 24px; font-weight: bold; margin-bottom: 10px; }
-        .article-full-meta { color: #666; font-size: 12px; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid #eee; }
-        .article-content { line-height: 1.6; }
-        .toolbar { background: #f9f9f9; padding: 10px 20px; border-bottom: 1px solid #ddd; display: flex; gap: 10px; }
-        .toolbar-btn { background: white; border: 1px solid #ddd; padding: 6px 12px; border-radius: 3px; cursor: pointer; font-size: 12px; }
-        .toolbar-btn:hover { background: #f0f0f0; }
-        .rip-banner { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(0,0,0,0.9); color: white; padding: 40px; border-radius: 10px; text-align: center; display: none; z-index: 1000; }
-        .rip-banner.show { display: block; }
+        .article.selected { background:#eef6ff; }
+        .article.unread .article-title { font-weight: bold; }
+        .article.unread { background: #fffdf0; }
+        .article.selected.unread { background:#eef6ff; }
+        .article-title { font-size: 14px; margin-bottom: 5px; line-height:1.35; }
+        .article-meta { font-size: 11px; color: #666; margin-bottom: 5px; display:flex; gap:8px; flex-wrap:wrap; }
+        .article-snippet { font-size: 12px; color: #444; line-height:1.45; }
+        .star { color:#ccc; font-size:14px; margin-left:auto; }
+        .star.on { color:#f5b400; }
+        .article-view { flex: 1; background: white; overflow-y: auto; padding: 28px; min-width:0; }
+        .article-full-title { font-size: 28px; font-weight: bold; margin-bottom: 10px; line-height:1.25; }
+        .article-full-meta { color: #666; font-size: 12px; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid #eee; display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+        .article-content { line-height: 1.75; font-size:14px; }
+        .article-content p { margin-bottom: 14px; }
+        .view-actions { display:flex; gap:8px; margin: 0 0 16px; flex-wrap:wrap; }
+        .empty { padding:30px 20px; color:#666; font-size:13px; line-align:center; line-height:1.6; text-align:center; }
+        .panel { background:#fff; border:1px solid #ddd; padding:12px; margin:10px; border-radius:4px; }
+        .panel h4 { font-size:13px; margin-bottom:8px; }
+        .panel input { width:100%; padding:7px; border:1px solid #ccc; border-radius:3px; font:12px Arial; margin-bottom:8px; }
+        .panel .row { display:flex; gap:6px; }
+        .panel .row button { flex:1; }
+        .rip-banner { position: fixed; inset:0; background: rgba(0,0,0,0.72); display: none; align-items:center; justify-content:center; z-index: 1000; padding:20px; }
+        .rip-banner.show { display: flex; }
+        .rip-card { background: #1f1f1f; color: white; padding: 34px; border-radius: 10px; text-align: center; max-width:480px; width:100%; }
+        .toast { position:fixed; bottom:18px; right:18px; background:#333; color:#fff; padding:10px 14px; border-radius:4px; font-size:12px; opacity:0; transform:translateY(8px); transition:.2s; z-index:1200; }
+        .toast.show { opacity:1; transform:none; }
+        .mobile-toggle { display:none; }
+        @media (max-width: 980px) {
+            .article-view { padding:20px; }
+            .article-list { width:320px; flex-basis:320px; }
+        }
+        @media (max-width: 760px) {
+            body { overflow:auto; }
+            .reader-container { height:auto; min-height:100vh; }
+            .main-content { flex-direction:column; overflow:visible; }
+            .sidebar,.article-list,.article-view { width:auto; flex:none; max-height:none; border-right:none; border-bottom:1px solid #ddd; }
+            .sidebar { max-height:220px; }
+            .article-list { max-height:320px; }
+            .mobile-toggle { display:inline-flex; }
+            .header { padding-top:56px; }
+        }
     </style>
 </head>
 <body>
     <div class="reader-container">
         <div class="header">
-            <div class="logo">📰 Google Reader</div>
-            <div class="search-bar"><input type="text" class="search-input" placeholder="Search feeds..."></div>
+            <div class="logo" onclick="setView('all')">📰 Google Reader</div>
+            <div class="search-bar">
+                <input type="text" class="search-input" id="searchInput" placeholder="Search feeds..." aria-label="Search feeds">
+                <button onclick="applySearch()">Search</button>
+            </div>
             <div class="nav">
-                <div class="nav-link">Home</div>
-                <div class="nav-link">All items (247)</div>
-                <div class="nav-link">Starred</div>
+                <div class="nav-link active" data-view="all" onclick="setView('all')">Home</div>
+                <div class="nav-link" data-view="unread" onclick="setView('unread')">All items (<span id="allUnread">0</span>)</div>
+                <div class="nav-link" data-view="starred" onclick="setView('starred')">Starred</div>
                 <div class="nav-link" onclick="showRIP()">Settings</div>
             </div>
         </div>
         <div class="toolbar">
-            <button class="toolbar-btn">↻ Refresh</button>
+            <button class="toolbar-btn" onclick="refreshFeeds()">↻ Refresh</button>
             <button class="toolbar-btn" onclick="markAllRead()">✓ Mark all as read</button>
-            <button class="toolbar-btn">⭐ Star</button>
-            <button class="toolbar-btn">Share</button>
-            <button class="toolbar-btn">+ Subscribe</button>
+            <button class="toolbar-btn" onclick="toggleStarCurrent()">⭐ Star</button>
+            <button class="toolbar-btn" onclick="shareCurrent()">Share</button>
+            <button class="toolbar-btn" onclick="toggleSubscribe()">+ Subscribe</button>
+            <span class="spacer"></span>
+            <span class="status" id="statusText">Ready</span>
         </div>
         <div class="main-content">
-            <div class="sidebar">
-                <div class="feed-list">
-                    <div class="feed-category">📂 Subscriptions (38)</div>
-                    <div class="feed-item unread" onclick="loadFeed('tech')">
-                        <span>🔧 TechCrunch</span><span class="unread-count">24</span>
+            <aside class="sidebar">
+                <div class="feed-list" id="feedList"></div>
+                <div class="panel" id="subscribePanel" style="display:none">
+                    <h4>Add a subscription</h4>
+                    <input id="subName" type="text" placeholder="Feed name (e.g. Hacker News)">
+                    <input id="subUrl" type="text" placeholder="URL (optional)">
+                    <div class="row">
+                        <button class="small-btn" onclick="addSubscription()">Add</button>
+                        <button class="small-btn" onclick="toggleSubscribe()">Cancel</button>
                     </div>
-                    <div class="feed-item unread" onclick="loadFeed('verge')">
-                        <span>📱 The Verge</span><span class="unread-count">18</span>
-                    </div>
-                    <div class="feed-item unread" onclick="loadFeed('ars')">
-                        <span>💻 Ars Technica</span><span class="unread-count">15</span>
-                    </div>
-                    <div class="feed-item" onclick="loadFeed('wired')"><span>🌐 Wired</span></div>
-                    <div class="feed-item unread" onclick="loadFeed('engadget')">
-                        <span>⚡ Engadget</span><span class="unread-count">12</span>
-                    </div>
-                    <div class="feed-category">📂 Blogs (12)</div>
-                    <div class="feed-item unread" onclick="loadFeed('blog1')">
-                        <span>✍️ Daring Fireball</span><span class="unread-count">3</span>
-                    </div>
-                    <div class="feed-item unread" onclick="loadFeed('blog2')">
-                        <span>📝 Kottke.org</span><span class="unread-count">5</span>
-                    </div>
-                    <div class="feed-category">📂 Comics (8)</div>
-                    <div class="feed-item unread" onclick="loadFeed('xkcd')">
-                        <span>🎨 xkcd</span><span class="unread-count">1</span>
-                    </div>
-                    <div class="feed-item" onclick="loadFeed('dino')"><span>🦖 Dinosaur Comics</span></div>
                 </div>
-            </div>
-            <div class="article-list" id="articleList">
-                <div class="article unread" onclick="showArticle(0)">
-                    <div class="article-title">Google Announces Revolutionary New Product</div>
-                    <div class="article-meta">TechCrunch • 2 hours ago</div>
-                    <div class="article-snippet">In a surprise announcement today, Google revealed...</div>
-                </div>
-                <div class="article unread" onclick="showArticle(1)">
-                    <div class="article-title">The Future of Mobile Computing</div>
-                    <div class="article-meta">The Verge • 4 hours ago</div>
-                    <div class="article-snippet">As smartphones continue to evolve, we're seeing...</div>
-                </div>
-                <div class="article unread" onclick="showArticle(2)">
-                    <div class="article-title">Why RSS Still Matters in 2013</div>
-                    <div class="article-meta">Ars Technica • 6 hours ago</div>
-                    <div class="article-snippet">Despite the rise of social media, RSS feeds remain...</div>
-                </div>
-                <div class="article unread" onclick="showArticle(3)">
-                    <div class="article-title">Breaking: Google Reader Shutting Down July 1st</div>
-                    <div class="article-meta">Multiple Sources • 1 day ago</div>
-                    <div class="article-snippet">Google has announced it will shut down Google Reader...</div>
-                </div>
-                <div class="article" onclick="showArticle(4)">
-                    <div class="article-title">Top 10 Gadgets of 2013</div>
-                    <div class="article-meta">Engadget • 2 days ago</div>
-                    <div class="article-snippet">We've rounded up the best tech products released...</div>
-                </div>
-            </div>
-            <div class="article-view" id="articleView">
-                <div class="article-full-title">Google Announces Revolutionary New Product</div>
-                <div class="article-full-meta">From TechCrunch • Posted 2 hours ago • By Sarah Tech</div>
-                <div class="article-content">
-                    <p>In a surprise announcement today, Google revealed a revolutionary new product that promises to change how we interact with technology.</p>
-                    <p style="margin-top: 15px;">The product, codenamed "Project Innovation," combines cutting-edge artificial intelligence with intuitive design to create an experience unlike anything we've seen before.</p>
-                    <p style="margin-top: 15px;">"We're incredibly excited about this launch," said a Google spokesperson. "This represents years of research and development, and we believe it will fundamentally transform the industry."</p>
-                    <p style="margin-top: 15px;">The announcement comes at a time when Google is facing increased competition from rivals in various markets. Industry analysts suggest this could be a game-changer for the company's future strategy.</p>
-                    <p style="margin-top: 15px;">More details are expected to be revealed at Google I/O next month. Stay tuned for updates as this story develops.</p>
-                </div>
-            </div>
+            </aside>
+            <section class="article-list" id="articleList"></section>
+            <section class="article-view" id="articleView"></section>
         </div>
     </div>
-    <div class="rip-banner" id="ripBanner">
-        <h1 style="font-size: 48px; margin-bottom: 20px;">💔</h1>
-        <h2>Google Reader Discontinued</h2>
-        <p style="margin-top: 15px;">July 1, 2013 - A piece of internet history died</p>
-        <p style="margin-top: 10px; font-size: 14px;">Killed by Google as part of "spring cleaning"</p>
-        <button class="toolbar-btn" style="margin-top: 20px;" onclick="hideRIP()">Close</button>
+    <div class="rip-banner" id="ripBanner" onclick="if(event.target===this)hideRIP()">
+        <div class="rip-card">
+            <h1 style="font-size: 48px; margin-bottom: 16px;">💔</h1>
+            <h2>Google Reader Discontinued</h2>
+            <p style="margin-top: 15px;">July 1, 2013 - A piece of internet history died</p>
+            <p style="margin-top: 10px; font-size: 14px; color:#ccc;">Killed by Google as part of "spring cleaning." The RSS faithful never forgot.</p>
+            <div style="margin-top:18px;font-size:13px;color:#ddd;line-height:1.6">Settings in this exhibit: <b>Compact mode</b> is off, <b>Keyboard shortcuts</b> are on, <b>Grief</b> is eternal.</div>
+            <button class="toolbar-btn" style="margin-top: 20px;" onclick="hideRIP()">Close</button>
+        </div>
     </div>
+    <div class="toast" id="toast"></div>
+
     <script>
-        function showArticle(index) {
-            const articles = [
-                { title: 'Google Announces Revolutionary New Product', source: 'TechCrunch', time: '2 hours ago', author: 'Sarah Tech', content: 'In a surprise announcement today, Google revealed a revolutionary new product that promises to change how we interact with technology...' },
-                { title: 'The Future of Mobile Computing', source: 'The Verge', time: '4 hours ago', author: 'John Mobile', content: 'As smartphones continue to evolve, we\'re seeing unprecedented innovation in mobile computing. The latest devices feature...' },
-                { title: 'Why RSS Still Matters in 2013', source: 'Ars Technica', time: '6 hours ago', author: 'RSS Advocate', content: 'Despite the rise of social media, RSS feeds remain the best way to curate your personal news experience. Here\'s why...' },
-                { title: 'Breaking: Google Reader Shutting Down July 1st', source: 'Multiple Sources', time: '1 day ago', author: 'Various', content: 'Google has announced it will shut down Google Reader on July 1, 2013. The news has shocked millions of users who rely on the service daily. "We know Reader has a devoted following," Google said, but usage has declined. Alternatives like Feedly and The Old Reader are seeing massive user migrations.' }
-            ];
-            const article = articles[index] || articles[0];
-            document.getElementById('articleView').innerHTML = `
-                <div class="article-full-title">${article.title}</div>
-                <div class="article-full-meta">From ${article.source} • Posted ${article.time} • By ${article.author}</div>
-                <div class="article-content"><p>${article.content}</p></div>
-            `;
-            document.querySelectorAll('.article')[index].classList.remove('unread');
+    (() => {
+        const $ = id => document.getElementById(id);
+        const state = {
+            view: 'all', feed: 'all', query: '', selectedId: null,
+            feeds: [
+                {id:'tech', name:'🔧 TechCrunch', cat:'Subscriptions'},
+                {id:'verge', name:'📱 The Verge', cat:'Subscriptions'},
+                {id:'ars', name:'💻 Ars Technica', cat:'Subscriptions'},
+                {id:'wired', name:'🌐 Wired', cat:'Subscriptions'},
+                {id:'engadget', name:'⚡ Engadget', cat:'Subscriptions'},
+                {id:'df', name:'✍️ Daring Fireball', cat:'Blogs'},
+                {id:'kottke', name:'📝 Kottke.org', cat:'Blogs'},
+                {id:'xkcd', name:'🎨 xkcd', cat:'Comics'},
+                {id:'dino', name:'🦖 Dinosaur Comics', cat:'Comics'}
+            ],
+            articles: [
+                {id:'a1', feed:'tech', source:'TechCrunch', author:'Sarah Tech', time:'2 hours ago', title:'Google Announces Revolutionary New Product', snippet:'In a surprise announcement today, Google revealed...', content:['In a surprise announcement today, Google revealed a revolutionary new product that promises to change how we interact with technology.','The product, codenamed "Project Innovation," combines cutting-edge artificial intelligence with intuitive design to create an experience unlike anything we\'ve seen before.','"We\'re incredibly excited about this launch," said a Google spokesperson. "This represents years of research and development."'], unread:true, starred:false},
+                {id:'a2', feed:'verge', source:'The Verge', author:'John Mobile', time:'4 hours ago', title:'The Future of Mobile Computing', snippet:'As smartphones continue to evolve, we\'re seeing...', content:['As smartphones continue to evolve, we\'re seeing unprecedented innovation in mobile computing. The latest devices feature faster processors, better cameras, and smarter software.','The line between phone and computer keeps blurring. For many people, a pocket device is already the primary screen.'], unread:true, starred:false},
+                {id:'a3', feed:'ars', source:'Ars Technica', author:'RSS Advocate', time:'6 hours ago', title:'Why RSS Still Matters in 2013', snippet:'Despite the rise of social media, RSS feeds remain...', content:['Despite the rise of social media, RSS feeds remain the best way to curate your personal news experience.','RSS gives you control: no algorithmic feed, no missing posts, just the sources you chose in chronological order.','For power users, that control is everything.'], unread:true, starred:true},
+                {id:'a4', feed:'tech', source:'Multiple Sources', author:'Various', time:'1 day ago', title:'Breaking: Google Reader Shutting Down July 1st', snippet:'Google has announced it will shut down Google Reader...', content:['Google has announced it will shut down Google Reader on July 1, 2013. The news has shocked millions of users who rely on the service daily.','"We know Reader has a devoted following," Google said, but usage has declined. Alternatives like Feedly and The Old Reader are seeing massive user migrations.','The shutdown became a symbol of the fragile relationship between users and free cloud services.'], unread:true, starred:false},
+                {id:'a5', feed:'engadget', source:'Engadget', author:'Gadget Team', time:'2 days ago', title:'Top 10 Gadgets of 2013', snippet:'We\'ve rounded up the best tech products released...', content:['We\'ve rounded up the best tech products released this year, from smartwatches to tiny cameras.','The theme of 2013: everything is connected, and everything wants a notification permission.'], unread:false, starred:false},
+                {id:'a6', feed:'wired', source:'Wired', author:'Elena North', time:'3 hours ago', title:'The Quiet Art of Information Diets', snippet:'A growing number of readers are pruning their feeds...', content:['A growing number of readers are pruning their feeds to reduce noise and reclaim attention.','The trick is not subscribing to everything. The trick is subscribing to what you actually want to read.'], unread:true, starred:false},
+                {id:'a7', feed:'df', source:'Daring Fireball', author:'John Gruber', time:'5 hours ago', title:'On Taste and Tools', snippet:'Good tools get out of the way...', content:['Good tools get out of the way. The best software feels inevitable after you use it.','Reader was one of those tools: simple, fast, and built around the user.'], unread:true, starred:false},
+                {id:'a8', feed:'kottke', source:'Kottke.org', author:'Jason Kottke', time:'1 day ago', title:'Links Worth Your Time', snippet:'A handful of curiosities from around the web...', content:['A handful of curiosities from around the web, collected with care.','The old web was full of personal curators. RSS made them easy to follow.'], unread:false, starred:false},
+                {id:'a9', feed:'xkcd', source:'xkcd', author:'Randall', time:'3 days ago', title:'Compiling', snippet:'My code\'s compiling.', content:['"My code\'s compiling."','"Can you do anything?"','"I\'m checking the internet while I wait."','A timeless ritual for developers everywhere.'], unread:true, starred:false},
+                {id:'a10', feed:'dino', source:'Dinosaur Comics', author:'T-Rex', time:'4 days ago', title:'T-Rex Discovers Feeds', snippet:'T-Rex has opinions about syndicated content...', content:['T-Rex: I LOVE READING EVERYTHING EVERYONE WRITES!','Utahraptor: That sounds exhausting.','T-Rex: THEN I WILL INVENT A SYSTEM THAT BRINGS IT ALL TO ME!','And thus, the vibes of RSS were born.'], unread:false, starred:false}
+            ]
+        };
+
+        function esc(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+        function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('show'),1800); }
+        function unreadForFeed(feedId){ return state.articles.filter(a=>a.feed===feedId && a.unread).length; }
+        function totalUnread(){ return state.articles.filter(a=>a.unread).length; }
+
+        function visibleArticles(){
+            let list = state.articles.slice();
+            if(state.view==='unread') list = list.filter(a=>a.unread);
+            if(state.view==='starred') list = list.filter(a=>a.starred);
+            if(state.feed!=='all') list = list.filter(a=>a.feed===state.feed);
+            const q = state.query.toLowerCase().trim();
+            if(q) list = list.filter(a => (a.title+a.snippet+a.source+a.content.join(' ')).toLowerCase().includes(q));
+            return list;
         }
-        function markAllRead() {
-            document.querySelectorAll('.article').forEach(a => a.classList.remove('unread'));
-            document.querySelectorAll('.unread-count').forEach(c => c.textContent = '0');
-            alert('All items marked as read!');
+
+        function renderFeeds(){
+            const cats = [...new Set(state.feeds.map(f=>f.cat))];
+            let html = `<div class="feed-item ${state.feed==='all'?'active':''}" onclick="selectFeed('all')"><span class="name">📥 All items</span><span class="unread-count ${totalUnread()?'' : 'zero'}">${totalUnread()}</span></div>`;
+            cats.forEach(cat=>{
+                html += `<div class="feed-category">📂 ${esc(cat)}</div>`;
+                state.feeds.filter(f=>f.cat===cat).forEach(f=>{
+                    const c = unreadForFeed(f.id);
+                    html += `<div class="feed-item ${state.feed===f.id?'active':''}" onclick="selectFeed('${f.id}')"><span class="name">${esc(f.name)}</span><span class="unread-count ${c?'':'zero'}">${c}</span></div>`;
+                });
+            });
+            $('feedList').innerHTML = html;
+            $('allUnread').textContent = totalUnread();
         }
-        function loadFeed(feed) { alert('Loading ' + feed + ' feed...'); }
-        function showRIP() { document.getElementById('ripBanner').classList.add('show'); }
-        function hideRIP() { document.getElementById('ripBanner').classList.remove('show'); }
+
+        function renderArticles(){
+            const list = visibleArticles();
+            if(!list.length){ $('articleList').innerHTML = '<div class="empty">No articles match this view.<br>Try another feed, search, or refresh.</div>'; $('articleView').innerHTML = '<div class="empty">Select an article to read.</div>'; state.selectedId=null; return; }
+            if(!state.selectedId || !list.find(a=>a.id===state.selectedId)) state.selectedId = list[0].id;
+            $('articleList').innerHTML = list.map(a=>`
+                <div class="article ${a.unread?'unread':''} ${a.id===state.selectedId?'selected':''}" onclick="openArticle('${a.id}')">
+                    <div style="display:flex;gap:8px;align-items:flex-start"><div style="flex:1;min-width:0">
+                        <div class="article-title">${esc(a.title)}</div>
+                        <div class="article-meta"><span>${esc(a.source)}</span><span>•</span><span>${esc(a.time)}</span></div>
+                        <div class="article-snippet">${esc(a.snippet)}</div>
+                    </div><div class="star ${a.starred?'on':''}" title="Starred">${a.starred?'★':'☆'}</div></div>
+                </div>`).join('');
+            renderReader();
+        }
+
+        function renderReader(){
+            const a = state.articles.find(x=>x.id===state.selectedId);
+            if(!a){ $('articleView').innerHTML = '<div class="empty">Select an article to read.</div>'; return; }
+            $('articleView').innerHTML = `
+                <div class="view-actions">
+                    <button class="small-btn" onclick="toggleStarCurrent()">${a.starred?'★ Unstar':'☆ Star'}</button>
+                    <button class="small-btn" onclick="toggleReadCurrent()">${a.unread?'Mark as read':'Mark as unread'}</button>
+                    <button class="small-btn" onclick="shareCurrent()">Share</button>
+                    <button class="small-btn" onclick="openOriginal('${a.id}')">Open original</button>
+                </div>
+                <div class="article-full-title">${esc(a.title)}</div>
+                <div class="article-full-meta"><span>From ${esc(a.source)}</span><span>•</span><span>Posted ${esc(a.time)}</span><span>•</span><span>By ${esc(a.author)}</span></div>
+                <div class="article-content">${a.content.map(p=>`<p>${esc(p)}</p>`).join('')}</div>`;
+        }
+
+        window.selectFeed = (id) => { state.feed=id; state.selectedId=null; renderFeeds(); renderArticles(); $('statusText').textContent = id==='all'?'All feeds':('Feed: '+(state.feeds.find(f=>f.id===id)?.name||id)); };
+        window.openArticle = (id) => { state.selectedId=id; const a=state.articles.find(x=>x.id===id); if(a) a.unread=false; renderFeeds(); renderArticles(); };
+        window.setView = (view) => {
+            state.view=view; state.selectedId=null;
+            document.querySelectorAll('.nav-link[data-view]').forEach(n=>n.classList.toggle('active', n.dataset.view===view));
+            renderArticles();
+            $('statusText').textContent = view==='all'?'Home':view==='unread'?'All unread items':'Starred items';
+        };
+        window.applySearch = () => { state.query = $('searchInput').value; state.selectedId=null; renderArticles(); $('statusText').textContent = state.query ? `Search: "${state.query}"` : 'Ready'; };
+        $('searchInput').addEventListener('keydown', e=>{ if(e.key==='Enter') applySearch(); });
+
+        window.markAllRead = () => { visibleArticles().forEach(a=>a.unread=false); renderFeeds(); renderArticles(); toast('Marked visible items as read'); };
+        window.refreshFeeds = () => {
+            $('statusText').textContent='Refreshing...';
+            setTimeout(()=>{
+                const feed = state.feed==='all' ? state.feeds[Math.floor(Math.random()*state.feeds.length)] : state.feeds.find(f=>f.id===state.feed);
+                if(feed){
+                    const nid = 'n'+Date.now();
+                    state.articles.unshift({id:nid, feed:feed.id, source:feed.name.replace(/^[^\s]+\s/,''), author:'Feed Bot', time:'Just now', title:'Fresh: ' + feed.name.replace(/^[^\s]+\s/,'') + ' update', snippet:'A newly fetched item appeared in your reader...', content:['A newly fetched item appeared in your reader.','In the golden age of RSS, refreshing actually felt rewarding.','This is a simulated refresh to keep the exhibit interactive.'], unread:true, starred:false});
+                }
+                state.selectedId=null; renderFeeds(); renderArticles(); $('statusText').textContent='Feeds refreshed'; toast('1 new item fetched');
+            }, 700);
+        };
+        window.toggleStarCurrent = () => { const a=state.articles.find(x=>x.id===state.selectedId); if(!a) return; a.starred=!a.starred; renderArticles(); renderFeeds(); toast(a.starred?'Starred':'Star removed'); };
+        window.toggleReadCurrent = () => { const a=state.articles.find(x=>x.id===state.selectedId); if(!a) return; a.unread=!a.unread; renderFeeds(); renderArticles(); };
+        window.shareCurrent = () => { const a=state.articles.find(x=>x.id===state.selectedId); if(!a){ toast('No article selected'); return; } const text=a.title+' — '+a.source; if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(()=>toast('Share link copied')).catch(()=>toast('Shared: '+a.title)); } else { toast('Shared: '+a.title); } };
+        window.openOriginal = (id) => { const a=state.articles.find(x=>x.id===id); if(a) toast('Original site: '+a.source+' (simulated)'); };
+
+        window.toggleSubscribe = () => { const p=$('subscribePanel'); p.style.display = p.style.display==='none'?'block':'none'; };
+        window.addSubscription = () => {
+            const name = $('subName').value.trim(); if(!name){ toast('Feed name required'); return; }
+            const id = 'f'+Date.now();
+            state.feeds.push({id,name:'🆕 '+name,cat:'Subscriptions'});
+            state.articles.unshift({id:'a'+Date.now(), feed:id, source:name, author:'Editor', time:'Just now', title:'Welcome to '+name, snippet:'Your new subscription is ready.', content:['Your new subscription is ready.','This simulated feed shows how Reader let you build your own internet front page.'], unread:true, starred:false});
+            $('subName').value=''; $('subUrl').value=''; $('subscribePanel').style.display='none';
+            state.feed=id; state.selectedId=null; renderFeeds(); renderArticles(); toast('Subscribed to '+name);
+        };
+
+        window.showRIP = () => $('ripBanner').classList.add('show');
+        window.hideRIP = () => $('ripBanner').classList.remove('show');
+
+        renderFeeds(); renderArticles();
+    })();
     </script>
 
-<!-- back-to-museum -->
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
 </body>
 </html>

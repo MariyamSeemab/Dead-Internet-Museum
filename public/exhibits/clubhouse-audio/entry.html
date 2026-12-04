@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clubhouse Audio Rooms (2020-2021)</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#efece1;color:#1c1c1c;min-height:100vh;padding:20px}
+.app{max-width:980px;margin:0 auto;display:grid;grid-template-columns:320px 1fr;gap:18px}
+.panel,.phone{background:#f2f0e4;border-radius:28px;box-shadow:0 16px 40px rgba(0,0,0,.12);overflow:hidden}
+.panel{padding:20px}
+.brand{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.brand h1{font-size:28px}.beta{background:#667eea;color:#fff;padding:4px 10px;border-radius:12px;font-size:11px;font-weight:700}
+.search{width:100%;padding:11px 12px;border:1px solid #ddd;border-radius:14px;background:#fff;font:14px inherit;margin-bottom:14px}
+.section{font-size:12px;color:#777;text-transform:uppercase;letter-spacing:.5px;font-weight:700;margin:14px 0 10px}
+.room-card{background:#fff;border-radius:18px;padding:14px;margin-bottom:10px;cursor:pointer;border:2px solid transparent;transition:.2s}
+.room-card:hover,.room-card.active{border-color:#55cd6c}
+.room-card h3{font-size:15px;line-height:1.35;margin-bottom:8px}
+.room-meta{display:flex;gap:12px;font-size:12px;color:#666}
+.create{background:#fff;border-radius:18px;padding:14px;margin-top:14px}
+.create input,.create select{width:100%;padding:10px;border:1px solid #ddd;border-radius:12px;margin-bottom:8px;font:14px inherit}
+.btn{border:none;border-radius:999px;padding:10px 14px;font:700 13px inherit;cursor:pointer}
+.btn.green{background:#55cd6c;color:#fff}.btn.light{background:#fff;color:#333;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.phone{min-height:720px;position:relative}
+.top{padding:20px;display:flex;justify-content:space-between;align-items:center}
+.invite{background:#fff;border:none;padding:8px 14px;border-radius:20px;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.1);cursor:pointer}
+.room{background:#fff;margin:0 16px 16px;border-radius:24px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+.title{font-size:24px;line-height:1.3;margin-bottom:12px}
+.stats{display:flex;gap:16px;padding:12px 0;border-top:1px solid #f0f0f0;border-bottom:1px solid #f0f0f0;margin-bottom:16px;color:#666;font-size:14px}
+.label{font-size:12px;color:#999;margin:14px 0 10px;text-transform:uppercase;letter-spacing:.5px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.person{text-align:center}
+.avatar{width:72px;height:72px;border-radius:50%;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-size:32px;background:linear-gradient(135deg,#667eea,#764ba2);position:relative;border:3px solid transparent}
+.avatar.speaking{border-color:#55cd6c;animation:pulse 2s infinite}
+.avatar.muted{opacity:.55}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.mic{position:absolute;right:-4px;bottom:-4px;width:24px;height:24px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.name{font-size:12px;font-weight:600}.role{font-size:11px;color:#888}
+.listeners{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.listener{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#f093fb,#f5576c);display:flex;align-items:center;justify-content:center}
+.actions{padding:16px;display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap}
+.action{width:58px;height:58px;border-radius:50%;border:none;background:#fff;font-size:24px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.1)}
+.action.leave{background:#e5e5e5}.action.on{background:#ffe066}
+.reactions{display:flex;gap:8px;justify-content:center;padding:0 16px 16px;flex-wrap:wrap}
+.react{border:none;background:#fff;padding:8px 12px;border-radius:999px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.log{margin:0 16px 20px;background:#fff;border-radius:18px;padding:14px;max-height:160px;overflow:auto}
+.log p{font-size:13px;color:#555;padding:6px 0;border-bottom:1px solid #f3f3f3}.log p:last-child{border-bottom:0}
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.88);color:#fff;padding:12px 18px;border-radius:999px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:1000}
+.toast.show{opacity:1}
+.floaters{position:absolute;right:24px;bottom:170px;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.floater{animation:floatUp 1.8s ease-out forwards;font-size:24px}
+@keyframes floatUp{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-90px)}}
+@media (max-width:920px){.app{grid-template-columns:1fr}.phone{min-height:680px}}
+@media (max-width:520px){body{padding:12px}.grid{grid-template-columns:repeat(2,1fr)}.title{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="panel">
+    <div class="brand"><h1>👋 Hallway</h1><span class="beta">BETA</span></div>
+    <input class="search" id="search" placeholder="Find a room or topic">
+    <div class="section">Live Rooms</div>
+    <div id="roomList"></div>
+    <div class="create">
+      <div class="section" style="margin-top:0">Start a Room</div>
+      <input id="newTitle" placeholder="Room title" maxlength="60">
+      <select id="newType"><option value="social">Social</option><option value="tech">Tech</option><option value="art">Art</option></select>
+      <button class="btn green" id="createBtn">Open Room</button>
+    </div>
+  </aside>
+
+  <main class="phone">
+    <div class="top"><div style="font-size:24px">👋 Clubhouse</div><button class="invite" id="inviteBtn">+ Invite</button></div>
+    <div class="room">
+      <div class="title" id="roomTitle"></div>
+      <div class="stats"><span id="roomCount"></span><span id="roomTime"></span><span id="roomTopic"></span></div>
+      <div class="label">Speakers</div>
+      <div class="grid" id="speakers"></div>
+      <div class="label">Listeners</div>
+      <div class="listeners" id="listeners"></div>
+    </div>
+    <div class="actions">
+      <button class="action leave" id="leaveBtn" title="Leave quietly">✌️</button>
+      <button class="action" id="handBtn" title="Raise hand">✋</button>
+      <button class="action" id="micBtn" title="Mute/unmute">🎙️</button>
+    </div>
+    <div class="reactions">
+      <button class="react" data-r="👏">👏</button><button class="react" data-r="🔥">🔥</button><button class="react" data-r="💯">💯</button><button class="react" data-r="😂">😂</button>
+    </div>
+    <div class="log" id="log"></div>
+    <div class="floaters" id="floaters"></div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const rooms=[
+  {id:'r1',title:'The Future of Social Audio and Community Building',topic:'Social',count:1247,mins:42,speakers:[{name:'Sarah',emoji:'🎙️',muted:false},{name:'Mike',emoji:'👨‍💼',muted:false},{name:'Emily',emoji:'👩‍💻',muted:true},{name:'David',emoji:'🧑‍🎨',muted:false}],listeners:['👤','👩','🧑','👨','👱','👩‍🦰','🧔','👩‍🦱']},
+  {id:'r2',title:'Startup Pitch Practice: Give Feedback Live',topic:'Tech',count:312,mins:18,speakers:[{name:'Ava',emoji:'👩‍🚀',muted:false},{name:'Noah',emoji:'🧑‍💻',muted:true},{name:'Priya',emoji:'👩‍💼',muted:false}],listeners:['👨','👩','🧑','👱','🧔']},
+  {id:'r3',title:'Lo-fi Beats, Late Night Design Crits',topic:'Art',count:89,mins:65,speakers:[{name:'Leo',emoji:'🎧',muted:false},{name:'Mina',emoji:'👩‍🎨',muted:false}],listeners:['👩','🧑','👨','👩‍🦰']}
+];
+const state={current:'r1',search:'',hand:false,onStage:false,selfMuted:true,speaking:0,log:[]};
+const $=s=>document.querySelector(s);
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),1800);}
+function current(){return rooms.find(r=>r.id===state.current);}
+function addLog(msg){state.log.unshift(`${new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})} — ${msg}`);state.log=state.log.slice(0,12);renderLog();}
+function renderLog(){$('#log').innerHTML=state.log.map(m=>`<p>${m}</p>`).join('')||'<p>Room activity will appear here.</p>';}
+function renderRooms(){const q=state.search.toLowerCase();const list=rooms.filter(r=>!q||r.title.toLowerCase().includes(q)||r.topic.toLowerCase().includes(q));$('#roomList').innerHTML=list.map(r=>`<div class="room-card ${r.id===state.current?'active':''}" data-id="${r.id}"><h3>${r.title}</h3><div class="room-meta"><span>👥 ${r.count}</span><span>🕐 ${r.mins}m</span><span>${r.topic}</span></div></div>`).join('')||'<div style="color:#777;font-size:13px">No rooms match.</div>';document.querySelectorAll('.room-card').forEach(el=>el.onclick=()=>joinRoom(el.dataset.id));}
+function renderRoom(){
+  const r=current(); if(!r) return;
+  $('#roomTitle').textContent=r.title; $('#roomCount').textContent=`👥 ${r.count}`; $('#roomTime').textContent=`🕐 ${r.mins}m`; $('#roomTopic').textContent=r.topic;
+  const speakers=[...r.speakers];
+  if(state.onStage) speakers.push({name:'You',emoji:'🙋',muted:state.selfMuted,self:true});
+  $('#speakers').innerHTML=speakers.map((s,i)=>`<div class="person"><div class="avatar ${i===state.speaking&&!s.muted?'speaking':''} ${s.muted?'muted':''}">${s.emoji}<div class="mic">${s.muted?'🔇':'🎤'}</div></div><div class="name">${s.name}</div><div class="role">${s.self?'you':'speaker'}</div></div>`).join('');
+  $('#listeners').innerHTML=r.listeners.map(e=>`<div class="listener">${e}</div>`).join('')+`<span style="font-size:13px;color:#888;margin-left:4px">+ ${Math.max(0,r.count-speakers.length-r.listeners.length)} more</span>`;
+  $('#handBtn').classList.toggle('on',state.hand); $('#micBtn').classList.toggle('on',!state.selfMuted && state.onStage); $('#micBtn').textContent=state.selfMuted?'🔇':'🎙️';
+}
+function joinRoom(id){state.current=id;state.hand=false;state.onStage=false;state.selfMuted=true;state.speaking=0;addLog(`Joined "${current().title}".`);renderRooms();renderRoom();}
+$('#search').oninput=e=>{state.search=e.target.value;renderRooms();};
+$('#leaveBtn').onclick=()=>{addLog('You left quietly.');toast('👋 You left the room quietly');};
+$('#handBtn').onclick=()=>{state.hand=!state.hand;addLog(state.hand?'You raised your hand.':'You lowered your hand.');toast(state.hand?'✋ Hand raised':'Hand lowered');renderRoom(); if(state.hand && Math.random()>0.45) setTimeout(promote,1200);};
+function promote(){ if(!state.hand||state.onStage) return; state.hand=false; state.onStage=true; state.selfMuted=false; addLog('Moderators invited you to speak.'); toast('🎉 You’re on stage!'); renderRoom(); }
+$('#micBtn').onclick=()=>{ if(!state.onStage){toast('Raise your hand to join the stage'); return;} state.selfMuted=!state.selfMuted; addLog(state.selfMuted?'You muted your mic.':'You unmuted your mic.'); renderRoom(); };
+$('#inviteBtn').onclick=()=>{current().count++; addLog('You invited a friend to the room.'); toast('Invite sent'); renderRooms(); renderRoom(); };
+$('#createBtn').onclick=()=>{const title=$('#newTitle').value.trim(); if(!title){toast('Add a room title');return;} const topic=$('#newType').value; const room={id:'r'+Date.now(),title,topic:topic[0].toUpperCase()+topic.slice(1),count:1,mins:0,speakers:[{name:'You',emoji:'🙋',muted:false}],listeners:['👤','👩']}; rooms.unshift(room); $('#newTitle').value=''; state.current=room.id; state.onStage=true; state.selfMuted=false; addLog(`Created room "${title}".`); renderRooms(); renderRoom(); toast('Room is live'); };
+document.querySelectorAll('.react').forEach(b=>b.onclick=()=>{const f=document.createElement('div');f.className='floater';f.textContent=b.dataset.r;$('#floaters').appendChild(f);setTimeout(()=>f.remove(),1800);addLog(`Reaction sent: ${b.dataset.r}`);});
+setInterval(()=>{const r=current(); if(!r) return; const speakers=[...r.speakers]; if(state.onStage) speakers.push({name:'You',muted:state.selfMuted}); state.speaking=(state.speaking+1)%Math.max(1,speakers.length); if(speakers[state.speaking]&&speakers[state.speaking].muted) state.speaking=0; r.mins+=0; renderRoom();},5000);
+setInterval(()=>{rooms.forEach(r=>{r.count=Math.max(3,r.count+Math.floor(Math.random()*5)-2);});renderRooms();renderRoom();},7000);
+addLog('Welcome to Clubhouse hallway.');
+renderRooms();renderRoom();renderLog();
+</script>
+
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

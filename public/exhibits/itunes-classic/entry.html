@@ -5,141 +5,48 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>iTunes 7 - iTunes Store</title>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    font-family: 'Lucida Grande', 'Helvetica Neue', Arial, sans-serif;
-    background: #6d6d6d;
-    font-size: 11px;
-    color: #222;
-    height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .window {
-    width: 960px;
-    height: 620px;
-    background: #d6d6d6;
-    border-radius: 6px;
-    box-shadow: 0 15px 50px rgba(0,0,0,0.6);
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    border: 1px solid #555;
-  }
-  .topbar {
-    height: 70px;
-    background: linear-gradient(#e8e8e8, #b5b5b5);
-    border-bottom: 1px solid #777;
-    display: flex;
-    align-items: center;
-    padding: 0 14px;
-    gap: 14px;
-  }
-  .traffic { display: flex; gap: 6px; position: absolute; margin-top: -46px; }
-  .traffic span { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
-  .traffic .r { background: #ff5f57; } .traffic .y { background: #febc2e; } .traffic .g { background: #28c840; }
-  .transport { display: flex; gap: 6px; align-items: center; }
-  .tbtn {
-    width: 34px; height: 34px; border-radius: 50%;
-    background: linear-gradient(#fdfdfd, #bcbcbc);
-    border: 1px solid #777;
-    font-size: 13px;
-    cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .tbtn.big { width: 42px; height: 42px; font-size: 16px; }
-  .tbtn:active { background: linear-gradient(#bcbcbc, #fdfdfd); }
-  .volume { width: 80px; }
-  .lcd {
-    flex: 1;
-    height: 48px;
-    background: linear-gradient(#f3f6e8, #d9dfc4);
-    border: 1px solid #8a8f78;
-    border-radius: 5px;
-    text-align: center;
-    padding-top: 5px;
-    box-shadow: inset 0 1px 3px rgba(0,0,0,0.3);
-  }
-  .lcd .t { font-weight: bold; font-size: 12px; }
-  .lcd .a { font-size: 11px; color: #444; }
-  .lcd .bar { height: 5px; background: #fff; border: 1px solid #999; margin: 4px 60px 0; border-radius: 3px; overflow: hidden; }
-  .lcd .bar div { height: 100%; width: 0%; background: #555; }
-  .search {
-    width: 160px; padding: 4px 10px; border-radius: 12px;
-    border: 1px solid #888; font-size: 11px;
-  }
-  .body { flex: 1; display: flex; min-height: 0; }
-  .source {
-    width: 170px;
-    background: #d1d8e2;
-    border-right: 1px solid #888;
-    padding: 8px 0;
-    overflow-y: auto;
-  }
-  .source h4 { font-size: 10px; color: #6b7686; padding: 8px 12px 3px; text-transform: uppercase; }
-  .source div { padding: 4px 22px; cursor: pointer; }
-  .source div.sel { background: linear-gradient(#6a97d6, #3d6fb8); color: #fff; font-weight: bold; }
-  .main { flex: 1; background: #fff; overflow-y: auto; position: relative; }
-  .store-head {
-    background: linear-gradient(#5c6a7f, #2e3a4c);
-    color: #fff;
-    padding: 10px 16px;
-    display: flex; justify-content: space-between; align-items: center;
-  }
-  .store-head b { font-size: 16px; }
-  .crumbs span { margin-right: 8px; cursor: pointer; opacity: 0.8; }
-  .crumbs span:hover { opacity: 1; text-decoration: underline; }
-  .banner {
-    margin: 12px 16px;
-    height: 120px;
-    border-radius: 6px;
-    background: linear-gradient(135deg, #1b1b1b, #3a3a3a 60%, #c0c0c0);
-    color: #fff;
-    display: flex; align-items: center; padding: 0 24px;
-    font-size: 22px; font-weight: bold;
-    cursor: pointer;
-  }
-  .banner small { display: block; font-size: 12px; font-weight: normal; opacity: 0.8; }
-  .section-title { margin: 14px 16px 6px; font-size: 13px; font-weight: bold; border-bottom: 1px solid #ccc; padding-bottom: 4px; }
-  .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; padding: 0 16px 16px; }
-  .album { cursor: pointer; text-align: center; }
-  .cover {
-    width: 100%; aspect-ratio: 1;
-    border-radius: 3px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 40px; color: #fff;
-    box-shadow: 0 3px 6px rgba(0,0,0,0.35);
-    -webkit-box-reflect: below 2px linear-gradient(transparent 70%, rgba(255,255,255,0.25));
-  }
-  .album .n { font-weight: bold; margin-top: 16px; }
-  .album .ar { color: #666; }
-  .buy {
-    margin-top: 4px; padding: 2px 8px; font-size: 10px;
-    border: 1px solid #889; border-radius: 9px;
-    background: linear-gradient(#fff, #dde); cursor: pointer;
-  }
-  .buy.owned { background: #e0e0e0; color: #888; cursor: default; }
-  .tracklist { width: 100%; border-collapse: collapse; }
-  .tracklist th { background: linear-gradient(#f4f4f4, #ddd); text-align: left; padding: 4px 8px; border-bottom: 1px solid #aaa; font-weight: normal; }
-  .tracklist td { padding: 3px 8px; }
-  .tracklist tr:nth-child(even) td { background: #edf3fe; }
-  .tracklist tr.playing td { background: #3d6fb8; color: #fff; }
-  .tracklist tr { cursor: default; }
-  .status {
-    height: 26px;
-    background: linear-gradient(#e0e0e0, #b8b8b8);
-    border-top: 1px solid #888;
-    text-align: center;
-    line-height: 26px;
-    color: #333;
-  }
-  .toast {
-    position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
-    background: rgba(0,0,0,0.8); color: #fff; padding: 10px 20px;
-    border-radius: 8px; font-size: 12px; display: none;
-  }
-  .hidden { display: none; }
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Lucida Grande','Helvetica Neue',Arial,sans-serif;background:#6d6d6d;font-size:11px;color:#222;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
+.window{width:min(1020px,100%);height:min(680px,92vh);background:#d6d6d6;border-radius:6px;box-shadow:0 15px 50px rgba(0,0,0,.6);display:flex;flex-direction:column;overflow:hidden;border:1px solid #555}
+.topbar{min-height:70px;background:linear-gradient(#e8e8e8,#b5b5b5);border-bottom:1px solid #777;display:flex;align-items:center;padding:8px 14px;gap:12px;flex-wrap:wrap}
+.transport{display:flex;gap:6px;align-items:center}
+.tbtn{width:34px;height:34px;border-radius:50%;background:linear-gradient(#fdfdfd,#bcbcbc);border:1px solid #777;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.tbtn.big{width:42px;height:42px;font-size:16px}.tbtn:active{background:linear-gradient(#bcbcbc,#fdfdfd)}
+.volume{width:90px;accent-color:#555}
+.lcd{flex:1;min-width:240px;height:52px;background:linear-gradient(#f3f6e8,#d9dfc4);border:1px solid #8a8f78;border-radius:5px;text-align:center;padding-top:5px;box-shadow:inset 0 1px 3px rgba(0,0,0,.3);cursor:pointer}
+.lcd .t{font-weight:bold;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px}
+.lcd .a{font-size:11px;color:#444;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 8px}
+.lcd .bar{height:6px;background:#fff;border:1px solid #999;margin:4px 40px 0;border-radius:3px;overflow:hidden;position:relative}
+.lcd .bar div{height:100%;width:0%;background:#555}
+.search{width:170px;padding:5px 10px;border-radius:12px;border:1px solid #888;font-size:11px}
+.body{flex:1;display:flex;min-height:0}
+.source{width:180px;background:#d1d8e2;border-right:1px solid #888;padding:8px 0;overflow-y:auto}
+.source h4{font-size:10px;color:#6b7686;padding:8px 12px 3px;text-transform:uppercase}
+.source div.item{padding:4px 22px;cursor:pointer}.source div.item.sel{background:linear-gradient(#6a97d6,#3d6fb8);color:#fff;font-weight:bold}
+.main{flex:1;background:#fff;overflow-y:auto;position:relative}
+.store-head{background:linear-gradient(#5c6a7f,#2e3a4c);color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.store-head b{font-size:16px}
+.crumbs span{margin-right:8px;cursor:pointer;opacity:.85}.crumbs span:hover{opacity:1;text-decoration:underline}
+.banner{margin:12px 16px;height:110px;border-radius:6px;background:linear-gradient(135deg,#1b1b1b,#3a3a3a 60%,#c0c0c0);color:#fff;display:flex;align-items:center;padding:0 24px;font-size:22px;font-weight:bold}
+.banner small{display:block;font-size:12px;font-weight:normal;opacity:.8;margin-top:4px}
+.section-title{margin:14px 16px 6px;font-size:13px;font-weight:bold;border-bottom:1px solid #ccc;padding-bottom:4px;display:flex;justify-content:space-between;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;padding:0 16px 16px}
+.album{cursor:pointer;text-align:center}.cover{width:100%;aspect-ratio:1;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:40px;color:#fff;box-shadow:0 3px 6px rgba(0,0,0,.35)}
+.album .n{font-weight:bold;margin-top:8px;font-size:11px}.album .ar{color:#666;font-size:10px}
+.buy{margin-top:4px;padding:2px 8px;font-size:10px;border:1px solid #889;border-radius:9px;background:linear-gradient(#fff,#dde);cursor:pointer}
+.buy.owned{background:#e0e0e0;color:#888;cursor:default}
+.tracklist{width:100%;border-collapse:collapse}.tracklist th{background:linear-gradient(#f4f4f4,#ddd);text-align:left;padding:5px 8px;border-bottom:1px solid #aaa;font-weight:normal;position:sticky;top:0}
+.tracklist td{padding:4px 8px;border-bottom:1px solid #eee}.tracklist tr:nth-child(even) td{background:#edf3fe}
+.tracklist tr.playing td{background:#3d6fb8;color:#fff}.tracklist tr{cursor:default}
+.tracklist tr:hover td{background:#dce8fb}.tracklist tr.playing:hover td{background:#3d6fb8}
+.status{height:28px;background:linear-gradient(#e0e0e0,#b8b8b8);border-top:1px solid #888;text-align:center;line-height:28px;color:#333}
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.85);color:#fff;padding:10px 20px;border-radius:8px;font-size:12px;display:none;z-index:99}
+.hidden{display:none}
+.panel-pad{padding:16px}
+.playlist-card{border:1px solid #ccc;border-radius:6px;padding:10px;margin-bottom:10px;background:#f7f7f7;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.small-btn{padding:4px 10px;border:1px solid #889;border-radius:10px;background:linear-gradient(#fff,#dde);cursor:pointer;font-size:10px}
+@media (max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}.source{width:150px}}
+@media (max-width:680px){body{padding:8px}.window{height:94vh}.body{flex-direction:column}.source{width:100%;border-right:0;border-bottom:1px solid #888;display:flex;overflow-x:auto;padding:6px}.source h4{display:none}.source div.item{white-space:nowrap;padding:6px 10px;border-radius:12px}.grid{grid-template-columns:repeat(2,1fr)}.lcd .bar{margin:4px 12px 0}}
 </style>
 </head>
 <body>
@@ -149,172 +56,88 @@
       <button class="tbtn" onclick="prev()">⏮</button>
       <button class="tbtn big" id="playBtn" onclick="togglePlay()">▶</button>
       <button class="tbtn" onclick="next()">⏭</button>
-      <input type="range" class="volume" min="0" max="100" value="70">
+      <input type="range" class="volume" min="0" max="100" value="70" id="vol" oninput="setVol(this.value)">
     </div>
-    <div class="lcd">
+    <div class="lcd" onclick="seekFromEvent(event)">
       <div class="t" id="lcdTitle">iTunes</div>
       <div class="a" id="lcdArtist">Select a song in your Library</div>
       <div class="bar"><div id="lcdBar"></div></div>
     </div>
-    <input class="search" id="search" placeholder="🔍 Search Store" onkeyup="if(event.key==='Enter')doSearch()">
+    <input class="search" id="search" placeholder="🔍 Search" oninput="doSearch()" onkeydown="if(event.key==='Enter')doSearch()">
   </div>
-
   <div class="body">
     <div class="source">
       <h4>Library</h4>
-      <div id="src-music" onclick="show('library')">🎵 Music</div>
-      <div onclick="toast('No movies in library')">🎬 Movies</div>
-      <div onclick="toast('No TV shows in library')">📺 TV Shows</div>
-      <div onclick="toast('Podcasts: 0 subscriptions')">🎙 Podcasts</div>
+      <div class="item" id="src-music" onclick="show('music')">🎵 Music</div>
+      <div class="item" id="src-movies" onclick="show('movies')">🎬 Movies</div>
+      <div class="item" id="src-podcasts" onclick="show('podcasts')">🎙 Podcasts</div>
       <h4>Store</h4>
-      <div id="src-store" class="sel" onclick="show('store')">🛍 iTunes Store</div>
-      <div id="src-purchased" onclick="show('purchased')">🛒 Purchased</div>
-      <h4>Devices</h4>
-      <div onclick="toast('Syncing iPod... done')">📱 My iPod</div>
+      <div class="item sel" id="src-store" onclick="show('store')">🛍 iTunes Store</div>
+      <div class="item" id="src-purchased" onclick="show('purchased')">🛒 Purchased</div>
       <h4>Playlists</h4>
-      <div onclick="toast('Party Shuffle generated 25 songs')">🔀 Party Shuffle</div>
-      <div onclick="toast('Top 25 Most Played')">⚙ Top 25 Most Played</div>
+      <div class="item" id="src-playlists" onclick="show('playlists')">📂 Playlists</div>
+      <div class="item" onclick="createPlaylistPrompt()">➕ New Playlist</div>
+      <div class="item" onclick="redeemCard()">🎁 Redeem Card</div>
     </div>
-
     <div class="main">
       <div id="view-store">
-        <div class="store-head">
-          <b>iTunes Store</b>
-          <div class="crumbs">
-            <span onclick="toast('Music')">Music</span>
-            <span onclick="toast('Movies')">Movies</span>
-            <span onclick="toast('TV Shows')">TV Shows</span>
-            <span onclick="toast('Podcasts')">Podcasts</span>
-            <span onclick="toast('Account: $' + credit.toFixed(2) + ' credit')">Account</span>
-          </div>
-        </div>
-        <div class="banner" onclick="toast('New this week: 99¢ singles!')">
-          <div>Every song. 99¢.<small>Over 5 million songs. Download, burn, and sync to iPod.</small></div>
-        </div>
-        <div class="section-title">New Releases</div>
+        <div class="store-head"><b>iTunes Store</b><div class="crumbs"><span onclick="toast('Music section')">Music</span><span onclick="toast('Movies section')">Movies</span><span onclick="show('purchased')">Purchased</span><span onclick="toast('Account credit: $'+credit.toFixed(2))">Account</span></div></div>
+        <div class="banner"><div>Every song. 99¢.<small>Over 5 million songs. Download, burn, and sync to iPod.</small></div></div>
+        <div class="section-title"><span>New Releases</span><span style="font-size:11px;color:#666">Credit: $<span id="creditTop">4.95</span></span></div>
         <div class="grid" id="storeGrid"></div>
       </div>
-
-      <div id="view-library" class="hidden">
-        <table class="tracklist">
-          <thead><tr><th></th><th>Name</th><th>Time</th><th>Artist</th><th>Album</th><th>Plays</th></tr></thead>
-          <tbody id="libBody"></tbody>
-        </table>
-      </div>
+      <div id="view-music" class="hidden"><table class="tracklist"><thead><tr><th></th><th>Name</th><th>Time</th><th>Artist</th><th>Album</th><th>Plays</th><th></th></tr></thead><tbody id="libBody"></tbody></table></div>
+      <div id="view-purchased" class="hidden"><div class="panel-pad"><div class="section-title" style="margin:0 0 10px">Purchased</div><div id="purchasedList"></div></div></div>
+      <div id="view-playlists" class="hidden"><div class="panel-pad"><div class="section-title" style="margin:0 0 10px"><span>Playlists</span><button class="small-btn" onclick="createPlaylistPrompt()">New Playlist</button></div><div id="playlistWrap"></div></div></div>
+      <div id="view-movies" class="hidden"><div class="panel-pad"><div class="section-title" style="margin:0 0 10px">Movies</div><p style="color:#666;line-height:1.6">No movies in your library. In classic iTunes, this tab would show rentals and purchases. <button class="small-btn" onclick="toast('Movie store preview unavailable in this exhibit')">Browse Movies</button></p></div></div>
+      <div id="view-podcasts" class="hidden"><div class="panel-pad"><div class="section-title" style="margin:0 0 10px">Podcasts</div><p style="color:#666;line-height:1.6;margin-bottom:10px">Subscribe to podcasts and they appear here.</p><div id="podList"></div></div></div>
     </div>
   </div>
-  <div class="status" id="status">0 songs, 0 minutes, 0 MB</div>
+  <div class="status" id="status">0 songs, 0 minutes, 0.0 MB</div>
 </div>
 <div class="toast" id="toast"></div>
-
 <script>
-const albums = [
-  { n: 'Speed of Sound', ar: 'Coldplay', c: '#2b5876,#4e4376', e: '🎹', len: 288 },
-  { n: 'Hey There Delilah', ar: "Plain White T's", c: '#f7971e,#ffd200', e: '🎸', len: 232 },
-  { n: 'Crazy', ar: 'Gnarls Barkley', c: '#000,#e52d27', e: '🎤', len: 178 },
-  { n: 'Umbrella', ar: 'Rihanna', c: '#141e30,#243b55', e: '☂', len: 275 },
-  { n: 'Viva la Vida', ar: 'Coldplay', c: '#c94b4b,#4b134f', e: '👑', len: 242 },
-  { n: 'Mr. Brightside', ar: 'The Killers', c: '#ff512f,#dd2476', e: '⚡', len: 222 },
-  { n: 'Rehab', ar: 'Amy Winehouse', c: '#232526,#414345', e: '🍸', len: 214 },
-  { n: 'Hips Don\'t Lie', ar: 'Shakira', c: '#11998e,#38ef7d', e: '💃', len: 218 },
-  { n: 'Feel Good Inc.', ar: 'Gorillaz', c: '#373b44,#4286f4', e: '🐵', len: 221 },
-  { n: 'Bleeding Love', ar: 'Leona Lewis', c: '#cb356b,#bd3f32', e: '❤', len: 262 },
+const $=id=>document.getElementById(id);
+const albums=[
+  {n:'Speed of Sound',ar:'Coldplay',c:'#2b5876,#4e4376',e:'🎹',len:288},{n:'Hey There Delilah',ar:"Plain White T's",c:'#f7971e,#ffd200',e:'🎸',len:232},
+  {n:'Crazy',ar:'Gnarls Barkley',c:'#000,#e52d27',e:'🎤',len:178},{n:'Umbrella',ar:'Rihanna',c:'#141e30,#243b55',e:'☂',len:275},
+  {n:'Viva la Vida',ar:'Coldplay',c:'#c94b4b,#4b134f',e:'👑',len:242},{n:'Mr. Brightside',ar:'The Killers',c:'#ff512f,#dd2476',e:'⚡',len:222},
+  {n:'Rehab',ar:'Amy Winehouse',c:'#232526,#414345',e:'🍸',len:214},{n:"Hips Don't Lie",ar:'Shakira',c:'#11998e,#38ef7d',e:'💃',len:218},
+  {n:'Feel Good Inc.',ar:'Gorillaz',c:'#373b44,#4286f4',e:'🐵',len:221},{n:'Bleeding Love',ar:'Leona Lewis',c:'#cb356b,#bd3f32',e:'❤',len:262}
 ];
-let credit = 4.95;
-const library = [];
-let current = -1, playing = false, pos = 0, timer = null;
-
-function fmt(s) { return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
-
-function toast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg; t.style.display = 'block';
-  clearTimeout(t._h); t._h = setTimeout(() => t.style.display = 'none', 1800);
-}
-
-function renderStore(filter = '') {
-  const g = document.getElementById('storeGrid');
-  g.innerHTML = '';
-  albums.forEach((a, i) => {
-    if (filter && !(a.n + a.ar).toLowerCase().includes(filter)) return;
-    const owned = library.some(l => l.i === i);
-    const d = document.createElement('div');
-    d.className = 'album';
-    d.innerHTML = `<div class="cover" style="background:linear-gradient(135deg,${a.c})">${a.e}</div>
-      <div class="n">${a.n}</div><div class="ar">${a.ar}</div>
-      <button class="buy ${owned ? 'owned' : ''}">${owned ? 'PURCHASED' : 'BUY SONG $0.99'}</button>`;
-    d.querySelector('.buy').onclick = () => buy(i);
-    g.appendChild(d);
-  });
-  if (!g.children.length) g.innerHTML = '<p style="padding:10px">No results found in the iTunes Store.</p>';
-}
-
-function buy(i) {
-  if (library.some(l => l.i === i)) return;
-  if (credit < 0.99) { toast('Insufficient credit. Redeem an iTunes Gift Card.'); return; }
-  if (!confirm(`Are you sure you want to buy "${albums[i].n}" for $0.99?`)) return;
-  credit -= 0.99;
-  toast('Downloading "' + albums[i].n + '"...');
-  setTimeout(() => {
-    library.push({ i, plays: 0 });
-    renderStore(); renderLibrary();
-    toast('Download complete. Credit left: $' + credit.toFixed(2));
-  }, 900);
-}
-
-function renderLibrary() {
-  const b = document.getElementById('libBody');
-  b.innerHTML = '';
-  if (!library.length) b.innerHTML = '<tr><td colspan="6" style="padding:20px">Your library is empty. Buy songs in the iTunes Store.</td></tr>';
-  library.forEach((l, idx) => {
-    const a = albums[l.i];
-    const tr = document.createElement('tr');
-    if (idx === current) tr.className = 'playing';
-    tr.innerHTML = `<td>${idx === current && playing ? '🔊' : ''}</td><td>${a.n}</td><td>${fmt(a.len)}</td><td>${a.ar}</td><td>${a.n} - Single</td><td>${l.plays}</td>`;
-    tr.ondblclick = () => playIdx(idx);
-    b.appendChild(tr);
-  });
-  const mins = Math.round(library.reduce((s, l) => s + albums[l.i].len, 0) / 60);
-  document.getElementById('status').textContent = `${library.length} songs, ${mins} minutes, ${(library.length * 3.6).toFixed(1)} MB`;
-}
-
-function show(v) {
-  document.getElementById('view-store').classList.toggle('hidden', v !== 'store');
-  document.getElementById('view-library').classList.toggle('hidden', v === 'store');
-  document.querySelectorAll('.source div').forEach(d => d.classList.remove('sel'));
-  document.getElementById('src-' + (v === 'store' ? 'store' : v === 'purchased' ? 'purchased' : 'music')).classList.add('sel');
-  renderLibrary();
-}
-
-function playIdx(idx) {
-  current = idx; pos = 0; playing = true;
-  library[idx].plays++;
-  tick(); start(); renderLibrary();
-}
-function start() {
-  clearInterval(timer);
-  document.getElementById('playBtn').textContent = '⏸';
-  timer = setInterval(() => { pos++; if (pos >= albums[library[current].i].len) next(); tick(); }, 1000);
-}
-function tick() {
-  if (current < 0) return;
-  const a = albums[library[current].i];
-  document.getElementById('lcdTitle').textContent = a.n;
-  document.getElementById('lcdArtist').textContent = `${a.ar}  —  ${fmt(pos)} / -${fmt(a.len - pos)}`;
-  document.getElementById('lcdBar').style.width = (pos / a.len * 100) + '%';
-}
-function togglePlay() {
-  if (!library.length) { toast('Buy a song first, then double-click it in Music.'); return; }
-  if (current < 0) { playIdx(0); return; }
-  playing = !playing;
-  if (playing) start(); else { clearInterval(timer); document.getElementById('playBtn').textContent = '▶'; }
-  renderLibrary();
-}
-function next() { if (library.length) playIdx((current + 1) % library.length); }
-function prev() { if (library.length) playIdx((current - 1 + library.length) % library.length); }
-function doSearch() { show('store'); renderStore(document.getElementById('search').value.toLowerCase().trim()); }
-
-renderStore(); renderLibrary();
+const podcasts=[{name:'Tech Talk Weekly',sub:false},{name:'Indie Music Hour',sub:false},{name:'2007 News Recap',sub:false}];
+let credit=4.95; const library=[]; let playlists=[{name:'Party Shuffle',items:[]},{name:'Top 25 Most Played',items:[]}];
+let current=-1, playing=false, pos=0, timer=null, view='store', query='';
+function fmt(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+function toast(msg){const t=$('toast');t.textContent=msg;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',1800);}
+function owned(i){return library.some(l=>l.i===i);}
+function renderStore(){const g=$('storeGrid');$('creditTop').textContent=credit.toFixed(2);g.innerHTML='';albums.forEach((a,i)=>{if(query && !(a.n+' '+a.ar).toLowerCase().includes(query))return;const o=owned(i);const d=document.createElement('div');d.className='album';d.innerHTML=`<div class="cover" style="background:linear-gradient(135deg,${a.c})">${a.e}</div><div class="n">${a.n}</div><div class="ar">${a.ar}</div><button class="buy ${o?'owned':''}">${o?'PURCHASED':'BUY SONG $0.99'}</button>`;d.querySelector('.buy').onclick=(e)=>{e.stopPropagation();buy(i);};d.onclick=()=>{if(o){const idx=library.findIndex(l=>l.i===i);show('music');playIdx(idx);}else buy(i);};g.appendChild(d);});if(!g.children.length)g.innerHTML='<p style="padding:10px;color:#666">No results found in the iTunes Store.</p>';}
+function buy(i){if(owned(i)){toast('Already in your library.');return;} if(credit<0.99){toast('Insufficient credit. Redeem an iTunes Gift Card.');return;} if(!confirm(`Buy "${albums[i].n}" for $0.99?`))return; credit-=0.99; toast('Downloading "'+albums[i].n+'"...'); setTimeout(()=>{library.push({i,plays:0,date:new Date().toLocaleDateString()}); renderAll(); toast('Download complete. Credit left: $'+credit.toFixed(2));},700);}
+function renderLibrary(){const b=$('libBody');b.innerHTML='';const items=library.filter(l=>!query|| (albums[l.i].n+' '+albums[l.i].ar).toLowerCase().includes(query)); if(!items.length){b.innerHTML='<tr><td colspan="7" style="padding:20px;color:#666">Your library is empty. Buy songs in the iTunes Store.</td></tr>';updateStatus();return;} library.forEach((l,idx)=>{const a=albums[l.i]; if(query && !(a.n+' '+a.ar).toLowerCase().includes(query))return; const tr=document.createElement('tr'); if(idx===current)tr.className='playing'; tr.innerHTML=`<td>${idx===current&&playing?'🔊':''}</td><td>${a.n}</td><td>${fmt(a.len)}</td><td>${a.ar}</td><td>${a.n} - Single</td><td>${l.plays}</td><td><button class="small-btn" onclick="event.stopPropagation();addToPlaylistPrompt(${idx})">+ Playlist</button></td>`; tr.ondblclick=()=>playIdx(idx); b.appendChild(tr);}); updateStatus();}
+function renderPurchased(){$('purchasedList').innerHTML=library.length?library.map(l=>{const a=albums[l.i];return `<div class="playlist-card"><div><strong>${a.n}</strong><div style="color:#666">${a.ar} · ${l.date||'Purchased'}</div></div><button class="small-btn" onclick="playPurchased(${l.i})">Play</button></div>`;}).join(''):'<p style="color:#666">No purchases yet.</p>';}
+function renderPlaylists(){$('playlistWrap').innerHTML=playlists.map((p,pi)=>`<div class="playlist-card" style="align-items:flex-start;flex-direction:column"><div style="display:flex;justify-content:space-between;width:100%;gap:8px;align-items:center"><strong>${p.name}</strong><div><button class="small-btn" onclick="playPlaylist(${pi})">Play</button> ${pi>1?`<button class="small-btn" onclick="deletePlaylist(${pi})">Delete</button>`:''}</div></div><div style="color:#666;font-size:11px">${p.items.length} songs</div><div style="width:100%;margin-top:6px">${p.items.length?p.items.map(li=>`<div style="padding:4px 0;border-top:1px solid #e1e1e1;display:flex;justify-content:space-between;gap:8px"><span>${albums[library[li].i].n}</span><button class="small-btn" onclick="removeFromPlaylist(${pi},${li})">Remove</button></div>`).join(''):'<div style="color:#888;font-size:11px;margin-top:4px">Empty playlist.</div>'}</div></div>`).join('');}
+function renderPodcasts(){$('podList').innerHTML=podcasts.map((p,i)=>`<div class="playlist-card"><div><strong>${p.name}</strong><div style="color:#666">${p.sub?'Subscribed':'Not subscribed'}</div></div><button class="small-btn" onclick="togglePodcast(${i})">${p.sub?'Unsubscribe':'Subscribe'}</button></div>`).join('');}
+function updateStatus(){const mins=Math.round(library.reduce((s,l)=>s+albums[l.i].len,0)/60);$('status').textContent=`${library.length} songs, ${mins} minutes, ${(library.length*3.6).toFixed(1)} MB`; }
+function show(v){view=v;['store','music','purchased','playlists','movies','podcasts'].forEach(k=>{const el=$('view-'+k); if(el) el.classList.toggle('hidden',k!==v); const src=$('src-'+k); if(src) src.classList.toggle('sel',k===v);}); renderAll();}
+function renderAll(){renderStore();renderLibrary();renderPurchased();renderPlaylists();renderPodcasts();$('creditTop').textContent=credit.toFixed(2);}
+function playIdx(idx){if(idx<0||idx>=library.length)return;current=idx;pos=0;playing=true;library[idx].plays++;syncPlaylists();start();renderLibrary();}
+function playPurchased(albumIdx){const idx=library.findIndex(l=>l.i===albumIdx); if(idx>-1){show('music');playIdx(idx);} }
+function start(){clearInterval(timer);$('playBtn').textContent='⏸';timer=setInterval(()=>{pos++; const len=albums[library[current].i].len; if(pos>=len){next();return;} tick();},1000);tick();}
+function tick(){if(current<0||!library[current]){$('lcdTitle').textContent='iTunes';$('lcdArtist').textContent='Select a song in your Library';$('lcdBar').style.width='0%';return;} const a=albums[library[current].i]; $('lcdTitle').textContent=a.n; $('lcdArtist').textContent=`${a.ar} — ${fmt(pos)} / -${fmt(a.len-pos)} · Vol ${$('vol').value}%`; $('lcdBar').style.width=(pos/a.len*100)+'%';}
+function togglePlay(){if(!library.length){toast('Buy a song first, then double-click it in Music.');return;} if(current<0){playIdx(0);return;} playing=!playing; if(playing) start(); else {clearInterval(timer);$('playBtn').textContent='▶';} renderLibrary();}
+function next(){if(library.length)playIdx((current+1)%library.length);} function prev(){if(library.length)playIdx((current-1+library.length)%library.length);}
+function setVol(v){tick(); if(+v===0) toast('Muted');}
+function seekFromEvent(e){if(current<0)return; const r=e.currentTarget.querySelector('.bar').getBoundingClientRect(); const pct=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)); pos=Math.floor(pct*albums[library[current].i].len); tick();}
+function doSearch(){query=$('search').value.toLowerCase().trim(); if(view!=='store' && view!=='music') show('store'); renderAll();}
+function addToPlaylistPrompt(libIdx){if(playlists.length<2){toast('No custom playlists. Create one first.');return;} const names=playlists.map((p,i)=>`${i}: ${p.name}`).join('\n'); const pick=prompt('Add to which playlist?\n'+names,'0'); if(pick===null)return; const pi=parseInt(pick,10); if(!playlists[pi]){toast('Invalid playlist.');return;} if(!playlists[pi].items.includes(libIdx)) playlists[pi].items.push(libIdx); renderPlaylists(); toast('Added to '+playlists[pi].name);}
+function createPlaylistPrompt(){const name=prompt('Playlist name:','My Playlist'); if(!name)return; playlists.push({name:name.trim().slice(0,40),items:[]}); renderPlaylists(); show('playlists'); toast('Playlist created.');}
+function deletePlaylist(pi){playlists.splice(pi,1);renderPlaylists();}
+function removeFromPlaylist(pi,li){playlists[pi].items=playlists[pi].items.filter(x=>x!==li);renderPlaylists();}
+function playPlaylist(pi){const p=playlists[pi]; if(!p.items.length){toast('Playlist is empty.');return;} show('music'); playIdx(p.items[0]); toast('Playing '+p.name);}
+function syncPlaylists(){playlists[0].items=library.map((_,i)=>i); const top=[...library.map((l,i)=>({i,plays:l.plays}))].sort((a,b)=>b.plays-a.plays).slice(0,25).map(x=>x.i); playlists[1].items=top;}
+function redeemCard(){const code=prompt('Enter iTunes Gift Card code:','ITUNES-2007-FREE'); if(!code)return; credit+=10; renderAll(); toast('Redeemed $10.00. New balance: $'+credit.toFixed(2));}
+function togglePodcast(i){podcasts[i].sub=!podcasts[i].sub; renderPodcasts(); toast((podcasts[i].sub?'Subscribed to ':'Unsubscribed from ')+podcasts[i].name);}
+renderAll(); show('store');
 </script>
 
 <!-- back-to-museum -->

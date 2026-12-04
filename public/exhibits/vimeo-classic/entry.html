@@ -1,32 +1,221 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Vimeo, Video Sharing For You</title>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Vimeo, Video Sharing For You</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}body{background:#e8eff5;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:#374550}
-.hdr{background:linear-gradient(#eaf4fb,#d7e8f4);border-bottom:1px solid #b9d0e5;padding:12px 22px;display:flex;align-items:center;gap:18px}
-.logo{font-size:44px;font-weight:700;color:#1ab7ea;letter-spacing:-2px;text-transform:lowercase}
-.nav a{color:#40545f;text-decoration:none;margin-right:14px;font-size:13px;font-weight:bold}.nav a:hover{color:#1ab7ea}
-.search{margin-left:auto}.search input{padding:7px 10px;border:1px solid #b9cddd;border-radius:3px;width:220px}
-.wrap{max-width:1160px;margin:20px auto;display:grid;grid-template-columns:1fr 320px;gap:18px;padding:0 12px}
-.main,.box{background:#fff;border:1px solid #cfdeea;border-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
-.player{aspect-ratio:16/9;background:#111;display:flex;align-items:center;justify-content:center;position:relative}
-.play{width:78px;height:78px;border-radius:10px;background:rgba(26,183,234,.92);color:#fff;display:flex;align-items:center;justify-content:center;font-size:34px;cursor:pointer}
-.badge{position:absolute;top:12px;right:12px;background:#1ab7ea;color:#fff;font-size:11px;padding:4px 8px;border-radius:3px;font-weight:bold}
-.info{padding:16px}.info h1{font-size:30px;color:#243742;font-weight:500;margin-bottom:6px}.by{font-size:13px;color:#6a7f8d;margin-bottom:12px}
-.by b{color:#1ab7ea}.desc{font-size:14px;line-height:1.6;color:#4f616d}
-.stats{display:flex;gap:14px;padding:12px 16px;border-top:1px solid #e6eef4;font-size:12px;color:#6a7f8d}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#e8eff5;--panel:#fff;--line:#cfdeea;--blue:#1ab7ea;--blue2:#0f9fce;--ink:#374550;--muted:#6a7f8d}
+body{background:var(--bg);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink)}
+a{color:inherit}
+.hdr{background:linear-gradient(#eaf4fb,#d7e8f4);border-bottom:1px solid #b9d0e5;padding:12px 20px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:20}
+.logo{font-size:42px;font-weight:700;color:var(--blue);letter-spacing:-2px;text-transform:lowercase;cursor:pointer;line-height:1}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav button{background:none;border:none;color:#40545f;padding:8px 10px;font-size:13px;font-weight:700;cursor:pointer;border-radius:4px}
+.nav button.active,.nav button:hover{color:var(--blue);background:rgba(26,183,234,.08)}
+.search{margin-left:auto;display:flex;gap:8px}
+.search input{padding:8px 10px;border:1px solid #b9cddd;border-radius:4px;width:240px;font:13px Arial}
+.search button,.btn{background:linear-gradient(#38c8f2,#12aee2);border:1px solid #0f9fce;color:#fff;padding:8px 12px;border-radius:4px;font:700 12px Arial;cursor:pointer}
+.btn.secondary{background:#f7fbfe;color:#35515f;border-color:#bfd4e2}
+.btn:hover,.search button:hover{filter:brightness(.98)}
+.wrap{max-width:1200px;margin:20px auto;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;padding:0 12px 90px}
+.main,.box{background:var(--panel);border:1px solid var(--line);border-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.player-shell{background:#111;position:relative}
+.player{aspect-ratio:16/9;position:relative;overflow:hidden;background:#0a0f14}
+canvas{width:100%;height:100%;display:block}
+.player-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.big-play{width:84px;height:84px;border-radius:12px;background:rgba(26,183,234,.92);color:#fff;display:flex;align-items:center;justify-content:center;font-size:36px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.badge{position:absolute;top:12px;right:12px;background:var(--blue);color:#fff;font-size:11px;padding:4px 8px;border-radius:3px;font-weight:700;z-index:2}
+.controls{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#1b252d;color:#d7e8f1}
+.controls button{background:#2a3945;border:1px solid #415869;color:#fff;width:34px;height:34px;border-radius:4px;cursor:pointer;font-size:14px}
+.controls input[type=range]{flex:1;accent-color:#1ab7ea}
+.time{font:12px Arial;color:#b8ccd8;min-width:88px;text-align:right}
+.vol{width:90px;flex:0 0 90px}
+.info{padding:16px}.info h1{font-size:30px;color:#243742;font-weight:500;margin-bottom:6px}
+.by{font-size:13px;color:var(--muted);margin-bottom:12px}.by b{color:var(--blue);cursor:pointer}
+.desc{font-size:14px;line-height:1.6;color:#4f616d}
+.action-row{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px;border-top:1px solid #e6eef4;border-bottom:1px solid #e6eef4}
+.action-row .stat{margin-left:auto;font:12px Arial;color:#6a7f8d;display:flex;gap:12px;align-items:center}
+.pill.on{background:#e6f8fd;color:#0b86ad;border-color:#9fdcf0}
+.comments{padding:16px}
+.comments h3{font-size:18px;color:#2f4652;margin-bottom:10px}
+.comment-form{display:flex;gap:8px;margin-bottom:14px}
+.comment-form input{flex:1;padding:10px;border:1px solid #bfd4e2;border-radius:4px;font:13px Arial}
+.comment{padding:10px 0;border-top:1px solid #edf3f7}
+.comment b{color:#2d5f75;font-size:13px}
+.comment p{font:13px/1.5 Arial;color:#516570;margin-top:3px}
+.comment .meta{font:11px Arial;color:#8197a5;margin-top:3px}
 .box h3{padding:12px 14px;border-bottom:1px solid #e6eef4;font-size:14px;color:#2f4652}
-.item{padding:10px 14px;border-bottom:1px solid #f0f5f9;font-size:13px}.item:last-child{border:0}
-.th{height:70px;background:linear-gradient(135deg,#cfe8f7,#edf7fd);border-radius:3px;margin-bottom:6px;display:flex;align-items:center;justify-content:center;color:#1ab7ea;font-weight:bold}
-</style></head>
+.item{padding:10px 14px;border-bottom:1px solid #f0f5f9;font-size:13px;cursor:pointer}
+.item:last-child{border:0}.item:hover{background:#f7fbfe}
+.th{height:74px;background:linear-gradient(135deg,#cfe8f7,#edf7fd);border-radius:3px;margin-bottom:6px;display:flex;align-items:center;justify-content:center;color:var(--blue);font-weight:700;position:relative;overflow:hidden}
+.th span{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.65);color:#fff;font-size:10px;padding:2px 5px;border-radius:3px}
+.item.active .th{outline:2px solid var(--blue)}
+.small{font:11px Arial;color:#748895;margin-top:2px}
+.list{max-height:520px;overflow:auto}
+.modal-bg{position:fixed;inset:0;background:rgba(21,36,48,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal-bg.open{display:flex}
+.modal{background:#fff;border-radius:6px;max-width:520px;width:100%;padding:18px;border:1px solid #bfd4e2}
+.modal h2{color:#244456;margin-bottom:10px;font-weight:500}
+.modal label{display:block;font:12px Arial;color:#567;margin:8px 0 4px}
+.modal input,.modal textarea,.modal select{width:100%;padding:9px;border:1px solid #bfd4e2;border-radius:4px;font:13px Arial}
+.modal textarea{min-height:80px;resize:vertical}
+.row{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+.notice{padding:10px 14px;background:#eef9fd;color:#23667f;font:12px Arial;border-bottom:1px solid #d8edf6;display:none}
+.notice.show{display:block}
+@media (max-width:980px){.wrap{grid-template-columns:1fr}.search{margin-left:0;width:100%}.search input{width:100%}.hdr{flex-wrap:wrap}}
+@media (max-width:560px){.logo{font-size:36px}.info h1{font-size:24px}.action-row .stat{margin-left:0;width:100%}.controls{flex-wrap:wrap}.time{min-width:auto}.vol{width:100%;flex:1}}
+</style>
+</head>
 <body>
-<div class="hdr"><div class="logo">vimeo</div><div class="nav"><a href="#">Join</a><a href="#">Log In</a><a href="#">Explore</a><a href="#">Videos</a><a href="#">Channels</a></div><div class="search"><input placeholder="Search videos, people, and more"></div></div>
+<div class="hdr">
+  <div class="logo" id="homeBtn">vimeo</div>
+  <div class="nav" id="nav">
+    <button data-tab="explore" class="active">Explore</button>
+    <button data-tab="uploads">My Uploads</button>
+    <button data-tab="channels">Channels</button>
+  </div>
+  <div class="search"><input id="search" placeholder="Search videos, people, and more"><button id="searchBtn">Search</button></div>
+</div>
 <div class="wrap">
-  <main class="main"><div class="player" id="p"><div class="badge">Staff Pick</div><div class="play" onclick="this.parentNode.innerHTML='<div style=\'color:#fff;text-align:center\'><div style=\'font-size:52px\'>▶</div><div style=\'font-family:Georgia,serif;font-size:24px;margin-top:10px\'>City Lights — A Short Film</div><div style=\'color:#9adcf5;margin-top:6px;font-size:13px\'>Playing in the classic Vimeo player</div></div>'">▶</div></div>
-  <div class="info"><h1>City Lights — A Short Film</h1><div class="by">from <b>indie_filmmaker</b> • 4 years ago • more in <b>Short Films</b></div><div class="desc">A carefully composed short film captured during Vimeo's classic era, when the platform was known for high-quality creative work, staff picks, and a filmmaker-first community.</div></div>
-  <div class="stats"><span>▶ 842,112 plays</span><span>❤ 4,203 likes</span><span>💬 318 comments</span><span>↗ 1,022 shares</span></div></main>
-  <aside><div class="box"><h3>More from this user</h3><div class="item"><div class="th">HD</div>Rainy Window Study</div><div class="item"><div class="th">HD</div>Time-lapse: Skyline</div><div class="item"><div class="th">HD</div>Documentary Teaser</div></div></aside>
+  <main class="main">
+    <div class="notice" id="notice"></div>
+    <div class="player-shell">
+      <div class="badge" id="badge">Staff Pick</div>
+      <div class="player"><canvas id="canvas" width="960" height="540"></canvas><div class="player-overlay" id="overlay"><div class="big-play">▶</div></div></div>
+      <div class="controls">
+        <button id="playBtn" aria-label="Play">▶</button>
+        <input type="range" id="seek" min="0" max="1000" value="0">
+        <div class="time" id="time">0:00 / 0:00</div>
+        <button id="muteBtn" aria-label="Mute">🔊</button>
+        <input type="range" id="vol" class="vol" min="0" max="100" value="80">
+      </div>
+    </div>
+    <div class="info">
+      <h1 id="title"></h1>
+      <div class="by">from <b id="author"></b> • <span id="age"></span> • in <b id="category"></b></div>
+      <div class="desc" id="desc"></div>
+    </div>
+    <div class="action-row">
+      <button class="btn secondary pill" id="likeBtn">❤ Like</button>
+      <button class="btn secondary pill" id="laterBtn">＋ Watch Later</button>
+      <button class="btn secondary pill" id="shareBtn">↗ Share</button>
+      <button class="btn secondary pill" id="uploadBtn">⬆ Upload</button>
+      <div class="stat"><span id="playsStat"></span><span id="likesStat"></span><span id="commentsStat"></span></div>
+    </div>
+    <div class="comments">
+      <h3>Comments</h3>
+      <div class="comment-form"><input id="commentName" placeholder="Name" style="max-width:160px"><input id="commentText" placeholder="Add a thoughtful comment..."><button class="btn" id="commentBtn">Post</button></div>
+      <div id="commentList"></div>
+    </div>
+  </main>
+  <aside>
+    <div class="box"><h3 id="sideTitle">More videos</h3><div class="list" id="list"></div></div>
+    <div class="box" style="margin-top:14px"><h3>Watch Later</h3><div class="list" id="laterList" style="max-height:220px"><div class="item" style="cursor:default;color:#748895">No saved videos yet.</div></div></div>
+  </aside>
 </div>
 
-<!-- back-to-museum -->
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <h2 id="modalTitle">Upload a video</h2>
+    <div id="modalBody"></div>
+    <div class="row" id="modalActions"></div>
+  </div>
+</div>
+
+<script>
+const videos=[
+  {id:'city',title:'City Lights — A Short Film',author:'indie_filmmaker',age:'4 years ago',category:'Short Films',badge:'Staff Pick',desc:'A carefully composed short film captured during Vimeo\'s classic era, when the platform was known for high-quality creative work, staff picks, and a filmmaker-first community.',plays:842112,likes:4203,duration:92,color:'#1ab7ea',bg:'#102431',comments:[{name:'Lena',text:'The color grading is gorgeous. Vimeo always had the best indie films.',time:'2 days ago'},{name:'Marco',text:'That final shot of the skyline is perfect.',time:'1 week ago'}]},
+  {id:'rain',title:'Rainy Window Study',author:'indie_filmmaker',age:'3 years ago',category:'Experimental',badge:'HD',desc:'A quiet loop of rain, reflections, and ambient city sound. Designed as a mood piece.',plays:120394,likes:944,duration:64,color:'#7fd3f3',bg:'#1a2830',comments:[{name:'Ari',text:'I could loop this for hours.',time:'3 weeks ago'}]},
+  {id:'timelapse',title:'Time-lapse: Skyline',author:'skyline_lab',age:'2 years ago',category:'Time-lapse',badge:'HD',desc:'Clouds roll over the city in a crisp timelapse shot from a rooftop rig.',plays:388201,likes:2210,duration:58,color:'#f5b041',bg:'#1f2430',comments:[{name:'Dev',text:'The pacing is so smooth.',time:'5 days ago'}]},
+  {id:'doc',title:'Documentary Teaser',author:'field_notes',age:'1 year ago',category:'Documentary',badge:'Staff Pick',desc:'A teaser for a documentary about makers preserving old creative tools.',plays:210044,likes:1502,duration:75,color:'#9ad27b',bg:'#18261d',comments:[{name:'Sam',text:'I want to watch the full documentary.',time:'1 day ago'}]},
+  {id:'animation',title:'Paper Shapes',author:'motionclub',age:'2 years ago',category:'Animation',badge:'HD',desc:'Stop-motion paper forms fold into playful geometric characters.',plays:541002,likes:5311,duration:67,color:'#ff8aa1',bg:'#2a1a24',comments:[{name:'Jo',text:'The craft is incredible.',time:'4 days ago'}]}
+];
+const state={tab:'explore',query:'',current:0,playing:false,progress:0,duration:videos[0].duration,liked:new Set(),later:[],comments:JSON.parse(JSON.stringify(videos.map(v=>v.comments))),myUploads:[]};
+const $=s=>document.querySelector(s);
+function fmt(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':' + String(s%60).padStart(2,'0');}
+function allVideos(){return [...videos, ...state.myUploads];}
+function filtered(){let list=allVideos(); if(state.tab==='uploads') list=state.myUploads.length?state.myUploads:[{empty:true}]; if(state.tab==='channels') list=allVideos().filter(v=>['Short Films','Documentary','Animation'].includes(v.category)); const q=state.query.toLowerCase().trim(); if(q && !list[0]?.empty) list=list.filter(v=>[v.title,v.author,v.category,v.desc].join(' ').toLowerCase().includes(q)); return list;}
+function currentVideo(){return allVideos()[state.current] || videos[0];}
+function setCurrentById(id){const idx=allVideos().findIndex(v=>v.id===id); if(idx>-1){state.current=idx; state.progress=0; state.playing=true; render();}}
+function renderList(){
+  const list=filtered(); const host=$('#list'); host.innerHTML='';
+  $('#sideTitle').textContent = state.tab==='uploads' ? 'My Uploads' : state.tab==='channels' ? 'Channel Picks' : 'More videos';
+  if(list[0]?.empty){host.innerHTML='<div class="item" style="cursor:default;color:#748895">No uploads yet. Use Upload to add one.</div>'; return;}
+  list.forEach(v=>{
+    const i=document.createElement('div'); i.className='item'+(v.id===currentVideo().id?' active':'');
+    i.innerHTML=`<div class="th" style="background:linear-gradient(135deg,${v.color}33,${v.bg})"><div>${v.badge||'HD'}</div><span>${fmt(v.duration)}</span></div><div><b>${v.title}</b></div><div class="small">by ${v.author} • ${v.plays.toLocaleString()} plays</div>`;
+    i.onclick=()=>setCurrentById(v.id);
+    host.appendChild(i);
+  });
+}
+function renderLater(){
+  const host=$('#laterList'); host.innerHTML='';
+  if(!state.later.length){host.innerHTML='<div class="item" style="cursor:default;color:#748895">No saved videos yet.</div>'; return;}
+  state.later.forEach(id=>{const v=allVideos().find(x=>x.id===id); if(!v) return; const d=document.createElement('div'); d.className='item'; d.innerHTML=`<b>${v.title}</b><div class="small">${v.author}</div>`; d.onclick=()=>setCurrentById(v.id); host.appendChild(d);});
+}
+function renderComments(){
+  const v=currentVideo(); const idx=allVideos().findIndex(x=>x.id===v.id); const list=state.comments[idx]||[];
+  $('#commentsStat').textContent='💬 '+list.length+' comments';
+  $('#commentList').innerHTML=list.map(c=>`<div class="comment"><b>${c.name}</b><p>${escapeHtml(c.text)}</p><div class="meta">${c.time}</div></div>`).join('') || '<div class="comment"><p style="color:#748895">No comments yet. Start the conversation.</p></div>';
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+function render(){
+  const v=currentVideo();
+  $('#title').textContent=v.title; $('#author').textContent=v.author; $('#age').textContent=v.age; $('#category').textContent=v.category; $('#desc').textContent=v.desc;
+  $('#badge').textContent=v.badge||'HD'; $('#playsStat').textContent='▶ '+v.plays.toLocaleString()+' plays';
+  $('#likesStat').textContent='❤ '+(v.likes + (state.liked.has(v.id)?1:0)).toLocaleString()+' likes';
+  $('#likeBtn').classList.toggle('on', state.liked.has(v.id)); $('#likeBtn').textContent=state.liked.has(v.id)?'❤ Liked':'❤ Like';
+  $('#laterBtn').classList.toggle('on', state.later.includes(v.id)); $('#laterBtn').textContent=state.later.includes(v.id)?'✓ Saved':'＋ Watch Later';
+  $('#playBtn').textContent=state.playing?'❚❚':'▶'; $('#overlay').style.display=state.playing?'none':'flex';
+  $('#seek').value=Math.floor((state.progress/Math.max(1,v.duration))*1000);
+  $('#time').textContent=fmt(state.progress)+' / '+fmt(v.duration);
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===state.tab));
+  renderList(); renderLater(); renderComments(); draw();
+}
+function draw(){
+  const v=currentVideo(); const c=$('#canvas'), ctx=c.getContext('2d'), w=c.width,h=c.height;
+  const t=state.progress; ctx.clearRect(0,0,w,h);
+  const g=ctx.createLinearGradient(0,0,0,h); g.addColorStop(0,v.bg); g.addColorStop(1,'#05090d'); ctx.fillStyle=g; ctx.fillRect(0,0,w,h);
+  for(let i=0;i<8;i++){ctx.fillStyle=`${v.color}${(12+i*6).toString(16).padStart(2,'0')}`; ctx.beginPath(); const x=(i*140 + t*28)%(w+160)-80; ctx.ellipse(x, h*0.65 - i*18, 120, 38, 0,0,Math.PI*2); ctx.fill();}
+  ctx.fillStyle='rgba(255,255,255,0.05)'; for(let i=0;i<60;i++){ctx.fillRect((i*97)%w, (i*53+t*12)%h, 2,2);} 
+  ctx.fillStyle='rgba(0,0,0,.18)'; ctx.fillRect(0,0,w,h);
+  ctx.fillStyle=v.color; ctx.fillRect(0,h-8,w*(state.progress/Math.max(1,v.duration)),8);
+  ctx.fillStyle='#fff'; ctx.font='700 54px Georgia,serif'; ctx.fillText(v.title.split('—')[0].trim().slice(0,22), 56, h*0.45);
+  ctx.fillStyle='rgba(255,255,255,.78)'; ctx.font='24px Arial'; ctx.fillText(v.author + ' • ' + v.category, 56, h*0.45+44);
+  ctx.fillStyle='rgba(255,255,255,.16)'; ctx.fillRect(56, h*0.45+70, 220, 2);
+  if(!state.playing){ctx.fillStyle='rgba(0,0,0,.2)'; ctx.fillRect(0,0,w,h);}
+}
+function tick(){ const v=currentVideo(); if(state.playing){ state.progress += 0.25; if(state.progress >= v.duration){ state.progress=v.duration; state.playing=false; v.plays += 1; notice('Playback finished. Plays updated.'); } if(Math.floor(state.progress*4)%40===0) draw(); updateControls(); }}
+function updateControls(){ const v=currentVideo(); $('#playBtn').textContent=state.playing?'❚❚':'▶'; $('#overlay').style.display=state.playing?'none':'flex'; $('#seek').value=Math.floor((state.progress/Math.max(1,v.duration))*1000); $('#time').textContent=fmt(state.progress)+' / '+fmt(v.duration); $('#playsStat').textContent='▶ '+v.plays.toLocaleString()+' plays'; }
+function notice(msg){ const n=$('#notice'); n.textContent=msg; n.classList.add('show'); clearTimeout(notice.t); notice.t=setTimeout(()=>n.classList.remove('show'), 2400); }
+function openModal(title, body, actions){ $('#modalTitle').textContent=title; $('#modalBody').innerHTML=body; $('#modalActions').innerHTML=''; actions.forEach(a=>{const b=document.createElement('button'); b.className='btn '+(a.secondary?'secondary':''); b.textContent=a.label; b.onclick=a.onClick; $('#modalActions').appendChild(b);}); $('#modalBg').classList.add('open'); }
+function closeModal(){ $('#modalBg').classList.remove('open'); }
+$('#modalBg').addEventListener('click',e=>{if(e.target.id==='modalBg') closeModal();});
+$('#playBtn').onclick=()=>{state.playing=!state.playing; if(state.playing && state.progress>=currentVideo().duration) state.progress=0; render();};
+$('#overlay').parentElement.onclick=(e)=>{ if(e.target.closest('.controls')) return; $('#playBtn').click(); };
+$('#seek').addEventListener('input',e=>{ state.progress=(+e.target.value/1000)*currentVideo().duration; updateControls(); draw(); });
+$('#muteBtn').onclick=()=>{ const v=$('#vol'); v.value=v.value==='0'?'80':'0'; $('#muteBtn').textContent=v.value==='0'?'🔇':'🔊'; };
+$('#vol').addEventListener('input',e=>$('#muteBtn').textContent=e.target.value==='0'?'🔇':'🔊');
+$('#likeBtn').onclick=()=>{const v=currentVideo(); if(state.liked.has(v.id)) state.liked.delete(v.id); else state.liked.add(v.id); render();};
+$('#laterBtn').onclick=()=>{const v=currentVideo(); const i=state.later.indexOf(v.id); if(i>-1) state.later.splice(i,1); else state.later.push(v.id); render();};
+$('#shareBtn').onclick=()=>{const v=currentVideo(); const url='https://vimeo.com/classic/'+v.id; openModal('Share this video', `<p style="font:13px/1.6 Arial;color:#516570;margin-bottom:10px">Copy the classic Vimeo link or send it to a friend.</p><input id="shareUrl" value="${url}" readonly><label>Message</label><textarea id="shareMsg">Check out "${v.title}" on Vimeo.</textarea>`, [{label:'Close',secondary:true,onClick:closeModal},{label:'Copy Link',onClick:()=>{const i=$('#shareUrl'); i.select(); document.execCommand && document.execCommand('copy'); notice('Share link copied.'); closeModal();}}]); setTimeout(()=>$('#shareUrl')?.select(),50); };
+$('#uploadBtn').onclick=()=>{
+  openModal('Upload a video', `<label>Title</label><input id="upTitle" placeholder="My short film"><label>Category</label><select id="upCat"><option>Short Films</option><option>Documentary</option><option>Animation</option><option>Experimental</option></select><label>Description</label><textarea id="upDesc" placeholder="Describe your video..."></textarea>`, [
+    {label:'Cancel',secondary:true,onClick:closeModal},
+    {label:'Publish',onClick:()=>{ const title=$('#upTitle').value.trim()||'Untitled Upload'; const cat=$('#upCat').value; const desc=$('#upDesc').value.trim()||'A new upload from the Vimeo community.'; const id='up'+Date.now(); const v={id,title,author:'you',age:'just now',category:cat,badge:'New',desc,plays:0,likes:0,duration:55+Math.floor(Math.random()*35),color:'#8fd3ff',bg:'#20313b',comments:[]}; state.myUploads.unshift(v); state.comments.splice(videos.length,0,[]); state.tab='uploads'; closeModal(); notice('Upload published to My Uploads.'); setCurrentById(id); }}
+  ]);
+};
+$('#commentBtn').onclick=()=>{ const name=$('#commentName').value.trim()||'Guest'; const text=$('#commentText').value.trim(); if(!text) return notice('Write a comment first.'); const idx=allVideos().findIndex(x=>x.id===currentVideo().id); state.comments[idx]=state.comments[idx]||[]; state.comments[idx].unshift({name,text:escapeHtml(text),time:'just now'}); $('#commentText').value=''; renderComments(); notice('Comment posted.'); };
+$('#searchBtn').onclick=()=>{ state.query=$('#search').value; renderList(); notice(state.query?`Filtered videos for "${state.query}".`:'Showing all videos.'); };
+$('#search').addEventListener('keydown',e=>{if(e.key==='Enter') $('#searchBtn').click();});
+$('#nav').addEventListener('click',e=>{ const b=e.target.closest('button[data-tab]'); if(!b) return; state.tab=b.dataset.tab; if(state.tab==='uploads' && !state.myUploads.length) notice('No uploads yet — publish one with Upload.'); render(); });
+$('#homeBtn').onclick=()=>{state.tab='explore'; state.query=''; $('#search').value=''; setCurrentById(videos[0].id);};
+setInterval(()=>{tick();},250);
+render();
+</script>
+
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
-</body></html>
+</body>
+</html>

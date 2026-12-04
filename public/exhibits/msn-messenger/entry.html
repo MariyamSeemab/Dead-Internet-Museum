@@ -1,266 +1,168 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>MSN Messenger - Dead Internet Museum</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: "Segoe UI", Tahoma, sans-serif;
-      background: linear-gradient(135deg, #69c 0%, #48c 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      padding: 20px;
-    }
-    .msn-window {
-      width: 100%;
-      max-width: 350px;
-      background: #fff;
-      border-radius: 8px 8px 0 0;
-      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
-      overflow: hidden;
-    }
-    .title-bar {
-      background: linear-gradient(180deg, #fff 0%, #d9e9f7 100%);
-      padding: 5px 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #9cc2e5;
-    }
-    .title { font-weight: bold; font-size: 11px; color: #000; }
-    .window-controls { display: flex; gap: 2px; }
-    .window-btn {
-      width: 16px; height: 16px; border-radius: 2px;
-      border: 1px solid #aaa; background: #e8e8e8;
-      font-size: 10px; cursor: pointer; display: flex;
-      align-items: center; justify-content: center;
-    }
-    .menu-bar {
-      background: linear-gradient(180deg, #f8f8f8, #e8e8e8);
-      padding: 3px 5px; font-size: 11px;
-      border-bottom: 1px solid #ccc;
-    }
-    .menu-bar span { margin-right: 15px; cursor: pointer; }
-    .menu-bar span:hover { text-decoration: underline; }
-    .status-area {
-      padding: 15px;
-      background: #f0f4f8;
-      border-bottom: 1px solid #d0d0d0;
-    }
-    .display-name {
-      font-size: 16px;
-      font-weight: bold;
-      color: #000;
-      margin-bottom: 5px;
-    }
-    .personal-message {
-      font-size: 12px;
-      color: #666;
-      font-style: italic;
-      margin-bottom: 10px;
-    }
-    .status-selector {
-      display: flex;
-      gap: 5px;
-      margin-top: 10px;
-    }
-    .status-btn {
-      padding: 5px 10px;
-      border: 1px solid #bbb;
-      border-radius: 3px;
-      background: white;
-      font-size: 11px;
-      cursor: pointer;
-      flex: 1;
-      text-align: center;
-    }
-    .status-btn:hover { background: #e8f4ff; }
-    .status-btn.online { border-color: #0f0; color: #0a0; }
-    .status-btn.away { border-color: #fa0; color: #c80; }
-    .status-btn.busy { border-color: #f00; color: #c00; }
-    .contacts-list {
-      max-height: 400px;
-      overflow-y: auto;
-      background: white;
-    }
-    .contact-group {
-      border-bottom: 1px solid #e0e0e0;
-    }
-    .group-header {
-      padding: 8px 10px;
-      background: #f5f5f5;
-      font-weight: bold;
-      font-size: 11px;
-      cursor: pointer;
-      user-select: none;
-    }
-    .contact {
-      padding: 8px 10px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-    .contact:hover { background: #e8f4ff; }
-    .avatar {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #69c, #48c);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-    }
-    .contact-info { flex: 1; }
-    .contact-name {
-      font-weight: bold;
-      font-size: 12px;
-      color: #000;
-    }
-    .contact-status {
-      font-size: 10px;
-      color: #666;
-      font-style: italic;
-    }
-    .status-indicator {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      border: 2px solid white;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.3);
-    }
-    .status-indicator.online { background: #0f0; }
-    .status-indicator.away { background: #fa0; }
-    .status-indicator.busy { background: #f00; }
-    .status-indicator.offline { background: #888; }
-    .info-box {
-      background: #fff9e6;
-      border-top: 3px solid #69c;
-      padding: 20px;
-      font-size: 13px;
-      line-height: 1.6;
-    }
-    .info-box h3 { color: #69c; margin-bottom: 10px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MSN Messenger - Dead Internet Museum</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Segoe UI",Tahoma,sans-serif;background:linear-gradient(135deg,#69c 0%,#48c 100%);min-height:100vh;padding:16px;display:flex;align-items:center;justify-content:center}
+.app{width:min(980px,100%);display:grid;grid-template-columns:340px 1fr;gap:14px}
+.msn-window{background:#fff;border-radius:8px 8px 4px 4px;box-shadow:0 10px 40px rgba(0,0,0,.3);overflow:hidden;min-height:560px;display:flex;flex-direction:column}
+.title-bar{background:linear-gradient(180deg,#fff 0%,#d9e9f7 100%);padding:6px 10px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #9cc2e5}
+.title{font-weight:700;font-size:12px;color:#123}.window-controls{display:flex;gap:2px}
+.window-btn{width:18px;height:18px;border-radius:2px;border:1px solid #aaa;background:#e8e8e8;font-size:10px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.menu-bar{background:linear-gradient(180deg,#f8f8f8,#e8e8e8);padding:4px 8px;font-size:11px;border-bottom:1px solid #ccc;display:flex;gap:14px;flex-wrap:wrap}
+.menu-bar span{cursor:pointer}.menu-bar span:hover{text-decoration:underline}
+.status-area{padding:14px;background:#f0f4f8;border-bottom:1px solid #d0d0d0}
+.display-row{display:flex;gap:8px;align-items:center}.display-name{font-size:17px;font-weight:700;color:#000;flex:1}
+.small-btn{padding:4px 8px;border:1px solid #bbb;border-radius:3px;background:#fff;font-size:11px;cursor:pointer}
+.small-btn:hover{background:#e8f4ff}
+.personal-message{font-size:12px;color:#666;font-style:italic;margin:6px 0 10px;cursor:pointer;min-height:18px}
+.personal-message:hover{background:#fff;border-radius:3px}
+.status-selector{display:flex;gap:6px;margin-top:10px}
+.status-btn{padding:6px 10px;border:1px solid #bbb;border-radius:3px;background:white;font-size:11px;cursor:pointer;flex:1;text-align:center}
+.status-btn.active{box-shadow:inset 0 0 0 2px rgba(0,0,0,.05);font-weight:700}
+.status-btn.online{border-color:#0a0;color:#0a0}.status-btn.away{border-color:#c80;color:#b70}.status-btn.busy{border-color:#c00;color:#c00}
+.search{padding:8px 10px;border-bottom:1px solid #e0e0e0;background:#fff}
+.search input{width:100%;padding:7px 9px;border:1px solid #c8d8e8;border-radius:3px;font:12px "Segoe UI",sans-serif}
+.contacts-list{overflow:auto;background:white;flex:1}
+.group-header{padding:8px 10px;background:#f5f5f5;font-weight:700;font-size:11px;cursor:pointer;user-select:none;border-bottom:1px solid #eee}
+.contact{padding:8px 10px;display:flex;align-items:center;gap:10px;cursor:pointer;border-bottom:1px solid #f4f4f4}
+.contact:hover{background:#e8f4ff}.contact.selected{background:#dceeff}
+.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#69c,#48c);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.contact-info{flex:1;min-width:0}.contact-name{font-weight:700;font-size:12px;color:#000}
+.contact-status{font-size:10px;color:#666;font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.status-indicator{width:12px;height:12px;border-radius:50%;border:2px solid white;box-shadow:0 1px 3px rgba(0,0,0,.3);flex-shrink:0}
+.status-indicator.online{background:#0f0}.status-indicator.away{background:#fa0}.status-indicator.busy{background:#f00}.status-indicator.offline{background:#888}
+/* chat */
+.chat{background:#fff;border-radius:8px 8px 4px 4px;box-shadow:0 10px 40px rgba(0,0,0,.3);overflow:hidden;min-height:560px;display:flex;flex-direction:column}
+.chat-head{padding:10px 12px;background:linear-gradient(180deg,#fff 0%,#d9e9f7 100%);border-bottom:1px solid #9cc2e5;display:flex;align-items:center;gap:10px}
+.chat-head .meta{flex:1}.chat-head .name{font-weight:700;font-size:14px}.chat-head .sub{font-size:11px;color:#555}
+.chat-tools{display:flex;gap:6px;flex-wrap:wrap;padding:8px 10px;background:#f5f8fc;border-bottom:1px solid #dde8f3}
+.tool{padding:5px 8px;border:1px solid #bfd0e2;background:#fff;border-radius:3px;font-size:11px;cursor:pointer}
+.tool:hover{background:#e8f4ff}
+.chat-log{flex:1;padding:12px;overflow:auto;background:linear-gradient(#fff,#f8fbff)}
+.msg{margin:0 0 10px;max-width:85%}.msg .who{font-size:11px;font-weight:700;margin-bottom:2px}
+.msg .bubble{padding:8px 10px;border-radius:8px;font-size:13px;line-height:1.45;border:1px solid #dce8f3;background:#f4f9ff}
+.msg.me{margin-left:auto}.msg.me .who{text-align:right;color:#1a5d96}.msg.me .bubble{background:#e7f3ff;border-color:#bfdaf3}
+.msg.them .who{color:#444}.msg.sys .bubble{background:#fff8df;border-color:#ecd98b;color:#665200;font-style:italic}
+.typing{font-size:11px;color:#666;padding:0 12px 6px;min-height:20px}
+.chat-input{border-top:1px solid #d5e1ee;padding:10px;background:#f7fbff}
+.chat-input textarea{width:100%;min-height:64px;resize:vertical;padding:8px;border:1px solid #bfd0e2;border-radius:4px;font:13px "Segoe UI",sans-serif}
+.chat-actions{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:8px}
+.send{background:linear-gradient(#4da3df,#2a78c2);color:#fff;border:1px solid #1f67ad;padding:8px 14px;border-radius:4px;font-weight:700;cursor:pointer}
+.send:hover{filter:brightness(.97)}
+.emotes button{border:1px solid #bfd0e2;background:#fff;border-radius:3px;padding:4px 6px;cursor:pointer;margin-right:4px}
+.nudge{animation:nudge .35s linear 2}
+@keyframes nudge{0%,100%{transform:translate(0,0)}20%{transform:translate(-4px,2px)}40%{transform:translate(4px,-2px)}60%{transform:translate(-4px,-2px)}80%{transform:translate(4px,2px)}}
+.toast{position:fixed;bottom:18px;right:18px;background:#16324f;color:#fff;padding:10px 14px;border-radius:6px;font:12px Arial;box-shadow:0 6px 20px rgba(0,0,0,.3);opacity:0;transform:translateY(8px);transition:.2s;z-index:50}
+.toast.show{opacity:1;transform:none}
+@media (max-width:860px){.app{grid-template-columns:1fr}.msn-window,.chat{min-height:420px}}
+</style>
 </head>
 <body>
+<div class="app" id="app">
   <div class="msn-window">
-    <div class="title-bar">
-      <div class="title">Windows Live Messenger</div>
-      <div class="window-controls">
-        <div class="window-btn">_</div>
-        <div class="window-btn">□</div>
-        <div class="window-btn">×</div>
-      </div>
-    </div>
-    
-    <div class="menu-bar">
-      <span>File</span>
-      <span>Contacts</span>
-      <span>Actions</span>
-      <span>Tools</span>
-      <span>Help</span>
-    </div>
-    
+    <div class="title-bar"><div class="title">Windows Live Messenger</div><div class="window-controls"><div class="window-btn">_</div><div class="window-btn">□</div><div class="window-btn">×</div></div></div>
+    <div class="menu-bar"><span onclick="editName()">File</span><span onclick="addContactPrompt()">Contacts</span><span onclick="sendNudge()">Actions</span><span onclick="editPersonal()">Tools</span><span onclick="toast('MSN Messenger 8.5 — now with more nudges.')">Help</span></div>
     <div class="status-area">
-      <div class="display-name" id="displayName">Your Name Here</div>
-      <div class="personal-message" id="personalMsg">♫ Listening to: Linkin Park - Numb ♫</div>
+      <div class="display-row"><div class="display-name" id="displayName">Your Name Here</div><button class="small-btn" onclick="editName()">Edit</button></div>
+      <div class="personal-message" id="personalMsg" onclick="editPersonal()" title="Click to edit">♫ Listening to: Linkin Park - Numb ♫</div>
       <div class="status-selector">
-        <div class="status-btn online" onclick="setStatus('online')">🟢 Online</div>
-        <div class="status-btn away" onclick="setStatus('away')">🟡 Away</div>
-        <div class="status-btn busy" onclick="setStatus('busy')">🔴 Busy</div>
+        <div class="status-btn online active" data-status="online" onclick="setStatus('online')">🟢 Online</div>
+        <div class="status-btn away" data-status="away" onclick="setStatus('away')">🟡 Away</div>
+        <div class="status-btn busy" data-status="busy" onclick="setStatus('busy')">🔴 Busy</div>
       </div>
     </div>
-    
-    <div class="contacts-list">
-      <div class="contact-group">
-        <div class="group-header">▼ Online (5)</div>
-        <div class="contact" onclick="openChat('Sarah')">
-          <div class="avatar">👩</div>
-          <div class="contact-info">
-            <div class="contact-name">Sarah</div>
-            <div class="contact-status">brb getting food...</div>
-          </div>
-          <div class="status-indicator online"></div>
-        </div>
-        <div class="contact" onclick="openChat('Mike')">
-          <div class="avatar">👨</div>
-          <div class="contact-info">
-            <div class="contact-name">Mike</div>
-            <div class="contact-status">Playing Halo 2</div>
-          </div>
-          <div class="status-indicator online"></div>
-        </div>
-        <div class="contact" onclick="openChat('xX_DarkAngel_Xx')">
-          <div class="avatar">😈</div>
-          <div class="contact-info">
-            <div class="contact-name">xX_DarkAngel_Xx</div>
-            <div class="contact-status">.*. rawr .*.  </div>
-          </div>
-          <div class="status-indicator online"></div>
-        </div>
-        <div class="contact" onclick="openChat('Jenny')">
-          <div class="avatar">💕</div>
-          <div class="contact-info">
-            <div class="contact-name">Jenny</div>
-            <div class="contact-status">doing homework :(</div>
-          </div>
-          <div class="status-indicator away"></div>
-        </div>
-        <div class="contact" onclick="openChat('Tom')">
-          <div class="avatar">🎮</div>
-          <div class="contact-info">
-            <div class="contact-name">Tom</div>
-            <div class="contact-status">Busy - Do Not Disturb</div>
-          </div>
-          <div class="status-indicator busy"></div>
-        </div>
-      </div>
-      
-      <div class="contact-group">
-        <div class="group-header">▶ Offline (12)</div>
-      </div>
+    <div class="search"><input id="contactSearch" placeholder="Search contacts..." oninput="renderContacts()"></div>
+    <div class="contacts-list" id="contactsList"></div>
+  </div>
+
+  <div class="chat" id="chatWindow">
+    <div class="title-bar"><div class="title" id="chatTitle">Conversation</div><div class="window-controls"><div class="window-btn" onclick="minimizeChat()">_</div><div class="window-btn">□</div><div class="window-btn" onclick="closeChat()">×</div></div></div>
+    <div class="chat-head">
+      <div class="avatar" id="chatAvatar">🙂</div>
+      <div class="meta"><div class="name" id="chatName">Pick a contact</div><div class="sub" id="chatSub">Select a contact to start chatting.</div></div>
+      <button class="small-btn" onclick="clearChat()">Clear</button>
     </div>
-    
-    <div class="info-box">
-      <h3>💬 MSN/Windows Live Messenger (1999-2013)</h3>
-      <p><strong>Peak:</strong> 330 million users worldwide</p>
-      <p><strong>Features:</strong> Custom display names, personal messages, nudge, winks, emoticons, webcam chat</p>
-      <p><strong>Why it died:</strong> Microsoft killed it to push Skype after acquisition. Users migrated to Facebook Messenger, WhatsApp</p>
-      <p><strong>Nostalgia:</strong> Remember setting elaborate away messages? "*~*busy*~*"</p>
-      <p style="margin-top: 10px; font-style: italic;">💡 Click contacts to "chat"!</p>
+    <div class="chat-tools">
+      <button class="tool" onclick="sendNudge()">📳 Nudge</button>
+      <button class="tool" onclick="insertEmote('🙂')">🙂 Emote</button>
+      <button class="tool" onclick="insertEmote('💿')">💿 Wink</button>
+      <button class="tool" onclick="startFileSend()">📎 Send File</button>
+      <button class="tool" onclick="toggleCaps()">Aa Caps</button>
+    </div>
+    <div class="chat-log" id="chatLog"><div class="msg sys"><div class="bubble">Welcome back to MSN Messenger. Your friends are probably "brb" for the next 17 years.</div></div></div>
+    <div class="typing" id="typing"></div>
+    <div class="chat-input">
+      <textarea id="msgInput" placeholder="Type a message..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMsg();}"></textarea>
+      <div class="chat-actions">
+        <div class="emotes"><button onclick="insertEmote(':)')">:)</button><button onclick="insertEmote(':P')">:P</button><button onclick="insertEmote('<3')">&lt;3</button><button onclick="insertEmote('lol')">lol</button></div>
+        <button class="send" onclick="sendMsg()">Send</button>
+      </div>
     </div>
   </div>
-  
-  <script>
-    function setStatus(status) {
-      alert(`Status changed to: ${status.toUpperCase()}\n\n` +
-            `All your contacts will see this!\n` +
-            `Remember to set a clever personal message too 😉`);
-    }
-    
-    function openChat(name) {
-      const msgs = [
-        `hey\nwats up?\nlol\nnothing much\nu?\nsame\nlol\nkk\ngtg\nkk bye\nbye`,
-        `omg did u see that???\nNO WHAT\ncheck ur email\nok\nOMG\nI KNOW RIGHT\nlollll`,
-        `*NUDGE*\n\nYou have just sent a nudge!\n\n(This would shake their window annoyingly)`,
-        `asl?\n16/f/cali u?\n18/m/ny\ncool\nwanna chat on webcam?\nmy webcam is broken sry`
-      ];
-      
-      const randomMsg = msgs[Math.floor(Math.random() * msgs.length)];
-      
-      alert(`💬 Chat with ${name}\n\n` +
-            `${name}: ${randomMsg}\n\n` +
-            `Remember MSN conversations? They were like this 24/7! 😅`);
-    }
-  </script>
+</div>
+<div class="toast" id="toast"></div>
 
-<!-- back-to-museum -->
+<script>
+const contacts=[
+  {id:'sarah',name:'Sarah',avatar:'👩',status:'online',msg:'brb getting food...'},
+  {id:'mike',name:'Mike',avatar:'👨',status:'online',msg:'Playing Halo 2'},
+  {id:'dark',name:'xX_DarkAngel_Xx',avatar:'😈',status:'online',msg:'.*. rawr .*.'},
+  {id:'jenny',name:'Jenny',avatar:'💕',status:'away',msg:'doing homework :('},
+  {id:'tom',name:'Tom',avatar:'🎮',status:'busy',msg:'Busy - Do Not Disturb'},
+  {id:'alex',name:'Alex',avatar:'🧑‍💻',status:'offline',msg:'last seen 2009'},
+  {id:'lily',name:'Lily',avatar:'🌸',status:'offline',msg:'away from keyboard'}
+];
+const chats={};
+let me={name:'Your Name Here', status:'online', personal:'♫ Listening to: Linkin Park - Numb ♫'};
+let activeId=null; let caps=false;
+const $=s=>document.querySelector(s);
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2200);}
+function saveSeed(id){ if(chats[id]) return; const c=contacts.find(x=>x.id===id); chats[id]=[
+  {from:'them',text:`hey its ${c.name}!`},
+  {from:'them',text:c.msg || 'wats up?'}
+]; }
+function renderContacts(){
+  const q=$('#contactSearch').value.toLowerCase().trim();
+  const groups={online:[],offline:[]};
+  contacts.filter(c=>c.name.toLowerCase().includes(q) || c.msg.toLowerCase().includes(q)).forEach(c=>{ (c.status==='offline'?groups.offline:groups.online).push(c); });
+  const mk=(title,list,open=true)=>`<div class="contact-group"><div class="group-header" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='none'?'block':'none';this.textContent=this.textContent.replace('▼','▸').replace('▶','▼').replace('▸','▶')">${open?'▼':'▶'} ${title} (${list.length})</div><div style="display:${open?'block':'none'}">${list.map(c=>`<div class="contact ${activeId===c.id?'selected':''}" onclick="openChat('${c.id}')"><div class="avatar">${c.avatar}</div><div class="contact-info"><div class="contact-name">${c.name}</div><div class="contact-status">${escapeHtml(c.msg)}</div></div><div class="status-indicator ${c.status}"></div></div>`).join('')||'<div style="padding:10px;font-size:11px;color:#777">No contacts</div>'}</div></div>`;
+  $('#contactsList').innerHTML=mk('Online/Away/Busy',groups.online,true)+mk('Offline',groups.offline,false);
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+function setStatus(s){me.status=s; $$('.status-btn').forEach(b=>b.classList.toggle('active',b.dataset.status===s)); toast('Status changed to '+s.toUpperCase()); }
+function $all(sel){return Array.from(document.querySelectorAll(sel));}
+function editName(){const n=prompt('Display name:', me.name); if(n!==null){me.name=n.trim()||'Your Name Here'; $('#displayName').textContent=me.name; toast('Display name updated.');}}
+function editPersonal(){const m=prompt('Personal message:', me.personal); if(m!==null){me.personal=m.trim()||'...'; $('#personalMsg').textContent=me.personal; toast('Personal message updated.');}}
+function addContactPrompt(){const n=prompt('Add contact name:'); if(!n) return; const id='c'+Date.now(); contacts.unshift({id,name:n.trim(),avatar:'🙂',status:['online','away','offline'][Math.floor(Math.random()*3)],msg:'new contact'}); saveSeed(id); renderContacts(); toast(n.trim()+' added to contacts.');}
+function openChat(id){activeId=id; saveSeed(id); const c=contacts.find(x=>x.id===id); $('#chatName').textContent=c.name; $('#chatAvatar').textContent=c.avatar; $('#chatSub').textContent=c.status.toUpperCase()+' — '+c.msg; $('#chatTitle').textContent=c.name+' - Conversation'; renderContacts(); renderChat(); }
+function renderChat(){ if(!activeId){$('#chatLog').innerHTML='<div class="msg sys"><div class="bubble">Select a contact to start chatting.</div></div>'; return;} const log=chats[activeId]||[]; $('#chatLog').innerHTML=log.map(m=>m.sys?`<div class="msg sys"><div class="bubble">${escapeHtml(m.text)}</div></div>`:`<div class="msg ${m.from==='me'?'me':'them'}"><div class="who">${m.from==='me'?escapeHtml(me.name):escapeHtml(contacts.find(c=>c.id===activeId).name)}</div><div class="bubble">${escapeHtml(m.text)}</div></div>`).join(''); $('#chatLog').scrollTop=$('#chatLog').scrollHeight; }
+function sendMsg(){ if(!activeId) return toast('Pick a contact first.'); const input=$('#msgInput'); let text=input.value.trim(); if(!text) return; if(caps) text=text.toUpperCase(); chats[activeId].push({from:'me',text}); input.value=''; renderChat(); autoReply(activeId,text); }
+function autoReply(id,userText){ const c=contacts.find(x=>x.id===id); $('#typing').textContent=c.name+' is typing...'; setTimeout(()=>{ $('#typing').textContent=''; let reply='lol'; const t=userText.toLowerCase();
+  if(t.includes('nudge')) reply='AHH stop nudging me 😭';
+  else if(t.includes('brb')) reply='kk hurry back';
+  else if(t.includes('homework')) reply='ugh same, ms paint is calling me';
+  else if(t.includes('song')||t.includes('music')) reply='currently listening to Evanescence on repeat';
+  else if(t.includes('hi')||t.includes('hey')) reply='hey!! wats up?';
+  else if(t.includes('?')) reply='idk lol maybe ask on yahoo answers';
+  else reply=['lol same','brb mom calling','omg no way','haha','gtg in a min'][Math.floor(Math.random()*5)];
+  chats[id].push({from:'them',text:reply}); if(activeId===id) renderChat(); }, 700+Math.random()*900);
+}
+function sendNudge(){ if(!activeId) return toast('Open a chat to send a nudge.'); const win=$('#chatWindow'); win.classList.remove('nudge'); void win.offsetWidth; win.classList.add('nudge'); chats[activeId].push({sys:true,text:'You sent a nudge!'}); renderChat(); setTimeout(()=>{ chats[activeId].push({from:'them',text:'STOP NUDGING ME lol'}); if(activeId===activeId) renderChat(); },900); }
+function insertEmote(e){ const i=$('#msgInput'); i.value += (i.value && !i.value.endsWith(' ') ? ' ' : '') + e; i.focus(); }
+function startFileSend(){ if(!activeId) return toast('Pick a contact first.'); const name=['homework_final_FINAL.doc','myspace_pic.jpg','linkinpark.mp3'][Math.floor(Math.random()*3)]; chats[activeId].push({sys:true,text:`You attempted to send "${name}". Transfer pending... (they never accepted).`}); renderChat(); }
+function toggleCaps(){ caps=!caps; toast('Caps lock ' + (caps?'ON':'OFF')); $('#msgInput').style.textTransform=caps?'uppercase':'none'; }
+function clearChat(){ if(!activeId) return; chats[activeId]=[{sys:true,text:'Conversation cleared.'}]; renderChat(); }
+function minimizeChat(){ toast('Chat minimized to taskbar (imaginary).'); }
+function closeChat(){ if(!activeId) return; chats[activeId].push({sys:true,text:'You closed the chat window. Reopen from contacts.'}); activeId=null; $('#chatName').textContent='Pick a contact'; $('#chatSub').textContent='Select a contact to start chatting.'; $('#chatAvatar').textContent='🙂'; $('#chatTitle').textContent='Conversation'; renderContacts(); renderChat(); }
+
+renderContacts();
+openChat('sarah');
+</script>
+
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
 </body>
 </html>

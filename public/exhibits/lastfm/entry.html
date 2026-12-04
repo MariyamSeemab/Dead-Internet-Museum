@@ -1,574 +1,225 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Last.fm - The Social Music Revolution</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: #fff;
-            color: #333;
-            font-size: 12px;
-        }
-
-        .lastfm-header {
-            background: #d51007;
-            padding: 12px 0;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-        }
-
-        .header-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 20px;
-        }
-
-        .lastfm-logo {
-            font-size: 28px;
-            font-weight: bold;
-            color: white;
-        }
-
-        .header-nav {
-            display: flex;
-            gap: 20px;
-        }
-
-        .header-nav a {
-            color: white;
-            text-decoration: none;
-            font-size: 13px;
-            font-weight: bold;
-            padding: 8px 12px;
-            border-radius: 3px;
-            transition: all 0.3s;
-        }
-
-        .header-nav a:hover {
-            background: rgba(255,255,255,0.2);
-        }
-
-        .main-container {
-            max-width: 1200px;
-            margin: 20px auto;
-            display: grid;
-            grid-template-columns: 220px 1fr 280px;
-            gap: 20px;
-            padding: 0 20px;
-        }
-
-        .sidebar {
-            background: #f5f5f5;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            padding: 15px;
-        }
-
-        .user-card {
-            text-align: center;
-            padding: 20px;
-            background: white;
-            border-radius: 5px;
-            margin-bottom: 15px;
-        }
-
-        .user-avatar {
-            width: 100px;
-            height: 100px;
-            border-radius: 50%;
-            border: 3px solid #d51007;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 10px;
-            font-size: 42px;
-            color: white;
-        }
-
-        .user-name {
-            font-size: 18px;
-            font-weight: bold;
-            color: #333;
-            margin-bottom: 5px;
-        }
-
-        .user-stats {
-            display: flex;
-            justify-content: space-around;
-            margin-top: 15px;
-            padding-top: 15px;
-            border-top: 1px solid #e0e0e0;
-        }
-
-        .user-stat {
-            text-align: center;
-        }
-
-        .stat-number {
-            font-weight: bold;
-            font-size: 16px;
-            color: #d51007;
-        }
-
-        .stat-label {
-            font-size: 10px;
-            color: #666;
-        }
-
-        .content-area {
-            background: white;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            padding: 25px;
-        }
-
-        .page-title {
-            font-size: 28px;
-            font-weight: bold;
-            color: #333;
-            margin-bottom: 20px;
-            padding-bottom: 15px;
-            border-bottom: 2px solid #d51007;
-        }
-
-        .scrobble-info {
-            background: #fff3f3;
-            border-left: 4px solid #d51007;
-            padding: 15px;
-            margin-bottom: 25px;
-            border-radius: 3px;
-        }
-
-        .scrobble-title {
-            font-weight: bold;
-            color: #d51007;
-            margin-bottom: 8px;
-        }
-
-        .scrobble-text {
-            font-size: 12px;
-            color: #666;
-            line-height: 1.6;
-        }
-
-        .recent-tracks {
-            margin-bottom: 30px;
-        }
-
-        .section-title {
-            font-size: 18px;
-            font-weight: bold;
-            color: #333;
-            margin-bottom: 15px;
-            padding-bottom: 8px;
-            border-bottom: 1px solid #e0e0e0;
-        }
-
-        .track-item {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            padding: 15px;
-            background: #f9f9f9;
-            border-radius: 5px;
-            margin-bottom: 10px;
-            transition: all 0.3s;
-            cursor: pointer;
-        }
-
-        .track-item:hover {
-            background: #fff3f3;
-            transform: translateX(3px);
-        }
-
-        .track-artwork {
-            width: 60px;
-            height: 60px;
-            border-radius: 5px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 28px;
-            color: white;
-        }
-
-        .track-info {
-            flex: 1;
-        }
-
-        .track-name {
-            font-size: 14px;
-            font-weight: bold;
-            color: #333;
-            margin-bottom: 3px;
-        }
-
-        .track-artist {
-            font-size: 12px;
-            color: #d51007;
-            margin-bottom: 3px;
-        }
-
-        .track-time {
-            font-size: 10px;
-            color: #999;
-        }
-
-        .track-plays {
-            font-size: 12px;
-            color: #666;
-            font-weight: bold;
-        }
-
-        .charts-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-            gap: 15px;
-            margin-top: 15px;
-        }
-
-        .chart-item {
-            background: #f9f9f9;
-            border-radius: 5px;
-            overflow: hidden;
-            cursor: pointer;
-            transition: all 0.3s;
-            text-align: center;
-        }
-
-        .chart-item:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-        }
-
-        .chart-artwork {
-            width: 100%;
-            height: 150px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 56px;
-            color: white;
-        }
-
-        .chart-info {
-            padding: 10px;
-        }
-
-        .chart-name {
-            font-size: 12px;
-            font-weight: bold;
-            color: #333;
-            margin-bottom: 3px;
-        }
-
-        .chart-plays {
-            font-size: 10px;
-            color: #999;
-        }
-
-        .right-sidebar {
-            background: #f5f5f5;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            padding: 15px;
-        }
-
-        .sidebar-section {
-            background: white;
-            border-radius: 5px;
-            padding: 15px;
-            margin-bottom: 15px;
-        }
-
-        .sidebar-title {
-            font-size: 14px;
-            font-weight: bold;
-            color: #d51007;
-            margin-bottom: 12px;
-        }
-
-        .friend-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 8px;
-            background: #f9f9f9;
-            border-radius: 5px;
-            margin-bottom: 8px;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-
-        .friend-item:hover {
-            background: #fff3f3;
-        }
-
-        .friend-avatar {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-weight: bold;
-            font-size: 16px;
-        }
-
-        .friend-name {
-            flex: 1;
-            font-size: 12px;
-            font-weight: bold;
-            color: #333;
-        }
-
-        .tag-cloud {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .tag {
-            background: #fff3f3;
-            color: #d51007;
-            padding: 5px 12px;
-            border-radius: 15px;
-            font-size: 11px;
-            cursor: pointer;
-            transition: all 0.3s;
-            border: 1px solid #ffcccc;
-        }
-
-        .tag:hover {
-            background: #d51007;
-            color: white;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .track-item {
-            animation: fadeIn 0.3s ease-out;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Last.fm - The Social Music Revolution</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#fff;color:#333;font-size:12px;padding-bottom:70px}
+.lastfm-header{background:#d51007;padding:12px 0;box-shadow:0 2px 5px rgba(0,0,0,.2)}
+.header-content{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 20px;gap:12px;flex-wrap:wrap}
+.lastfm-logo{font-size:28px;font-weight:bold;color:#fff}
+.header-nav{display:flex;gap:8px;flex-wrap:wrap}
+.header-nav button{color:#fff;background:none;border:0;font-size:13px;font-weight:bold;padding:8px 12px;border-radius:3px;cursor:pointer}
+.header-nav button:hover,.header-nav button.active{background:rgba(255,255,255,.2)}
+.main-container{max-width:1200px;margin:20px auto;display:grid;grid-template-columns:220px 1fr 280px;gap:20px;padding:0 20px}
+.sidebar,.right-sidebar{background:#f5f5f5;border:1px solid #ddd;border-radius:5px;padding:15px}
+.user-card{background:#fff;border-radius:5px;padding:20px;text-align:center;margin-bottom:15px}
+.user-avatar{width:100px;height:100px;border-radius:50%;border:3px solid #d51007;background:linear-gradient(135deg,#667eea,#764ba2);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:42px;color:#fff}
+.user-name{font-size:18px;font-weight:bold;margin-bottom:4px}.user-stats{display:flex;justify-content:space-around;margin-top:15px;padding-top:15px;border-top:1px solid #e0e0e0}
+.stat-number{font-weight:bold;font-size:16px;color:#d51007}.stat-label{font-size:10px;color:#666}
+.content-area{background:#fff;border:1px solid #ddd;border-radius:5px;padding:25px;min-width:0}
+.page-title{font-size:28px;font-weight:bold;margin-bottom:18px;padding-bottom:12px;border-bottom:2px solid #d51007}
+.scrobble-info{background:#fff3f3;border-left:4px solid #d51007;padding:14px;margin-bottom:22px;border-radius:3px}
+.scrobble-title{font-weight:bold;color:#d51007;margin-bottom:6px}.scrobble-text{font-size:12px;color:#666;line-height:1.6}
+.section-title{font-size:18px;font-weight:bold;margin:18px 0 12px;padding-bottom:8px;border-bottom:1px solid #e0e0e0}
+.track-item{display:flex;align-items:center;gap:12px;padding:12px;background:#f9f9f9;border-radius:5px;margin-bottom:10px}
+.track-artwork{width:56px;height:56px;border-radius:5px;background:linear-gradient(135deg,#667eea,#764ba2);display:flex;align-items:center;justify-content:center;font-size:26px;color:#fff;flex:0 0 56px}
+.track-info{flex:1;min-width:0}.track-name{font-size:14px;font-weight:bold;margin-bottom:2px}.track-artist{font-size:12px;color:#d51007;margin-bottom:2px}.track-time{font-size:10px;color:#999}
+.track-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.icon-btn{border:1px solid #ddd;background:#fff;border-radius:4px;padding:5px 8px;cursor:pointer;font-size:12px}.icon-btn:hover{background:#fff3f3;border-color:#e7aaaa}
+.icon-btn.loved{background:#ffe5e5;border-color:#d51007;color:#d51007}
+.track-plays{font-size:12px;color:#666;font-weight:bold;white-space:nowrap}
+.charts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.chart-item{background:#f9f9f9;border-radius:5px;overflow:hidden;text-align:center;border:1px solid #eee}
+.chart-artwork{width:100%;height:120px;background:linear-gradient(135deg,#667eea,#764ba2);display:flex;align-items:center;justify-content:center;font-size:48px;color:#fff}
+.chart-info{padding:10px}.chart-name{font-size:12px;font-weight:bold;margin-bottom:2px}.chart-plays{font-size:10px;color:#999}
+.sidebar-section{background:#fff;border-radius:5px;padding:14px;margin-bottom:15px}
+.sidebar-title{font-size:14px;font-weight:bold;color:#d51007;margin-bottom:10px}
+.friend-item{display:flex;align-items:center;gap:10px;padding:8px;background:#f9f9f9;border-radius:5px;margin-bottom:8px;cursor:pointer}
+.friend-item:hover{background:#fff3f3}
+.friend-avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#667eea,#764ba2);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:bold}
+.friend-name{flex:1;font-size:12px;font-weight:bold}
+.tag-cloud{display:flex;flex-wrap:wrap;gap:8px}.tag{background:#fff3f3;color:#d51007;padding:5px 12px;border-radius:15px;font-size:11px;cursor:pointer;border:1px solid #ffcccc}
+.tag:hover,.tag.active{background:#d51007;color:#fff}
+.input,select{width:100%;padding:8px;border:1px solid #ccc;border-radius:4px;font:12px Arial}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}
+.btn{background:#d51007;color:#fff;border:0;padding:8px 12px;border-radius:4px;font-weight:bold;cursor:pointer}.btn:hover{background:#b50d06}.btn.secondary{background:#666}
+.now-playing{display:flex;gap:12px;align-items:center;background:#222;color:#fff;border-radius:6px;padding:12px;margin-bottom:18px}
+.np-art{width:52px;height:52px;border-radius:4px;background:linear-gradient(135deg,#ff5f6d,#ffc371);display:flex;align-items:center;justify-content:center;font-size:24px}
+.np-meta{flex:1}.np-meta .label{font-size:10px;color:#ffb3ad;text-transform:uppercase;letter-spacing:.5px}.np-meta .name{font-size:14px;font-weight:bold}.np-meta .artist{font-size:12px;color:#ddd}
+.bar{height:6px;background:#444;border-radius:999px;margin-top:8px;overflow:hidden}.bar>div{height:100%;background:#d51007;width:0%}
+.small{font-size:11px;color:#666}
+.list-item{padding:8px 0;border-bottom:1px solid #eee;font-size:12px}.list-item:last-child{border-bottom:0}
+@media (max-width:980px){.main-container{grid-template-columns:1fr 1fr}.content-area{grid-column:1/-1;grid-row:1}}
+@media (max-width:700px){.main-container{grid-template-columns:1fr}.content-area{grid-row:auto}}
+</style>
 </head>
 <body>
-    <div class="lastfm-header">
-        <div class="header-content">
-            <div class="lastfm-logo">Last.fm</div>
-            <div class="header-nav">
-                <a href="#" onclick="navigate('home')">Home</a>
-                <a href="#" onclick="navigate('music')">Music</a>
-                <a href="#" onclick="navigate('charts')">Charts</a>
-                <a href="#" onclick="navigate('events')">Events</a>
-                <a href="#" onclick="navigate('community')">Community</a>
-            </div>
-        </div>
+<div class="lastfm-header">
+  <div class="header-content">
+    <div class="lastfm-logo">Last.fm</div>
+    <div class="header-nav" id="nav">
+      <button data-view="profile" class="active">Profile</button>
+      <button data-view="charts">Charts</button>
+      <button data-view="library">Library</button>
+      <button data-view="friends">Friends</button>
     </div>
+  </div>
+</div>
 
-    <div class="main-container">
-        <div class="sidebar">
-            <div class="user-card">
-                <div class="user-avatar">🎧</div>
-                <div class="user-name">MusicLover2007</div>
-                <div class="user-stats">
-                    <div class="user-stat">
-                        <div class="stat-number">45,789</div>
-                        <div class="stat-label">scrobbles</div>
-                    </div>
-                    <div class="user-stat">
-                        <div class="stat-number">234</div>
-                        <div class="stat-label">friends</div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="sidebar-section">
-                <div class="sidebar-title">My Library</div>
-                <ul style="list-style: none;">
-                    <li style="padding: 8px 0; cursor: pointer; color: #333;">📊 Charts</li>
-                    <li style="padding: 8px 0; cursor: pointer; color: #333;">🎵 Tracks</li>
-                    <li style="padding: 8px 0; cursor: pointer; color: #333;">👤 Artists</li>
-                    <li style="padding: 8px 0; cursor: pointer; color: #333;">💿 Albums</li>
-                    <li style="padding: 8px 0; cursor: pointer; color: #333;">🏷️ Tags</li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="content-area">
-            <h1 class="page-title">Your Music Profile</h1>
-
-            <div class="scrobble-info">
-                <div class="scrobble-title">🎵 What is scrobbling?</div>
-                <div class="scrobble-text">
-                    Scrobbling is when Last.fm tracks the music you listen to and automatically adds it to your music profile. Download our desktop app or connect your music player to start building your musical identity!
-                </div>
-            </div>
-
-            <div class="recent-tracks">
-                <div class="section-title">Recent Tracks</div>
-                
-                <div class="track-item" onclick="viewTrack(1)">
-                    <div class="track-artwork">🎸</div>
-                    <div class="track-info">
-                        <div class="track-name">Paranoid Android</div>
-                        <div class="track-artist">Radiohead</div>
-                        <div class="track-time">Scrobbled 5 minutes ago</div>
-                    </div>
-                    <div class="track-plays">247 plays</div>
-                </div>
-
-                <div class="track-item" onclick="viewTrack(2)">
-                    <div class="track-artwork">🎹</div>
-                    <div class="track-info">
-                        <div class="track-name">Time</div>
-                        <div class="track-artist">Pink Floyd</div>
-                        <div class="track-time">Scrobbled 32 minutes ago</div>
-                    </div>
-                    <div class="track-plays">189 plays</div>
-                </div>
-
-                <div class="track-item" onclick="viewTrack(3)">
-                    <div class="track-artwork">🎤</div>
-                    <div class="track-info">
-                        <div class="track-name">Smells Like Teen Spirit</div>
-                        <div class="track-artist">Nirvana</div>
-                        <div class="track-time">Scrobbled 1 hour ago</div>
-                    </div>
-                    <div class="track-plays">312 plays</div>
-                </div>
-
-                <div class="track-item" onclick="viewTrack(4)">
-                    <div class="track-artwork">🎵</div>
-                    <div class="track-info">
-                        <div class="track-name">Bohemian Rhapsody</div>
-                        <div class="track-artist">Queen</div>
-                        <div class="track-time">Scrobbled 2 hours ago</div>
-                    </div>
-                    <div class="track-plays">456 plays</div>
-                </div>
-
-                <div class="track-item" onclick="viewTrack(5)">
-                    <div class="track-artwork">🎧</div>
-                    <div class="track-info">
-                        <div class="track-name">Everlong</div>
-                        <div class="track-artist">Foo Fighters</div>
-                        <div class="track-time">Scrobbled 3 hours ago</div>
-                    </div>
-                    <div class="track-plays">178 plays</div>
-                </div>
-            </div>
-
-            <div class="section-title">Top Artists This Week</div>
-            <div class="charts-grid">
-                <div class="chart-item" onclick="viewArtist(1)">
-                    <div class="chart-artwork">🎸</div>
-                    <div class="chart-info">
-                        <div class="chart-name">Radiohead</div>
-                        <div class="chart-plays">892 plays</div>
-                    </div>
-                </div>
-
-                <div class="chart-item" onclick="viewArtist(2)">
-                    <div class="chart-artwork">🎹</div>
-                    <div class="chart-info">
-                        <div class="chart-name">Pink Floyd</div>
-                        <div class="chart-plays">678 plays</div>
-                    </div>
-                </div>
-
-                <div class="chart-item" onclick="viewArtist(3)">
-                    <div class="chart-artwork">🎤</div>
-                    <div class="chart-info">
-                        <div class="chart-name">Nirvana</div>
-                        <div class="chart-plays">534 plays</div>
-                    </div>
-                </div>
-
-                <div class="chart-item" onclick="viewArtist(4)">
-                    <div class="chart-artwork">🎵</div>
-                    <div class="chart-info">
-                        <div class="chart-name">Queen</div>
-                        <div class="chart-plays">456 plays</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="right-sidebar">
-            <div class="sidebar-section">
-                <div class="sidebar-title">Your Friends</div>
-                <div class="friend-item" onclick="viewFriend('Jessica')">
-                    <div class="friend-avatar">J</div>
-                    <div class="friend-name">Jessica</div>
-                </div>
-                <div class="friend-item" onclick="viewFriend('Mike')">
-                    <div class="friend-avatar">M</div>
-                    <div class="friend-name">Mike</div>
-                </div>
-                <div class="friend-item" onclick="viewFriend('Sarah')">
-                    <div class="friend-avatar">S</div>
-                    <div class="friend-name">Sarah</div>
-                </div>
-                <div class="friend-item" onclick="viewFriend('David')">
-                    <div class="friend-avatar">D</div>
-                    <div class="friend-name">David</div>
-                </div>
-            </div>
-
-            <div class="sidebar-section">
-                <div class="sidebar-title">Your Top Tags</div>
-                <div class="tag-cloud">
-                    <span class="tag" onclick="filterByTag('rock')">rock</span>
-                    <span class="tag" onclick="filterByTag('alternative')">alternative</span>
-                    <span class="tag" onclick="filterByTag('indie')">indie</span>
-                    <span class="tag" onclick="filterByTag('electronic')">electronic</span>
-                    <span class="tag" onclick="filterByTag('metal')">metal</span>
-                    <span class="tag" onclick="filterByTag('jazz')">jazz</span>
-                    <span class="tag" onclick="filterByTag('classic')">classic</span>
-                </div>
-            </div>
-        </div>
+<div class="main-container">
+  <aside class="sidebar">
+    <div class="user-card">
+      <div class="user-avatar">🎧</div>
+      <div class="user-name">MusicLover2007</div>
+      <div class="small">scrobbling since 2007</div>
+      <div class="user-stats">
+        <div><div class="stat-number" id="scrobbleCount">45789</div><div class="stat-label">scrobbles</div></div>
+        <div><div class="stat-number" id="lovedCount">0</div><div class="stat-label">loved</div></div>
+      </div>
     </div>
+    <div class="sidebar-section">
+      <div class="sidebar-title">Manual Scrobble</div>
+      <div style="margin-bottom:8px"><input class="input" id="scTrack" placeholder="Track name"></div>
+      <div style="margin-bottom:8px"><input class="input" id="scArtist" placeholder="Artist"></div>
+      <div style="margin-bottom:8px"><select class="input" id="scTag"><option value="rock">rock</option><option value="alternative">alternative</option><option value="indie">indie</option><option value="electronic">electronic</option><option value="metal">metal</option><option value="jazz">jazz</option></select></div>
+      <button class="btn" style="width:100%" id="scrobbleBtn">Scrobble</button>
+      <div class="small" id="scrobbleMsg" style="margin-top:8px"></div>
+    </div>
+  </aside>
 
-    <script>
-        function navigate(section) {
-            alert(`Navigating to ${section}...`);
-        }
+  <main class="content-area" id="main"></main>
 
-        function viewTrack(id) {
-            alert(`Viewing track #${id}...`);
-        }
+  <aside class="right-sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-title">Your Friends</div>
+      <div id="friendList"></div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-title">Your Top Tags</div>
+      <div class="tag-cloud" id="tagCloud"></div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-title">Friend Compare</div>
+      <div class="small" id="compareBox">Select a friend to compare music taste.</div>
+    </div>
+  </aside>
+</div>
 
-        function viewArtist(id) {
-            alert(`Viewing artist #${id}...`);
-        }
-
-        function viewFriend(name) {
-            alert(`Viewing ${name}'s profile...`);
-        }
-
-        function filterByTag(tag) {
-            alert(`Filtering by tag: ${tag}`);
-        }
-    </script>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tags=['rock','alternative','indie','electronic','metal','jazz','classic'];
+let state={
+  view:'profile', tag:'all', period:'week', search:'',
+  scrobbles:45789,
+  now:{name:'Paranoid Android',artist:'Radiohead',art:'🎸',progress:35,playing:true},
+  tracks:[
+    t(1,'Paranoid Android','Radiohead','🎸',247,'rock',5),
+    t(2,'Time','Pink Floyd','🎹',189,'classic',32),
+    t(3,'Smells Like Teen Spirit','Nirvana','🎤',312,'rock',60),
+    t(4,'Bohemian Rhapsody','Queen','🎵',456,'classic',120),
+    t(5,'Everlong','Foo Fighters','🎧',178,'alternative',180),
+    t(6,'Karma Police','Radiohead','🎸',203,'alternative',240),
+    t(7,'Around the World','Daft Punk','🤖',144,'electronic',300)
+  ],
+  friends:[
+    {name:'Jessica',avatar:'J',top:'Radiohead',match:92,artist:'Indie / Alt'},
+    {name:'Mike',avatar:'M',top:'Nirvana',match:78,artist:'Grunge / Rock'},
+    {name:'Sarah',avatar:'S',top:'Daft Punk',match:61,artist:'Electronic'},
+    {name:'David',avatar:'D',top:'Pink Floyd',match:84,artist:'Classic Rock'}
+  ]
+};
+function t(id,name,artist,art,plays,tag,minsAgo){return {id,name,artist,art,plays,tag,minsAgo,loved:false,recent:true};}
+function fmtAgo(mins){ if(mins<1) return 'just now'; if(mins<60) return mins+' minutes ago'; const h=Math.floor(mins/60); if(h<24) return h+' hour'+(h>1?'s':'')+' ago'; return Math.floor(h/24)+' days ago'; }
+function setNav(){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===state.view));}
+function lovedCount(){ return state.tracks.filter(x=>x.loved).length; }
+function renderSide(){
+  $('scrobbleCount').textContent=state.scrobbles.toLocaleString();
+  $('lovedCount').textContent=lovedCount();
+  $('friendList').innerHTML=state.friends.map(f=>`<div class="friend-item" data-friend="${esc(f.name)}"><div class="friend-avatar">${f.avatar}</div><div class="friend-name">${esc(f.name)}</div><div class="small">${f.match}%</div></div>`).join('');
+  $('tagCloud').innerHTML=`<span class="tag ${state.tag==='all'?'active':''}" data-tag="all">all</span>`+tags.map(tag=>`<span class="tag ${state.tag===tag?'active':''}" data-tag="${tag}">${tag}</span>`).join('');
+  document.querySelectorAll('[data-friend]').forEach(el=>el.onclick=()=>{const f=state.friends.find(x=>x.name===el.dataset.friend); $('compareBox').innerHTML=`<b>${esc(f.name)}</b><div class="small" style="margin:6px 0">Top artist: ${esc(f.top)}<br>Taste: ${esc(f.artist)}</div><div class="bar"><div style="width:${f.match}%"></div></div><div class="small" style="margin-top:6px">Musical compatibility: ${f.match}%</div>`;});
+  document.querySelectorAll('[data-tag]').forEach(el=>el.onclick=()=>{state.tag=el.dataset.tag; render();});
+}
+function trackRow(tr,showLove=true){
+  return `<div class="track-item"><div class="track-artwork">${tr.art}</div><div class="track-info"><div class="track-name">${esc(tr.name)}</div><div class="track-artist">${esc(tr.artist)}</div><div class="track-time">Scrobbled ${fmtAgo(tr.minsAgo)} • tag: ${esc(tr.tag)}</div></div>
+    <div class="track-actions">${showLove?`<button class="icon-btn ${tr.loved?'loved':''}" data-love="${tr.id}">${tr.loved?'♥ Loved':'♡ Love'}</button>`:''}<button class="icon-btn" data-play="${tr.id}">▶ Play</button></div><div class="track-plays">${tr.plays} plays</div></div>`;
+}
+function nowPlaying(){
+  const np=state.now;
+  return `<div class="now-playing"><div class="np-art">${np.art}</div><div class="np-meta"><div class="label">${np.playing?'Now scrobbling':'Paused'}</div><div class="name">${esc(np.name)}</div><div class="artist">${esc(np.artist)}</div><div class="bar"><div style="width:${np.progress}%"></div></div></div><button class="btn secondary" id="npToggle">${np.playing?'Pause':'Resume'}</button></div>`;
+}
+function renderProfile(){
+  const recent=state.tracks.filter(x=>state.tag==='all'||x.tag===state.tag).slice(0,6);
+  $('main').innerHTML=`<h1 class="page-title">Your Music Profile</h1>${nowPlaying()}
+    <div class="scrobble-info"><div class="scrobble-title">🎵 What is scrobbling?</div><div class="scrobble-text">Scrobbling tracks the music you listen to and adds it to your profile. Use the manual scrobbler, play tracks, or let the now-playing bar simulate your listening history.</div></div>
+    <div class="section-title">Recent Tracks</div>${recent.map(tr=>trackRow(tr)).join('') || '<div class="small">No tracks for this tag.</div>'}
+    <div class="section-title">Top Artists This Week</div><div class="charts-grid">${topArtists('week').map(a=>chartCard(a)).join('')}</div>`;
+  bindTrackActions();
+  $('npToggle').onclick=()=>{state.now.playing=!state.now.playing; render();};
+}
+function topArtists(period){
+  const mult=period==='all'?3:period==='month'?2:1;
+  const map={};
+  state.tracks.forEach(tr=>{const k=tr.artist; if(!map[k]) map[k]={name:tr.artist,art:tr.art,plays:0}; map[k].plays+=tr.plays*mult;});
+  return Object.values(map).sort((a,b)=>b.plays-a.plays).slice(0,4);
+}
+function chartCard(a){ return `<div class="chart-item"><div class="chart-artwork">${a.art}</div><div class="chart-info"><div class="chart-name">${esc(a.name)}</div><div class="chart-plays">${a.plays.toLocaleString()} plays</div></div></div>`; }
+function renderCharts(){
+  $('main').innerHTML=`<h1 class="page-title">Charts</h1>${nowPlaying()}
+    <div class="row" style="margin-bottom:12px"><button class="btn ${state.period==='week'?'':'secondary'}" data-period="week">This Week</button><button class="btn ${state.period==='month'?'':'secondary'}" data-period="month">This Month</button><button class="btn ${state.period==='all'?'':'secondary'}" data-period="all">All Time</button></div>
+    <div class="section-title">Top Artists</div><div class="charts-grid">${topArtists(state.period).map(a=>chartCard(a)).join('')}</div>
+    <div class="section-title">Top Tracks</div>${[...state.tracks].sort((a,b)=>b.plays-a.plays).filter(t=>state.tag==='all'||t.tag===state.tag).slice(0,5).map(tr=>trackRow(tr,false)).join('')}`;
+  document.querySelectorAll('[data-period]').forEach(b=>b.onclick=()=>{state.period=b.dataset.period; render();});
+  bindTrackActions();
+  $('npToggle').onclick=()=>{state.now.playing=!state.now.playing; render();};
+}
+function renderLibrary(){
+  const q=state.search.toLowerCase();
+  const list=state.tracks.filter(t=>(state.tag==='all'||t.tag===state.tag) && (!q || (t.name+t.artist+t.tag).toLowerCase().includes(q)));
+  $('main').innerHTML=`<h1 class="page-title">Your Library</h1>${nowPlaying()}
+    <div class="row" style="margin-bottom:12px"><input class="input" id="libSearch" placeholder="Search tracks or artists..." value="${esc(state.search)}"><button class="btn secondary" id="clearSearch">Clear</button></div>
+    <div class="section-title">Tracks</div>${list.map(tr=>trackRow(tr)).join('') || '<div class="small">No matching tracks.</div>'}
+    <div class="section-title">Loved Tracks</div>${state.tracks.filter(t=>t.loved).map(t=>`<div class="list-item">♥ <b>${esc(t.name)}</b> — ${esc(t.artist)}</div>`).join('') || '<div class="small">No loved tracks yet.</div>'}`;
+  $('libSearch').oninput=e=>{state.search=e.target.value; renderLibrary(); bindTrackActions(); $('libSearch').focus(); $('libSearch').setSelectionRange(state.search.length,state.search.length); $('npToggle').onclick=()=>{state.now.playing=!state.now.playing; render();};};
+  $('clearSearch').onclick=()=>{state.search=''; render();};
+  bindTrackActions();
+  $('npToggle').onclick=()=>{state.now.playing=!state.now.playing; render();};
+}
+function renderFriendsView(){
+  $('main').innerHTML=`<h1 class="page-title">Friends</h1>${nowPlaying()}
+    <div class="section-title">Friend Activity</div>
+    ${state.friends.map(f=>`<div class="track-item"><div class="friend-avatar" style="width:56px;height:56px;font-size:22px">${f.avatar}</div><div class="track-info"><div class="track-name">${esc(f.name)}</div><div class="track-artist">Top artist: ${esc(f.top)}</div><div class="track-time">Compatibility ${f.match}% • ${esc(f.artist)}</div></div><button class="btn secondary" data-compare="${esc(f.name)}">Compare</button></div>`).join('')}
+    <div class="section-title">Shared Taste</div><div class="small">You and your friends overlap most on <b>Radiohead</b>, <b>Pink Floyd</b>, and <b>alternative rock</b>.</div>`;
+  document.querySelectorAll('[data-compare]').forEach(b=>b.onclick=()=>{const f=state.friends.find(x=>x.name===b.dataset.compare); $('compareBox').innerHTML=`<b>${esc(f.name)}</b><div class="small" style="margin:6px 0">Top artist: ${esc(f.top)}<br>Taste: ${esc(f.artist)}</div><div class="bar"><div style="width:${f.match}%"></div></div><div class="small" style="margin-top:6px">Musical compatibility: ${f.match}%</div>`; window.scrollTo({top:0,behavior:'smooth'});});
+  $('npToggle').onclick=()=>{state.now.playing=!state.now.playing; render();};
+}
+function bindTrackActions(){
+  document.querySelectorAll('[data-love]').forEach(b=>b.onclick=()=>{const tr=state.tracks.find(x=>x.id==b.dataset.love); tr.loved=!tr.loved; render();});
+  document.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>{const tr=state.tracks.find(x=>x.id==b.dataset.play); tr.minsAgo=0; tr.plays++; state.scrobbles++; state.now={name:tr.name,artist:tr.artist,art:tr.art,progress:8,playing:true}; render();});
+}
+function render(){
+  setNav(); renderSide();
+  if(state.view==='profile') renderProfile();
+  else if(state.view==='charts') renderCharts();
+  else if(state.view==='library') renderLibrary();
+  else renderFriendsView();
+}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{state.view=b.dataset.view; render();});
+$('scrobbleBtn').onclick=()=>{
+  const name=$('scTrack').value.trim(), artist=$('scArtist').value.trim(), tag=$('scTag').value;
+  if(!name||!artist){$('scrobbleMsg').textContent='Enter track and artist.'; return;}
+  state.tracks.unshift({id:Date.now(),name,artist,art:'🎶',plays:1,tag,minsAgo:0,loved:false,recent:true});
+  state.scrobbles++; state.now={name,artist,art:'🎶',progress:2,playing:true};
+  $('scTrack').value=''; $('scArtist').value=''; $('scrobbleMsg').textContent='Scrobbled!';
+  render();
+};
+setInterval(()=>{ if(state.now.playing){ state.now.progress=Math.min(100,state.now.progress+2); if(state.now.progress>=100){ state.now.progress=0; const t=state.tracks[Math.floor(Math.random()*state.tracks.length)]; t.plays++; t.minsAgo=0; state.scrobbles++; state.now={name:t.name,artist:t.artist,art:t.art,progress:0,playing:true}; } } state.tracks.forEach(t=>{ if(Math.random()<.2) t.minsAgo++; }); const np=$('.np-meta .bar > div'); if(np) np.style.width=state.now.progress+'%'; $('scrobbleCount').textContent=state.scrobbles.toLocaleString(); },4000);
+render();
+</script>
 
 <!-- back-to-museum -->
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>

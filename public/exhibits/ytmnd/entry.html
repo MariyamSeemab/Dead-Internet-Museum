@@ -5,61 +5,49 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>YTMND - You're The Man Now, Dog!</title>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { background: #000; font: 11px Verdana, Arial, sans-serif; color: #222; height: 100vh; overflow: hidden; display: flex; flex-direction: column; }
-  .topbar { background: #fff; border-bottom: 2px solid #999; display: flex; align-items: center; gap: 12px; padding: 3px 10px; }
-  .logo { font: bold 20px 'Arial Black', Arial, sans-serif; letter-spacing: -1px; cursor: pointer; }
-  .logo span { color: #c00; }
-  .topbar a { color: #00c; cursor: pointer; text-decoration: underline; }
-  .topbar a.on { font-weight: bold; color: #c00; }
-  .topbar .r { margin-left: auto; display: flex; gap: 10px; align-items: center; }
-  .body { flex: 1; display: flex; min-height: 0; }
-  .site { flex: 1; position: relative; overflow: hidden; cursor: pointer; }
-  .tiles { position: absolute; inset: -120px; display: flex; flex-wrap: wrap; align-content: flex-start; font-size: 80px; line-height: 110px; animation: pan 6s linear infinite; }
-  .tiles span { width: 110px; text-align: center; display: inline-block; animation: wob 1.2s ease-in-out infinite alternate; }
-  @keyframes pan { to { transform: translate(110px, 110px); } }
-  @keyframes wob { to { transform: rotate(12deg) scale(1.1); } }
-  .txt { position: absolute; left: 0; right: 0; top: 50%; text-align: center; transform: translateY(-50%); font: 900 64px Impact, 'Arial Black', sans-serif; color: #fff; -webkit-text-stroke: 2px #000; text-shadow: 4px 4px 0 #000; pointer-events: none; padding: 0 20px; word-wrap: break-word; }
-  .sub { position: absolute; bottom: 30px; left: 0; right: 0; text-align: center; font: bold 22px Impact, Arial; color: #ff0; text-shadow: 2px 2px 0 #000; pointer-events: none; }
-  .fx-zoom .txt { animation: zoom 1.6s ease-in-out infinite; }
-  .fx-spin .txt { animation: spin 3s linear infinite; }
-  .fx-shake .txt { animation: shake .12s linear infinite; }
-  .fx-rainbow .txt { animation: rainbow 1s linear infinite, zoom 3s ease-in-out infinite; }
-  .fx-bounce .txt { animation: bounce .5s ease-in-out infinite alternate; }
-  @keyframes zoom { 0%, 100% { transform: translateY(-50%) scale(.6); } 50% { transform: translateY(-50%) scale(1.4); } }
-  @keyframes spin { to { transform: translateY(-50%) rotate(360deg); } }
-  @keyframes shake { 0% { transform: translate(-4px, -52%); } 50% { transform: translate(4px, -48%); } 100% { transform: translate(-2px, -50%); } }
-  @keyframes rainbow { 0% { color: #f00; } 20% { color: #fa0; } 40% { color: #ff0; } 60% { color: #0f0; } 80% { color: #0af; } 100% { color: #f0f; } }
-  @keyframes bounce { from { transform: translateY(-80%); } to { transform: translateY(-20%); } }
-  .start { position: absolute; inset: 0; background: #000c; color: #fff; display: flex; align-items: center; justify-content: center; font: bold 20px Verdana; z-index: 2; }
-  .panel { width: 290px; background: #eee; border-left: 2px solid #999; overflow-y: auto; }
-  .sec { border-bottom: 1px solid #bbb; padding: 8px; }
-  .sec h3 { font-size: 12px; background: #333; color: #fff; padding: 3px 6px; margin: -8px -8px 6px; }
-  .votes { display: flex; gap: 3px; margin: 4px 0; }
-  .votes button { flex: 1; padding: 5px 0; font: bold 13px Verdana; border: 1px solid #888; cursor: pointer; background: linear-gradient(#fff, #ccc); }
-  .votes button.on { background: #c00; color: #fff; }
-  .scorebar { height: 8px; background: #ccc; margin-top: 3px; }
-  .scorebar div { height: 100%; background: linear-gradient(90deg, #c00, #fc0); }
-  .list div { padding: 3px 2px; cursor: pointer; display: flex; justify-content: space-between; border-bottom: 1px dotted #bbb; }
-  .list div:hover { background: #ffc; }
-  .list div.cur { background: #fdd; font-weight: bold; }
-  label { display: block; margin-top: 5px; font-weight: bold; }
-  input, select { width: 100%; padding: 3px; font: 11px Verdana; margin-top: 2px; }
-  .go { margin-top: 8px; width: 100%; padding: 5px; background: #c00; color: #fff; font: bold 12px Verdana; border: 1px solid #600; cursor: pointer; }
-  .nav { display: flex; gap: 4px; margin-top: 6px; }
-  .nav button { flex: 1; padding: 3px; cursor: pointer; font: 11px Verdana; }
-  .about { background: #ffd; line-height: 1.5; }
-  .err { color: #c00; margin-top: 4px; }
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#000;font:11px Verdana,Arial,sans-serif;color:#222;min-height:100vh;display:flex;flex-direction:column}
+.topbar{background:#fff;border-bottom:2px solid #999;display:flex;align-items:center;gap:10px;padding:4px 10px;flex-wrap:wrap}
+.logo{font:bold 20px 'Arial Black',Arial,sans-serif;letter-spacing:-1px;cursor:pointer}.logo span{color:#c00}
+.topbar a{color:#00c;cursor:pointer;text-decoration:underline;white-space:nowrap}.topbar a.on{font-weight:700;color:#c00}
+.topbar .r{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.topbar button{font:11px Verdana;padding:2px 6px;cursor:pointer}
+.body{flex:1;display:flex;min-height:0}
+.site{flex:1;position:relative;overflow:hidden;cursor:pointer;min-height:420px}
+.tiles{position:absolute;inset:-120px;display:flex;flex-wrap:wrap;align-content:flex-start;font-size:80px;line-height:110px;animation:pan 6s linear infinite}
+.tiles span{width:110px;text-align:center;display:inline-block;animation:wob 1.2s ease-in-out infinite alternate}
+@keyframes pan{to{transform:translate(110px,110px)}}@keyframes wob{to{transform:rotate(12deg) scale(1.1)}}
+.txt{position:absolute;left:0;right:0;top:50%;text-align:center;transform:translateY(-50%);font:900 64px Impact,'Arial Black',sans-serif;color:#fff;-webkit-text-stroke:2px #000;text-shadow:4px 4px 0 #000;pointer-events:none;padding:0 20px;word-wrap:break-word}
+.sub{position:absolute;bottom:30px;left:0;right:0;text-align:center;font:700 22px Impact,Arial;color:#ff0;text-shadow:2px 2px 0 #000;pointer-events:none;padding:0 12px}
+.fx-zoom .txt{animation:zoom 1.6s ease-in-out infinite}.fx-spin .txt{animation:spin 3s linear infinite}.fx-shake .txt{animation:shake .12s linear infinite}.fx-rainbow .txt{animation:rainbow 1s linear infinite,zoom 3s ease-in-out infinite}.fx-bounce .txt{animation:bounce .5s ease-in-out infinite alternate}
+@keyframes zoom{0%,100%{transform:translateY(-50%) scale(.6)}50%{transform:translateY(-50%) scale(1.4)}}@keyframes spin{to{transform:translateY(-50%) rotate(360deg)}}@keyframes shake{0%{transform:translate(-4px,-52%)}50%{transform:translate(4px,-48%)}100%{transform:translate(-2px,-50%)}}@keyframes rainbow{0%{color:#f00}20%{color:#fa0}40%{color:#ff0}60%{color:#0f0}80%{color:#0af}100%{color:#f0f}}@keyframes bounce{from{transform:translateY(-80%)}to{transform:translateY(-20%)}}
+.start{position:absolute;inset:0;background:#000c;color:#fff;display:flex;align-items:center;justify-content:center;font:700 20px Verdana;z-index:2;text-align:center;padding:20px}
+.panel{width:300px;background:#eee;border-left:2px solid #999;overflow-y:auto}
+.sec{border-bottom:1px solid #bbb;padding:8px}.sec h3{font-size:12px;background:#333;color:#fff;padding:3px 6px;margin:-8px -8px 6px}
+.votes{display:flex;gap:3px;margin:4px 0}.votes button{flex:1;padding:5px 0;font:700 13px Verdana;border:1px solid #888;cursor:pointer;background:linear-gradient(#fff,#ccc)}.votes button.on{background:#c00;color:#fff}
+.scorebar{height:8px;background:#ccc;margin-top:3px}.scorebar div{height:100%;background:linear-gradient(90deg,#c00,#fc0)}
+.list div{padding:4px 2px;cursor:pointer;display:flex;justify-content:space-between;gap:8px;border-bottom:1px dotted #bbb}.list div:hover{background:#ffc}.list div.cur{background:#fdd;font-weight:700}
+label{display:block;margin-top:5px;font-weight:700}input,select,textarea{width:100%;padding:3px;font:11px Verdana;margin-top:2px}
+.go{margin-top:8px;width:100%;padding:6px;background:#c00;color:#fff;font:700 12px Verdana;border:1px solid #600;cursor:pointer}
+.nav{display:flex;gap:4px;margin-top:6px}.nav button,.mini{flex:1;padding:4px;cursor:pointer;font:11px Verdana}
+.about{background:#ffd;line-height:1.5}.err{color:#c00;margin-top:4px;min-height:14px}
+.comment{padding:4px 0;border-bottom:1px dotted #bbb}.comment b{color:#900}
+@media (max-width:900px){.body{flex-direction:column}.panel{width:auto;border-left:0;border-top:2px solid #999;max-height:45vh}.site{min-height:52vh}}
+@media (max-width:520px){.txt{font-size:42px;-webkit-text-stroke:1px #000}.sub{font-size:16px}}
 </style>
 </head>
 <body>
 <div class="topbar">
   <div class="logo" onclick="show(0)">YTMND<span>.</span></div>
-  <a onclick="panel('site')" id="l-site" class="on">This Site</a><a onclick="panel('top')" id="l-top">Top Sites</a><a onclick="panel('make')" id="l-make">Make a Site</a><a onclick="randomSite()">Random</a><a onclick="panel('about')" id="l-about">About</a>
+  <a onclick="panel('site')" id="l-site" class="on">This Site</a>
+  <a onclick="panel('top')" id="l-top">Top Sites</a>
+  <a onclick="panel('make')" id="l-make">Make a Site</a>
+  <a onclick="randomSite()">Random</a>
+  <a onclick="panel('about')" id="l-about">About</a>
   <div class="r"><span id="np"></span><button onclick="toggleMute()" id="mute">🔊 Sound on</button></div>
 </div>
 <div class="body">
-  <div class="site" id="site" onclick="startAudio()" title="Click to (re)start the loop">
+  <div class="site" id="site" onclick="startAudio()" title="Click to start/restart the loop">
     <div class="tiles" id="tiles"></div><div class="txt" id="txt"></div><div class="sub" id="sub"></div>
     <div class="start" id="start">▶ Click anywhere to start the sound</div>
   </div>
@@ -67,12 +55,15 @@
     <div id="p-site">
       <div class="sec"><h3>Site Info</h3><div style="font-size:13px;font-weight:bold" id="title"></div>
         <div id="meta" style="color:#555;margin-top:2px"></div>
-        <div class="nav"><button onclick="step(-1)">◀ Prev</button><button onclick="randomSite()">🎲 Random</button><button onclick="step(1)">Next ▶</button></div></div>
+        <div class="nav"><button onclick="step(-1)">◀ Prev</button><button onclick="randomSite()">🎲 Random</button><button onclick="step(1)">Next ▶</button></div>
+        <div class="nav"><button class="mini" onclick="favCurrent()">★ Favorite</button><button class="mini" onclick="shareCurrent()">↗ Share</button></div></div>
       <div class="sec"><h3>Vote</h3><div>How good is this site?</div><div class="votes" id="votes"></div>
         <div id="score"></div><div class="scorebar"><div id="sbar"></div></div></div>
+      <div class="sec"><h3>Comments</h3><div id="comments"></div>
+        <input id="commentIn" placeholder="Add a comment..." maxlength="120"><button class="go" style="margin-top:4px" onclick="addComment()">Post Comment</button></div>
       <div class="sec"><h3>Fad: <span id="fad"></span></h3><div class="list" id="fadlist"></div></div>
     </div>
-    <div id="p-top" style="display:none"><div class="sec"><h3>Top Rated Sites</h3><div class="list" id="toplist"></div></div></div>
+    <div id="p-top" style="display:none"><div class="sec"><h3>Top Rated Sites</h3><div class="list" id="toplist"></div></div><div class="sec"><h3>Your Favorites</h3><div class="list" id="favlist"></div></div></div>
     <div id="p-make" style="display:none"><div class="sec"><h3>Make Your Own YTMND</h3>
       <label>Big text<input id="mText" maxlength="50" value="YOU'RE A WEB DESIGNER NOW, DOG"></label>
       <label>Subtitle<input id="mSub" maxlength="60" value="geocities is so 1999"></label>
@@ -83,108 +74,61 @@
       <label>Fad tag<input id="mFad" maxlength="20" value="Original"></label>
       <button class="go" onclick="preview()">👁 Preview</button><button class="go" onclick="publish()">🚀 Publish site</button><div class="err" id="mErr"></div></div></div>
     <div id="p-about" style="display:none"><div class="sec about"><h3>About this exhibit</h3>
-      <b>YTMND</b> ("You're The Man Now, Dog") began in 2001 as a single joke page and opened to the public as a site builder around 2004. Each user "site" was one page: a looping image, a short looping sound and big text. Users voted sites from 1 to 5, and running jokes spread as "fads" with hundreds of remixes.<br><br>
-      Its peak was the mid-2000s. Copyright complaints over sound clips, the rise of YouTube, image boards and later Reddit and Tumblr drew the meme-making crowd away, and activity faded through the 2010s.<br><br>
-      <b>Try:</b> click the page to start the loop, vote 1-5, browse Prev/Next/Random and Top Sites, then build and publish your own site under Make a Site.</div></div>
+      <b>YTMND</b> ("You're The Man Now, Dog") began in 2001 as a single joke page and opened as a site builder around 2004. Each user site was one page: a looping image, a short looping sound, and big text. Users voted 1-5 and fads spread as remixes.<br><br>
+      Its peak was the mid-2000s. Copyright complaints, YouTube, and later social platforms drew meme culture away, and activity faded through the 2010s.<br><br>
+      <b>Try:</b> click to start sound, vote, browse/randomize, favorite/share, comment, and build/publish your own site.</div></div>
   </div>
 </div>
 <script>
-const $ = id => document.getElementById(id);
-const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const emojis = ['🕶️', '🐱', '🍕', '🪿', '🍞', '🦖', '🐸', '🍗', '🤖', '🎺', '🐢', '🌮', '👽', '🦆'];
-// Tunes: [bpm, wave, notes (semitones from A3; null = rest), bass]
-const tunes = {
-  'Epic Anthem': [132, 'square', [0, null, 0, 3, 7, null, 5, 3, 0, null, 0, 3, 10, 8, 7, 5], [-12, -12, -9, -7]],
-  'Chiptune Hero': [160, 'square', [12, 15, 19, 15, 12, 15, 19, 24, 22, 19, 15, 19, 17, 15, 12, null], [-12, -5, -7, -9]],
-  'Sad Trombone': [70, 'sawtooth', [7, null, 6, null, 5, null, 4, 4, 4, null, null, null, null, null, null, null], [-17, -17, -17, -17]],
-  'Techno Loop': [140, 'sawtooth', [0, 0, 12, 0, 0, 10, 0, 7, 0, 0, 12, 0, 3, 5, 7, 10], [-24, -24, -21, -19]],
-  'Lullaby Box': [96, 'triangle', [12, 16, 19, 24, 19, 16, 12, 16, 14, 17, 21, 17, 14, null, 12, null], [-12, -12, -10, -10]],
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const emojis=['🕶️','🐱','🍕','🪿','🍞','🦖','🐸','🍗','🤖','🎺','🐢','🌮','👽','🦆'];
+const tunes={
+  'Epic Anthem':[132,'square',[0,null,0,3,7,null,5,3,0,null,0,3,10,8,7,5],[-12,-12,-9,-7]],
+  'Chiptune Hero':[160,'square',[12,15,19,15,12,15,19,24,22,19,15,19,17,15,12,null],[-12,-5,-7,-9]],
+  'Sad Trombone':[70,'sawtooth',[7,null,6,null,5,null,4,4,4,null,null,null,null,null,null,null],[-17,-17,-17,-17]],
+  'Techno Loop':[140,'sawtooth',[0,0,12,0,0,10,0,7,0,0,12,0,3,5,7,10],[-24,-24,-21,-19]],
+  'Lullaby Box':[96,'triangle',[12,16,19,24,19,16,12,16,14,17,21,17,14,null,12,null],[-12,-12,-10,-10]]
 };
-const sites = [
-  { t: "YOU'RE THE MAN NOW, DOG", s: 'the one that started it all', e: '🕶️', fx: 'zoom', bg: '#003', tune: 'Epic Anthem', fad: 'Classic', by: 'max_g', v: 98211, sum: 4.6 * 2300, n: 2300 },
-  { t: 'THE GOOSE HAS SPOKEN', s: 'HONK', e: '🪿', fx: 'shake', bg: '#063', tune: 'Techno Loop', fad: 'Goose', by: 'honkmaster', v: 41022, sum: 4.2 * 910, n: 910 },
-  { t: 'GOOSE BUT IT SPINS', s: 'remix of a remix', e: '🪿', fx: 'spin', bg: '#600', tune: 'Chiptune Hero', fad: 'Goose', by: 'fadkid', v: 12930, sum: 3.7 * 300, n: 300 },
-  { t: 'I AM THE PIZZA', s: 'extra cheese edition', e: '🍕', fx: 'rainbow', bg: '#f6c', tune: 'Chiptune Hero', fad: 'Pizza', by: 'crustlord', v: 30881, sum: 4.0 * 650, n: 650 },
-  { t: 'DOUBLE TOAST', s: 'twice the toast. twice the drama.', e: '🍞', fx: 'zoom', bg: '#003', tune: 'Epic Anthem', fad: 'Toast', by: 'breadwinner', v: 18004, sum: 3.9 * 420, n: 420 },
-  { t: 'CAT LOOKS AT YOU', s: '...', e: '🐱', fx: 'bounce', bg: '#fff', tune: 'Lullaby Box', fad: 'Cat Stare', by: 'whiskers_ytmnd', v: 22501, sum: 4.4 * 700, n: 700 },
-  { t: 'MY HOMEWORK, IT IS GONE', s: 'the dog ate it (sad)', e: '🦖', fx: 'shake', bg: '#600', tune: 'Sad Trombone', fad: 'Sad Loop', by: 'gradeschooler', v: 9050, sum: 3.2 * 180, n: 180 },
-  { t: 'PIZZA ATE THE PIZZA', s: 'the pizza fad has gone too far', e: '🍕', fx: 'spin', bg: '#063', tune: 'Techno Loop', fad: 'Pizza', by: 'fadkid', v: 7012, sum: 2.9 * 140, n: 140 },
+const sites=[
+  {t:"YOU'RE THE MAN NOW, DOG",s:'the one that started it all',e:'🕶️',fx:'zoom',bg:'#003',tune:'Epic Anthem',fad:'Classic',by:'max_g',v:98211,sum:4.6*2300,n:2300,comments:[['oldweb','A true classic.']]},
+  {t:'THE GOOSE HAS SPOKEN',s:'HONK',e:'🪿',fx:'shake',bg:'#063',tune:'Techno Loop',fad:'Goose',by:'honkmaster',v:41022,sum:4.2*910,n:910,comments:[['honker','HONK']]},
+  {t:'GOOSE BUT IT SPINS',s:'remix of a remix',e:'🪿',fx:'spin',bg:'#600',tune:'Chiptune Hero',fad:'Goose',by:'fadkid',v:12930,sum:3.7*300,n:300,comments:[]},
+  {t:'I AM THE PIZZA',s:'extra cheese edition',e:'🍕',fx:'rainbow',bg:'#f6c',tune:'Chiptune Hero',fad:'Pizza',by:'crustlord',v:30881,sum:4.0*650,n:650,comments:[]},
+  {t:'DOUBLE TOAST',s:'twice the toast. twice the drama.',e:'🍞',fx:'zoom',bg:'#003',tune:'Epic Anthem',fad:'Toast',by:'breadwinner',v:18004,sum:3.9*420,n:420,comments:[]},
+  {t:'CAT LOOKS AT YOU',s:'...',e:'🐱',fx:'bounce',bg:'#fff',tune:'Lullaby Box',fad:'Cat Stare',by:'whiskers_ytmnd',v:22501,sum:4.4*700,n:700,comments:[]},
+  {t:'MY HOMEWORK, IT IS GONE',s:'the dog ate it (sad)',e:'🦖',fx:'shake',bg:'#600',tune:'Sad Trombone',fad:'Sad Loop',by:'gradeschooler',v:9050,sum:3.2*180,n:180,comments:[]},
+  {t:'PIZZA ATE THE PIZZA',s:'the pizza fad has gone too far',e:'🍕',fx:'spin',bg:'#063',tune:'Techno Loop',fad:'Pizza',by:'fadkid',v:7012,sum:2.9*140,n:140,comments:[]}
 ];
-sites.forEach(s => s.my = 0);
-let cur = 0, actx = null, master = null, muted = false, seqTimer = null, stepI = 0, nextT = 0, started = false;
+sites.forEach(s=>{s.my=0;s.fav=false;});
+let cur=0, actx=null, master=null, muted=false, seqTimer=null, stepI=0, nextT=0, started=false, previewSite=null;
 
-function render(s) {
-  const site = $('site'); site.className = 'site fx-' + s.fx; site.style.background = s.bg;
-  $('tiles').innerHTML = Array(80).fill(`<span>${esc(s.e)}</span>`).join('');
-  [...$('tiles').children].forEach((el, i) => el.style.animationDelay = (-(i % 7) * .17) + 's');
-  $('txt').innerHTML = esc(s.t); $('sub').innerHTML = esc(s.s);
-  $('txt').style.fontSize = s.t.length > 28 ? '44px' : '64px';
-  $('np').textContent = '♪ ' + s.tune;
-}
-function show(i) {
-  cur = (i + sites.length) % sites.length; const s = sites[cur]; s.v++;
-  render(s); panel('site'); renderInfo(); if (started) playTune(s.tune);
-}
-function renderInfo() {
-  const s = sites[cur], avg = s.sum / s.n;
-  $('title').innerHTML = esc(s.t);
-  $('meta').innerHTML = `by <b>${esc(s.by)}</b> · ${s.v.toLocaleString()} views · loop: ${esc(s.tune)}`;
-  $('votes').innerHTML = [1, 2, 3, 4, 5].map(k => `<button class="${s.my === k ? 'on' : ''}" onclick="vote(${k})">${k}</button>`).join('');
-  $('score').innerHTML = `Score: <b>${avg.toFixed(2)}</b> / 5 (${s.n.toLocaleString()} votes)${s.my ? ` · you voted <b>${s.my}</b>` : ''}`;
-  $('sbar').style.width = (avg / 5 * 100) + '%';
-  $('fad').innerHTML = esc(s.fad);
-  $('fadlist').innerHTML = sites.map((x, i) => [x, i]).filter(([x]) => x.fad === s.fad).map(([x, i]) => `<div class="${i === cur ? 'cur' : ''}" onclick="show(${i})"><span>${esc(x.e)} ${esc(x.t)}</span><span>${(x.sum / x.n).toFixed(1)}</span></div>`).join('');
-}
-function vote(k) { const s = sites[cur]; if (s.my) { s.sum -= s.my; s.n--; } s.my = k; s.sum += k; s.n++; renderInfo(); blip(k); }
-function renderTop() {
-  $('toplist').innerHTML = sites.map((s, i) => [s, i]).sort((a, b) => b[0].sum / b[0].n - a[0].sum / a[0].n).map(([s, i], r) =>
-    `<div class="${i === cur ? 'cur' : ''}" onclick="show(${i})"><span>#${r + 1} ${esc(s.e)} ${esc(s.t)}<br><small style="color:#777">by ${esc(s.by)} · ${s.v.toLocaleString()} views</small></span><b>${(s.sum / s.n).toFixed(2)}</b></div>`).join('');
-}
-function panel(p) { ['site', 'top', 'make', 'about'].forEach(x => { $('p-' + x).style.display = x === p ? 'block' : 'none'; $('l-' + x).className = x === p ? 'on' : ''; }); if (p === 'top') renderTop(); }
-function step(d) { show(cur + d); }
-function randomSite() { let i; do { i = Math.floor(Math.random() * sites.length); } while (i === cur && sites.length > 1); show(i); }
+function render(s){const site=$('site'); site.className='site fx-'+s.fx; site.style.background=s.bg; $('tiles').innerHTML=Array(80).fill(`<span>${esc(s.e)}</span>`).join(''); [...$('tiles').children].forEach((el,i)=>el.style.animationDelay=(-(i%7)*.17)+'s'); $('txt').innerHTML=esc(s.t); $('sub').innerHTML=esc(s.s); $('txt').style.fontSize=s.t.length>28?'44px':'64px'; $('np').textContent='♪ '+s.tune; }
+function show(i){cur=(i+sites.length)%sites.length; previewSite=null; const s=sites[cur]; s.v++; render(s); panel('site'); renderInfo(); if(started) playTune(s.tune); }
+function renderInfo(){const s=previewSite||sites[cur]; const avg=s.n?s.sum/s.n:0; $('title').innerHTML=esc(s.t)+(previewSite?' <span style="color:#c00">(preview)</span>':''); $('meta').innerHTML=`by <b>${esc(s.by)}</b> · ${s.v.toLocaleString()} views · loop: ${esc(s.tune)}`; $('votes').innerHTML=[1,2,3,4,5].map(k=>`<button class="${s.my===k?'on':''}" onclick="vote(${k})" ${previewSite?'disabled':''}>${k}</button>`).join(''); $('score').innerHTML=`Score: <b>${avg.toFixed(2)}</b> / 5 (${s.n.toLocaleString()} votes)${s.my?` · you voted <b>${s.my}</b>`:''}`; $('sbar').style.width=(avg/5*100)+'%'; $('fad').innerHTML=esc(s.fad); $('fadlist').innerHTML=sites.map((x,i)=>[x,i]).filter(([x])=>x.fad===s.fad).map(([x,i])=>`<div class="${i===cur&&!previewSite?'cur':''}" onclick="show(${i})"><span>${esc(x.e)} ${esc(x.t)}</span><span>${(x.sum/x.n).toFixed(1)}</span></div>`).join(''); $('comments').innerHTML=(s.comments||[]).slice(-5).map(c=>`<div class="comment"><b>${esc(c[0])}:</b> ${esc(c[1])}</div>`).join('')||'<div class="comment" style="color:#666">No comments yet.</div>'; }
+function vote(k){ if(previewSite) return; const s=sites[cur]; if(s.my){s.sum-=s.my; s.n--;} s.my=k; s.sum+=k; s.n++; renderInfo(); renderTop(); blip(k); }
+function renderTop(){ $('toplist').innerHTML=sites.map((s,i)=>[s,i]).sort((a,b)=>(b[0].sum/b[0].n)-(a[0].sum/a[0].n)).map(([s,i],r)=>`<div class="${i===cur&&!previewSite?'cur':''}" onclick="show(${i})"><span>#${r+1} ${esc(s.e)} ${esc(s.t)}<br><small style="color:#777">by ${esc(s.by)} · ${s.v.toLocaleString()} views</small></span><b>${(s.sum/s.n).toFixed(2)}</b></div>`).join(''); $('favlist').innerHTML=sites.map((s,i)=>[s,i]).filter(([s])=>s.fav).map(([s,i])=>`<div onclick="show(${i})"><span>${esc(s.e)} ${esc(s.t)}</span><span>★</span></div>`).join('')||'<div style="color:#666">No favorites yet.</div>'; }
+function panel(p){['site','top','make','about'].forEach(x=>{ $('p-'+x).style.display=x===p?'block':'none'; $('l-'+x).className=x===p?'on':''; }); if(p==='top') renderTop(); }
+function step(d){ if(previewSite){ previewSite=null; } show(cur+d); }
+function randomSite(){ let i; do{i=Math.floor(Math.random()*sites.length);}while(i===cur && sites.length>1); show(i); }
+function favCurrent(){ if(previewSite) return; const s=sites[cur]; s.fav=!s.fav; renderTop(); alert(s.fav?'Added to favorites.':'Removed from favorites.'); }
+async function shareCurrent(){ const s=previewSite||sites[cur]; const url=location.href.split('#')[0]+'#site-'+(previewSite?'preview':cur); try{await navigator.clipboard.writeText(url); alert('Link copied: '+url);}catch{prompt('Share link:',url);} }
+function addComment(){ if(previewSite) return; const v=$('commentIn').value.trim(); if(!v) return; sites[cur].comments.push(['you',v]); $('commentIn').value=''; renderInfo(); }
 
-// ---------- Audio: looping step sequencer ----------
-function startAudio() {
-  if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); master = actx.createGain(); master.connect(actx.destination); } catch (e) { $('start').textContent = 'No WebAudio in this browser :('; return; } }
-  if (actx.state === 'suspended') actx.resume();
-  started = true; $('start').style.display = 'none'; master.gain.value = muted ? 0 : .5; playTune(sites[cur].tune);
-}
-function note(semi, t, dur, type, vol) {
-  const o = actx.createOscillator(), g = actx.createGain(); o.type = type; o.frequency.value = 220 * Math.pow(2, semi / 12);
-  o.connect(g); g.connect(master); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + dur); o.start(t); o.stop(t + dur + .02);
-}
-function playTune(name) {
-  clearInterval(seqTimer); const [bpm, wave, notes, bass] = tunes[name]; const sp = 60 / bpm / 2;
-  stepI = 0; nextT = actx.currentTime + .05;
-  seqTimer = setInterval(() => {
-    while (nextT < actx.currentTime + .15) {
-      const n = notes[stepI % 16]; if (n !== null) note(n, nextT, sp * .9, wave, .07);
-      if (stepI % 4 === 0) note(bass[(stepI / 4) % 4], nextT, sp * 3, 'triangle', .1);
-      if (stepI % 2 === 0) note(-36, nextT, .05, 'square', .03);
-      nextT += sp; stepI++;
-    }
-  }, 40);
-}
-function blip(k) { if (!actx || muted) return; [0, 4, 7, 12, 16].slice(0, k).forEach((s, i) => note(12 + s, actx.currentTime + i * .07, .1, 'square', .08)); }
-function toggleMute() { muted = !muted; $('mute').textContent = muted ? '🔇 Muted' : '🔊 Sound on'; if (master) master.gain.value = muted ? 0 : .5; }
+function startAudio(){ if(!actx){ try{ actx=new (window.AudioContext||window.webkitAudioContext)(); master=actx.createGain(); master.connect(actx.destination);}catch(e){ $('start').textContent='No WebAudio in this browser :('; return; } } if(actx.state==='suspended') actx.resume(); started=true; $('start').style.display='none'; master.gain.value=muted?0:.5; playTune((previewSite||sites[cur]).tune); }
+function note(semi,t,dur,type,vol){ const o=actx.createOscillator(), g=actx.createGain(); o.type=type; o.frequency.value=220*Math.pow(2,semi/12); o.connect(g); g.connect(master); g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(.001,t+dur); o.start(t); o.stop(t+dur+.02); }
+function playTune(name){ clearInterval(seqTimer); if(!actx) return; const [bpm,wave,notes,bass]=tunes[name]; const sp=60/bpm/2; stepI=0; nextT=actx.currentTime+.05; seqTimer=setInterval(()=>{ while(nextT < actx.currentTime + .15){ const n=notes[stepI%16]; if(n!==null) note(n,nextT,sp*.9,wave,.07); if(stepI%4===0) note(bass[(stepI/4)%4],nextT,sp*3,'triangle',.1); if(stepI%2===0) note(-36,nextT,.05,'square',.03); nextT+=sp; stepI++; } },40); }
+function blip(k){ if(!actx||muted) return; [0,4,7,12,16].slice(0,k).forEach((s,i)=>note(12+s,actx.currentTime+i*.07,.1,'square',.08)); }
+function toggleMute(){ muted=!muted; $('mute').textContent=muted?'🔇 Muted':'🔊 Sound on'; if(master) master.gain.value=muted?0:.5; }
 
-// ---------- Site creator ----------
-$('mEmoji').innerHTML = emojis.map(e => `<option>${e}</option>`).join('');
-$('mTune').innerHTML = Object.keys(tunes).map(t => `<option>${t}</option>`).join('');
-function formSite() {
-  const t = $('mText').value.trim().toUpperCase(), s = $('mSub').value.trim();
-  if (!t) { $('mErr').textContent = 'Your site needs some big text!'; return null; }
-  $('mErr').textContent = '';
-  return { t, s, e: $('mEmoji').value, fx: $('mFx').value, bg: $('mBg').value, tune: $('mTune').value, fad: $('mFad').value.trim() || 'Original', by: 'you_the_dog', v: 0, sum: 0, n: 0, my: 0 };
-}
-function preview() { const s = formSite(); if (!s) return; render(s); $('mErr').innerHTML = '<span style="color:#060">Previewing. Click the page for sound, then publish when happy.</span>'; if (started) playTune(s.tune); }
-function publish() {
-  const s = formSite(); if (!s) return;
-  s.n = 1; s.sum = 5; s.my = 5; sites.push(s); show(sites.length - 1);
-  setTimeout(() => { if (sites[cur] !== s) return; const k = 2 + Math.floor(Math.random() * 4); s.sum += k; s.n++; s.v += 3; renderInfo(); }, 3000);
-}
-show(0);
+$('mEmoji').innerHTML=emojis.map(e=>`<option>${e}</option>`).join('');
+$('mTune').innerHTML=Object.keys(tunes).map(t=>`<option>${t}</option>`).join('');
+function formSite(){ const t=$('mText').value.trim().toUpperCase(), s=$('mSub').value.trim(); if(!t){ $('mErr').textContent='Your site needs some big text!'; return null; } $('mErr').textContent=''; return {t,s,e:$('mEmoji').value,fx:$('mFx').value,bg:$('mBg').value,tune:$('mTune').value,fad:$('mFad').value.trim()||'Original',by:'you_the_dog',v:0,sum:0,n:0,my:0,fav:false,comments:[]}; }
+function preview(){ const s=formSite(); if(!s) return; previewSite=s; render(s); renderInfo(); $('mErr').innerHTML='<span style="color:#060">Previewing. Click the page for sound, then publish when happy.</span>'; if(started) playTune(s.tune); }
+function publish(){ const s=formSite(); if(!s) return; s.n=1; s.sum=5; s.my=5; sites.push(s); show(sites.length-1); $('mErr').innerHTML='<span style="color:#060">Published! Your site is live.</span>'; setTimeout(()=>{ if(sites[cur]!==s) return; const k=2+Math.floor(Math.random()*4); s.sum+=k; s.n++; s.v+=3; renderInfo(); },3000); }
+
+$('commentIn').addEventListener('keydown',e=>{ if(e.key==='Enter') addComment(); });
+const hash=location.hash.match(/site-(\d+)/); show(hash?+hash[1]:0);
 </script>
 
 <!-- back-to-museum -->

@@ -2,35 +2,240 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Digg v4</title>
+<title>Digg v4 - My News</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,Helvetica,sans-serif;background:#eceef1;color:#333}
-header{background:#fff;border-bottom:1px solid #d7dce2;padding:10px 20px;display:flex;align-items:center;gap:18px}
-.logo{font-size:34px;font-weight:900;color:#1b5790;letter-spacing:-1px}.logo span{color:#60a3d9}
-nav a{color:#555;text-decoration:none;margin-right:14px;font-size:14px;font-weight:bold}.search{margin-left:auto}
-.search input{padding:7px 10px;border:1px solid #ccc;border-radius:3px;width:240px}
-.wrap{max-width:1100px;margin:18px auto;display:grid;grid-template-columns:1fr 300px;gap:18px;padding:0 12px}
-.card{background:#fff;border:1px solid #d7dce2;margin-bottom:12px;display:flex}.digg{width:70px;background:#f7f9fb;border-right:1px solid #e3e7ec;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px}
-.count{font-size:22px;font-weight:900;color:#1b5790}.digg button{margin-top:6px;background:#fff;border:1px solid #bcd;color:#1b5790;padding:3px 8px;border-radius:3px;cursor:pointer;font-weight:bold}
-.content{padding:12px;flex:1}.content h2{font-size:20px;color:#1b5790;margin-bottom:4px}.src{font-size:12px;color:#777;margin-bottom:8px}.content p{font-size:13px;line-height:1.5;color:#444}
-.side .box{background:#fff;border:1px solid #d7dce2;margin-bottom:12px}.box h3{padding:10px;border-bottom:1px solid #e3e7ec;font-size:14px;color:#1b5790}
-.box li{list-style:none;padding:9px 10px;border-bottom:1px solid #f0f0f0;font-size:13px}
-.banner{background:#fff3cd;border:1px solid #ffe08a;color:#664d03;padding:10px 12px;margin-bottom:12px;font-size:13px}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--blue:#1b5790;--lblue:#60a3d9;--bg:#eceef1;--line:#d7dce2;--muted:#777}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:#333;min-width:320px}
+a{color:var(--blue);cursor:pointer;text-decoration:none}a:hover{text-decoration:underline}
+button,input,select,textarea{font:inherit}
+header{background:#fff;border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:50;flex-wrap:wrap}
+.logo{font-size:32px;font-weight:900;color:var(--blue);letter-spacing:-1px;cursor:pointer}.logo span{color:var(--lblue)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{background:none;border:none;color:#555;padding:7px 10px;font-size:14px;font-weight:bold;border-radius:3px;cursor:pointer}
+nav button.active,nav button:hover{background:#e8f1f8;color:var(--blue)}
+.search{margin-left:auto;display:flex;gap:6px;align-items:center}
+.search input{padding:7px 10px;border:1px solid #ccc;border-radius:3px;width:220px;max-width:40vw}
+.search button,.btn{background:var(--blue);color:#fff;border:1px solid #13406b;padding:7px 12px;border-radius:3px;cursor:pointer;font-weight:bold;font-size:13px}
+.btn:hover,.search button:hover{filter:brightness(1.05)}
+.btn.ghost{background:#fff;color:var(--blue);border-color:#bcd}
+.btn.small{padding:4px 8px;font-size:12px}
+.wrap{max-width:1120px;margin:16px auto;display:grid;grid-template-columns:1fr 300px;gap:16px;padding:0 12px}
+.card{background:#fff;border:1px solid var(--line);margin-bottom:12px;display:flex;transition:box-shadow .15s}
+.card:hover{box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.digg{width:72px;background:#f7f9fb;border-right:1px solid #e3e7ec;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 6px;gap:4px;flex-shrink:0}
+.count{font-size:22px;font-weight:900;color:var(--blue);line-height:1}.count.dugg{color:#d35400}
+.digg button{background:#fff;border:1px solid #bcd;color:var(--blue);padding:4px 8px;border-radius:3px;cursor:pointer;font-weight:bold;font-size:12px;width:58px}
+.digg button.dugg{background:#fff3e8;border-color:#e8b07a;color:#b34700}
+.bury{font-size:11px;color:#888;background:none;border:none;cursor:pointer}.bury:hover{color:#b33;text-decoration:underline}
+.content{padding:12px;flex:1;min-width:0}
+.content h2{font-size:19px;color:var(--blue);margin-bottom:4px;line-height:1.25;cursor:pointer}.content h2:hover{text-decoration:underline}
+.src{font-size:12px;color:var(--muted);margin-bottom:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tag{background:#eef4fa;color:var(--blue);padding:1px 6px;border-radius:10px;font-size:11px;font-weight:bold}
+.content p{font-size:13px;line-height:1.5;color:#444}
+.actions{margin-top:8px;display:flex;gap:12px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.actions span{cursor:pointer}.actions span:hover{color:var(--blue);text-decoration:underline}
+.comments{margin-top:10px;padding-top:10px;border-top:1px solid #eee;display:none}
+.comments.open{display:block}
+.comment{font-size:13px;padding:6px 0;border-bottom:1px dotted #eee}.comment b{color:var(--blue)}
+.comment-form{display:flex;gap:6px;margin-top:8px}.comment-form input{flex:1;padding:6px 8px;border:1px solid #ccc;border-radius:3px}
+.side .box{background:#fff;border:1px solid var(--line);margin-bottom:12px}
+.box h3{padding:10px 12px;border-bottom:1px solid #e3e7ec;font-size:14px;color:var(--blue);display:flex;justify-content:space-between;align-items:center}
+.box .body{padding:10px 12px}
+.box li{list-style:none;padding:8px 12px;border-bottom:1px solid #f0f0f0;font-size:13px;display:flex;align-items:center;gap:8px}
+.box li:last-child{border-bottom:none}
+.follow{margin-left:auto}
+.follow button{font-size:11px;padding:3px 8px;border-radius:3px;border:1px solid #bcd;background:#fff;color:var(--blue);cursor:pointer;font-weight:bold}
+.follow button.following{background:#e8f1f8;color:#555;border-color:#ccc}
+.avatar{width:28px;height:28px;border-radius:3px;background:#dbe8f4;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.banner{background:#fff3cd;border:1px solid #ffe08a;color:#664d03;padding:10px 12px;margin-bottom:12px;font-size:13px;display:flex;gap:10px;align-items:flex-start}
+.banner .close{margin-left:auto;cursor:pointer;color:#997;background:none;border:none;font-size:16px;line-height:1}
+.compose{background:#fff;border:1px solid var(--line);margin-bottom:12px;padding:12px}
+.compose h3{font-size:14px;color:var(--blue);margin-bottom:10px}
+.compose .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.compose label{font-size:12px;color:#555;font-weight:bold;display:block;margin-bottom:3px}
+.compose input,.compose select,.compose textarea{width:100%;padding:7px 8px;border:1px solid #ccc;border-radius:3px}
+.compose textarea{min-height:60px;resize:vertical}
+.compose .full{grid-column:1/-1}
+.compose .row{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+.empty{background:#fff;border:1px solid var(--line);padding:30px;text-align:center;color:var(--muted);font-size:14px}
+.toast{position:fixed;bottom:18px;right:18px;background:#1b5790;color:#fff;padding:10px 14px;border-radius:4px;font-size:13px;box-shadow:0 4px 16px rgba(0,0,0,.25);opacity:0;transform:translateY(10px);transition:.2s;z-index:200;max-width:320px}
+.toast.show{opacity:1;transform:none}
+.stats{font-size:12px;color:#555;line-height:1.7}.stats b{color:var(--blue)}
+.pill{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;background:#eee;color:#555;margin-left:4px}
+@media (max-width:860px){.wrap{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr;gap:12px}.side .box{margin-bottom:0}}
+@media (max-width:560px){header{padding:10px 12px}.search{margin-left:0;width:100%}.search input{width:100%;max-width:none;flex:1}.side{grid-template-columns:1fr}.compose .grid{grid-template-columns:1fr}.digg{width:60px}.content h2{font-size:17px}}
 </style>
 </head>
 <body>
-<header><div class="logo">digg<span>v4</span></div><nav><a href="#">Top News</a><a href="#">My News</a><a href="#">Upcoming</a></nav><div class="search"><input placeholder="Search stories..."></div></header>
+<header>
+  <div class="logo" onclick="setTab('top')">digg<span>v4</span></div>
+  <nav id="nav">
+    <button data-tab="top" class="active" onclick="setTab('top')">Top News</button>
+    <button data-tab="my" onclick="setTab('my')">My News</button>
+    <button data-tab="upcoming" onclick="setTab('upcoming')">Upcoming</button>
+  </nav>
+  <div class="search">
+    <input id="search" placeholder="Search stories..." oninput="render()" aria-label="Search stories">
+    <button onclick="render()">Search</button>
+  </div>
+</header>
+
 <div class="wrap">
-  <main>
-    <div class="banner"><b>New Digg!</b> Your My News feed is personalized by publishers and people you follow. (Users hated this.)</div>
-    <article class="card"><div class="digg"><div class="count">412</div><button>digg</button></div><div class="content"><h2>Major Publisher Feed Dominates Front Page</h2><div class="src">example.com • submitted 2 hrs ago</div><p>Digg v4 shifted from community voting to publisher feeds, triggering a user revolt and the famous "Quit Digg Day".</p></div></article>
-    <article class="card"><div class="digg"><div class="count">389</div><button>digg</button></div><div class="content"><h2>Reddit Sees Massive Traffic Spike Overnight</h2><div class="src">technews.example • 3 hrs ago</div><p>Disgruntled Digg users migrated en masse, reshaping social news forever.</p></div></article>
-    <article class="card"><div class="digg"><div class="count">241</div><button>digg</button></div><div class="content"><h2>The Redesign That Killed a Community</h2><div class="src">opinion.example • 5 hrs ago</div><p>Removing the upcoming page and bury button changed the core identity of Digg.</p></div></article>
-  </main>
-  <aside class="side"><div class="box"><h3>Who to Follow</h3><ul><li>TechCrunch</li><li>Mashable</li><li>Wired</li><li>Engadget</li></ul></div><div class="box"><h3>My News</h3><ul><li>Auto-imported from Twitter</li><li>Auto-imported from Facebook</li><li>Publisher feed updates</li></ul></div></aside>
+  <main id="main"></main>
+  <aside class="side">
+    <div class="box">
+      <h3>Submit a Story <span style="font-size:11px;color:#888;font-weight:normal">shape the front page</span></h3>
+      <div class="body">
+        <div class="compose" style="border:none;padding:0;margin:0">
+          <div class="grid">
+            <div class="full"><label for="sTitle">Headline</label><input id="sTitle" maxlength="90" placeholder="A compelling headline"></div>
+            <div><label for="sSource">Source</label><input id="sSource" maxlength="30" placeholder="example.com"></div>
+            <div><label for="sTopic">Topic</label><select id="sTopic"><option>Technology</option><option>Politics</option><option>Science</option><option>Entertainment</option><option>World</option></select></div>
+            <div class="full"><label for="sDesc">Description</label><textarea id="sDesc" maxlength="180" placeholder="What is this story about?"></textarea></div>
+          </div>
+          <div class="row"><button class="btn" onclick="submitStory()">Submit to Upcoming</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="box">
+      <h3>Who to Follow <span class="pill" id="followCount"></span></h3>
+      <ul id="followList"></ul>
+    </div>
+    <div class="box">
+      <h3>Your Digg Profile</h3>
+      <div class="body stats" id="stats"></div>
+    </div>
+    <div class="box">
+      <h3>What's Happening</h3>
+      <ul id="activity"></ul>
+    </div>
+  </aside>
 </div>
 
-<!-- back-to-museum -->
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let tab='top';
+let bannerOn=true;
+let stories=[
+  {id:1,title:'Major Publisher Feed Dominates Front Page',src:'wired.example',age:'2 hrs ago',topic:'Technology',desc:'Digg v4 shifted from community voting to publisher feeds, triggering a user revolt and the famous "Quit Digg Day".',diggs:412,dugg:false,buried:false,comments:[{u:'kevinrosefan',t:'This is not the Digg I signed up for.'},{u:'web2vet',t:'The bury button is gone. That says everything.'}],following:true,publisher:'Wired'},
+  {id:2,title:'Reddit Sees Massive Traffic Spike Overnight',src:'technews.example',age:'3 hrs ago',topic:'Technology',desc:'Disgruntled Digg users migrated en masse, reshaping social news forever. The front page there reads like a protest sign.',diggs:389,dugg:false,buried:false,comments:[{u:'anon123',t:'I just made my Reddit account today.'}],following:false,publisher:'TechNews'},
+  {id:3,title:'The Redesign That Killed a Community',src:'opinion.example',age:'5 hrs ago',topic:'Technology',desc:'Removing the Upcoming page and bury button changed the core identity of Digg. Power users felt erased overnight.',diggs:241,dugg:true,buried:false,comments:[],following:false,publisher:'Opinion Daily'},
+  {id:4,title:'Scientists Image a Black Hole\'s Magnetic Field',src:'science.example',age:'1 hr ago',topic:'Science',desc:'New observations reveal how magnetic fields shape the plasma around a supermassive black hole.',diggs:518,dugg:false,buried:false,comments:[{u:'stargazer',t:'Actual news! Digg this.'}],following:true,publisher:'ScienceNow'},
+  {id:5,title:'Indie Game Made by One Person Tops Charts',src:'games.example',age:'4 hrs ago',topic:'Entertainment',desc:'A solo developer\'s puzzle platformer becomes a surprise hit after a viral demo.',diggs:173,dugg:false,buried:false,comments:[],following:false,publisher:'GameBeat'},
+  {id:6,title:'City Council Votes to Open Transit Data',src:'local.example',age:'6 hrs ago',topic:'Politics',desc:'Developers and civic hackers celebrate a unanimous vote to publish real-time bus and train data.',diggs:96,dugg:false,buried:false,comments:[],following:false,publisher:'Civic Wire'},
+];
+let upcoming=[
+  {id:7,title:'New Browser API Promises Faster Web Apps',src:'dev.example',age:'12 min ago',topic:'Technology',desc:'Early benchmarks show major improvements for complex client-side applications.',diggs:18,dugg:false,buried:false,comments:[],following:false,publisher:'DevBlog'},
+  {id:8,title:'Community Garden Project Breaks Ground',src:'local.example',age:'28 min ago',topic:'World',desc:'Neighbors transform a vacant lot into a shared green space with donated tools and time.',diggs:9,dugg:false,buried:false,comments:[],following:false,publisher:'LocalPost'},
+  {id:9,title:'Podcast Interview Reveals Digg v4 Postmortem',src:'audio.example',age:'45 min ago',topic:'Technology',desc:'Former engineers discuss launch pressure, metrics, and the missed signals from loyal users.',diggs:34,dugg:false,buried:false,comments:[],following:true,publisher:'PodStack'},
+];
+let publishers=[
+  {name:'Wired',icon:'📰',following:true},{name:'TechCrunch',icon:'💻',following:false},{name:'Mashable',icon:'📣',following:false},
+  {name:'ScienceNow',icon:'🔬',following:true},{name:'Engadget',icon:'⚙️',following:false},{name:'PodStack',icon:'🎙️',following:true}
+];
+let activity=['Welcome to Digg v4. Your feed is shaped by who you follow.','Tip: bury stories to clean up your feed.','Upcoming stories need diggs to reach the front page.'];
+let nextId=10;
+let profile={dugg:1,submitted:0,buried:0,comments:0};
+
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2200);}
+function visibleStories(){
+  const q=$('search').value.trim().toLowerCase();
+  let list=tab==='upcoming'?upcoming:stories.filter(s=>!s.buried);
+  if(tab==='my') list=list.filter(s=>s.following || publishers.find(p=>p.following&&p.name===s.publisher));
+  if(q) list=list.filter(s=>[s.title,s.src,s.topic,s.desc,s.publisher].join(' ').toLowerCase().includes(q));
+  return list;
+}
+function setTab(t){tab=t;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));render();}
+function toggleDigg(id){
+  const s=[...stories,...upcoming].find(x=>x.id===id); if(!s) return;
+  s.dugg=!s.dugg; s.diggs+=s.dugg?1:-1; profile.dugg+=s.dugg?1:-1;
+  addActivity(`${s.dugg?'Dugg':'Undugg'}: ${s.title}`);
+  if(tab==='upcoming' && s.diggs>=40){promote(s);}
+  render(); toast(s.dugg?'Dugg! Added to your activity.':'Digg removed.');
+}
+function promote(s){
+  upcoming=upcoming.filter(x=>x.id!==s.id);
+  if(!stories.find(x=>x.id===s.id)){stories.unshift({...s,age:'just promoted'}); addActivity(`Promoted to Top News: ${s.title}`); toast('Story promoted to Top News!');}
+}
+function bury(id){
+  const s=stories.find(x=>x.id===id); if(!s) return;
+  s.buried=true; profile.buried++; addActivity(`Buried: ${s.title}`); render(); toast('Story buried. Your feed just got quieter.');
+}
+function toggleComments(id){
+  const el=document.querySelector(`[data-comments="${id}"]`);
+  if(el) el.classList.toggle('open');
+}
+function addComment(id){
+  const input=document.querySelector(`[data-comment-input="${id}"]`);
+  const s=[...stories,...upcoming].find(x=>x.id===id);
+  if(!s||!input) return;
+  const txt=input.value.trim(); if(!txt) return;
+  s.comments.push({u:'you',t:txt}); profile.comments++; input.value='';
+  addActivity(`Commented on: ${s.title}`); render();
+  const el=document.querySelector(`[data-comments="${id}"]`); if(el) el.classList.add('open');
+}
+function toggleFollow(name){
+  const p=publishers.find(x=>x.name===name); if(!p) return;
+  p.following=!p.following;
+  [...stories,...upcoming].forEach(s=>{if(s.publisher===name) s.following=p.following;});
+  addActivity(`${p.following?'Followed':'Unfollowed'} ${name}`);
+  render(); toast(p.following?`Following ${name}. My News updated.`:`Unfollowed ${name}.`);
+}
+function addActivity(msg){activity.unshift(msg); activity=activity.slice(0,6);}
+function submitStory(){
+  const title=$('sTitle').value.trim(), src=$('sSource').value.trim()||'user-submitted.example', topic=$('sTopic').value, desc=$('sDesc').value.trim();
+  if(!title){toast('Add a headline first.'); $('sTitle').focus(); return;}
+  const s={id:nextId++,title,src,age:'just now',topic,desc:desc||'Submitted by you to the Digg v4 community.',diggs:1,dugg:true,buried:false,comments:[],following:false,publisher:'You'};
+  upcoming.unshift(s); profile.submitted++; profile.dugg++;
+  $('sTitle').value='';$('sSource').value='';$('sDesc').value='';
+  addActivity(`Submitted: ${title}`); setTab('upcoming'); toast('Story submitted to Upcoming. Get diggs to promote it!');
+}
+function storyCard(s){
+  const commentHtml=s.comments.map(c=>`<div class="comment"><b>${esc(c.u)}</b>: ${esc(c.t)}</div>`).join('');
+  return `<article class="card">
+    <div class="digg">
+      <div class="count ${s.dugg?'dugg':''}">${s.diggs}</div>
+      <button class="${s.dugg?'dugg':''}" onclick="toggleDigg(${s.id})">${s.dugg?'dugged':'digg'}</button>
+      ${tab!=='upcoming'?`<button class="bury" onclick="bury(${s.id})">bury</button>`:''}
+    </div>
+    <div class="content">
+      <h2 onclick="toggleComments(${s.id})">${esc(s.title)}</h2>
+      <div class="src"><span>${esc(s.src)}</span><span>• ${esc(s.age)}</span><span class="tag">${esc(s.topic)}</span>${s.following?'<span class="tag" style="background:#fff3cd;color:#8a6500">Followed</span>':''}</div>
+      <p>${esc(s.desc)}</p>
+      <div class="actions">
+        <span onclick="toggleComments(${s.id})">💬 ${s.comments.length} comment${s.comments.length!==1?'s':''}</span>
+        <span onclick="shareStory(${s.id})">↗ Share</span>
+        <span onclick="saveStory(${s.id})">★ Save</span>
+      </div>
+      <div class="comments ${s.comments.length?'':' '}" data-comments="${s.id}">
+        ${commentHtml||'<div class="comment" style="color:#888">No comments yet. Start the thread.</div>'}
+        <div class="comment-form">
+          <input data-comment-input="${s.id}" placeholder="Add a comment..." maxlength="140" onkeydown="if(event.key==='Enter')addComment(${s.id})" aria-label="Add comment">
+          <button class="btn small" onclick="addComment(${s.id})">Post</button>
+        </div>
+      </div>
+    </div>
+  </article>`;
+}
+function shareStory(id){const s=[...stories,...upcoming].find(x=>x.id===id); if(!s)return; addActivity(`Shared: ${s.title}`); toast('Share link copied to your imagination.');}
+function saveStory(id){const s=[...stories,...upcoming].find(x=>x.id===id); if(!s)return; addActivity(`Saved: ${s.title}`); toast('Saved to your reading list.');}
+function render(){
+  const list=visibleStories();
+  const banner=tab==='my'&&bannerOn?`<div class="banner"><div><b>New Digg!</b> Your My News feed is personalized by publishers and people you follow. This redesign famously sparked the 2010 user revolt. Follow/unfollow sources on the right to reshape this feed.</div><button class="close" onclick="bannerOn=false;render()" aria-label="Dismiss">×</button></div>`:'';
+  const intro=tab==='upcoming'?`<div class="banner" style="background:#e8f4ff;border-color:#bfdfff;color:#1b5790"><div><b>Upcoming</b> — Stories rise to Top News when they earn enough diggs. Digg something you like to promote it.</div></div>`:'';
+  $('main').innerHTML=banner+intro+(list.length?list.map(storyCard).join(''):`<div class="empty">${tab==='my'?'No stories from followed publishers yet. Follow someone on the right or switch to Top News.':'No stories match your search.'}</div>`);
+  $('followList').innerHTML=publishers.map(p=>`<li><span class="avatar">${p.icon}</span><span>${esc(p.name)}</span><span class="follow"><button class="${p.following?'following':''}" onclick="toggleFollow('${esc(p.name)}')">${p.following?'Following':'Follow'}</button></span></li>`).join('');
+  $('followCount').textContent=publishers.filter(p=>p.following).length+' followed';
+  $('stats').innerHTML=`<b>${profile.dugg}</b> stories dugg<br><b>${profile.submitted}</b> submitted<br><b>${profile.comments}</b> comments posted<br><b>${profile.buried}</b> buried<br><div style="margin-top:8px;color:#777">Digg v4 (2010) replaced community curation with publisher feeds. Users left for Reddit.</div>`;
+  $('activity').innerHTML=activity.map(a=>`<li style="display:block;font-size:12px;color:#555">${esc(a)}</li>`).join('');
+}
+render();
+</script>
+
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
 </body>
 </html>

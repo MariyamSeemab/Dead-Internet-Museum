@@ -6,72 +6,53 @@
 <title>Palm Pilot - Palm OS</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    background: #3b4a3f;
-    height: 100vh; display: flex; align-items: center; justify-content: center; gap: 50px;
-    font-family: 'Courier New', monospace;
-  }
-  .palm {
-    width: 300px; height: 520px;
-    background: linear-gradient(160deg, #8a8f94, #5c6166);
-    border-radius: 20px 20px 40px 40px;
-    padding: 24px 22px;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.6), inset 0 2px 0 #aaa;
-  }
-  .logo { color: #222; font: bold 14px Arial; margin-bottom: 8px; letter-spacing: 1px; }
-  .lcd {
-    background: #9aa88a;
-    border: 3px solid #333;
-    height: 330px;
-    display: flex; flex-direction: column;
-    color: #1c2414;
-    box-shadow: inset 0 0 12px rgba(0,0,0,0.35);
-  }
+  body { background: #3b4a3f; min-height: 100vh; display: flex; align-items: center; justify-content: center; gap: 40px; font-family: 'Courier New', monospace; padding: 20px; }
+  .palm { width: 320px; max-width:100%; background: linear-gradient(160deg, #8a8f94, #5c6166); border-radius: 20px 20px 40px 40px; padding: 24px 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.6), inset 0 2px 0 #aaa; }
+  .logo { color: #222; font: bold 14px Arial; margin-bottom: 8px; letter-spacing: 1px; display:flex; justify-content:space-between; }
+  .lcd { background: #9aa88a; border: 3px solid #333; height: 340px; display: flex; flex-direction: column; color: #1c2414; box-shadow: inset 0 0 12px rgba(0,0,0,0.35); }
   .bar { background: #1c2414; color: #9aa88a; padding: 2px 6px; font-weight: bold; font-size: 12px; display: flex; justify-content: space-between; }
-  .area { flex: 1; overflow: hidden; padding: 6px; font-size: 12px; position: relative; }
+  .area { flex: 1; overflow: auto; padding: 6px; font-size: 12px; position: relative; }
   .launcher { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-  .app { text-align: center; cursor: pointer; font-size: 10px; padding: 4px 0; }
+  .app { text-align: center; cursor: pointer; font-size: 10px; padding: 4px 0; border-radius:4px; }
   .app .i { font-size: 22px; display: block; filter: grayscale(1) contrast(1.6); }
   .app:hover { background: rgba(28,36,20,0.15); }
-  .btn { border: 1px solid #1c2414; border-radius: 8px; padding: 1px 8px; background: none; font: 11px 'Courier New'; color: #1c2414; cursor: pointer; margin-right: 4px; }
-  .btn:active { background: #1c2414; color: #9aa88a; }
-  .row { padding: 2px 0; border-bottom: 1px dotted #5a6a4a; cursor: pointer; display: flex; gap: 6px; }
+  .btn { border: 1px solid #1c2414; border-radius: 8px; padding: 2px 8px; background: none; font: 11px 'Courier New'; color: #1c2414; cursor: pointer; margin: 2px 4px 2px 0; }
+  .btn:active,.btn.active { background: #1c2414; color: #9aa88a; }
+  .row { padding: 3px 0; border-bottom: 1px dotted #5a6a4a; cursor: pointer; display: flex; gap: 6px; align-items:flex-start; }
   .row:hover { background: rgba(28,36,20,0.12); }
-  textarea, input.t { width: 100%; background: transparent; border: 1px dotted #1c2414; font: 12px 'Courier New'; color: #1c2414; resize: none; padding: 2px; }
-  .silk {
-    height: 90px; margin-top: 4px;
-    display: grid; grid-template-columns: 40px 1fr 40px;
-    background: #7a8576; border: 3px solid #333; border-top: none;
-  }
+  textarea, input.t, select.t { width: 100%; background: rgba(255,255,255,0.08); border: 1px dotted #1c2414; font: 12px 'Courier New'; color: #1c2414; resize: none; padding: 3px; margin-bottom:4px; }
+  .silk { height: 90px; margin-top: 4px; display: grid; grid-template-columns: 40px 1fr 40px; background: #7a8576; border: 3px solid #333; border-top: none; }
   .silk .side { display: flex; flex-direction: column; justify-content: space-around; align-items: center; font-size: 16px; }
-  .silk .side span { cursor: pointer; }
+  .silk .side span { cursor: pointer; user-select:none; }
   .graffiti { border-left: 1px solid #333; border-right: 1px solid #333; display: grid; grid-template-columns: 3fr 2fr; position: relative; }
-  .graffiti canvas { width: 100%; height: 100%; cursor: crosshair; }
+  .graffiti canvas { width: 100%; height: 100%; cursor: crosshair; touch-action:none; }
   .graffiti .lab { position: absolute; bottom: 1px; font-size: 8px; color: #333; }
-  .hw { display: flex; justify-content: space-between; margin-top: 14px; }
+  .hw { display: flex; justify-content: space-between; margin-top: 14px; align-items:center; }
   .hwb { width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(#777, #444); border: 1px solid #222; cursor: pointer; font-size: 16px; }
   .scroll { display: flex; flex-direction: column; gap: 2px; }
   .scroll button { width: 40px; height: 19px; border-radius: 10px; background: #555; border: 1px solid #222; color: #ccc; cursor: pointer; font-size: 9px; }
-  .info { max-width: 360px; color: #e4ecd8; line-height: 1.6; font-family: Georgia, serif; font-size: 14px; }
+  .info { max-width: 390px; color: #e4ecd8; line-height: 1.6; font-family: Georgia, serif; font-size: 14px; }
   .info h1 { font-size: 30px; margin-bottom: 8px; }
-  .alphabet { font-family: 'Courier New'; font-size: 12px; background: rgba(0,0,0,0.2); padding: 8px; border-radius: 4px; margin-top: 10px; }
+  .panel { font-family: 'Courier New'; font-size: 12px; background: rgba(0,0,0,0.2); padding: 10px; border-radius: 4px; margin-top: 10px; }
+  .hint { font-size:10px; color:#2f3b28; margin-top:4px; }
+  @media (max-width:860px){ body{flex-direction:column;} .info{max-width:520px;} }
 </style>
 </head>
 <body>
 <div class="palm">
-  <div class="logo">Palm Pilot</div>
+  <div class="logo"><span>Palm IIIe</span><span id="batt">🔋 68%</span></div>
   <div class="lcd">
     <div class="bar"><span id="appTitle">Applications</span><span id="clock">12:00</span></div>
     <div class="area" id="area"></div>
   </div>
   <div class="silk">
-    <div class="side"><span title="Home" onclick="go('home')">⌂</span><span title="Menu" onclick="menu()">☰</span></div>
+    <div class="side"><span title="Home" onclick="go('home')">⌂</span><span title="Find" onclick="find()">🔍</span></div>
     <div class="graffiti">
       <canvas id="pad" width="140" height="84"></canvas>
       <canvas id="pad2" width="90" height="84" style="border-left:1px solid #333"></canvas>
       <span class="lab" style="left:4px">abc</span><span class="lab" style="right:4px">123</span>
     </div>
-    <div class="side"><span title="Calc" onclick="go('calc')">🧮</span><span title="Find" onclick="find()">🔍</span></div>
+    <div class="side"><span title="Calc" onclick="go('calc')">🧮</span><span title="Beam" onclick="beam()">📡</span></div>
   </div>
   <div class="hw">
     <button class="hwb" onclick="go('date')" title="Date Book">📅</button>
@@ -84,162 +65,97 @@
 
 <div class="info">
   <h1>Palm Pilot (1996-2010)</h1>
-  <p>The Palm Pilot made the handheld computer mainstream. You synced it to a PC with a cradle and wrote with a stylus using <b>Graffiti</b>, a simplified alphabet that the device could recognise.</p>
-  <p style="margin-top:10px">Open Memo Pad or To Do, then draw strokes in the Graffiti area. The left box is for letters and the right box is for numbers.</p>
-  <div class="alphabet">
-    Recognised strokes:<br>
-    ─ right = <b>space</b> &nbsp; ─ left = <b>backspace</b><br>
-    │ down = <b>i</b> &nbsp; ╲ diagonal = <b>n</b><br>
-    ╱ up-right = <b>v</b> &nbsp; dot (tap) = <b>.</b><br>
-    In the 123 box: down = <b>1</b>, right = <b>7</b>
-  </div>
+  <p>The Palm Pilot made the handheld computer mainstream. You synced it to a PC with a cradle, beamed contacts over IR, and wrote with Graffiti strokes.</p>
+  <div class="panel"><b>Try these flows</b><br>• Open Memo/To Do, write with Graffiti or keyboard, save/delete.<br>• Add contacts/events, search across apps, use calculator.<br>• HotSync, beam data, change prefs and scroll with hardware buttons.</div>
+  <div class="panel"><b>Graffiti</b><br>Left box: ─ space, ← backspace, │ i, ╲ n, ╱ v, tap .<br>Right box: │ 1, ─ 7, tap .</div>
 </div>
 
 <script>
-const apps = [
-  ['date', '📅', 'Date Book'], ['address', '📇', 'Address'], ['todo', '☑', 'To Do List'], ['memo', '📝', 'Memo Pad'],
-  ['calc', '🧮', 'Calc'], ['hotsync', '🔄', 'HotSync'], ['prefs', '⚙', 'Prefs'], ['games', '🎲', 'Games'],
-];
-const data = {
-  memos: ['Grocery list:\nmilk, eggs, bread', 'Call dentist Tues', 'Ideas for website'],
-  todos: [{ t: 'Buy new stylus', d: false }, { t: 'HotSync with PC', d: true }, { t: 'Send fax to Bob', d: false }],
-  contacts: [['Anderson, Kate', '555-0142'], ['Brown, Mike', '555-0199'], ['Chen, Lisa', '555-0133'], ['Davis, Tom', '555-0177']],
-  events: [['9:00', 'Staff meeting'], ['12:30', 'Lunch with Kate'], ['15:00', 'Dentist'], ['18:00', 'Gym']],
+const $=id=>document.getElementById(id);
+const apps=[['date','📅','Date Book'],['address','📇','Address'],['todo','☑','To Do'],['memo','📝','Memo Pad'],['calc','🧮','Calc'],['hotsync','🔄','HotSync'],['prefs','⚙','Prefs'],['games','🎲','Puzzle']];
+const data={
+  memos:[{title:'Grocery list',body:'milk\neggs\nbread\nAAA batteries'},{title:'Call dentist',body:'Call dentist Tues 3pm'},{title:'Website ideas',body:'Museum of dead internet\nGuestbook\nHit counter'}],
+  todos:[{t:'Buy new stylus',d:false},{t:'HotSync with PC',d:true},{t:'Send fax to Bob',d:false}],
+  contacts:[{n:'Anderson, Kate',p:'555-0142',e:'kate@palm.net'},{n:'Brown, Mike',p:'555-0199',e:'mike@work.com'},{n:'Chen, Lisa',p:'555-0133',e:'lisa@earthlink.net'},{n:'Davis, Tom',p:'555-0177',e:'tom@aol.com'}],
+  events:[{d:'Today',t:'09:00',n:'Staff meeting'},{d:'Today',t:'12:30',n:'Lunch with Kate'},{d:'Today',t:'15:00',n:'Dentist'},{d:'Tomorrow',t:'10:00',n:'HotSync demo'}]
 };
-let view = 'home', editing = null, calc = { v: '0', op: null, acc: 0 }, scrollY = 0;
-
-const $ = id => document.getElementById(id);
-
-function go(v) { view = v; editing = null; scrollY = 0; render(); }
-
-function render() {
-  const a = $('area');
-  a.style.transform = '';
-  const titles = { home: 'Applications', memo: 'Memo Pad', todo: 'To Do List', address: 'Address', date: 'Date Book', calc: 'Calculator', hotsync: 'HotSync', prefs: 'Prefs', games: 'Puzzle' };
-  $('appTitle').textContent = titles[view] || 'Palm';
-  if (view === 'home') {
-    a.innerHTML = '<div class="launcher">' + apps.map(p => `<div class="app" onclick="go('${p[0]}')"><span class="i">${p[1]}</span>${p[2]}</div>`).join('') + '</div>';
-  } else if (view === 'memo') {
-    if (editing !== null) {
-      a.innerHTML = `<textarea id="ed" rows="14">${data.memos[editing]}</textarea>
-        <div style="margin-top:4px"><button class="btn" onclick="saveMemo()">Done</button><button class="btn" onclick="delMemo()">Delete</button></div>`;
+let view='home', editing=null, calc={v:'0',op:null,acc:0,fresh:false}, beamOn=true, autoOff=2;
+function go(v){view=v;editing=null;render();}
+function render(){
+  const a=$('area'); a.scrollTop=0;
+  const titles={home:'Applications',memo:'Memo Pad',todo:'To Do List',address:'Address',date:'Date Book',calc:'Calculator',hotsync:'HotSync',prefs:'Prefs',games:'Puzzle'};
+  $('appTitle').textContent=titles[view]||'Palm';
+  if(view==='home'){
+    a.innerHTML='<div class="launcher">'+apps.map(p=>`<div class="app" onclick="go('${p[0]}')"><span class="i">${p[1]}</span>${p[2]}</div>`).join('')+'</div><div class="hint">Tip: hardware buttons open Date/Address/To Do/Memo.</div>';
+  } else if(view==='memo'){
+    if(editing!==null){
+      const m=data.memos[editing];
+      a.innerHTML=`<input class="t" id="memoTitle" value="${esc(m.title)}"><textarea id="ed" rows="11">${esc(m.body)}</textarea><div><button class="btn" onclick="saveMemo()">Done</button><button class="btn" onclick="delMemo()">Delete</button><button class="btn" onclick="editing=null;render()">Cancel</button></div><div class="hint">Use Graffiti below to write into the field.</div>`;
     } else {
-      a.innerHTML = data.memos.map((m, i) => `<div class="row" onclick="editing=${i};render()">${i + 1}. ${m.split('\n')[0]}</div>`).join('') +
-        `<div style="margin-top:8px"><button class="btn" onclick="data.memos.push('');editing=data.memos.length-1;render()">New</button></div>`;
+      a.innerHTML=data.memos.map((m,i)=>`<div class="row" onclick="editing=${i};render()"><b>${i+1}.</b><span>${esc(m.title)}</span></div>`).join('')+`<div style="margin-top:8px"><button class="btn" onclick="newMemo()">New</button></div>`;
     }
-  } else if (view === 'todo') {
-    a.innerHTML = data.todos.map((t, i) => `<div class="row"><span onclick="data.todos[${i}].d=!data.todos[${i}].d;render()">${t.d ? '☑' : '☐'}</span><span style="${t.d ? 'text-decoration:line-through' : ''}">${t.t}</span></div>`).join('') +
-      `<div style="margin-top:8px"><input class="t" id="newTodo" placeholder="(write with Graffiti or type)"><br><button class="btn" style="margin-top:4px" onclick="addTodo()">New</button></div>`;
-  } else if (view === 'address') {
-    a.innerHTML = data.contacts.map(c => `<div class="row" onclick="alert('${c[0]}\\nWork: ${c[1]}')"><b>${c[0]}</b><span style="margin-left:auto">${c[1]}</span></div>`).join('');
-  } else if (view === 'date') {
-    const d = new Date();
-    a.innerHTML = `<div style="margin-bottom:4px"><b>${d.toDateString()}</b></div>` +
-      ['8:00', '9:00', '10:00', '11:00', '12:30', '14:00', '15:00', '16:00', '18:00'].map(h => {
-        const e = data.events.find(x => x[0] === h);
-        return `<div class="row"><span style="width:44px">${h}</span><span>${e ? e[1] : ''}</span></div>`;
-      }).join('');
-  } else if (view === 'calc') {
-    const keys = ['7', '8', '9', '/', '4', '5', '6', '*', '1', '2', '3', '-', 'C', '0', '=', '+'];
-    a.innerHTML = `<div style="text-align:right;font-size:22px;border:1px solid #1c2414;padding:4px;margin-bottom:6px">${calc.v}</div>
-      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px">` +
-      keys.map(k => `<button class="btn" style="margin:0;padding:6px 0;font-size:14px" onclick="calcKey('${k}')">${k}</button>`).join('') + '</div>';
-  } else if (view === 'hotsync') {
-    a.innerHTML = '<div style="text-align:center;padding-top:40px">🔄<br><br><b>HotSync</b><br><br>Place Palm in cradle and press the HotSync button.<br><br><button class="btn" onclick="hotsync()">Local Sync</button></div><div id="hs" style="margin-top:12px;text-align:center"></div>';
-  } else if (view === 'prefs') {
-    a.innerHTML = '<div class="row">Owner: Palm User</div><div class="row">Auto-off after: 2 minutes</div><div class="row">Stay on in cradle: ☑</div><div class="row">Beam receive: ☑ On</div><div class="row">Battery: 2 x AAA (68%)</div>';
-  } else if (view === 'games') {
-    startPuzzle();
-  }
+  } else if(view==='todo'){
+    a.innerHTML=data.todos.map((t,i)=>`<div class="row"><span onclick="toggleTodo(${i})">${t.d?'☑':'☐'}</span><span style="flex:1;${t.d?'text-decoration:line-through':''}" onclick="editTodo(${i})">${esc(t.t)}</span><span onclick="delTodo(${i})">✕</span></div>`).join('')+`<div style="margin-top:8px"><input class="t" id="newTodo" placeholder="New to-do"><button class="btn" onclick="addTodo()">Add</button></div>`;
+  } else if(view==='address'){
+    if(editing!==null){ const c=data.contacts[editing]; a.innerHTML=`<input class="t" id="cName" value="${esc(c.n)}"><input class="t" id="cPhone" value="${esc(c.p)}"><input class="t" id="cEmail" value="${esc(c.e)}"><button class="btn" onclick="saveContact()">Done</button><button class="btn" onclick="delContact()">Delete</button><button class="btn" onclick="editing=null;render()">Cancel</button>`; }
+    else a.innerHTML=data.contacts.map((c,i)=>`<div class="row" onclick="editing=${i};render()"><div style="flex:1"><b>${esc(c.n)}</b><div>${esc(c.p)}</div></div><span>›</span></div>`).join('')+`<div style="margin-top:8px"><button class="btn" onclick="newContact()">New</button></div>`;
+  } else if(view==='date'){
+    a.innerHTML=`<div style="margin-bottom:6px"><b>Today</b> <button class="btn" onclick="addEventPrompt('Today')">New</button></div>`+
+      data.events.filter(e=>e.d==='Today').map((e,i)=>eventRow(e,'Today',i)).join('')+
+      `<div style="margin:8px 0 6px"><b>Tomorrow</b> <button class="btn" onclick="addEventPrompt('Tomorrow')">New</button></div>`+
+      data.events.filter(e=>e.d==='Tomorrow').map((e,i)=>eventRow(e,'Tomorrow',i)).join('');
+  } else if(view==='calc'){
+    const keys=['7','8','9','/','4','5','6','*','1','2','3','-','C','0','=','+'];
+    a.innerHTML=`<div style="text-align:right;font-size:22px;border:1px solid #1c2414;padding:4px;margin-bottom:6px;min-height:34px">${esc(calc.v)}</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px">${keys.map(k=>`<button class="btn" style="margin:0;padding:8px 0;font-size:14px" onclick="calcKey('${k}')">${k}</button>`).join('')}</div>`;
+  } else if(view==='hotsync'){
+    a.innerHTML='<div style="text-align:center;padding-top:26px">🔄<br><br><b>HotSync</b><br><br>Place Palm in cradle and press Local.<br><br><button class="btn" onclick="hotsync()">Local Sync</button></div><div id="hs" style="margin-top:12px;text-align:center"></div>';
+  } else if(view==='prefs'){
+    a.innerHTML=`<div class="row" onclick="toggleBeam()"><span style="flex:1">Beam receive</span><span>${beamOn?'☑ On':'☐ Off'}</span></div>
+    <div class="row" onclick="cycleAutoOff()"><span style="flex:1">Auto-off after</span><span>${autoOff} min</span></div>
+    <div class="row"><span style="flex:1">Owner</span><span>Palm User</span></div>
+    <div class="row"><span style="flex:1">Digitizer</span><span onclick="recal(event)" class="btn">Recal</span></div>
+    <div class="hint">Prefs persist for this session.</div>`;
+  } else if(view==='games'){ startPuzzle(); }
 }
-
-function saveMemo() { data.memos[editing] = $('ed').value || '(empty)'; editing = null; render(); }
-function delMemo() { if (confirm('Delete current memo?')) { data.memos.splice(editing, 1); editing = null; render(); } }
-function addTodo() { const v = $('newTodo').value.trim(); if (v) { data.todos.push({ t: v, d: false }); render(); } }
-
-function calcKey(k) {
-  if (/\d/.test(k)) calc.v = calc.v === '0' || calc.fresh ? k : calc.v + k, calc.fresh = false;
-  else if (k === 'C') calc = { v: '0', op: null, acc: 0 };
-  else {
-    const n = parseFloat(calc.v);
-    if (calc.op) {
-      const r = { '+': calc.acc + n, '-': calc.acc - n, '*': calc.acc * n, '/': n ? calc.acc / n : NaN }[calc.op];
-      calc.v = String(Math.round(r * 1e6) / 1e6);
-    }
-    calc.acc = parseFloat(calc.v); calc.op = k === '=' ? null : k; calc.fresh = true;
-  }
-  render();
-}
-
-function hotsync() {
-  const s = ['Connecting with the desktop...', 'Synchronizing Date Book', 'Synchronizing Address Book', 'Synchronizing To Do List', 'Synchronizing Memo Pad', 'HotSync operation complete.'];
-  s.forEach((m, i) => setTimeout(() => { const el = $('hs'); if (el) el.textContent = m; }, i * 600));
-}
-
+function eventRow(e,day,idx){ return `<div class="row"><span style="width:46px">${esc(e.t)}</span><span style="flex:1">${esc(e.n)}</span><span onclick="delEvent('${day}',${idx},event)">✕</span></div>`; }
+function esc(s){return String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));}
+function newMemo(){data.memos.unshift({title:'New memo',body:''});editing=0;render();}
+function saveMemo(){data.memos[editing].title=$('memoTitle').value.trim()||'Untitled';data.memos[editing].body=$('ed').value;editing=null;render();}
+function delMemo(){data.memos.splice(editing,1);editing=null;render();}
+function addTodo(){const v=$('newTodo').value.trim();if(!v)return;data.todos.unshift({t:v,d:false});render();}
+function toggleTodo(i){data.todos[i].d=!data.todos[i].d;render();}
+function editTodo(i){const v=prompt('Edit to-do',data.todos[i].t);if(v!==null){data.todos[i].t=v.trim()||data.todos[i].t;render();}}
+function delTodo(i){data.todos.splice(i,1);render();}
+function newContact(){data.contacts.unshift({n:'New Contact',p:'555-',e:''});editing=0;render();}
+function saveContact(){const c=data.contacts[editing];c.n=$('cName').value.trim()||c.n;c.p=$('cPhone').value.trim();c.e=$('cEmail').value.trim();editing=null;render();}
+function delContact(){data.contacts.splice(editing,1);editing=null;render();}
+function addEventPrompt(day){const t=prompt('Time (HH:MM)','14:00'); if(!t) return; const n=prompt('Event name','New event'); if(!n) return; data.events.push({d:day,t:t.trim(),n:n.trim()}); render();}
+function delEvent(day,idx,e){e.stopPropagation(); const list=data.events.filter(x=>x.d===day); const item=list[idx]; data.events=data.events.filter(x=>x!==item); render();}
+function calcKey(k){ if(/\d/.test(k)){calc.v=(calc.v==='0'||calc.fresh)?k:calc.v+k;calc.fresh=false;} else if(k==='C'){calc={v:'0',op:null,acc:0,fresh:false};} else { const n=parseFloat(calc.v); if(calc.op){ const r={'+':calc.acc+n,'-':calc.acc-n,'*':calc.acc*n,'/':n?calc.acc/n:NaN}[calc.op]; calc.v=String(Math.round(r*1e6)/1e6);} calc.acc=parseFloat(calc.v); calc.op=k==='='?null:k; calc.fresh=true; } render(); }
+function hotsync(){ const steps=['Connecting with desktop...','Syncing Date Book','Syncing Address Book','Syncing To Do List','Syncing Memo Pad','HotSync complete.']; steps.forEach((m,i)=>setTimeout(()=>{const el=$('hs'); if(el) el.textContent=m; if(i===steps.length-1) $('batt').textContent='🔋 72%';}, i*550)); }
+function toggleBeam(){beamOn=!beamOn;render();}
+function cycleAutoOff(){autoOff=autoOff===2?1:autoOff===1?3:2;render();}
+function recal(e){e.stopPropagation(); alert('Digitizer recalibrated. Try Graffiti again.');}
+function beam(){ if(!beamOn){alert('Beam receive is off in Prefs.');return;} const item=view==='address'&&editing!==null?data.contacts[editing].n:view==='memo'&&editing!==null?data.memos[editing].title:'selected item'; alert('Beaming '+item+' over IR...\nTransfer complete.'); }
+function find(){ const q=prompt('Find:'); if(!q) return; const s=q.toLowerCase(); const hits=[]; data.memos.forEach(m=>{if((m.title+m.body).toLowerCase().includes(s))hits.push('Memo: '+m.title)}); data.todos.forEach(t=>{if(t.t.toLowerCase().includes(s))hits.push('To Do: '+t.t)}); data.contacts.forEach(c=>{if((c.n+c.p+c.e).toLowerCase().includes(s))hits.push('Address: '+c.n)}); data.events.forEach(e=>{if(e.n.toLowerCase().includes(s))hits.push('Date: '+e.n)}); alert(hits.length?hits.join('\n'):'No matches for "'+q+'"'); }
+function scrollArea(d){$('area').scrollTop += d*50;}
 let puzzle;
-function startPuzzle() {
-  puzzle = puzzle || [1, 2, 3, 4, 5, 6, 7, 8, 0, 9, 10, 11, 12, 13, 14, 15].sort(() => Math.random() - 0.5);
-  const a = $('area');
-  a.innerHTML = '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:3px">' +
-    puzzle.map((n, i) => `<button class="btn" style="margin:0;height:42px;font-size:15px;${n ? '' : 'visibility:hidden'}" onclick="slide(${i})">${n}</button>`).join('') +
-    '</div><div style="margin-top:6px;text-align:center">Order the tiles 1-15</div>';
-}
-function slide(i) {
-  const z = puzzle.indexOf(0);
-  const adj = (Math.abs(i - z) === 1 && Math.floor(i / 4) === Math.floor(z / 4)) || Math.abs(i - z) === 4;
-  if (adj) { [puzzle[i], puzzle[z]] = [puzzle[z], puzzle[i]]; startPuzzle(); }
-  if (puzzle.slice(0, 15).every((n, k) => n === k + 1)) $('area').innerHTML += '<div style="text-align:center"><b>Solved!</b></div>';
-}
+function startPuzzle(){ puzzle=puzzle||Array.from({length:16},(_,i)=>i).sort(()=>Math.random()-0.5); const a=$('area'); a.innerHTML='<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:3px">'+puzzle.map((n,i)=>`<button class="btn" style="margin:0;height:42px;font-size:15px;${n?'':'visibility:hidden'}" onclick="slide(${i})">${n}</button>`).join('')+'</div><div style="margin-top:6px;text-align:center"><button class="btn" onclick="puzzle=null;startPuzzle()">Shuffle</button><div class="hint">Order tiles 1-15</div></div>'; }
+function slide(i){ const z=puzzle.indexOf(0); const adj=(Math.abs(i-z)===1 && Math.floor(i/4)===Math.floor(z/4))||Math.abs(i-z)===4; if(adj){[puzzle[i],puzzle[z]]=[puzzle[z],puzzle[i]]; startPuzzle(); if(puzzle.slice(0,15).every((n,k)=>n===k+1)){ $('area').innerHTML+='<div style="text-align:center"><b>Solved!</b></div>'; } } }
 
-function menu() { alert('Record  Edit  Options\n\nUse the app buttons to switch views.'); }
-function find() {
-  const q = prompt('Find:');
-  if (!q) return;
-  const hits = [...data.memos.filter(m => m.toLowerCase().includes(q.toLowerCase())).map(m => 'Memo: ' + m.split('\n')[0]),
-    ...data.contacts.filter(c => c[0].toLowerCase().includes(q.toLowerCase())).map(c => 'Address: ' + c[0])];
-  alert(hits.length ? hits.join('\n') : 'No matches for "' + q + '"');
+/* Graffiti */
+function insertChar(ch){ const el=document.activeElement && ['TEXTAREA','INPUT'].includes(document.activeElement.tagName) ? document.activeElement : ($('ed')||$('memoTitle')||$('newTodo')||$('cName')); if(!el) return; const start=el.selectionStart??el.value.length; const end=el.selectionEnd??el.value.length; if(ch==='\b'){ if(start!==end){el.value=el.value.slice(0,start)+el.value.slice(end); el.selectionStart=el.selectionEnd=start;} else {el.value=el.value.slice(0,start-1)+el.value.slice(end); el.selectionStart=el.selectionEnd=Math.max(0,start-1);} } else {el.value=el.value.slice(0,start)+ch+el.value.slice(end); el.selectionStart=el.selectionEnd=start+ch.length;} el.focus(); }
+function setupPad(id,numeric){ const cv=$(id),g=cv.getContext('2d'); let pts=[]; const xy=e=>{const r=cv.getBoundingClientRect(); const t=e.touches?e.touches[0]:e; return [(t.clientX-r.left)*cv.width/r.width,(t.clientY-r.top)*cv.height/r.height];};
+  function start(e){pts=[xy(e)]; g.clearRect(0,0,cv.width,cv.height); e.preventDefault();}
+  function move(e){ if(!pts.length) return; const p=xy(e), l=pts[pts.length-1]; g.strokeStyle='#111'; g.lineWidth=2; g.beginPath(); g.moveTo(l[0],l[1]); g.lineTo(p[0],p[1]); g.stroke(); pts.push(p); e.preventDefault();}
+  function end(){ if(!pts.length) return; const s=pts[0], e=pts[pts.length-1], dx=e[0]-s[0], dy=e[1]-s[1]; let ch; if(Math.hypot(dx,dy)<6) ch='.'; else if(Math.abs(dx)>2*Math.abs(dy)) ch=dx>0?(numeric?'7':' '):'\b'; else if(Math.abs(dy)>2*Math.abs(dx)) ch=numeric?'1':'i'; else ch=dy>0?'n':'v'; insertChar(ch); pts=[]; setTimeout(()=>g.clearRect(0,0,cv.width,cv.height),260); }
+  cv.addEventListener('mousedown',start); cv.addEventListener('mousemove',move); window.addEventListener('mouseup',end);
+  cv.addEventListener('touchstart',start,{passive:false}); cv.addEventListener('touchmove',move,{passive:false}); cv.addEventListener('touchend',e=>{end();e.preventDefault();},{passive:false});
 }
-function scrollArea(d) { scrollY = Math.max(0, scrollY + d * 40); $('area').firstElementChild && ($('area').scrollTop = scrollY); }
-
-// --- Graffiti recognition ---
-function insertChar(ch) {
-  const el = document.activeElement && ['TEXTAREA', 'INPUT'].includes(document.activeElement.tagName) ? document.activeElement : ($('ed') || $('newTodo'));
-  if (!el) return;
-  if (ch === '\b') el.value = el.value.slice(0, -1); else el.value += ch;
-  el.focus();
-}
-function setupPad(id, numeric) {
-  const cv = $(id), g = cv.getContext('2d');
-  let pts = [];
-  const xy = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height]; };
-  cv.onmousedown = e => { pts = [xy(e)]; g.clearRect(0, 0, cv.width, cv.height); };
-  cv.onmousemove = e => {
-    if (!pts.length) return;
-    const p = xy(e), l = pts[pts.length - 1];
-    g.strokeStyle = '#111'; g.lineWidth = 2; g.beginPath(); g.moveTo(l[0], l[1]); g.lineTo(p[0], p[1]); g.stroke();
-    pts.push(p);
-  };
-  cv.onmouseup = () => {
-    if (!pts.length) return;
-    const s = pts[0], e = pts[pts.length - 1], dx = e[0] - s[0], dy = e[1] - s[1];
-    let ch;
-    if (Math.hypot(dx, dy) < 6) ch = '.';
-    else if (Math.abs(dx) > 2 * Math.abs(dy)) ch = dx > 0 ? (numeric ? '7' : ' ') : '\b';
-    else if (Math.abs(dy) > 2 * Math.abs(dx)) ch = numeric ? '1' : 'i';
-    else ch = dy > 0 ? 'n' : 'v';
-    insertChar(ch);
-    pts = [];
-    setTimeout(() => g.clearRect(0, 0, cv.width, cv.height), 300);
-  };
-  cv.onmouseleave = cv.onmouseup;
-}
-setupPad('pad', false); setupPad('pad2', true);
-
-setInterval(() => { const d = new Date(); $('clock').textContent = d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0'); }, 1000);
+setupPad('pad',false); setupPad('pad2',true);
+setInterval(()=>{ const d=new Date(); $('clock').textContent=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0'); },1000);
 render();
 </script>
-
-<!-- back-to-museum -->
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
 </body>
 </html>

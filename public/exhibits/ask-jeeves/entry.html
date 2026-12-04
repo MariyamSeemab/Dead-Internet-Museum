@@ -1,342 +1,169 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ask Jeeves - Dead Internet Museum</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: Arial, sans-serif;
-      background: linear-gradient(135deg, #e6f2ff 0%, #b3d9ff 100%);
-      padding: 20px;
-      min-height: 100vh;
-    }
-    
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
-      background: white;
-      border-radius: 15px;
-      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
-      overflow: hidden;
-    }
-    
-    .header {
-      background: linear-gradient(135deg, #003366 0%, #0066cc 100%);
-      color: white;
-      padding: 30px;
-      text-align: center;
-      position: relative;
-    }
-    
-    .butler {
-      font-size: 120px;
-      margin-bottom: 10px;
-      animation: bow 2s infinite;
-    }
-    
-    @keyframes bow {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(-10deg); }
-    }
-    
-    h1 {
-      font-size: 48px;
-      margin-bottom: 10px;
-      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
-    }
-    
-    .tagline {
-      font-size: 20px;
-      font-style: italic;
-      opacity: 0.9;
-    }
-    
-    .search-section {
-      padding: 40px;
-      background: #f0f8ff;
-      border-bottom: 3px solid #0066cc;
-    }
-    
-    .question-prompt {
-      font-size: 24px;
-      color: #003366;
-      margin-bottom: 20px;
-      text-align: center;
-      font-weight: bold;
-    }
-    
-    .search-box {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-    
-    .search-input {
-      flex: 1;
-      padding: 15px 20px;
-      font-size: 18px;
-      border: 3px solid #0066cc;
-      border-radius: 10px;
-      outline: none;
-    }
-    
-    .ask-btn {
-      padding: 15px 40px;
-      background: linear-gradient(135deg, #ff6600 0%, #ff9933 100%);
-      color: white;
-      border: none;
-      border-radius: 10px;
-      font-size: 18px;
-      font-weight: bold;
-      cursor: pointer;
-      transition: all 0.3s;
-      box-shadow: 0 4px 10px rgba(255, 102, 0, 0.3);
-    }
-    
-    .ask-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 15px rgba(255, 102, 0, 0.5);
-    }
-    
-    .suggestions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    
-    .suggestion {
-      padding: 12px;
-      background: white;
-      border: 2px solid #0066cc;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: all 0.3s;
-      text-align: center;
-      font-size: 14px;
-    }
-    
-    .suggestion:hover {
-      background: #0066cc;
-      color: white;
-      transform: scale(1.05);
-    }
-    
-    .results {
-      padding: 40px;
-      display: none;
-    }
-    
-    .butler-response {
-      background: #e6f2ff;
-      border-left: 5px solid #0066cc;
-      padding: 20px;
-      margin-bottom: 30px;
-      border-radius: 8px;
-    }
-    
-    .butler-says {
-      font-size: 18px;
-      color: #003366;
-      font-style: italic;
-      margin-bottom: 15px;
-    }
-    
-    .result-item {
-      background: white;
-      border: 2px solid #e0e0e0;
-      border-radius: 8px;
-      padding: 20px;
-      margin: 15px 0;
-      transition: all 0.3s;
-    }
-    
-    .result-item:hover {
-      border-color: #0066cc;
-      box-shadow: 0 4px 15px rgba(0, 102, 204, 0.2);
-    }
-    
-    .result-title {
-      color: #0066cc;
-      font-size: 20px;
-      font-weight: bold;
-      margin-bottom: 10px;
-    }
-    
-    .result-url {
-      color: #009900;
-      font-size: 14px;
-      margin-bottom: 10px;
-    }
-    
-    .result-desc {
-      color: #333;
-      line-height: 1.6;
-    }
-    
-    .info-panel {
-      background: #fff9e6;
-      border: 3px solid #ffcc00;
-      border-radius: 10px;
-      padding: 25px;
-      margin: 30px 40px;
-    }
-    
-    .info-panel h2 {
-      color: #ff6600;
-      margin-bottom: 15px;
-    }
-    
-    .info-panel p {
-      margin: 10px 0;
-      line-height: 1.6;
-      color: #333;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ask Jeeves - Ask.com</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:linear-gradient(135deg,#e6f2ff 0%,#b3d9ff 100%);padding:20px;min-height:100vh;color:#222}
+.container{max-width:980px;margin:0 auto;background:#fff;border-radius:15px;box-shadow:0 10px 40px rgba(0,0,0,.2);overflow:hidden}
+.header{background:linear-gradient(135deg,#003366 0%,#0066cc 100%);color:#fff;padding:28px;text-align:center;position:relative}
+.butler{font-size:96px;margin-bottom:6px;animation:bow 2.4s infinite;display:inline-block;transform-origin:bottom center}
+@keyframes bow{0%,100%{transform:rotate(0)}50%{transform:rotate(-8deg)}}
+h1{font-size:46px;margin-bottom:8px;text-shadow:2px 2px 4px rgba(0,0,0,.3)}
+.tagline{font-size:19px;font-style:italic;opacity:.95}
+.topbar{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.topbar button{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35);padding:7px 12px;border-radius:999px;cursor:pointer;font-size:12px;font-weight:bold}
+.topbar button.on,.topbar button:hover{background:#fff;color:#003366}
+.search-section{padding:34px 28px;background:#f0f8ff;border-bottom:3px solid #0066cc}
+.question-prompt{font-size:24px;color:#003366;margin-bottom:18px;text-align:center;font-weight:bold}
+.search-box{display:flex;gap:10px;margin-bottom:16px}
+.search-input{flex:1;padding:15px 18px;font-size:18px;border:3px solid #0066cc;border-radius:10px;outline:none}
+.ask-btn{padding:15px 28px;background:linear-gradient(135deg,#ff6600 0%,#ff9933 100%);color:#fff;border:none;border-radius:10px;font-size:18px;font-weight:bold;cursor:pointer;box-shadow:0 4px 10px rgba(255,102,0,.3)}
+.ask-btn:hover{transform:translateY(-1px)}
+.suggestions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.suggestion{padding:12px;background:#fff;border:2px solid #0066cc;border-radius:8px;cursor:pointer;text-align:center;font-size:14px}
+.suggestion:hover{background:#0066cc;color:#fff}
+.content{display:grid;grid-template-columns:1fr 290px;gap:20px;padding:24px 28px}
+.panel{background:#fff;border:2px solid #e0e0e0;border-radius:10px;padding:18px}
+.panel h2{color:#003366;font-size:18px;margin-bottom:12px}
+.results{min-height:120px}
+.butler-response{background:#e6f2ff;border-left:5px solid #0066cc;padding:16px;margin-bottom:18px;border-radius:8px}
+.butler-says{font-size:17px;color:#003366;font-style:italic;margin-bottom:8px;line-height:1.5}
+.result-item{background:#fff;border:2px solid #e0e0e0;border-radius:8px;padding:16px;margin:12px 0}
+.result-item:hover{border-color:#0066cc}
+.result-title{color:#0066cc;font-size:19px;font-weight:bold;margin-bottom:6px}
+.result-url{color:#009900;font-size:13px;margin-bottom:8px}
+.result-desc{color:#333;line-height:1.55;font-size:14px}
+.result-actions{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+.mini{font-size:11px;padding:5px 8px;border-radius:999px;border:1px solid #bcd3ea;background:#f5fbff;color:#004a99;cursor:pointer;font-weight:bold}
+.mini.saved{background:#fff3cd;border-color:#e0b800;color:#7a5600}
+.followups{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.followups button{background:#fff;border:1px solid #0066cc;color:#0066cc;padding:6px 10px;border-radius:999px;cursor:pointer;font-size:12px}
+.followups button:hover{background:#0066cc;color:#fff}
+.hist-item{padding:8px 0;border-bottom:1px solid #eee;font-size:13px;cursor:pointer;color:#004a99}.hist-item:last-child{border-bottom:none}.hist-item:hover{text-decoration:underline}
+.small{font-size:12px;color:#666;line-height:1.5}
+.bookmark{padding:8px 0;border-bottom:1px solid #eee;font-size:12px}.bookmark:last-child{border:none}.bookmark b{color:#003366;display:block}.bookmark span{color:#009900;font-size:11px}
+.info-panel{background:#fff9e6;border:3px solid #ffcc00;border-radius:10px;padding:22px;margin:0 28px 28px}
+.info-panel h2{color:#ff6600;margin-bottom:12px}
+.info-panel p{margin:8px 0;line-height:1.6;color:#333}
+.empty{color:#777;font-size:13px;padding:8px 0}
+@media (max-width:860px){.content{grid-template-columns:1fr}.suggestions{grid-template-columns:1fr}}
+@media (max-width:560px){.search-box{flex-direction:column}.ask-btn{width:100%}h1{font-size:36px}.butler{font-size:72px}.search-section,.content,.info-panel{padding-left:16px;padding-right:16px}}
+</style>
 </head>
 <body>
-  <div class="container">
-    <div class="header">
-      <div class="butler">🎩</div>
-      <h1>Ask Jeeves</h1>
-      <div class="tagline">"Ask me anything in plain English!"</div>
-    </div>
-    
-    <div class="search-section">
-      <div class="question-prompt">What would you like to know?</div>
-      
-      <div class="search-box">
-        <input type="text" class="search-input" id="searchInput" 
-               placeholder="e.g., How do I make a website?" />
-        <button class="ask-btn" onclick="askJeeves()">Ask Jeeves!</button>
-      </div>
-      
-      <div class="suggestions">
-        <div class="suggestion" onclick="quickAsk('How do I make a website?')">
-          🌐 How do I make a website?
-        </div>
-        <div class="suggestion" onclick="quickAsk('What is the best search engine?')">
-          🔍 What is the best search engine?
-        </div>
-        <div class="suggestion" onclick="quickAsk('How do I download music?')">
-          🎵 How do I download music?
-        </div>
-        <div class="suggestion" onclick="quickAsk('Where can I chat online?')">
-          💬 Where can I chat online?
-        </div>
-      </div>
-    </div>
-    
-    <div class="results" id="results"></div>
-    
-    <div class="info-panel">
-      <h2>🎩 About Ask Jeeves (1996-2006)</h2>
-      <p><strong>What made it special:</strong> You could type questions in plain English, not just keywords! Jeeves the butler would "answer" your questions.</p>
-      <p><strong>Peak popularity:</strong> One of the top 5 search engines in the early 2000s</p>
-      <p><strong>Why it died:</strong> Google's algorithm was simply better and faster. Ask.com (rebranded) couldn't compete with Google's precision and speed.</p>
-      <p><strong>What replaced it:</strong> Google completely dominated. Bing distant second.</p>
-      <p><strong>Fun fact:</strong> The butler character "Jeeves" was retired in 2006. The site became just "Ask.com" but never recovered its former glory.</p>
-      <p style="margin-top: 20px; font-style: italic; color: #666;">💡 Try asking Jeeves a question above!</p>
+<div class="container">
+  <div class="header">
+    <div class="butler" id="butler">🎩</div>
+    <h1>Ask Jeeves</h1>
+    <div class="tagline">"Have a question? Just type it in plain English!"</div>
+    <div class="topbar">
+      <button class="on" data-mode="polite" onclick="setMode('polite')">Polite Jeeves</button>
+      <button data-mode="snarky" onclick="setMode('snarky')">Slightly Snarky</button>
+      <button data-mode="nostalgic" onclick="setMode('nostalgic')">Nostalgic</button>
     </div>
   </div>
-  
-  <script>
-    const responses = {
-      website: {
-        butler: "Ah, splendid question! Creating a website in the 1990s was quite the adventure...",
-        results: [
-          { title: "GeoCities - Free Homepage Builder", url: "www.geocities.com", desc: "Build your free homepage with animated GIFs, counters, and guestbooks! Choose your neighborhood!" },
-          { title: "Angelfire - Free Web Pages", url: "www.angelfire.com", desc: "Create your own website with our easy-to-use tools. 20MB of free space!" },
-          { title: "HTML Tutorial for Beginners", url: "www.htmlgoodies.com", desc: "Learn HTML tags, tables, frames, and more. Build your site from scratch!" }
-        ]
-      },
-      search: {
-        butler: "Well, I hate to toot my own horn, but...",
-        results: [
-          { title: "Ask Jeeves - Ask me anything!", url: "www.askjeeves.com", desc: "The most polite search engine on the internet. Your butler awaits!" },
-          { title: "Google - Search the web", url: "www.google.com", desc: "A fast, minimalist search engine from Stanford students." },
-          { title: "Yahoo! Directory", url: "www.yahoo.com", desc: "The original web directory, organized by category." },
-          { title: "AltaVista - Search & Discover", url: "www.altavista.com", desc: "Fast and comprehensive search results." }
-        ]
-      },
-      music: {
-        butler: "Ah yes, acquiring music online... *cough* I saw nothing...",
-        results: [
-          { title: "Napster - Free MP3 Downloads", url: "www.napster.com", desc: "Download unlimited MP3s from other users. Fast and free! (Technically illegal but everyone does it)" },
-          { title: "MP3.com - Original Music", url: "www.mp3.com", desc: "Legal MP3 downloads from independent artists." },
-          { title: "AudioGalaxy - P2P File Sharing", url: "www.audiogalaxy.com", desc: "Share and download music files with millions of users." }
-        ]
-      },
-      chat: {
-        butler: "Looking to socialize online? Capital idea!",
-        results: [
-          { title: "AOL Instant Messenger (AIM)", url: "www.aim.com", desc: "Chat with friends instantly! Set away messages and share buddy icons." },
-          { title: "Yahoo! Messenger", url: "messenger.yahoo.com", desc: "Free instant messaging with voice calls and emoticons." },
-          { title: "ICQ - I Seek You", url: "www.icq.com", desc: "The original instant messenger. 'Uh oh!' Download now!" },
-          { title: "IRC Chat Rooms", url: "www.mirc.com", desc: "Join thousands of chat channels on IRC. #chat awaits!" }
-        ]
-      }
-    };
-    
-    function quickAsk(question) {
-      document.getElementById('searchInput').value = question;
-      askJeeves();
-    }
-    
-    function askJeeves() {
-      const input = document.getElementById('searchInput').value.toLowerCase();
-      const resultsDiv = document.getElementById('results');
-      
-      let response = responses.search; // default
-      
-      if (input.includes('website') || input.includes('homepage') || input.includes('html')) {
-        response = responses.website;
-      } else if (input.includes('music') || input.includes('mp3') || input.includes('download')) {
-        response = responses.music;
-      } else if (input.includes('chat') || input.includes('talk') || input.includes('messenger')) {
-        response = responses.chat;
-      }
-      
-      resultsDiv.style.display = 'block';
-      resultsDiv.innerHTML = `
-        <div class="butler-response">
-          <div class="butler-says">🎩 Jeeves says: "${response.butler}"</div>
-          <div>I found ${response.results.length} relevant pages for you:</div>
-        </div>
-      `;
-      
-      response.results.forEach((result, i) => {
-        setTimeout(() => {
-          const item = document.createElement('div');
-          item.className = 'result-item';
-          item.style.opacity = '0';
-          item.style.transform = 'translateY(20px)';
-          item.innerHTML = `
-            <div class="result-title">${i + 1}. ${result.title}</div>
-            <div class="result-url">${result.url}</div>
-            <div class="result-desc">${result.desc}</div>
-          `;
-          resultsDiv.appendChild(item);
-          
-          setTimeout(() => {
-            item.style.transition = 'all 0.5s';
-            item.style.opacity = '1';
-            item.style.transform = 'translateY(0)';
-          }, 50);
-        }, i * 200);
-      });
-      
-      resultsDiv.scrollIntoView({ behavior: 'smooth' });
-    }
-    
-    // Enter key support
-    document.getElementById('searchInput').addEventListener('keypress', (e) => {
-      if (e.key === 'Enter') askJeeves();
-    });
-  </script>
 
-<!-- back-to-museum -->
+  <div class="search-section">
+    <div class="question-prompt">What would you like to know?</div>
+    <div class="search-box">
+      <input type="text" class="search-input" id="searchInput" placeholder="e.g., Why did Ask Jeeves disappear?" />
+      <button class="ask-btn" onclick="askJeeves()">Ask Jeeves!</button>
+    </div>
+    <div class="suggestions" id="suggestions"></div>
+  </div>
+
+  <div class="content">
+    <div class="panel">
+      <h2>Jeeves' Answer Desk</h2>
+      <div class="results" id="results"><div class="empty">Ask a question to receive hand-picked web results, Jeeves-style.</div></div>
+    </div>
+    <aside>
+      <div class="panel" style="margin-bottom:16px">
+        <h2>Recent Questions</h2>
+        <div id="history"><div class="empty">No questions yet.</div></div>
+        <button class="mini" style="margin-top:10px" onclick="clearHistory()">Clear history</button>
+      </div>
+      <div class="panel">
+        <h2>Saved Answers</h2>
+        <div id="bookmarks"><div class="empty">Save a result to keep it here.</div></div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="info-panel">
+    <h2>🎩 About Ask Jeeves (1996-2006)</h2>
+    <p><strong>What made it special:</strong> Ask Jeeves let people type natural-language questions instead of just keywords. Jeeves the butler gave the web a personality.</p>
+    <p><strong>Why it faded:</strong> Google's faster, more relevant ranking won the search wars. Jeeves retired in 2006 and the brand became Ask.com.</p>
+    <p><strong>Try the flows:</strong> ask your own question, switch Jeeves' personality, click suggested follow-ups, and save answers for later.</p>
+  </div>
+</div>
+
+<script>
+const Q=[
+  {keys:['website','homepage','html','build site'],q:'How do I make a website?',butler:{polite:'Ah, a splendid ambition! In the early web, one simply rolled up one\'s sleeves and wrote some HTML.',snarky:'You want a website? In 1999, everyone wanted a website. Few should have had one.',nostalgic:'Ah yes... the era of tiled backgrounds, guestbooks, and "Under Construction" GIFs.'},results:[
+    {title:'GeoCities - Free Homepage Builder',url:'www.geocities.com',desc:'Build your free homepage with animated GIFs, guestbooks, and neighborhood pride.'},
+    {title:'Angelfire - Free Web Pages',url:'www.angelfire.com',desc:'Create your own website with easy templates and 20MB of free space.'},
+    {title:'HTML Goodies - Tutorials',url:'www.htmlgoodies.com',desc:'Learn HTML tags, tables, frames, and how to make text blink responsibly (or not).'}
+  ],followups:['What is GeoCities?','How do I add a guestbook?','What happened to personal homepages?']},
+  {keys:['search','google','best search','engine'],q:'What is the best search engine?',butler:{polite:'A delicate question. I shall answer with professionalism and only a hint of personal pride.',snarky:'You\'re asking me, a butler, to rank my rivals? Bold.',nostalgic:'Back when search engines had personality, not just minimalist boxes.'},results:[
+    {title:'Ask Jeeves - Ask in plain English',url:'www.askjeeves.com',desc:'A courteous search engine where questions are welcome and answers are served neatly.'},
+    {title:'Google - Search the web',url:'www.google.com',desc:'A fast, minimalist search engine with a remarkably effective ranking algorithm.'},
+    {title:'Yahoo! Directory',url:'www.yahoo.com',desc:'The web organized by humans into categories — charming, until the web got too big.'},
+    {title:'AltaVista - Advanced Search',url:'www.altavista.com',desc:'Powerful search features and a favorite among early web power users.'}
+  ],followups:['Why did Google win?','What was Yahoo Directory?','Can I search in plain English?']},
+  {keys:['music','mp3','download','song','napster'],q:'How do I download music?',butler:{polite:'A popular inquiry! I shall present the options people used, with a raised eyebrow at the legal ones.',snarky:'Ah, the golden age of "I\'ll just download it real quick" and your family PC catching 14 viruses.',nostalgic:'The sound of a 56k modem and a 3MB MP3 arriving... eventually.'},results:[
+    {title:'Napster - Share MP3 Files',url:'www.napster.com',desc:'Peer-to-peer music sharing that changed the industry forever — and attracted many lawyers.'},
+    {title:'MP3.com - Independent Artists',url:'www.mp3.com',desc:'Legal downloads and streams from independent musicians.'},
+    {title:'Winamp - It really whips the llama\'s ass',url:'www.winamp.com',desc:'The iconic MP3 player for organizing and playing your downloaded tracks.'}
+  ],followups:['What happened to Napster?','What was Winamp?','Is downloading music legal?']},
+  {keys:['chat','messenger','aim','icq','talk','im'],q:'Where can I chat online?',butler:{polite:'Certainly! The internet offers many lively parlors for conversation.',snarky:'You wish to chat online. Prepare for away messages, door sounds, and emotional damage.',nostalgic:'BRB. Away message on. Someone just signed in and your crush might notice.'},results:[
+    {title:'AOL Instant Messenger (AIM)',url:'www.aim.com',desc:'Buddy lists, away messages, and the unforgettable door open/close sounds.'},
+    {title:'Yahoo! Messenger',url:'messenger.yahoo.com',desc:'Instant messaging with emoticons, audibles, and webcam chats.'},
+    {title:'ICQ - Uh-oh!',url:'www.icq.com',desc:'One of the earliest instant messengers, complete with the famous "Uh-oh!" alert.'}
+  ],followups:['What was an away message?','Why did AIM shut down?','What is IRC?']},
+  {keys:['jeeves','ask.com','disappear','what happened','died','retire'],q:'Why did Ask Jeeves disappear?',butler:{polite:'An understandable question. Even butlers must adapt to changing times.',snarky:'Google happened. Next question.',nostalgic:'I hung up my hat in 2006, but some still remember the tuxedo fondly.'},results:[
+    {title:'Ask.com Rebrand',url:'www.ask.com',desc:'Ask Jeeves became Ask.com in 2006, retiring the butler mascot in an attempt to modernize.'},
+    {title:'The Search Engine Wars',url:'www.searchenginewatch.com',desc:'Google\'s relevance and speed made it difficult for personality-driven portals to compete.'},
+    {title:'Jeeves\' Legacy',url:'www.webhistory.org/jeeves',desc:'Ask Jeeves helped popularize natural-language search and made the web feel approachable.'}
+  ],followups:['Who created Ask Jeeves?','What is natural language search?','What replaced Ask Jeeves?']}
+];
+const DEFAULT={butler:{polite:'A most intriguing question. I have gathered a few pages that may be of service.',snarky:'I\'m not entirely sure what you mean, but I\'ve seen worse queries. Here you go.',nostalgic:'In my day, we asked questions carefully... but I shall do my best.'},results:[
+  {title:'Ask Jeeves Web Search',url:'www.askjeeves.com/web',desc:'A general web search result page for your query.'},
+  {title:'How to Ask Better Questions',url:'www.askjeeves.com/help',desc:'Try asking who, what, where, when, why, or how for clearer answers.'},
+  {title:'Explore Popular Topics',url:'www.askjeeves.com/topics',desc:'Browse common questions asked by other curious internet users.'}
+],followups:['How do I search the web?','What can I ask Jeeves?','Show me popular questions']};
+const SUGGESTIONS=['How do I make a website?','What is the best search engine?','How do I download music?','Where can I chat online?','Why did Ask Jeeves disappear?','What is natural language search?'];
+let mode='polite'; let history=[]; let bookmarks=[];
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));}
+function setMode(m){mode=m;document.querySelectorAll('.topbar button').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));$('butler').textContent=m==='snarky'?'🧐':m==='nostalgic'?'🎩':'🎩'; if($('results').dataset.q) askJeeves($('results').dataset.q,false);}
+function findAnswer(q){const l=q.toLowerCase();let best=null,score=0;for(const item of Q){let s=0;for(const k of item.keys){if(l.includes(k))s+=2;} if(l===item.q.toLowerCase())s+=5; if(s>score){score=s;best=item;}} return score?best:{...DEFAULT,q};}
+function quickAsk(q){$('searchInput').value=q;askJeeves(q);}
+function askJeeves(qArg,addHist=true){
+  const q=(qArg||$('searchInput').value).trim(); if(!q) return;
+  const a=findAnswer(q); $('results').dataset.q=q;
+  if(addHist){history.unshift(q); history=[...new Set(history)].slice(0,8); renderHistory();}
+  const butler=(a.butler&&a.butler[mode])||DEFAULT.butler[mode];
+  $('results').innerHTML=`<div class="butler-response"><div class="butler-says">🎩 Jeeves says: "${esc(butler)}"</div><div style="font-size:13px;color:#444">I found ${a.results.length} relevant pages for <b>${esc(q)}</b>:</div><div class="followups">${a.followups.map(f=>`<button onclick="quickAsk('${esc(f).replace(/'/g,"&#39;")}')">${esc(f)}</button>`).join('')}</div></div>`+
+  a.results.map((r,i)=>`<div class="result-item"><div class="result-title">${i+1}. ${esc(r.title)}</div><div class="result-url">${esc(r.url)}</div><div class="result-desc">${esc(r.desc)}</div><div class="result-actions"><button class="mini" onclick="openResult('${esc(r.url)}','${esc(r.title).replace(/'/g,"&#39;")}')">Open page</button><button class="mini ${bookmarks.some(b=>b.url===r.url)?'saved':''}" onclick="toggleBookmark('${esc(r.title).replace(/'/g,"&#39;")}','${esc(r.url)}','${esc(r.desc).replace(/'/g,"&#39;")}')">${bookmarks.some(b=>b.url===r.url)?'Saved':'Save answer'}</button></div></div>`).join('');
+}
+function openResult(url,title){
+  const w=window.open('','_blank','width=520,height=420');
+  if(!w){alert(title+"\n\n"+url+"\n\n(Popup blocked - but in 2001 this would have opened in a new window!)");return;}
+  w.document.write(`<title>${title}</title><body style="font-family:Arial;padding:24px;background:#f5f5f5;color:#222"><div style="max-width:460px;margin:0 auto;background:#fff;border:1px solid #ccc;padding:20px;border-radius:8px"><div style="font-size:12px;color:#009900;margin-bottom:8px">${url}</div><h2 style="color:#003366;margin-bottom:12px">${title}</h2><p style="line-height:1.6;font-size:14px">This is a museum simulation of a classic web result. In the original Ask Jeeves era, this link would take you to a real page on the early web.</p><p style="margin-top:16px"><button onclick="window.close()" style="padding:8px 12px">Close window</button></p></div></body>`);
+}
+function toggleBookmark(title,url,desc){const i=bookmarks.findIndex(b=>b.url===url); if(i>=0)bookmarks.splice(i,1); else bookmarks.unshift({title,url,desc}); bookmarks=bookmarks.slice(0,6); renderBookmarks(); if($('results').dataset.q) askJeeves($('results').dataset.q,false); }
+function renderBookmarks(){$('bookmarks').innerHTML=bookmarks.length?bookmarks.map(b=>`<div class="bookmark"><b>${esc(b.title)}</b><span>${esc(b.url)}</span><div><button class="mini" style="margin-top:6px" onclick="openResult('${esc(b.url)}','${esc(b.title).replace(/'/g,"&#39;")}')">Open</button></div></div>`).join(''):'<div class="empty">Save a result to keep it here.</div>'; }
+function renderHistory(){$('history').innerHTML=history.length?history.map(h=>`<div class="hist-item" onclick="quickAsk('${esc(h).replace(/'/g,"&#39;")}')">🔎 ${esc(h)}</div>`).join(''):'<div class="empty">No questions yet.</div>'; }
+function clearHistory(){history=[];renderHistory();}
+function renderSuggestions(){$('suggestions').innerHTML=SUGGESTIONS.map(s=>`<div class="suggestion" onclick="quickAsk('${esc(s).replace(/'/g,"&#39;")}')">${esc(s)}</div>`).join('');}
+$('searchInput').addEventListener('keydown',e=>{if(e.key==='Enter')askJeeves();});
+renderSuggestions(); renderHistory(); renderBookmarks();
+</script>
+
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
 </body>
 </html>

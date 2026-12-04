@@ -1,251 +1,270 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>iPod - 1,000 songs in your pocket</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Helvetica Neue', Arial, sans-serif; background: linear-gradient(135deg, #2c3e50, #34495e); display: flex; align-items: center; justify-content: center; min-height: 100vh; overflow: hidden; }
-        .ipod-container { width: 300px; height: 550px; background: linear-gradient(to bottom, #f8f8f8, #e0e0e0); border-radius: 30px; padding: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.8); position: relative; }
-        .screen { width: 100%; height: 240px; background: linear-gradient(to bottom, #d0e5f5, #a8c8e1); border-radius: 10px; overflow: hidden; box-shadow: inset 0 2px 10px rgba(0,0,0,0.3); margin-bottom: 20px; }
-        .screen-content { width: 100%; height: 100%; background: linear-gradient(to bottom, #d0e5f5 0%, #a8c8e1 100%); color: #000; padding: 10px; display: flex; flex-direction: column; }
-        .status-bar { display: flex; justify-content: space-between; font-size: 10px; margin-bottom: 10px; padding-bottom: 5px; border-bottom: 1px solid rgba(0,0,0,0.2); }
-        .menu-title { font-size: 18px; font-weight: bold; margin-bottom: 10px; text-align: center; }
-        .menu-list { flex: 1; }
-        .menu-item { padding: 8px 10px; font-size: 14px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
-        .menu-item.selected { background: linear-gradient(to right, #4a90e2, #2e73c7); color: white; border-radius: 5px; }
-        .now-playing { text-align: center; padding: 20px 10px; }
-        .track-title { font-size: 16px; font-weight: bold; margin-bottom: 5px; }
-        .artist-name { font-size: 12px; margin-bottom: 10px; }
-        .album-art { width: 100px; height: 100px; background: linear-gradient(135deg, #667eea, #764ba2); margin: 10px auto; border-radius: 5px; display: flex; align-items: center; justify-content: center; font-size: 48px; }
-        .progress-bar { height: 4px; background: rgba(0,0,0,0.2); border-radius: 2px; margin: 10px 0; overflow: hidden; }
-        .progress-fill { height: 100%; background: linear-gradient(to right, #4a90e2, #2e73c7); width: 0%; transition: width 0.1s; }
-        .time-display { display: flex; justify-content: space-between; font-size: 10px; }
-        .clickwheel { width: 180px; height: 180px; background: radial-gradient(circle at center, #fff 25%, #e0e0e0 25%, #e0e0e0 100%); border-radius: 50%; margin: 0 auto; position: relative; box-shadow: 0 5px 20px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.8); }
-        .wheel-button { position: absolute; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; cursor: pointer; user-select: none; font-size: 20px; }
-        .btn-menu { top: 10px; left: 50%; transform: translateX(-50%); }
-        .btn-prev { top: 50%; left: 10px; transform: translateY(-50%); }
-        .btn-next { top: 50%; right: 10px; transform: translateY(-50%); }
-        .btn-play { bottom: 10px; left: 50%; transform: translateX(-50%); }
-        .center-button { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 60px; height: 60px; background: #fff; border-radius: 50%; box-shadow: 0 2px 5px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.8); cursor: pointer; display: flex; align-items: center; justify-content: center; }
-        .center-button:active { background: #f0f0f0; }
-        .apple-logo { position: absolute; top: 5px; left: 50%; transform: translateX(-50%); font-size: 24px; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iPod - 1,000 songs in your pocket</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Helvetica Neue',Arial,sans-serif;background:linear-gradient(135deg,#2c3e50,#34495e);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;color:#111}
+.ipod-container{width:min(340px,92vw);background:linear-gradient(to bottom,#f8f8f8,#dcdcdc);border-radius:34px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.85);position:relative}
+.apple-logo{position:absolute;top:8px;left:50%;transform:translateX(-50%);font-size:22px;color:#666}
+.screen{width:100%;aspect-ratio:1/1.08;background:linear-gradient(to bottom,#d0e5f5,#a8c8e1);border-radius:12px;overflow:hidden;box-shadow:inset 0 2px 10px rgba(0,0,0,.3);margin-bottom:22px;border:2px solid #bfcad3}
+.screen-content{width:100%;height:100%;padding:10px;display:flex;flex-direction:column;font-size:13px}
+.status-bar{display:flex;justify-content:space-between;font-size:10px;margin-bottom:8px;padding-bottom:5px;border-bottom:1px solid rgba(0,0,0,.2)}
+.menu-title{font-size:18px;font-weight:700;margin-bottom:8px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.menu-list{flex:1;overflow:auto}
+.menu-item{padding:7px 8px;font-size:13px;display:flex;justify-content:space-between;align-items:center;border-radius:5px;cursor:pointer}
+.menu-item.selected{background:linear-gradient(to right,#4a90e2,#2e73c7);color:#fff}
+.menu-item .sub{font-size:10px;opacity:.75}
+.now-playing{text-align:center;padding:8px 4px;display:flex;flex-direction:column;height:100%}
+.album-art{width:92px;height:92px;background:linear-gradient(135deg,#667eea,#764ba2);margin:4px auto 8px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:42px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.track-title{font-size:15px;font-weight:700}.artist-name{font-size:11px;margin:2px 0 6px}
+.progress-bar{height:5px;background:rgba(0,0,0,.18);border-radius:3px;margin:8px 0;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(to right,#4a90e2,#2e73c7);width:0%}
+.time-display{display:flex;justify-content:space-between;font-size:10px}
+.np-meta{font-size:10px;margin-top:6px;color:#123}
+.clickwheel{width:min(210px,62vw);aspect-ratio:1;background:radial-gradient(circle at center,#fff 25%,#e0e0e0 25%,#e0e0e0 100%);border-radius:50%;margin:0 auto;position:relative;box-shadow:0 5px 20px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.8);touch-action:manipulation}
+.wheel-button{position:absolute;width:56px;height:56px;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;font-size:13px;font-weight:700;color:#555}
+.wheel-button:active{color:#111}
+.btn-menu{top:8px;left:50%;transform:translateX(-50%);font-size:12px}
+.btn-prev{top:50%;left:8px;transform:translateY(-50%);font-size:22px}
+.btn-next{top:50%;right:8px;transform:translateY(-50%);font-size:22px}
+.btn-play{bottom:8px;left:50%;transform:translateX(-50%);font-size:20px}
+.center-button{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:68px;height:68px;background:#fff;border-radius:50%;box-shadow:0 2px 5px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.8);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#666}
+.center-button:active{background:#f0f0f0}
+.photo-frame{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.photo-canvas{width:100%;max-width:220px;aspect-ratio:4/3;background:#111;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:40px;position:relative;overflow:hidden}
+.photo-canvas span{position:relative;z-index:1}
+.photo-caption{font-size:11px;text-align:center}
+.small{font-size:10px;color:#123;opacity:.85;text-align:center}
+.settings-row{display:flex;justify-content:space-between;align-items:center;padding:8px;border-radius:5px}
+.settings-row.selected{background:linear-gradient(to right,#4a90e2,#2e73c7);color:#fff}
+.bar{width:90px;height:8px;background:rgba(0,0,0,.2);border-radius:4px;overflow:hidden}
+.bar>i{display:block;height:100%;background:linear-gradient(to right,#4a90e2,#2e73c7)}
+.hint{margin-top:10px;text-align:center;font:11px Arial;color:#ddd}
+@media (max-width:420px){.ipod-container{padding:16px}.screen{margin-bottom:16px}}
+</style>
 </head>
 <body>
+  <div>
     <div class="ipod-container">
-        <div class="apple-logo"></div>
-        
-        <div class="screen">
-            <div class="screen-content" id="screenContent">
-                <div class="status-bar">
-                    <span>🔋 ●●●●</span>
-                    <span>🔊 ■■■■</span>
-                </div>
-                <div class="menu-title">iPod</div>
-                <div class="menu-list" id="menuList">
-                    <div class="menu-item selected" data-index="0">
-                        <span>🎵 Music</span>
-                        <span>▶</span>
-                    </div>
-                    <div class="menu-item" data-index="1">
-                        <span>🎨 Photos</span>
-                        <span>▶</span>
-                    </div>
-                    <div class="menu-item" data-index="2">
-                        <span>📹 Videos</span>
-                        <span>▶</span>
-                    </div>
-                    <div class="menu-item" data-index="3">
-                        <span>⚙️ Settings</span>
-                        <span>▶</span>
-                    </div>
-                    <div class="menu-item" data-index="4">
-                        <span>🎲 Extras</span>
-                        <span>▶</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="clickwheel">
-            <div class="wheel-button btn-menu" onclick="menuAction()">MENU</div>
-            <div class="wheel-button btn-prev" onclick="previousTrack()">⏮</div>
-            <div class="wheel-button btn-next" onclick="nextTrack()">⏭</div>
-            <div class="wheel-button btn-play" onclick="playPause()">⏯</div>
-            <div class="center-button" onclick="selectItem()">SELECT</div>
-        </div>
+      <div class="apple-logo"></div>
+      <div class="screen">
+        <div class="screen-content" id="screenContent"></div>
+      </div>
+      <div class="clickwheel" aria-label="iPod click wheel">
+        <div class="wheel-button btn-menu" onclick="menuAction()">MENU</div>
+        <div class="wheel-button btn-prev" onclick="prevAction()">⏮</div>
+        <div class="wheel-button btn-next" onclick="nextAction()">⏭</div>
+        <div class="wheel-button btn-play" onclick="playPause()">⏯</div>
+        <div class="center-button" onclick="selectAction()">SELECT</div>
+      </div>
     </div>
+    <div class="hint">Use MENU, wheel prev/next, center SELECT, and ⏯ to control the iPod.</div>
+  </div>
 
-    <script>
-        let currentMenu = 'main';
-        let selectedIndex = 0;
-        let isPlaying = false;
-        let currentProgress = 0;
+<script>
+const screen = document.getElementById('screenContent');
+const tracks = [
+  {title:'In The End', artist:'Linkin Park', album:'Hybrid Theory', dur:216, art:'🎸', color:['#667eea','#764ba2']},
+  {title:'Numb', artist:'Linkin Park', album:'Meteora', dur:187, art:'🎤', color:['#4b6cb7','#182848']},
+  {title:'Hey Ya!', artist:'Outkast', album:'Speakerboxxx', dur:235, art:'🟢', color:['#11998e','#38ef7d']},
+  {title:'Mr. Brightside', artist:'The Killers', album:'Hot Fuss', dur:222, art:'🌃', color:['#fc4a1a','#f7b733']},
+  {title:'Seven Nation Army', artist:'The White Stripes', album:'Elephant', dur:232, art:'🥁', color:['#cb2d3e','#ef473a']}
+];
+const photos = [
+  {emoji:'🌅', caption:'Summer 2005', bg:'linear-gradient(135deg,#ff9966,#ff5e62)'},
+  {emoji:'🏖️', caption:'Beach Trip', bg:'linear-gradient(135deg,#56ccf2,#2f80ed)'},
+  {emoji:'🎂', caption:'Birthday', bg:'linear-gradient(135deg,#f7971e,#ffd200)'},
+  {emoji:'🐶', caption:'My Dog', bg:'linear-gradient(135deg,#834d9b,#d04ed6)'}
+];
+const state = {
+  view:'menu',
+  menuStack:[{id:'main', title:'iPod', index:0}],
+  playing:false,
+  trackIndex:0,
+  elapsed:0,
+  shuffle:false,
+  repeat:'Off',
+  volume:4,
+  brightness:3,
+  backlight:true,
+  photoIndex:0,
+  message:''
+};
+let tickTimer=null;
 
-        const menus = {
-            main: [
-                { icon: '🎵', text: 'Music', menu: 'music' },
-                { icon: '🎨', text: 'Photos', menu: 'photos' },
-                { icon: '📹', text: 'Videos', menu: 'videos' },
-                { icon: '⚙️', text: 'Settings', menu: 'settings' },
-                { icon: '🎲', text: 'Extras', menu: 'extras' }
-            ],
-            music: [
-                { icon: '📀', text: 'Playlists', action: 'playlists' },
-                { icon: '👤', text: 'Artists', action: 'artists' },
-                { icon: '💿', text: 'Albums', action: 'albums' },
-                { icon: '🎵', text: 'Songs', action: 'songs' },
-                { icon: '🎼', text: 'Genres', action: 'genres' }
-            ]
-        };
+const menus = {
+  main:{ title:'iPod', items:[
+    {label:'Music', icon:'🎵', action:()=>pushMenu('music')},
+    {label:'Photos', icon:'🎨', action:()=>pushMenu('photos')},
+    {label:'Videos', icon:'📹', action:()=>pushMenu('videos')},
+    {label:'Settings', icon:'⚙️', action:()=>pushMenu('settings')},
+    {label:'Extras', icon:'🎲', action:()=>pushMenu('extras')},
+    {label:'Now Playing', icon:'▶️', action:()=>showNowPlaying()}
+  ]},
+  music:{ title:'Music', items:[
+    {label:'Playlists', icon:'📀', action:()=>pushMenu('playlists')},
+    {label:'Artists', icon:'👤', action:()=>pushMenu('artists')},
+    {label:'Songs', icon:'🎵', action:()=>pushMenu('songs')},
+    {label:'Shuffle Songs', icon:'🔀', action:()=>{state.shuffle=true; playTrack(Math.floor(Math.random()*tracks.length));}},
+    {label:'Now Playing', icon:'▶️', action:()=>showNowPlaying()}
+  ]},
+  playlists:{ title:'Playlists', items:[
+    {label:'Top Hits', icon:'🔥', sub:'5 songs', action:()=>playTrack(0)},
+    {label:'Workout Mix', icon:'💪', sub:'3 songs', action:()=>playTrack(3)},
+    {label:'Chill', icon:'🌙', sub:'2 songs', action:()=>playTrack(2)}
+  ]},
+  artists:{ title:'Artists', items:[
+    {label:'Linkin Park', icon:'🎸', action:()=>pushMenu('lp')},
+    {label:'Outkast', icon:'🟢', action:()=>playTrack(2)},
+    {label:'The Killers', icon:'🌃', action:()=>playTrack(3)}
+  ]},
+  lp:{ title:'Linkin Park', items:[
+    {label:'In The End', icon:'🎵', sub:'Hybrid Theory', action:()=>playTrack(0)},
+    {label:'Numb', icon:'🎵', sub:'Meteora', action:()=>playTrack(1)}
+  ]},
+  songs:{ title:'Songs', items: tracks.map((t,i)=>({label:t.title, icon:'🎵', sub:t.artist, action:()=>playTrack(i)})) },
+  photos:{ title:'Photos', items:[
+    {label:'Photo Library', icon:'🖼️', sub:photos.length+' photos', action:()=>openPhoto(0)},
+    {label:'Slideshow', icon:'▶️', action:()=>startSlideshow()}
+  ]},
+  videos:{ title:'Videos', items:[
+    {label:'Music Videos', icon:'📺', sub:'Empty', action:()=>showMessage('No videos synced. Connect to iTunes to add videos.')},
+    {label:'TV Shows', icon:'🎬', sub:'Empty', action:()=>showMessage('No TV shows on this iPod yet.')}
+  ]},
+  settings:{ title:'Settings', items:[
+    {label:'Shuffle', icon:'🔀', value:()=>state.shuffle?'On':'Off', action:()=>{state.shuffle=!state.shuffle; render();}},
+    {label:'Repeat', icon:'🔁', value:()=>state.repeat, action:()=>{state.repeat=state.repeat==='Off'?'All':state.repeat==='All'?'One':'Off'; render();}},
+    {label:'Volume', icon:'🔊', value:()=>state.volume+'/5', action:()=>{state.volume=state.volume%5+1; render();}},
+    {label:'Brightness', icon:'☀️', value:()=>state.brightness+'/5', action:()=>{state.brightness=state.brightness%5+1; applyBrightness(); render();}},
+    {label:'Backlight', icon:'💡', value:()=>state.backlight?'On':'Off', action:()=>{state.backlight=!state.backlight; applyBrightness(); render();}},
+    {label:'About', icon:'ℹ️', action:()=>pushMenu('about')}
+  ]},
+  about:{ title:'About', items:[
+    {label:'Name', icon:'', sub:'iPod', action:()=>showMessage('iPod (5th generation style). 1,000 songs in your pocket.')},
+    {label:'Songs', icon:'🎵', sub:String(tracks.length), action:()=>showMessage(tracks.length+' demo tracks loaded in this exhibit.')},
+    {label:'Photos', icon:'🖼️', sub:String(photos.length), action:()=>showMessage(photos.length+' photos in your library.')}
+  ]},
+  extras:{ title:'Extras', items:[
+    {label:'Clock', icon:'🕒', action:()=>showClock()},
+    {label:'Brick', icon:'🧱', action:()=>startBrick()},
+    {label:'Notes', icon:'📝', action:()=>showMessage('2005 note: Don\'t forget to sync your iPod before the trip.')}
+  ]}
+};
 
-        function renderMenu(menuName) {
-            const content = document.getElementById('screenContent');
-            const items = menus[menuName];
-            
-            let html = `
-                <div class="status-bar">
-                    <span>🔋 ●●●●</span>
-                    <span>🔊 ■■■■</span>
-                </div>
-                <div class="menu-title">${menuName === 'main' ? 'iPod' : menuName}</div>
-                <div class="menu-list">
-            `;
-            
-            items.forEach((item, index) => {
-                const selected = index === selectedIndex ? ' selected' : '';
-                html += `
-                    <div class="menu-item${selected}" data-index="${index}">
-                        <span>${item.icon} ${item.text}</span>
-                        <span>▶</span>
-                    </div>
-                `;
-            });
-            
-            html += '</div>';
-            content.innerHTML = html;
-        }
+function applyBrightness(){
+  const el=document.querySelector('.screen');
+  const b = state.backlight ? (0.65 + state.brightness*0.08) : 0.35;
+  el.style.filter = `brightness(${b})`;
+}
+function currentMenu(){ return state.menuStack[state.menuStack.length-1]; }
+function pushMenu(id){ state.menuStack.push({id,title:menus[id].title,index:0}); state.view='menu'; render(); }
+function showMessage(msg){ state.message=msg; state.view='message'; render(); }
+function showNowPlaying(){ state.view='nowPlaying'; render(); if(state.playing) ensureTick(); }
+function openPhoto(i){ state.photoIndex=i; state.view='photo'; render(); }
+function startSlideshow(){ openPhoto(0); state.slideshow=true; clearInterval(state.slideTimer); state.slideTimer=setInterval(()=>{ if(state.view!=='photo'){clearInterval(state.slideTimer);state.slideshow=false;return;} state.photoIndex=(state.photoIndex+1)%photos.length; render(); },1800); }
+function showClock(){ state.view='clock'; render(); }
+function startBrick(){ state.view='brick'; state.brick={paddle:2,ballX:3,ballY:4,dirX:1,dirY:-1,score:0}; render(); clearInterval(state.brickTimer); state.brickTimer=setInterval(updateBrick,500); }
 
-        function selectItem() {
-            if (currentMenu === 'main') {
-                const selected = menus.main[selectedIndex];
-                if (selected.text === 'Music') {
-                    currentMenu = 'music';
-                    selectedIndex = 0;
-                    renderMenu('music');
-                }
-            } else if (currentMenu === 'music') {
-                showNowPlaying();
-            }
-        }
+function updateBrick(){
+  if(state.view!=='brick') {clearInterval(state.brickTimer);return;}
+  const b=state.brick; b.ballX+=b.dirX; b.ballY+=b.dirY;
+  if(b.ballX<=0||b.ballX>=6) b.dirX*=-1;
+  if(b.ballY<=0) b.dirY*=-1;
+  if(b.ballY>=7){ if(b.ballX>=b.paddle-1 && b.ballX<=b.paddle+1){ b.dirY=-1; b.score++; } else { b.ballY=4; b.ballX=3; b.dirX=1; b.dirY=-1; b.score=Math.max(0,b.score-1); } }
+  render();
+}
 
-        function menuAction() {
-            if (currentMenu === 'playing') {
-                currentMenu = 'music';
-                renderMenu('music');
-            } else if (currentMenu !== 'main') {
-                currentMenu = 'main';
-                selectedIndex = 0;
-                renderMenu('main');
-            }
-        }
+function renderStatus(){
+  const playIcon = state.playing ? '▶' : '❚❚';
+  return `<div class="status-bar"><span>${playIcon} iPod</span><span>${'■'.repeat(state.volume)}${'□'.repeat(5-state.volume)}</span></div>`;
+}
+function renderMenu(){
+  const m=currentMenu(); const def=menus[m.id]; const items=def.items;
+  m.index = Math.max(0, Math.min(m.index, items.length-1));
+  return `${renderStatus()}<div class="menu-title">${def.title}</div><div class="menu-list">${items.map((it,i)=>`<div class="menu-item ${i===m.index?'selected':''}"><span>${it.icon||''} ${it.label}${it.sub?`<div class="sub">${it.sub}</div>`:''}</span><span>${it.value?it.value():'▶'}</span></div>`).join('')}</div>`;
+}
+function renderNowPlaying(){
+  const t=tracks[state.trackIndex];
+  const pct=Math.min(100,(state.elapsed/t.dur)*100);
+  return `${renderStatus()}<div class="now-playing"><div class="album-art" style="background:linear-gradient(135deg,${t.color[0]},${t.color[1]})">${t.art}</div><div class="track-title">${t.title}</div><div class="artist-name">${t.artist} — ${t.album}</div><div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div><div class="time-display"><span>${fmt(state.elapsed)}</span><span>-${fmt(Math.max(0,t.dur-Math.floor(state.elapsed)))}</span></div><div class="np-meta">${state.playing?'Playing':'Paused'} • Shuffle ${state.shuffle?'On':'Off'} • Repeat ${state.repeat}</div></div>`;
+}
+function renderPhoto(){
+  const p=photos[state.photoIndex];
+  return `${renderStatus()}<div class="menu-title">Photos</div><div class="photo-frame"><div class="photo-canvas" style="background:${p.bg}"><span>${p.emoji}</span></div><div class="photo-caption">${p.caption}</div><div class="small">${state.photoIndex+1} / ${photos.length} • Prev/Next to browse • MENU to go back</div></div>`;
+}
+function renderMessage(){
+  return `${renderStatus()}<div class="menu-title">Info</div><div style="flex:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;font-size:13px;line-height:1.5">${state.message}</div><div class="small">Press MENU to go back</div>`;
+}
+function renderClock(){
+  const d=new Date(); const time=d.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+  return `${renderStatus()}<div class="menu-title">Clock</div><div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center"><div style="font-size:34px;font-weight:700">${time}</div><div style="font-size:12px;margin-top:8px">${d.toDateString()}</div></div><div class="small">Press MENU to go back</div>`;
+}
+function renderBrick(){
+  const b=state.brick; let grid='';
+  for(let y=0;y<8;y++){ for(let x=0;x<7;x++){ let ch='· '; if(y===b.ballY && x===b.ballX) ch='● '; if(y===7 && x>=b.paddle-1 && x<=b.paddle+1) ch='▰ '; grid+=ch; } grid+='\n'; }
+  return `${renderStatus()}<div class="menu-title">Brick</div><div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center"><pre style="font:16px/1.2 monospace;letter-spacing:1px">${grid}</pre><div class="small">Score: ${b.score} • Prev/Next move paddle • MENU exits</div></div>`;
+}
+function render(){
+  if(state.view==='menu') screen.innerHTML=renderMenu();
+  else if(state.view==='nowPlaying') screen.innerHTML=renderNowPlaying();
+  else if(state.view==='photo') screen.innerHTML=renderPhoto();
+  else if(state.view==='message') screen.innerHTML=renderMessage();
+  else if(state.view==='clock') screen.innerHTML=renderClock();
+  else if(state.view==='brick') screen.innerHTML=renderBrick();
+}
+function fmt(s){ s=Math.max(0,Math.floor(s)); return Math.floor(s/60)+':' + String(s%60).padStart(2,'0'); }
+function ensureTick(){ clearInterval(tickTimer); tickTimer=setInterval(()=>{ if(!state.playing||state.view==='brick') return; state.elapsed+=1; const t=tracks[state.trackIndex]; if(state.elapsed>=t.dur){ if(state.repeat==='One'){state.elapsed=0;} else { nextTrack(true); return; } } if(state.view==='nowPlaying') render(); },1000); }
+function playTrack(i){ state.trackIndex=i; state.elapsed=0; state.playing=true; state.view='nowPlaying'; ensureTick(); render(); }
+function nextTrack(auto=false){
+  if(state.shuffle){ state.trackIndex=Math.floor(Math.random()*tracks.length); }
+  else { state.trackIndex=(state.trackIndex+1)%tracks.length; }
+  state.elapsed=0; if(!auto) state.playing=true; ensureTick(); if(state.view==='nowPlaying') render();
+}
+function prevTrack(){
+  if(state.elapsed>3){ state.elapsed=0; if(state.view==='nowPlaying') render(); return; }
+  state.trackIndex=(state.trackIndex-1+tracks.length)%tracks.length; state.elapsed=0; state.playing=true; ensureTick(); if(state.view==='nowPlaying') render();
+}
+function menuAction(){
+  if(state.view==='photo'){clearInterval(state.slideTimer); state.slideshow=false;}
+  if(state.view==='brick'){clearInterval(state.brickTimer);}
+  if(state.view!=='menu'){ state.view='menu'; render(); return; }
+  if(state.menuStack.length>1){ state.menuStack.pop(); render(); }
+}
+function selectAction(){
+  if(state.view==='menu'){
+    const m=currentMenu(); const item=menus[m.id].items[m.index]; item.action();
+  } else if(state.view==='nowPlaying') { playPause(); }
+  else if(state.view==='photo') { startSlideshow(); }
+  else if(state.view==='message') { state.view='menu'; render(); }
+  else if(state.view==='clock') { render(); }
+  else if(state.view==='brick') { state.brick.score+=1; render(); }
+}
+function nextAction(){
+  if(state.view==='menu'){ const m=currentMenu(); m.index=Math.min(menus[m.id].items.length-1,m.index+1); render(); }
+  else if(state.view==='nowPlaying'){ nextTrack(); }
+  else if(state.view==='photo'){ state.photoIndex=(state.photoIndex+1)%photos.length; render(); }
+  else if(state.view==='brick'){ state.brick.paddle=Math.min(5,state.brick.paddle+1); render(); }
+  else if(state.view==='settings'){}
+}
+function prevAction(){
+  if(state.view==='menu'){ const m=currentMenu(); m.index=Math.max(0,m.index-1); render(); }
+  else if(state.view==='nowPlaying'){ prevTrack(); }
+  else if(state.view==='photo'){ state.photoIndex=(state.photoIndex-1+photos.length)%photos.length; render(); }
+  else if(state.view==='brick'){ state.brick.paddle=Math.max(1,state.brick.paddle-1); render(); }
+}
+function playPause(){
+  if(state.view!=='nowPlaying' && state.view!=='menu' && state.view!=='photo' && state.view!=='message' && state.view!=='clock' && state.view!=='brick') return;
+  state.playing=!state.playing;
+  if(state.playing) ensureTick();
+  if(state.view!=='nowPlaying') showNowPlaying(); else render();
+}
+applyBrightness();
+render();
+</script>
 
-        function showNowPlaying() {
-            currentMenu = 'playing';
-            isPlaying = true;
-            const content = document.getElementById('screenContent');
-            content.innerHTML = `
-                <div class="status-bar">
-                    <span>🔋 ●●●●</span>
-                    <span>🔊 ■■■■</span>
-                </div>
-                <div class="now-playing">
-                    <div class="album-art">🎵</div>
-                    <div class="track-title" id="trackTitle">In The End</div>
-                    <div class="artist-name" id="artistName">Linkin Park</div>
-                    <div class="progress-bar">
-                        <div class="progress-fill" id="progressFill"></div>
-                    </div>
-                    <div class="time-display">
-                        <span id="currentTime">0:00</span>
-                        <span id="duration">3:38</span>
-                    </div>
-                </div>
-            `;
-            startPlayback();
-        }
-
-        function startPlayback() {
-            if (!isPlaying) return;
-            
-            const interval = setInterval(() => {
-                if (currentMenu !== 'playing' || !isPlaying) {
-                    clearInterval(interval);
-                    return;
-                }
-                
-                currentProgress += 0.5;
-                const progressPercent = (currentProgress / 218) * 100;
-                
-                if (currentProgress >= 218) {
-                    currentProgress = 0;
-                    nextTrack();
-                    return;
-                }
-                
-                const fill = document.getElementById('progressFill');
-                const timeEl = document.getElementById('currentTime');
-                
-                if (fill) fill.style.width = progressPercent + '%';
-                if (timeEl) {
-                    const mins = Math.floor(currentProgress / 60);
-                    const secs = Math.floor(currentProgress % 60);
-                    timeEl.textContent = `${mins}:${secs.toString().padStart(2, '0')}`;
-                }
-            }, 500);
-        }
-
-        function playPause() {
-            if (currentMenu === 'playing') {
-                isPlaying = !isPlaying;
-                if (isPlaying) startPlayback();
-            }
-        }
-
-        function previousTrack() {
-            if (currentMenu === 'playing') {
-                currentProgress = 0;
-                alert('⏮ Previous Track\n\nSwitching to previous song...\n\nThe satisfying *click* of the wheel! 🎵');
-            } else {
-                selectedIndex = Math.max(0, selectedIndex - 1);
-                renderMenu(currentMenu);
-            }
-        }
-
-        function nextTrack() {
-            if (currentMenu === 'playing') {
-                currentProgress = 0;
-                const tracks = ['Numb', 'Crawling', 'One Step Closer'];
-                const track = tracks[Math.floor(Math.random() * tracks.length)];
-                document.getElementById('trackTitle').textContent = track;
-                alert('⏭ Next Track\n\nPlaying: ' + track + '\nLinkin Park\n\n*Click* 🎵');
-            } else {
-                const maxIndex = menus[currentMenu].length - 1;
-                selectedIndex = Math.min(maxIndex, selectedIndex + 1);
-                renderMenu(currentMenu);
-            }
-        }
-
-        // Show iPod facts
-        setTimeout(() => {
-            if (confirm('🎵 iPod (2001-2014)\n\n• "1,000 songs in your pocket"\n• Click Wheel was revolutionary\n• Peak: 400M+ sold\n• Changed music industry forever\n• iTunes Store launched 2003\n• iPhone killed it in 2007\n• Discontinued September 2014\n\nDid you have an iPod?\n\nClick OK for memories!')) {
-                alert('🎵 iPod Memories:\n\n• That iconic click wheel *satisfying*\n• White earbuds = status symbol\n• Syncing with iTunes forever ⏳\n• "iPod + iTunes = ❤️"\n• Cover Flow animation 🎨\n• iPod Mini, Nano, Shuffle, Touch\n• "Sent from my iPod Touch"\n• Putting your ENTIRE music library in your pocket\n\n*Click* *Click* *Click*\n\niPod: The device that made Apple cool again! 🍎');
-            }
-        }, 10000);
-    </script>
-
-<!-- back-to-museum -->
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
 </body>
 </html>

@@ -1,419 +1,265 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>3.5" Floppy Disk - Dead Internet Museum</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: 'Courier New', monospace;
-      background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
-      color: #fff;
-      overflow-x: hidden;
-      padding: 20px;
-    }
-    
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 30px;
-      padding: 20px;
-    }
-    
-    .floppy-3d {
-      width: 300px;
-      height: 300px;
-      position: relative;
-      perspective: 1000px;
-      cursor: pointer;
-      transition: transform 0.3s;
-    }
-    
-    .floppy-3d:hover {
-      transform: scale(1.1);
-    }
-    
-    .disk {
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(145deg, #1a1a1a, #000);
-      border-radius: 10px;
-      position: relative;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8),
-                  inset 0 2px 10px rgba(255, 255, 255, 0.1);
-      transform: rotateY(0deg);
-      transition: transform 0.6s;
-    }
-    
-    .floppy-3d:hover .disk {
-      transform: rotateY(15deg) rotateX(5deg);
-    }
-    
-    .label {
-      position: absolute;
-      top: 20px;
-      left: 20px;
-      right: 20px;
-      height: 150px;
-      background: linear-gradient(145deg, #f0f0f0, #d0d0d0);
-      border-radius: 5px;
-      padding: 15px;
-      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
-      font-family: 'Courier New', monospace;
-      color: #000;
-      font-size: 14px;
-    }
-    
-    .label-line {
-      border-bottom: 1px solid #666;
-      margin: 8px 0;
-      min-height: 20px;
-      padding: 2px;
-    }
-    
-    .shutter {
-      position: absolute;
-      bottom: 50px;
-      left: 20px;
-      right: 20px;
-      height: 15px;
-      background: linear-gradient(145deg, #888, #666);
-      border-radius: 3px;
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
-    }
-    
-    .write-protect {
-      position: absolute;
-      top: 20px;
-      right: 10px;
-      width: 15px;
-      height: 15px;
-      background: #000;
-      border: 2px solid #666;
-      cursor: pointer;
-      transition: background 0.3s;
-    }
-    
-    .write-protect.unlocked {
-      background: transparent;
-    }
-    
-    .info-panel {
-      background: rgba(0, 0, 0, 0.8);
-      border: 2px solid #0ff;
-      border-radius: 15px;
-      padding: 30px;
-      width: 100%;
-      max-width: 800px;
-    }
-    
-    h1 {
-      text-align: center;
-      font-size: 36px;
-      margin-bottom: 20px;
-      color: #0ff;
-      text-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
-    }
-    
-    .storage-compare {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 15px;
-      margin: 30px 0;
-    }
-    
-    .storage-item {
-      background: rgba(0, 255, 255, 0.1);
-      border: 1px solid rgba(0, 255, 255, 0.3);
-      border-radius: 10px;
-      padding: 20px;
-      text-align: center;
-    }
-    
-    .storage-icon {
-      font-size: 48px;
-      margin-bottom: 10px;
-    }
-    
-    .storage-size {
-      font-size: 24px;
-      font-weight: bold;
-      color: #0ff;
-      margin: 10px 0;
-    }
-    
-    .file-simulator {
-      background: #000;
-      border: 2px solid #0f0;
-      border-radius: 10px;
-      padding: 20px;
-      margin: 20px 0;
-      font-size: 14px;
-      color: #0f0;
-      max-height: 300px;
-      overflow-y: auto;
-    }
-    
-    .file-line {
-      margin: 5px 0;
-      display: flex;
-      justify-content: space-between;
-    }
-    
-    .buttons {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      margin: 20px 0;
-      flex-wrap: wrap;
-    }
-    
-    .btn {
-      padding: 12px 24px;
-      border: 2px solid #0ff;
-      background: rgba(0, 255, 255, 0.1);
-      color: #0ff;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 14px;
-      font-weight: bold;
-      transition: all 0.3s;
-      font-family: 'Courier New', monospace;
-    }
-    
-    .btn:hover {
-      background: #0ff;
-      color: #000;
-      box-shadow: 0 0 20px #0ff;
-    }
-    
-    .progress-bar {
-      width: 100%;
-      height: 30px;
-      background: #333;
-      border: 2px solid #0ff;
-      border-radius: 5px;
-      overflow: hidden;
-      margin: 20px 0;
-      display: none;
-    }
-    
-    .progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #0ff, #0aa);
-      width: 0%;
-      transition: width 0.3s;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #000;
-      font-weight: bold;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3.5" Floppy Disk - Dead Internet Museum</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Courier New',monospace;background:linear-gradient(135deg,#2d2d2d 0%,#1a1a1a 100%);color:#fff;overflow-x:hidden;padding:20px}
+.container{max-width:980px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:24px;padding:20px 10px 80px}
+.floppy-3d{width:280px;height:280px;position:relative;perspective:1000px;cursor:pointer;transition:transform .3s}
+.floppy-3d:hover{transform:scale(1.04)}
+.disk{width:100%;height:100%;background:linear-gradient(145deg,#1a1a1a,#000);border-radius:10px;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.8),inset 0 2px 10px rgba(255,255,255,.1);transition:transform .6s}
+.floppy-3d:hover .disk{transform:rotateY(12deg) rotateX(4deg)}
+.label{position:absolute;top:20px;left:20px;right:20px;height:150px;background:linear-gradient(145deg,#f0f0f0,#d0d0d0);border-radius:5px;padding:14px;box-shadow:inset 0 2px 5px rgba(0,0,0,.1);color:#000;font-size:13px}
+.label-line{border-bottom:1px solid #666;margin:7px 0;min-height:20px;padding:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shutter{position:absolute;bottom:50px;left:20px;right:20px;height:15px;background:linear-gradient(145deg,#888,#666);border-radius:3px;box-shadow:0 2px 5px rgba(0,0,0,.5)}
+.write-protect{position:absolute;top:20px;right:10px;width:15px;height:15px;background:#000;border:2px solid #666;cursor:pointer;transition:background .3s}
+.write-protect.unlocked{background:transparent}
+.info-panel{background:rgba(0,0,0,.82);border:2px solid #0ff;border-radius:15px;padding:24px;width:100%;max-width:920px}
+h1{text-align:center;font-size:clamp(28px,5vw,36px);margin-bottom:18px;color:#0ff;text-shadow:0 0 20px rgba(0,255,255,.5)}
+.storage-compare{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.storage-item{background:rgba(0,255,255,.08);border:1px solid rgba(0,255,255,.25);border-radius:10px;padding:16px;text-align:center}
+.storage-icon{font-size:40px;margin-bottom:8px}.storage-size{font-size:22px;font-weight:bold;color:#0ff;margin:8px 0}
+.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
+.terminal,.sidebox{background:#000;border:2px solid #0f0;border-radius:10px;padding:14px;color:#0f0}
+.sidebox{border-color:#0aa;color:#cff}
+.term-head{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:10px;color:#ff0;font-size:13px}
+.file-list{max-height:260px;overflow:auto;border:1px solid #063;padding:6px;background:#020}
+.file-line{margin:2px 0;display:grid;grid-template-columns:1fr auto;gap:10px;padding:6px 4px;cursor:pointer;border-radius:4px;font-size:13px}
+.file-line:hover{background:#031}.file-line.selected{background:#063;color:#fff}
+.status{margin-top:10px;color:#0ff;font-size:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.buttons{display:flex;gap:8px;justify-content:center;margin:16px 0;flex-wrap:wrap}
+.btn{padding:10px 14px;border:2px solid #0ff;background:rgba(0,255,255,.08);color:#0ff;border-radius:8px;cursor:pointer;font-size:13px;font-weight:bold;transition:all .25s;font-family:'Courier New',monospace}
+.btn:hover{background:#0ff;color:#000;box-shadow:0 0 16px #0ff}
+.btn.warn{border-color:#ff7b7b;color:#ff9b9b}.btn.warn:hover{background:#ff7b7b;color:#000;box-shadow:none}
+.progress-bar{width:100%;height:28px;background:#333;border:2px solid #0ff;border-radius:5px;overflow:hidden;margin:14px 0;display:none}
+.progress-fill{height:100%;background:linear-gradient(90deg,#0ff,#0aa);width:0%;transition:width .3s;display:flex;align-items:center;justify-content:center;color:#000;font-weight:bold}
+.cmd-row{display:flex;gap:8px;margin-top:10px}
+.cmd-row input{flex:1;background:#031;border:1px solid #0a4;color:#0f0;padding:10px;font:13px 'Courier New',monospace;border-radius:6px;outline:none}
+.cmd-row button{padding:10px 12px;border:1px solid #0a4;background:#042;color:#9f9;border-radius:6px;font:700 13px 'Courier New';cursor:pointer}
+.log{margin-top:10px;max-height:140px;overflow:auto;font-size:12px;line-height:1.5;border-top:1px dashed #055;padding-top:8px;color:#9fd}
+.small{font-size:12px;color:#9db;line-height:1.6}
+.capacity{margin-top:10px}.bar{height:12px;background:#133;border:1px solid #0aa;border-radius:999px;overflow:hidden}.bar span{display:block;height:100%;background:linear-gradient(90deg,#0ff,#39d98a);width:0%}
+@media (max-width:820px){.grid,.storage-compare{grid-template-columns:1fr}.floppy-3d{width:240px;height:240px}}
+</style>
 </head>
 <body>
-  <div class="container">
-    <div class="floppy-3d" onclick="ejectSound()">
-      <div class="disk">
-        <div class="label">
-          <div class="label-line" style="font-weight: bold;">HOMEWORK.DOC</div>
-          <div class="label-line">MS-DOS 6.22</div>
-          <div class="label-line">Game Files</div>
-          <div class="label-line">Important.exe</div>
-          <div class="label-line" style="text-align: right; border: none;">1.44 MB</div>
-        </div>
-        <div class="shutter"></div>
-        <div class="write-protect" id="writeProtect" onclick="event.stopPropagation(); toggleWriteProtect()"></div>
+<div class="container">
+  <div class="floppy-3d" onclick="ejectSound()" title="Click to eject">
+    <div class="disk">
+      <div class="label">
+        <div class="label-line" style="font-weight:bold" id="diskLabel">DISK_LABEL: HOMEWORK</div>
+        <div class="label-line" id="label1">MS-DOS 6.22</div>
+        <div class="label-line" id="label2">Game Files</div>
+        <div class="label-line" id="label3">Important.exe</div>
+        <div class="label-line" style="text-align:right;border:none" id="labelCap">1.44 MB</div>
       </div>
-    </div>
-    
-    <div class="info-panel">
-      <h1>💾 3.5" FLOPPY DISK 💾</h1>
-      
-      <div class="storage-compare">
-        <div class="storage-item">
-          <div class="storage-icon">💾</div>
-          <div>Floppy Disk</div>
-          <div class="storage-size">1.44 MB</div>
-          <div style="font-size: 12px; color: #888;">~1 high-res photo</div>
-        </div>
-        <div class="storage-item">
-          <div class="storage-icon">💿</div>
-          <div>CD-ROM</div>
-          <div class="storage-size">700 MB</div>
-          <div style="font-size: 12px; color: #888;">486x more!</div>
-        </div>
-        <div class="storage-item">
-          <div class="storage-icon">🔌</div>
-          <div>USB Drive (2005)</div>
-          <div class="storage-size">1 GB</div>
-          <div style="font-size: 12px; color: #888;">694x more!</div>
-        </div>
-      </div>
-      
-      <div class="file-simulator" id="fileList">
-        <div style="color: #ff0; margin-bottom: 10px;">A:\> DIR</div>
-        <div class="file-line">
-          <span>AUTOEXEC.BAT</span>
-          <span>512 bytes</span>
-        </div>
-        <div class="file-line">
-          <span>CONFIG.SYS</span>
-          <span>256 bytes</span>
-        </div>
-        <div class="file-line">
-          <span>HOMEWORK.DOC</span>
-          <span>45 KB</span>
-        </div>
-        <div class="file-line">
-          <span>GAME.EXE</span>
-          <span>890 KB</span>
-        </div>
-        <div class="file-line">
-          <span>LETTER.TXT</span>
-          <span>2 KB</span>
-        </div>
-        <div style="margin-top: 15px; color: #0ff;">
-          <span>5 file(s)</span>
-          <span style="float: right;">520 KB free</span>
-        </div>
-      </div>
-      
-      <div class="buttons">
-        <button class="btn" onclick="formatDisk()">🗑️ Format Disk</button>
-        <button class="btn" onclick="copyFile()">📋 Copy File</button>
-        <button class="btn" onclick="scanVirus()">🦠 Scan for Virus</button>
-        <button class="btn" onclick="showFacts()">📚 Fun Facts</button>
-      </div>
-      
-      <div class="progress-bar" id="progressBar">
-        <div class="progress-fill" id="progressFill">0%</div>
-      </div>
-      
-      <div style="text-align: center; margin-top: 20px; color: #888; line-height: 1.8;">
-        <strong style="color: #0ff;">Era: 1980s - 2000s</strong><br>
-        1.44 MB of portable storage in a "not-so-floppy" disk.<br>
-        <strong>Why it died:</strong> USB drives offered 1000x more storage in smaller form.<br>
-        <strong>Replaced by:</strong> USB flash drives, cloud storage, email attachments
-      </div>
+      <div class="shutter"></div>
+      <div class="write-protect" id="writeProtect" onclick="event.stopPropagation(); toggleWriteProtect()" title="Toggle write protection"></div>
     </div>
   </div>
-  
-  <script>
-    let writeProtected = false;
-    
-    function toggleWriteProtect() {
-      writeProtected = !writeProtected;
-      const wp = document.getElementById('writeProtect');
-      wp.classList.toggle('unlocked');
-      alert(writeProtected ? '🔒 Write protection ON\nCannot modify files' : '🔓 Write protection OFF\nCan modify files');
-    }
-    
-    function ejectSound() {
-      const disk = document.querySelector('.disk');
-      disk.style.transform = 'translateY(-20px) rotateY(10deg)';
-      setTimeout(() => {
-        disk.style.transform = 'translateY(0) rotateY(0deg)';
-      }, 300);
-      
-      // Simulate clicking sound
-      const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      const oscillator = audioCtx.createOscillator();
-      const gainNode = audioCtx.createGain();
-      
-      oscillator.connect(gainNode);
-      gainNode.connect(audioCtx.destination);
-      
-      oscillator.frequency.value = 800;
-      oscillator.type = 'square';
-      
-      gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
-      gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
-      
-      oscillator.start();
-      oscillator.stop(audioCtx.currentTime + 0.1);
-    }
-    
-    function showProgress(label, duration) {
-      const bar = document.getElementById('progressBar');
-      const fill = document.getElementById('progressFill');
-      
-      bar.style.display = 'block';
-      fill.style.width = '0%';
-      fill.textContent = label + ' 0%';
-      
-      let progress = 0;
-      const interval = setInterval(() => {
-        progress += Math.random() * 15;
-        if (progress > 100) progress = 100;
-        
-        fill.style.width = progress + '%';
-        fill.textContent = label + ' ' + Math.floor(progress) + '%';
-        
-        if (progress >= 100) {
-          clearInterval(interval);
-          setTimeout(() => {
-            bar.style.display = 'none';
-          }, 1000);
-        }
-      }, 300);
-    }
-    
-    function formatDisk() {
-      if (writeProtected) {
-        alert('❌ ERROR: Disk is write-protected!\nSlide the tab to unlock.');
-        return;
-      }
-      
-      if (confirm('⚠️ FORMAT DISK A:\\\n\nThis will ERASE ALL DATA!\n\nAre you sure?')) {
-        showProgress('Formatting', 3000);
-        setTimeout(() => {
-          const fileList = document.getElementById('fileList');
-          fileList.innerHTML = `
-            <div style="color: #ff0; margin-bottom: 10px;">A:\\> DIR</div>
-            <div style="color: #0f0;">Volume in drive A has no label</div>
-            <div style="color: #0f0;">Directory of A:\\\</div>
-            <div style="margin-top: 15px; color: #0ff;">
-              <span>0 file(s)</span>
-              <span style="float: right;">1.44 MB free</span>
-            </div>
-          `;
-          alert('✓ Format complete!\nDisk is now empty.');
-        }, 3500);
-      }
-    }
-    
-    function copyFile() {
-      if (writeProtected) {
-        alert('❌ ERROR: Disk is write-protected!');
-        return;
-      }
-      
-      showProgress('Copying', 2000);
-      setTimeout(() => {
-        alert('✓ File copied successfully!\n\nREADME.TXT → A:\\\n\nRemember: This took 30 seconds for a 1MB file!');
-      }, 2500);
-    }
-    
-    function scanVirus() {
-      showProgress('Scanning', 2500);
-      setTimeout(() => {
-        const viruses = ['ILOVEYOU.VBS', 'Melissa.DOC', 'BonziBuddy.EXE'];
-        const found = viruses[Math.floor(Math.random() * viruses.length)];
-        alert('🦠 VIRUS DETECTED!\n\nFound: ' + found + '\n\nFloppy disks were THE way viruses spread in the 90s!\nOne infected disk could infect every computer it touched.');
-      }, 3000);
-    }
-    
-    function showFacts() {
-      alert(`💾 FLOPPY DISK FUN FACTS:\n\n• Called "floppy" because the 5.25" version was actually floppy\n• The 3.5" disk was rigid but kept the name\n• That metal shutter? Protects the magnetic disk inside\n• Write-protect tab = physical security!\n• Could hold ~1 high-res photo by today's standards\n• A single MP3 needed 3-4 floppy disks\n• Installing Windows 95? 13 disks!\n• Everyone had a drawer full of these`);
-    }
-  </script>
 
-<!-- back-to-museum -->
+  <div class="info-panel">
+    <h1>💾 3.5" FLOPPY DISK 💾</h1>
+    <div class="storage-compare">
+      <div class="storage-item"><div class="storage-icon">💾</div><div>Floppy Disk</div><div class="storage-size">1.44 MB</div><div style="font-size:12px;color:#888">~1 high-res photo</div></div>
+      <div class="storage-item"><div class="storage-icon">💿</div><div>CD-ROM</div><div class="storage-size">700 MB</div><div style="font-size:12px;color:#888">486x more</div></div>
+      <div class="storage-item"><div class="storage-icon">🔌</div><div>USB Drive (2005)</div><div class="storage-size">1 GB</div><div style="font-size:12px;color:#888">694x more</div></div>
+    </div>
+
+    <div class="grid">
+      <div class="terminal">
+        <div class="term-head"><span>A:\> DIR</span><span id="selName">No file selected</span></div>
+        <div class="file-list" id="fileList"></div>
+        <div class="status"><span id="fileCount">0 file(s)</span><span id="freeSpace">0 KB free</span></div>
+        <div class="capacity"><div class="bar"><span id="capBar"></span></div><div class="small" id="capText" style="margin-top:6px"></div></div>
+      </div>
+      <div class="sidebox">
+        <div style="color:#ff0;margin-bottom:8px;font-weight:bold">Disk Utility</div>
+        <div class="small" id="details">Select a file to inspect it, rename it, delete it, or open it.</div>
+        <div class="cmd-row"><input id="cmdInput" placeholder="Try: dir, open readme, rename, help"><button onclick="runCmd()">Run</button></div>
+        <div class="log" id="log"></div>
+      </div>
+    </div>
+
+    <div class="buttons">
+      <button class="btn" onclick="openFile()">📂 Open</button>
+      <button class="btn" onclick="renameFile()">✏️ Rename</button>
+      <button class="btn warn" onclick="deleteFile()">🗑️ Delete</button>
+      <button class="btn" onclick="newFile()">📝 New File</button>
+      <button class="btn" onclick="copyFile()">📋 Copy to Disk</button>
+      <button class="btn" onclick="formatDisk()">💣 Format</button>
+      <button class="btn" onclick="scanVirus()">🦠 Scan</button>
+      <button class="btn" onclick="editLabel()">🏷️ Label</button>
+    </div>
+
+    <div class="progress-bar" id="progressBar"><div class="progress-fill" id="progressFill">0%</div></div>
+
+    <div style="text-align:center;margin-top:8px;color:#888;line-height:1.8;font-size:13px">
+      <strong style="color:#0ff">Era: 1980s - 2000s</strong><br>
+      1.44 MB of portable storage. Click the disk to eject. Toggle the write-protect tab to lock edits.
+    </div>
+  </div>
+</div>
+
+<script>
+const CAP = 1440; // KB
+let writeProtected = false;
+let selected = null;
+let diskLabel = 'HOMEWORK';
+let files = [
+  {name:'AUTOEXEC.BAT', size:1, type:'Batch', content:'@ECHO OFF\nPATH=C:\\DOS;C:\\WINDOWS\nPROMPT $P$G'},
+  {name:'CONFIG.SYS', size:1, type:'System', content:'DEVICE=C:\\DOS\\HIMEM.SYS\nFILES=30\nBUFFERS=20'},
+  {name:'HOMEWORK.DOC', size:45, type:'Document', content:'History essay draft:\nThe floppy disk made personal computing portable...'},
+  {name:'GAME.EXE', size:890, type:'Program', content:'[Binary program data]\nUnable to run in museum mode, but it sure took up space.'},
+  {name:'LETTER.TXT', size:2, type:'Text', content:'Hey!\nI saved this letter on a floppy so I could bring it to school.'}
+];
+
+function usedKb(){ return files.reduce((s,f)=>s+f.size,0); }
+function freeKb(){ return Math.max(0, CAP-usedKb()); }
+function log(msg){ const el=document.getElementById('log'); const d=document.createElement('div'); d.textContent='> '+msg; el.prepend(d); }
+function setDetails(html){ document.getElementById('details').innerHTML=html; }
+
+function render(){
+  const list=document.getElementById('fileList');
+  if(!files.length){ list.innerHTML='<div style="color:#0f0;padding:10px">Volume in drive A has no label<br>Directory of A:\\<br><br>File not found</div>'; }
+  else {
+    list.innerHTML = files.map((f,i)=>`<div class="file-line ${selected===i?'selected':''}" onclick="selectFile(${i})"><span>${f.name}</span><span>${f.size} KB</span></div>`).join('');
+  }
+  document.getElementById('fileCount').textContent = files.length + ' file(s)';
+  document.getElementById('freeSpace').textContent = freeKb() + ' KB free';
+  const pct = Math.min(100, Math.round(usedKb()/CAP*100));
+  document.getElementById('capBar').style.width=pct+'%';
+  document.getElementById('capText').textContent = `${usedKb()} KB used / ${CAP} KB total (${pct}% full)`;
+  document.getElementById('diskLabel').textContent = 'DISK_LABEL: ' + diskLabel;
+  document.getElementById('label1').textContent = files[0] ? files[0].name : '(empty)';
+  document.getElementById('label2').textContent = files[1] ? files[1].name : 'Ready for files';
+  document.getElementById('label3').textContent = files[2] ? files[2].name : '1.44 MB total';
+  document.getElementById('labelCap').textContent = (CAP/1024).toFixed(2) + ' MB';
+  if(selected!==null && files[selected]){
+    const f=files[selected];
+    document.getElementById('selName').textContent=f.name;
+    setDetails(`<b style="color:#fff">${f.name}</b><br>Type: ${f.type}<br>Size: ${f.size} KB<br><br><span style="color:#bfe">${f.content.replace(/</g,'&lt;').replace(/\n/g,'<br>')}</span>`);
+  } else {
+    document.getElementById('selName').textContent='No file selected';
+    setDetails('Select a file to inspect it, rename it, delete it, or open it.');
+  }
+}
+function selectFile(i){ selected=i; render(); }
+function ensureWrite(){ if(writeProtected){ alert('❌ ERROR: Disk is write-protected!\nSlide the tab to unlock.'); log('Write blocked: disk is write-protected.'); return false;} return true; }
+function getSelected(){ if(selected===null || !files[selected]){ alert('Select a file first.'); return null;} return files[selected]; }
+
+function toggleWriteProtect(){
+  writeProtected=!writeProtected;
+  document.getElementById('writeProtect').classList.toggle('unlocked', !writeProtected);
+  log(writeProtected ? 'Write protection ON.' : 'Write protection OFF.');
+  alert(writeProtected ? '🔒 Write protection ON\nCannot modify files' : '🔓 Write protection OFF\nCan modify files');
+}
+
+function ejectSound(){
+  const disk=document.querySelector('.disk');
+  disk.style.transform='translateY(-20px) rotateY(10deg)';
+  setTimeout(()=>disk.style.transform='translateY(0) rotateY(0deg)',300);
+  try{
+    const ctx=new (window.AudioContext||window.webkitAudioContext)();
+    const o=ctx.createOscillator(); const g=ctx.createGain();
+    o.connect(g); g.connect(ctx.destination); o.frequency.value=800; o.type='square';
+    g.gain.setValueAtTime(0.08,ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.01,ctx.currentTime+0.1);
+    o.start(); o.stop(ctx.currentTime+0.1);
+  }catch(e){}
+  log('Disk ejected and reinserted.');
+}
+
+function showProgress(label,duration,cb){
+  const bar=document.getElementById('progressBar'); const fill=document.getElementById('progressFill');
+  bar.style.display='block'; let p=0;
+  const iv=setInterval(()=>{ p+=Math.random()*18; if(p>=100){p=100; clearInterval(iv); fill.style.width='100%'; fill.textContent=label+' 100%'; setTimeout(()=>{bar.style.display='none'; cb&&cb();},450);} else { fill.style.width=p+'%'; fill.textContent=label+' '+Math.floor(p)+'%'; } }, Math.max(120,duration/10));
+}
+
+function formatDisk(){
+  if(!ensureWrite()) return;
+  if(!confirm('⚠️ FORMAT DISK A:\\\n\nThis will ERASE ALL DATA!\n\nAre you sure?')) return;
+  showProgress('Formatting',2200,()=>{ files=[]; selected=null; render(); log('Disk formatted. All files erased.'); alert('✓ Format complete!\nDisk is now empty.'); });
+}
+function copyFile(){
+  if(!ensureWrite()) return;
+  const candidates=[{name:'README.TXT',size:12,type:'Text',content:'Welcome to your floppy disk!\nHandle with care.'},{name:'PHOTO1.JPG',size:320,type:'Image',content:'[Compressed image data]\nA low-res vacation photo.'},{name:'DRIVER.SYS',size:64,type:'Driver',content:'[Device driver]\nFor that mysterious printer.'},{name:'NOTES.TXT',size:8,type:'Text',content:'Buy blank disks\nLabel everything\nDo not touch the shutter.'}];
+  const f=candidates[Math.floor(Math.random()*candidates.length)];
+  if(files.some(x=>x.name===f.name)){ log('Copy failed: '+f.name+' already exists.'); alert('File already exists on disk.'); return; }
+  if(f.size>freeKb()){ log('Copy failed: not enough space for '+f.name+'.'); alert('❌ Not enough space on disk.'); return; }
+  showProgress('Copying',1800,()=>{ files.push({...f}); selected=files.length-1; render(); log('Copied '+f.name+' to A:\\'); alert('✓ Copied '+f.name+' to A:\\'); });
+}
+function scanVirus(){
+  showProgress('Scanning',2000,()=>{
+    const infected = files.find(f=>/\.exe$/i.test(f.name) && Math.random()>0.4) || (Math.random()>0.7 ? files[0] : null);
+    if(infected){ log('Virus scanner flagged '+infected.name+' as suspicious.'); alert('🦠 VIRUS DETECTED!\n\nFound suspicious behavior in: '+infected.name+'\n\nFloppy disks were a common way viruses spread in the 90s.'); }
+    else { log('Scan complete. No viruses found.'); alert('✓ Scan complete. No viruses found.'); }
+  });
+}
+function deleteFile(){
+  if(!ensureWrite()) return;
+  const f=getSelected(); if(!f) return;
+  if(!confirm('Delete '+f.name+'?')) return;
+  files.splice(selected,1); selected=null; render(); log('Deleted '+f.name+'.');
+}
+function renameFile(){
+  if(!ensureWrite()) return;
+  const f=getSelected(); if(!f) return;
+  const name=prompt('Rename file:', f.name);
+  if(!name) return;
+  const clean=name.trim().toUpperCase().replace(/[^A-Z0-9._-]/g,'').slice(0,12);
+  if(!clean){ alert('Invalid name.'); return; }
+  if(files.some((x,i)=>i!==selected && x.name===clean)){ alert('A file with that name already exists.'); return; }
+  log('Renamed '+f.name+' to '+clean+'.'); f.name=clean; render();
+}
+function openFile(){
+  const f=getSelected(); if(!f) return;
+  log('Opened '+f.name+'.');
+  alert('📂 '+f.name+'\n\n'+f.content);
+}
+function newFile(){
+  if(!ensureWrite()) return;
+  const name=(prompt('New file name (e.g. NOTES.TXT):','NOTES.TXT')||'').trim().toUpperCase();
+  if(!name) return;
+  const clean=name.replace(/[^A-Z0-9._-]/g,'').slice(0,12);
+  if(!clean) return alert('Invalid file name.');
+  if(files.some(f=>f.name===clean)) return alert('File already exists.');
+  const content=prompt('File content:','Hello from 1998!')||'';
+  const size=Math.max(1, Math.ceil(content.length/64));
+  if(size>freeKb()) return alert('Not enough space on disk.');
+  files.push({name:clean,size,type:'Text',content});
+  selected=files.length-1; render(); log('Created '+clean+'.');
+}
+function editLabel(){
+  if(!ensureWrite()) return;
+  const name=prompt('Disk label:', diskLabel);
+  if(name===null) return;
+  diskLabel=name.trim().toUpperCase().replace(/[^A-Z0-9 _-]/g,'').slice(0,11) || 'DISK';
+  render(); log('Disk label set to '+diskLabel+'.');
+}
+
+function runCmd(){
+  const input=document.getElementById('cmdInput');
+  const raw=input.value.trim(); if(!raw) return;
+  const cmd=raw.toLowerCase(); input.value='';
+  log('A:\\> '+raw);
+  if(cmd==='dir' || cmd==='ls'){ render(); return; }
+  if(cmd==='help'){ alert('Commands: dir, open <name>, del <name>, rename <name>, label <name>, format, scan'); return; }
+  if(cmd==='format'){ formatDisk(); return; }
+  if(cmd==='scan'){ scanVirus(); return; }
+  if(cmd.startsWith('label ')){ if(!ensureWrite()) return; diskLabel=raw.slice(6).trim().toUpperCase().slice(0,11)||diskLabel; render(); log('Label changed.'); return; }
+  if(cmd.startsWith('open ')){ const n=raw.slice(5).trim().toUpperCase(); const i=files.findIndex(f=>f.name===n); if(i>-1){selected=i; render(); openFile();} else alert('File not found.'); return; }
+  if(cmd.startsWith('del ')||cmd.startsWith('delete ')){ const n=raw.replace(/^del(ete)?\s+/i,'').trim().toUpperCase(); const i=files.findIndex(f=>f.name===n); if(i>-1){selected=i; render(); deleteFile();} else alert('File not found.'); return; }
+  if(cmd.startsWith('rename ')){ const n=raw.slice(7).trim().toUpperCase(); const i=files.findIndex(f=>f.name===n); if(i>-1){selected=i; render(); renameFile();} else alert('File not found.'); return; }
+  alert('Unknown command. Try "help".');
+}
+document.getElementById('cmdInput').addEventListener('keydown',e=>{ if(e.key==='Enter') runCmd(); });
+
+render(); log('Disk mounted. 1.44 MB ready.');
+</script>
+
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
 </body>
 </html>

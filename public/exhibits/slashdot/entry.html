@@ -4,37 +4,277 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Slashdot: News for nerds, stuff that matters</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}body{background:#dcdcdc;font:13px Verdana,Tahoma,sans-serif;color:#222}
-#hdr{background:#006666;color:#fff;padding:8px 14px;display:flex;align-items:center;gap:18px}
-#logo{font:900 34px Georgia,serif;letter-spacing:-1px}#logo span{color:#7fffd4}
-#hdr input{margin-left:auto;padding:5px;border:1px solid #004c4c;width:220px}
-#sub{background:#004d4d;color:#fff;padding:5px 14px;font-size:12px}#sub a{color:#7fffd4;margin-right:12px;text-decoration:none;font-weight:bold}
-.wrap{max-width:1150px;margin:12px auto;display:grid;grid-template-columns:1fr 280px;gap:12px;padding:0 10px}
-.story{background:#fff;border:1px solid #999;margin-bottom:12px}.story h2{background:#006666;color:#fff;padding:8px 12px;font:700 18px Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#dcdcdc;font:13px Verdana,Tahoma,sans-serif;color:#222}
+a{color:#006666}
+#hdr{background:#006666;color:#fff;padding:8px 14px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#logo{font:900 34px Georgia,serif;letter-spacing:-1px;cursor:pointer}#logo span{color:#7fffd4}
+#hdr .tagline{font-size:12px;color:#bff}
+#search{margin-left:auto;display:flex;gap:6px}
+#search input{padding:6px;border:1px solid #004c4c;width:220px;font:12px Verdana}
+#search button,.btn{background:#004d4d;color:#fff;border:1px solid #003a3a;padding:6px 10px;font:700 12px Verdana;cursor:pointer}
+#search button:hover,.btn:hover{background:#003f3f}
+#sub{background:#004d4d;color:#fff;padding:6px 14px;font-size:12px;display:flex;gap:10px;flex-wrap:wrap}
+#sub a{color:#7fffd4;text-decoration:none;font-weight:bold;padding:3px 6px;border-radius:3px;cursor:pointer}
+#sub a.active,#sub a:hover{background:rgba(255,255,255,.12);color:#fff}
+.wrap{max-width:1180px;margin:12px auto;display:grid;grid-template-columns:1fr 290px;gap:12px;padding:0 10px 80px}
+.story{background:#fff;border:1px solid #999;margin-bottom:12px}
+.story h2{background:#006666;color:#fff;padding:8px 12px;font:700 18px Georgia,serif;cursor:pointer}
+.story h2:hover{text-decoration:underline}
 .meta{background:#e8f6f6;padding:5px 12px;font-size:11px;color:#444;border-bottom:1px solid #ccc}
-.body{padding:12px;line-height:1.6}.body p{margin-bottom:10px}
+.body{padding:12px;line-height:1.65}.body p{margin-bottom:10px}
 .tags{padding:6px 12px;background:#f5f5f5;border-top:1px solid #ddd;font-size:11px;color:#555}
-.cmts{padding:8px 12px;background:#004d4d;color:#fff;font-weight:bold;font-size:12px}
-.side .box{background:#fff;border:1px solid #999;margin-bottom:12px}.box h3{background:#004d4d;color:#fff;padding:6px 10px;font-size:12px}
-.box ul{list-style:none;padding:8px 10px}.box li{padding:4px 0;border-bottom:1px dotted #ccc;font-size:12px}.box li:last-child{border:0}
-.score{color:#006666;font-weight:bold}
+.tags span{display:inline-block;background:#e0efef;color:#055;padding:2px 6px;margin:2px 4px 2px 0;border-radius:2px}
+.actions{padding:8px 12px;background:#004d4d;color:#fff;font-weight:bold;font-size:12px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.actions button{background:none;border:none;color:#7fffd4;font:700 12px Verdana;cursor:pointer}
+.actions button:hover{color:#fff;text-decoration:underline}
+.score-pill{margin-left:auto;background:#003a3a;padding:2px 8px;border-radius:10px;font-size:11px;color:#bff}
+.comments{display:none;border-top:1px solid #ccc;background:#fafafa;padding:10px 12px}
+.comments.open{display:block}
+.comment{border-left:3px solid #9cc;padding:8px 10px;margin:8px 0;background:#fff}
+.comment .ch{font-size:11px;color:#555;margin-bottom:4px}.comment .ch b{color:#006666}
+.comment p{font-size:12px;line-height:1.5}
+.comment .cact{margin-top:6px;font-size:11px;color:#666;display:flex;gap:10px}
+.comment .cact button{background:none;border:none;color:#006666;cursor:pointer;font:11px Verdana}
+.comment .cact button:hover{text-decoration:underline}
+.reply-box{margin-top:10px;display:none}.reply-box.open{display:block}
+.reply-box textarea,.compose textarea{width:100%;min-height:72px;padding:8px;border:1px solid #999;font:12px Verdana;resize:vertical}
+.reply-row{display:flex;gap:8px;margin-top:6px;align-items:center}.reply-row input{padding:6px;border:1px solid #999;font:12px Verdana;width:160px}
+.compose{background:#fff;border:1px solid #999;margin-bottom:12px;padding:12px}
+.compose h3{font:700 16px Georgia;color:#006666;margin-bottom:8px}
+.compose label{display:block;font-size:11px;color:#444;margin:8px 0 4px}
+.compose input[type=text],.compose select{width:100%;padding:7px;border:1px solid #999;font:12px Verdana}
+.side .box{background:#fff;border:1px solid #999;margin-bottom:12px}.box h3{background:#004d4d;color:#fff;padding:7px 10px;font-size:12px}
+.box .pad{padding:10px}.box ul{list-style:none;padding:8px 10px}.box li{padding:5px 0;border-bottom:1px dotted #ccc;font-size:12px;line-height:1.4}.box li:last-child{border:0}
+.poll-opt{display:block;width:100%;text-align:left;padding:8px;margin:6px 0;border:1px solid #ccc;background:#f7f7f7;cursor:pointer;font:12px Verdana}
+.poll-opt:hover{background:#e8f6f6}.poll-opt[disabled]{cursor:default}
+.poll-bar{height:10px;background:#d9ecec;margin-top:4px;border-radius:2px;overflow:hidden}.poll-bar i{display:block;height:100%;background:#006666}
+.poll-meta{font-size:11px;color:#555;margin-top:8px}
+.modlog{font-size:11px;color:#444;line-height:1.5}.modlog div{padding:4px 0;border-bottom:1px dotted #ddd}
+.empty{background:#fff;border:1px solid #999;padding:20px;color:#555}
+@media (max-width:900px){.wrap{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr;gap:12px}.side .box{margin-bottom:0}}
+@media (max-width:600px){#search{margin-left:0;width:100%}#search input{width:100%;flex:1}.side{grid-template-columns:1fr}#logo{font-size:28px}.actions{gap:10px}.score-pill{margin-left:0}}
 </style>
 </head>
 <body>
-<div id="hdr"><div id="logo">Slashdot<span>.</span></div><div style="font-size:12px;color:#bff">News for nerds, stuff that matters</div><input placeholder="Search Slashdot"></div>
-<div id="sub"><a href="#">Stories</a><a href="#">Submissions</a><a href="#">Ask Slashdot</a><a href="#">Polls</a><a href="#">Science</a><a href="#">Linux</a><a href="#">Your Rights Online</a></div>
+<div id="hdr">
+  <div id="logo" onclick="setFilter('all')">Slashdot<span>.</span></div>
+  <div class="tagline">News for nerds, stuff that matters</div>
+  <div id="search"><input id="q" placeholder="Search stories, tags..." aria-label="Search Slashdot"><button onclick="runSearch()">Search</button></div>
+</div>
+<div id="sub">
+  <a data-filter="all" class="active" onclick="setFilter('all')">Stories</a>
+  <a data-filter="ask" onclick="setFilter('ask')">Ask Slashdot</a>
+  <a data-filter="science" onclick="setFilter('science')">Science</a>
+  <a data-filter="linux" onclick="setFilter('linux')">Linux</a>
+  <a data-filter="yro" onclick="setFilter('yro')">Your Rights Online</a>
+  <a onclick="document.getElementById('compose').scrollIntoView({behavior:'smooth'})">Submit Story</a>
+</div>
+
 <div class="wrap">
   <main>
-    <article class="story"><h2>Microsoft Announces New Windows Update Strategy</h2><div class="meta">Posted by CmdrTaco on Thursday April 12, 2007 @09:14AM &nbsp; from the here-we-go-again dept.</div><div class="body"><p>An anonymous reader writes: "Microsoft has announced changes to its update delivery system, promising fewer reboots and better patch management for enterprise users. IT admins remain cautiously optimistic."</p><p>From the article: "The new approach aims to reduce downtime while maintaining security, but questions remain about compatibility with legacy software."</p></div><div class="tags">microsoft windows updates it</div><div class="cmts">347 comments | Read More</div></article>
-    <article class="story"><h2>Ask Slashdot: Best Linux Distro for an Old Laptop?</h2><div class="meta">Posted by samzenpus on Thursday April 12, 2007 @08:02AM &nbsp; from the penguin-power dept.</div><div class="body"><p>A reader asks: "I have an old ThinkPad with 512MB RAM. What's the best lightweight Linux distribution in 2007? I've tried Ubuntu but it feels sluggish."</p></div><div class="tags">linux ask-slashdot hardware</div><div class="cmts">892 comments | Read More</div></article>
+    <div id="stories"></div>
+
+    <div class="compose" id="compose">
+      <h3>Submit a Story</h3>
+      <p style="font-size:12px;color:#555;margin-bottom:8px">The editors read every submission. Well, mostly. Write like it's 2007 and someone is wrong on the internet.</p>
+      <label for="subTitle">Headline</label>
+      <input id="subTitle" type="text" maxlength="120" placeholder="Company Releases Thing, Nerds Argue">
+      <label for="subDept">Department</label>
+      <input id="subDept" type="text" maxlength="60" placeholder="from the dept.">
+      <label for="subSection">Section</label>
+      <select id="subSection"><option value="all">Stories</option><option value="ask">Ask Slashdot</option><option value="science">Science</option><option value="linux">Linux</option><option value="yro">Your Rights Online</option></select>
+      <label for="subBody">Summary</label>
+      <textarea id="subBody" placeholder="An anonymous reader writes..."></textarea>
+      <label for="subTags">Tags (comma separated)</label>
+      <input id="subTags" type="text" placeholder="linux, hardware, ask-slashdot">
+      <div class="reply-row" style="margin-top:10px"><button class="btn" onclick="submitStory()">Submit to Editors</button><span id="subMsg" style="font-size:11px;color:#555"></span></div>
+    </div>
   </main>
+
   <aside class="side">
-    <div class="box"><h3>Slashdot Poll</h3><ul><li><b>Preferred editor?</b></li><li>vim <span class="score">42%</span></li><li>emacs <span class="score">31%</span></li><li>nano <span class="score">14%</span></li><li>Butterflies <span class="score">13%</span></li></ul></div>
-    <div class="box"><h3>Top Comments</h3><ul><li>"In Soviet Russia, patch installs you."</li><li>"I, for one, welcome our new penguin overlords."</li><li>"Imagine a Beowulf cluster of these!"</li></ul></div>
+    <div class="box">
+      <h3>Slashdot Poll</h3>
+      <div class="pad" id="pollBox"></div>
+    </div>
+    <div class="box">
+      <h3>Moderation Log</h3>
+      <div class="pad modlog" id="modLog"></div>
+    </div>
+    <div class="box">
+      <h3>Top Tags</h3>
+      <ul id="topTags"></ul>
+    </div>
   </aside>
 </div>
 
-<!-- back-to-museum -->
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const $$ = s => Array.from(document.querySelectorAll(s));
+  const state = {
+    filter: 'all', query: '',
+    poll: { voted: null, options: [
+      {label:'vim', votes:142}, {label:'emacs', votes:105}, {label:'nano', votes:47}, {label:'Butterflies', votes:44}
+    ]},
+    modLog: [
+      'Comment +5 Insightful: "I, for one, welcome our new penguin overlords."',
+      'Comment +4 Funny: "Imagine a Beowulf cluster of these!"',
+      'Comment -1 Redundant: "First post."'
+    ],
+    stories: [
+      {id:'s1', section:'all', title:'Microsoft Announces New Windows Update Strategy', dept:'here-we-go-again', author:'CmdrTaco', time:'Thursday April 12, 2007 @09:14AM', tags:['microsoft','windows','updates','it'], score:284,
+       body:['An anonymous reader writes: "Microsoft has announced changes to its update delivery system, promising fewer reboots and better patch management for enterprise users. IT admins remain cautiously optimistic."','From the article: "The new approach aims to reduce downtime while maintaining security, but questions remain about compatibility with legacy software."'],
+       comments:[
+         {user:'Anonymous Coward', score:5, text:'In Soviet Russia, patch installs you.', mod:'Funny'},
+         {user:'ITDrone42', score:3, text:'Fewer reboots is great, but I will believe it when I see it in production.', mod:'Insightful'}
+       ]},
+      {id:'s2', section:'ask', title:'Ask Slashdot: Best Linux Distro for an Old Laptop?', dept:'penguin-power', author:'samzenpus', time:'Thursday April 12, 2007 @08:02AM', tags:['linux','ask-slashdot','hardware'], score:412,
+       body:['A reader asks: "I have an old ThinkPad with 512MB RAM. What\'s the best lightweight Linux distribution in 2007? I\'ve tried Ubuntu but it feels sluggish."','Bonus question: is it worth maxing out the RAM, or should this machine be liberated to run as a quiet home server?'],
+       comments:[
+         {user:'penguinista', score:4, text:'Xubuntu or Damn Small Linux. Also, more RAM never hurts.', mod:'Informative'},
+         {user:'BeowulfFan', score:5, text:'Imagine a Beowulf cluster of these!', mod:'Funny'}
+       ]},
+      {id:'s3', section:'science', title:'Researchers Store Data in Bacterial DNA', dept:'bio-bytes', author:'sciencekid', time:'Wednesday April 11, 2007 @06:42PM', tags:['science','biotech','storage'], score:198,
+       body:['Scientists have demonstrated a method for encoding digital information in bacterial DNA. The technique could offer incredibly dense long-term storage, if you do not mind a read latency measured in hours.','The researchers caution that practical applications are years away, but the proof of concept has the storage industry paying attention.'],
+       comments:[
+         {user:'biohack', score:2, text:'Great, now my backup drive can get an infection.', mod:'Funny'}
+       ]},
+      {id:'s4', section:'yro', title:'Senate Debates New Online Surveillance Bill', dept:'big-brother', author:'YourRightsOnline', time:'Wednesday April 11, 2007 @02:11PM', tags:['privacy','government','yro'], score:356,
+       body:['A new proposal would expand data retention requirements for ISPs. Civil liberties groups argue the bill lacks oversight and threatens ordinary users\' privacy.','Supporters claim it is necessary for law enforcement, while critics say it treats everyone as a suspect by default.'],
+       comments:[
+         {user:'cipherpunk', score:5, text:'The answer to "who watches the watchers" should not be "a contractor with a spreadsheet."', mod:'Insightful'}
+       ]}
+    ]
+  };
+
+  function escapeHtml(s){ return String(s).replace(/[&<>"']/g, m=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m])); }
+
+  function filteredStories(){
+    return state.stories.filter(s => {
+      const inSection = state.filter==='all' ? true : s.section===state.filter;
+      const q = state.query.toLowerCase().trim();
+      const inQuery = !q || s.title.toLowerCase().includes(q) || s.body.join(' ').toLowerCase().includes(q) || s.tags.join(' ').toLowerCase().includes(q);
+      return inSection && inQuery;
+    });
+  }
+
+  function renderStories(){
+    const list = filteredStories();
+    const root = $('#stories');
+    if(!list.length){ root.innerHTML = '<div class="empty">No stories matched your filter. Try another search or section.</div>'; return; }
+    root.innerHTML = list.map(s => `
+      <article class="story" data-id="${s.id}">
+        <h2 onclick="toggleBody('${s.id}')">${escapeHtml(s.title)}</h2>
+        <div class="meta">Posted by ${escapeHtml(s.author)} on ${escapeHtml(s.time)} &nbsp; from the ${escapeHtml(s.dept)} dept.</div>
+        <div class="body">${s.body.map(p=>`<p>${escapeHtml(p)}</p>`).join('')}</div>
+        <div class="tags">${s.tags.map(t=>`<span>${escapeHtml(t)}</span>`).join('')}</div>
+        <div class="actions">
+          <button onclick="toggleComments('${s.id}')">${s.comments.length} comments</button>
+          <button onclick="openReply('${s.id}')">Reply</button>
+          <button onclick="modStory('${s.id}',1)">+ Mod</button>
+          <button onclick="modStory('${s.id}',-1)">- Mod</button>
+          <span class="score-pill" id="score-${s.id}">Score: ${s.score}</span>
+        </div>
+        <div class="comments" id="comments-${s.id}">
+          <div id="comment-list-${s.id}">${s.comments.map((c,i)=>commentHtml(s.id,c,i)).join('')}</div>
+          <div class="reply-box" id="reply-${s.id}">
+            <textarea id="reply-text-${s.id}" placeholder="Post a comment... be insightful, funny, or at least on topic."></textarea>
+            <div class="reply-row">
+              <input id="reply-user-${s.id}" type="text" placeholder="Nickname" maxlength="24">
+              <button class="btn" onclick="postComment('${s.id}')">Post</button>
+              <span style="font-size:11px;color:#666">Plain text. Keep it civil.</span>
+            </div>
+          </div>
+        </div>
+      </article>`).join('');
+  }
+
+  function commentHtml(sid,c,i){
+    return `<div class="comment"><div class="ch"><b>${escapeHtml(c.user)}</b> <span>Score: <span id="cscore-${sid}-${i}">${c.score}</span>${c.mod?` (${escapeHtml(c.mod)})`:''}</span></div><p>${escapeHtml(c.text)}</p><div class="cact"><button onclick="modComment('${sid}',${i},1)">Moderate Up</button><button onclick="modComment('${sid}',${i},-1)">Moderate Down</button></div></div>`;
+  }
+
+  window.toggleBody = () => {}; // stories are open by default; keep headline clickable for feel
+  window.toggleComments = (id) => { const el = document.getElementById('comments-'+id); el.classList.toggle('open'); };
+  window.openReply = (id) => { document.getElementById('comments-'+id).classList.add('open'); document.getElementById('reply-'+id).classList.add('open'); document.getElementById('reply-text-'+id).focus(); };
+  window.postComment = (id) => {
+    const story = state.stories.find(s=>s.id===id); if(!story) return;
+    const text = document.getElementById('reply-text-'+id).value.trim();
+    const user = document.getElementById('reply-user-'+id).value.trim() || 'Anonymous Coward';
+    if(!text) return;
+    story.comments.push({user, score:1, text, mod:'Underrated'});
+    document.getElementById('reply-text-'+id).value='';
+    renderStories();
+    document.getElementById('comments-'+id).classList.add('open');
+    document.getElementById('reply-'+id).classList.add('open');
+    addMod(`New comment by ${user} pending moderation.`);
+  };
+  window.modComment = (sid,i,delta) => {
+    const story = state.stories.find(s=>s.id===sid); if(!story || !story.comments[i]) return;
+    story.comments[i].score += delta;
+    story.comments[i].mod = delta>0 ? 'Insightful' : 'Overrated';
+    addMod(`Comment by ${story.comments[i].user} moderated ${delta>0?'+1':'-1'}.`);
+    renderStories();
+    document.getElementById('comments-'+sid).classList.add('open');
+  };
+  window.modStory = (id,delta) => {
+    const s = state.stories.find(x=>x.id===id); if(!s) return;
+    s.score += delta;
+    addMod(`Story "${s.title.slice(0,36)}..." ${delta>0?'upvoted':'downvoted'} by you.`);
+    renderStories();
+  };
+
+  function addMod(msg){ state.modLog.unshift(msg); state.modLog = state.modLog.slice(0,6); renderModLog(); }
+  function renderModLog(){ $('#modLog').innerHTML = state.modLog.map(m=>`<div>${escapeHtml(m)}</div>`).join(''); }
+
+  function renderPoll(){
+    const total = state.poll.options.reduce((a,o)=>a+o.votes,0);
+    const box = $('#pollBox');
+    if(state.poll.voted===null){
+      box.innerHTML = `<div style="font-weight:bold;margin-bottom:8px">Preferred editor?</div>` +
+        state.poll.options.map((o,i)=>`<button class="poll-opt" onclick="votePoll(${i})">${escapeHtml(o.label)}</button>`).join('') +
+        `<div class="poll-meta">${total} votes so far. Choose wisely.</div>`;
+    } else {
+      box.innerHTML = `<div style="font-weight:bold;margin-bottom:8px">Preferred editor?</div>` +
+        state.poll.options.map((o,i)=>{ const pct = total?Math.round(o.votes/total*100):0; return `<div style="margin:8px 0"><div style="font-size:12px;${i===state.poll.voted?'font-weight:bold;color:#006666':''}">${escapeHtml(o.label)} — ${pct}% (${o.votes})</div><div class="poll-bar"><i style="width:${pct}%"></i></div></div>`; }).join('') +
+        `<div class="poll-meta">You voted for <b>${escapeHtml(state.poll.options[state.poll.voted].label)}</b>. ${total} total votes.</div>`;
+    }
+  }
+  window.votePoll = (i) => { if(state.poll.voted!==null) return; state.poll.voted=i; state.poll.options[i].votes++; renderPoll(); addMod(`Poll vote recorded: ${state.poll.options[i].label}.`); };
+
+  function renderTags(){
+    const counts = {};
+    state.stories.forEach(s=>s.tags.forEach(t=>counts[t]=(counts[t]||0)+1));
+    $('#topTags').innerHTML = Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([t,c])=>`<li><a href="#" onclick="searchTag('${escapeHtml(t)}');return false;">${escapeHtml(t)}</a> <span style="color:#666">(${c})</span></li>`).join('');
+  }
+  window.searchTag = (t) => { $('#q').value=t; state.query=t; renderStories(); };
+
+  window.setFilter = (f) => {
+    state.filter=f;
+    $$('#sub a[data-filter]').forEach(a=>a.classList.toggle('active', a.dataset.filter===f));
+    renderStories();
+  };
+  window.runSearch = () => { state.query=$('#q').value; renderStories(); };
+  $('#q').addEventListener('keydown', e=>{ if(e.key==='Enter') runSearch(); });
+
+  window.submitStory = () => {
+    const title=$('#subTitle').value.trim(), dept=$('#subDept').value.trim()||'pending-review', section=$('#subSection').value;
+    const body=$('#subBody').value.trim(), tags=$('#subTags').value.split(',').map(t=>t.trim()).filter(Boolean);
+    if(!title || !body){ $('#subMsg').textContent='Headline and summary are required.'; return; }
+    const story = { id:'u'+Date.now(), section, title, dept, author:'Anonymous Reader', time:new Date().toLocaleString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric',hour:'2-digit',minute:'2-digit'}),
+      tags: tags.length?tags:['submission'], score:1, body:[body], comments:[{user:'CmdrTaco',score:2,text:'Submission received. Editors will argue about it shortly.',mod:'Informative'}] };
+    state.stories.unshift(story);
+    $('#subTitle').value=''; $('#subDept').value=''; $('#subBody').value=''; $('#subTags').value='';
+    $('#subMsg').textContent='Submitted! Your story is in the queue (and on this page).';
+    setTimeout(()=>$('#subMsg').textContent='',3000);
+    renderStories(); renderTags(); addMod('New user submission entered the queue.');
+    window.scrollTo({top:0,behavior:'smooth'});
+  };
+
+  renderPoll(); renderModLog(); renderTags(); renderStories();
+})();
+</script>
+
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
 </body>
 </html>

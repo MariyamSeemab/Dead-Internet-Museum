@@ -5,256 +5,152 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ICQ 99b</title>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    background: #008080;
-    height: 100vh; overflow: hidden;
-    font-family: 'MS Sans Serif', Tahoma, Arial, sans-serif; font-size: 11px;
-    position: relative;
-  }
-  .win {
-    position: absolute;
-    background: #c0c0c0;
-    border: 2px solid; border-color: #fff #404040 #404040 #fff;
-    box-shadow: 1px 1px 0 #000;
-  }
-  .titlebar {
-    background: linear-gradient(90deg, #000080, #1084d0);
-    color: #fff; font-weight: bold; padding: 2px 3px;
-    display: flex; justify-content: space-between; align-items: center;
-    cursor: move; user-select: none;
-  }
-  .titlebar.inactive { background: linear-gradient(90deg, #808080, #b5b5b5); }
-  .tb-btns button {
-    width: 16px; height: 14px; font-size: 9px; line-height: 9px;
-    background: #c0c0c0; border: 1px solid; border-color: #fff #404040 #404040 #fff; cursor: pointer;
-  }
-  .btn {
-    background: #c0c0c0; border: 2px solid; border-color: #fff #404040 #404040 #fff;
-    padding: 2px 8px; font: 11px Tahoma; cursor: pointer;
-  }
-  .btn:active { border-color: #404040 #fff #fff #404040; }
-  .sunken { background: #fff; border: 2px solid; border-color: #808080 #fff #fff #808080; }
-  #main { left: 30px; top: 30px; width: 200px; }
-  .logo { text-align: center; padding: 6px 0 2px; font-weight: bold; font-size: 15px; color: #0a0; }
-  .flower { display: inline-block; font-size: 18px; transition: transform 0.5s; }
-  .uin { text-align: center; font-size: 10px; color: #333; margin-bottom: 4px; }
-  .list { height: 270px; overflow-y: auto; margin: 0 4px; }
-  .group { font-weight: bold; padding: 2px 4px; background: #e0e0e0; cursor: pointer; }
-  .contact { padding: 2px 4px 2px 14px; cursor: pointer; display: flex; gap: 4px; align-items: center; }
-  .contact:hover { background: #000080; color: #fff; }
-  .contact .blink { animation: blink 0.6s step-end infinite; }
-  @keyframes blink { 50% { opacity: 0; } }
-  .bottom { display: flex; gap: 3px; padding: 4px; }
-  .bottom .btn { flex: 1; padding: 3px 0; }
-  .status-sel { margin: 0 4px 4px; width: calc(100% - 8px); font: 11px Tahoma; }
-  .msgwin { width: 320px; }
-  .msgwin .body { padding: 6px; }
-  .history { height: 150px; overflow-y: auto; padding: 4px; margin-bottom: 4px; }
-  .history .line { margin-bottom: 3px; }
-  .history .me { color: #c00; font-weight: bold; } .history .them { color: #00c; font-weight: bold; }
-  .msgwin textarea { width: 100%; height: 60px; font: 11px Tahoma; resize: none; padding: 3px; }
-  .row { display: flex; justify-content: space-between; margin-top: 4px; }
-  .info {
-    position: absolute; right: 30px; top: 30px; width: 330px;
-  }
-  .info .content { padding: 10px; line-height: 1.5; background: #fff; margin: 4px; }
-  .info h2 { margin-bottom: 6px; color: #000080; }
-  .toast { position: absolute; bottom: 40px; right: 20px; width: 220px; }
-  .toast .content { padding: 8px; background: #ffffe1; margin: 3px; }
-  .taskbar { position: absolute; bottom: 0; left: 0; right: 0; height: 28px; background: #c0c0c0; border-top: 2px solid #fff; display: flex; align-items: center; padding: 0 3px; gap: 4px; }
-  .tray { margin-left: auto; border: 1px solid; border-color: #808080 #fff #fff #808080; padding: 2px 6px; display: flex; gap: 6px; align-items: center; }
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#008080;min-height:100vh;overflow:hidden;font-family:'MS Sans Serif',Tahoma,Arial,sans-serif;font-size:11px;position:relative}
+.win{position:absolute;background:#c0c0c0;border:2px solid;border-color:#fff #404040 #404040 #fff;box-shadow:1px 1px 0 #000;max-width:calc(100vw - 16px)}
+.titlebar{background:linear-gradient(90deg,#000080,#1084d0);color:#fff;font-weight:bold;padding:2px 3px;display:flex;justify-content:space-between;align-items:center;cursor:move;user-select:none}
+.titlebar.inactive{background:linear-gradient(90deg,#808080,#b5b5b5)}
+.tb-btns button{width:16px;height:14px;font-size:9px;line-height:9px;background:#c0c0c0;border:1px solid;border-color:#fff #404040 #404040 #fff;cursor:pointer;color:#000}
+.btn{background:#c0c0c0;border:2px solid;border-color:#fff #404040 #404040 #fff;padding:2px 8px;font:11px Tahoma;cursor:pointer}
+.btn:active{border-color:#404040 #fff #fff #404040}
+.sunken{background:#fff;border:2px solid;border-color:#808080 #fff #fff #808080}
+#main{left:20px;top:20px;width:210px}
+.logo{text-align:center;padding:6px 0 2px;font-weight:bold;font-size:15px;color:#0a0}
+.flower{display:inline-block;font-size:18px;transition:transform .5s}
+.uin{text-align:center;font-size:10px;color:#333;margin-bottom:4px}
+.list{height:270px;overflow-y:auto;margin:0 4px}
+.group{font-weight:bold;padding:2px 4px;background:#e0e0e0;cursor:pointer}
+.contact{padding:2px 4px 2px 14px;cursor:pointer;display:flex;gap:4px;align-items:center}
+.contact:hover{background:#000080;color:#fff}
+.contact .blink{animation:blink .6s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+.bottom{display:flex;gap:3px;padding:4px}.bottom .btn{flex:1;padding:3px 0}
+.status-sel{margin:0 4px 4px;width:calc(100% - 8px);font:11px Tahoma}
+.msgwin{width:330px}
+.msgwin .body{padding:6px}
+.history{height:160px;overflow-y:auto;padding:4px;margin-bottom:4px}
+.history .line{margin-bottom:4px;word-wrap:break-word}
+.history .me{color:#c00;font-weight:bold}.history .them{color:#00c;font-weight:bold}
+.msgwin textarea{width:100%;height:58px;font:11px Tahoma;resize:none;padding:3px}
+.row{display:flex;justify-content:space-between;gap:6px;margin-top:4px;align-items:center;flex-wrap:wrap}
+.info{right:20px;top:20px;width:340px}
+.info .content{padding:10px;line-height:1.5;background:#fff;margin:4px}
+.info h2{margin-bottom:6px;color:#000080;font-size:14px}
+.toast{position:absolute;bottom:40px;right:20px;width:230px;z-index:999}
+.toast .content{padding:8px;background:#ffffe1;margin:3px}
+.taskbar{position:absolute;bottom:0;left:0;right:0;height:28px;background:#c0c0c0;border-top:2px solid #fff;display:flex;align-items:center;padding:0 3px;gap:4px}
+.tray{margin-left:auto;border:1px solid;border-color:#808080 #fff #fff #808080;padding:2px 6px;display:flex;gap:6px;align-items:center}
+.profile{padding:8px;font-size:11px;line-height:1.5}
+@media (max-width:900px){body{overflow:auto;padding-bottom:40px}.win{position:relative!important;left:auto!important;top:auto!important;margin:10px auto;width:min(340px,calc(100vw - 16px))!important}.taskbar{position:fixed}.toast{position:fixed;right:8px;bottom:36px}}
 </style>
 </head>
 <body>
-
 <div class="win" id="main">
-  <div class="titlebar"><span>ICQ</span><span class="tb-btns"><button>_</button><button>×</button></span></div>
-  <div class="logo"><span class="flower" id="flower">🌼</span> ICQ</div>
-  <div class="uin">My UIN: 12345678</div>
-  <div class="list sunken" id="list"></div>
-  <div class="bottom">
-    <button class="btn" onclick="addUser()">Add</button>
-    <button class="btn" onclick="findUser()">Find</button>
-    <button class="btn" onclick="randomChat()">Random</button>
+  <div class="titlebar"><span>ICQ</span><span class="tb-btns"><button onclick="toggleMain()">_</button><button onclick="toggleMain()">×</button></span></div>
+  <div id="mainBody">
+    <div class="logo"><span class="flower" id="flower">🌼</span> ICQ</div>
+    <div class="uin">My UIN: <span id="myUin">12345678</span></div>
+    <div class="list sunken" id="list"></div>
+    <div class="bottom">
+      <button class="btn" onclick="addUser()">Add</button>
+      <button class="btn" onclick="findUser()">Find</button>
+      <button class="btn" onclick="randomChat()">Random</button>
+    </div>
+    <select class="status-sel" id="status" onchange="setStatus(this.value)">
+      <option value="online">🌼 Online</option><option value="ffc">💬 Free For Chat</option><option value="away">🕐 Away</option><option value="na">⛔ N/A (Extended Away)</option><option value="occupied">🔴 Occupied (Urgent Msgs)</option><option value="dnd">🚫 DND (Do not Disturb)</option><option value="invisible">👻 Privacy (Invisible)</option><option value="offline">🔻 Offline</option>
+    </select>
   </div>
-  <select class="status-sel" id="status" onchange="setStatus(this.value)">
-    <option value="online">🌼 Online</option>
-    <option value="ffc">💬 Free For Chat</option>
-    <option value="away">🕐 Away</option>
-    <option value="na">⛔ N/A (Extended Away)</option>
-    <option value="occupied">🔴 Occupied (Urgent Msgs)</option>
-    <option value="dnd">🚫 DND (Do not Disturb)</option>
-    <option value="invisible">👻 Privacy (Invisible)</option>
-    <option value="offline">🔻 Offline</option>
-  </select>
 </div>
 
 <div class="win info" id="infoWin">
-  <div class="titlebar inactive"><span>About this exhibit</span><span class="tb-btns"><button onclick="this.closest('.win').remove()">×</button></span></div>
+  <div class="titlebar inactive"><span>About / Profile</span><span class="tb-btns"><button onclick="this.closest('.win').style.display='none'">×</button></span></div>
   <div class="content">
     <h2>ICQ ("I Seek You"), 1996</h2>
-    <p>Mirabilis, an Israeli startup, launched ICQ. It was the first instant messenger used by millions. You were known by a number (your <b>UIN</b>) rather than a name. The "Uh-oh!" sound played for every new message.</p>
-    <p style="margin-top:6px">AOL bought ICQ in 1998 for $407 million. Later it lost users to AIM, MSN and eventually WhatsApp, and shut down in June 2024.</p>
-    <p style="margin-top:6px"><b>Try:</b> double-click a contact to chat. Contacts send you messages too (the flashing ones). Change your status and drag windows by their title bars.</p>
+    <p>Mirabilis launched ICQ, one of the first mass instant messengers. You were known by a <b>UIN</b>, not a username. The "Uh-oh!" meant someone wanted your attention.</p>
+    <div class="profile sunken" style="margin-top:8px;background:#fff">
+      <b>Your profile</b><br>
+      Nickname: <input id="nick" value="LowtaxFan" style="width:120px;font:11px Tahoma"> <button class="btn" onclick="saveNick()">Save</button><br>
+      Away message: <input id="awayMsg" value="BRB, phone line needed" style="width:95%;margin-top:4px;font:11px Tahoma">
+    </div>
+    <p style="margin-top:8px"><b>Try:</b> double-click a contact to chat, change status, Add/Find/Random, send a URL, and drag windows.</p>
   </div>
 </div>
 
 <div class="taskbar">
   <button class="btn" style="font-weight:bold">🪟 Start</button>
-  <button class="btn" onclick="document.getElementById('main').style.display='block'">🌼 ICQ</button>
+  <button class="btn" onclick="showMain()">🌼 ICQ</button>
+  <button class="btn" onclick="document.getElementById('infoWin').style.display='block'">Profile</button>
   <div class="tray"><span id="trayIcon">🌼</span><span id="clock">12:00</span></div>
 </div>
 
 <script>
-const $ = id => document.getElementById(id);
-const statusIcons = { online: '🌼', ffc: '💬', away: '🕐', na: '⛔', occupied: '🔴', dnd: '🚫', invisible: '👻', offline: '🔻' };
-const contacts = [
-  { n: 'CyberKid99', uin: '2814402', s: 'online', g: 'Friends', log: [] },
-  { n: 'Mel', uin: '7731209', s: 'away', g: 'Friends', log: [] },
-  { n: 'DarkAngel', uin: '9920113', s: 'ffc', g: 'Friends', log: [] },
-  { n: 'Boss', uin: '1180044', s: 'occupied', g: 'Work', log: [] },
-  { n: 'Jen @ office', uin: '5550123', s: 'online', g: 'Work', log: [] },
-  { n: 'oldschool_dave', uin: '43021', s: 'offline', g: 'Friends', log: [] },
+const $=id=>document.getElementById(id);
+const statusIcons={online:'🌼',ffc:'💬',away:'🕐',na:'⛔',occupied:'🔴',dnd:'🚫',invisible:'👻',offline:'🔻'};
+const contacts=[
+  {n:'CyberKid99',uin:'2814402',s:'online',g:'Friends',log:[{me:false,t:'hey! u online?',time:'11:58'}]},
+  {n:'Mel',uin:'7731209',s:'away',g:'Friends',log:[]},
+  {n:'DarkAngel',uin:'9920113',s:'ffc',g:'Friends',log:[]},
+  {n:'Boss',uin:'1180044',s:'occupied',g:'Work',log:[]},
+  {n:'Jen @ office',uin:'5550123',s:'online',g:'Work',log:[]},
+  {n:'oldschool_dave',uin:'43021',s:'offline',g:'Friends',log:[]},
 ];
-const lines = ['hey whats up?', 'a/s/l?', 'did u see the new matrix movie??', 'brb mom needs the phone line', 'lol', 'my winamp crashed again', 'u going to the lan party?', 'check out my geocities page!!', 'can u send me that mp3', ':-)'];
-let myStatus = 'online', unread = {}, z = 10;
-
-function uhOh() {
-  try {
-    const ctx = new (window.AudioContext || window.webkitAudioContext)();
-    [[660, 0], [440, 0.18]].forEach(([f, t]) => {
-      const o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = 'triangle'; o.frequency.value = f; o.connect(g); g.connect(ctx.destination);
-      g.gain.setValueAtTime(0.15, ctx.currentTime + t); g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + t + 0.16);
-      o.start(ctx.currentTime + t); o.stop(ctx.currentTime + t + 0.17);
-    });
-  } catch (e) {}
+const lines=['hey whats up?','a/s/l?','did u see the new matrix movie??','brb mom needs the phone line','lol','my winamp crashed again','u going to the lan party?','check out my geocities page!!','can u send me that mp3',':-)'];
+let myStatus='online', unread={}, z=10;
+function esc(s){return String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m]));}
+function now(){const d=new Date(); return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');}
+function uhOh(){try{const ctx=new (window.AudioContext||window.webkitAudioContext)(); [[660,0],[440,.18]].forEach(([f,t])=>{const o=ctx.createOscillator(),g=ctx.createGain(); o.type='triangle'; o.frequency.value=f; o.connect(g); g.connect(ctx.destination); g.gain.setValueAtTime(.12,ctx.currentTime+t); g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+t+.16); o.start(ctx.currentTime+t); o.stop(ctx.currentTime+t+.17);});}catch(e){}}
+function renderList(){
+  const groups={}; contacts.forEach((c,i)=>{const key=c.s==='offline'?'Offline':c.g; (groups[key]=groups[key]||[]).push(i);});
+  const order=['Friends','Work','Offline'];
+  $('list').innerHTML=order.filter(g=>groups[g]).map(g=>`<div class="group">▾ ${g} (${groups[g].length})</div>`+groups[g].map(i=>{const c=contacts[i]; return `<div class="contact" ondblclick="openMsg(${i})" onclick="selectContact(${i})" title="UIN ${c.uin}"><span class="${unread[i]?'blink':''}">${unread[i]?'✉':statusIcons[c.s]}</span>${esc(c.n)}</div>`;}).join('')).join('');
 }
-
-function renderList() {
-  const groups = {};
-  contacts.forEach((c, i) => {
-    const key = c.s === 'offline' ? 'Offline' : c.g;
-    (groups[key] = groups[key] || []).push(i);
-  });
-  const order = ['Friends', 'Work', 'Offline'];
-  $('list').innerHTML = order.filter(g => groups[g]).map(g => `<div class="group">▾ ${g} (${groups[g].length})</div>` +
-    groups[g].map(i => {
-      const c = contacts[i];
-      return `<div class="contact" ondblclick="openMsg(${i})" title="UIN ${c.uin}"><span class="${unread[i] ? 'blink' : ''}">${unread[i] ? '✉' : statusIcons[c.s]}</span>${c.n}</div>`;
-    }).join('')).join('');
-}
-
-function openMsg(i) {
-  unread[i] = false; renderList();
-  const id = 'msg' + i;
-  let w = $(id);
-  if (w) { w.style.zIndex = ++z; return; }
-  const c = contacts[i];
-  w = document.createElement('div');
-  w.className = 'win msgwin'; w.id = id;
-  w.style.left = (260 + i * 25) + 'px'; w.style.top = (60 + i * 25) + 'px'; w.style.zIndex = ++z;
-  w.innerHTML = `<div class="titlebar"><span>${statusIcons[c.s]} ${c.n} (${c.uin}) - Message Session</span><span class="tb-btns"><button onclick="this.closest('.win').remove()">×</button></span></div>
+function selectContact(i){window._sel=i;}
+function openMsg(i){
+  unread[i]=false; renderList();
+  const id='msg'+i; let w=$(id);
+  if(w){w.style.display='block'; w.style.zIndex=++z; return;}
+  const c=contacts[i];
+  w=document.createElement('div'); w.className='win msgwin'; w.id=id;
+  w.style.left=Math.min(260+i*20, window.innerWidth-350)+'px'; w.style.top=(60+i*20)+'px'; w.style.zIndex=++z;
+  w.innerHTML=`<div class="titlebar"><span>${statusIcons[c.s]} ${esc(c.n)} (${c.uin}) - Message Session</span><span class="tb-btns"><button onclick="this.closest('.win').style.display='none'">_</button><button onclick="this.closest('.win').remove()">×</button></span></div>
     <div class="body">
       <div class="history sunken" id="h${i}"></div>
-      <textarea class="sunken" id="t${i}" placeholder="Enter message..." onkeydown="if(event.key==='Enter'&&event.ctrlKey){send(${i});}"></textarea>
-      <div class="row"><span style="color:#555">Ctrl+Enter to send</span><span><button class="btn" onclick="sendUrl(${i})">URL</button> <button class="btn" onclick="send(${i})"><b>Send</b></button></span></div>
+      <textarea class="sunken" id="t${i}" placeholder="Enter message..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();send(${i});}"></textarea>
+      <div class="row"><span style="color:#555">Enter to send • Shift+Enter for newline</span><span><button class="btn" onclick="sendUrl(${i})">URL</button> <button class="btn" onclick="poke(${i})">Nudge</button> <button class="btn" onclick="send(${i})"><b>Send</b></button></span></div>
     </div>`;
-  document.body.appendChild(w);
-  drag(w);
-  renderHistory(i);
-  $('t' + i).focus();
+  document.body.appendChild(w); drag(w); renderHistory(i); $('t'+i).focus();
 }
-
-function renderHistory(i) {
-  const h = $('h' + i);
-  if (!h) return;
-  h.innerHTML = contacts[i].log.map(m => `<div class="line"><span class="${m.me ? 'me' : 'them'}">${m.me ? 'Me' : contacts[i].n}</span> <span style="color:#888">(${m.time})</span><br>${m.t}</div>`).join('');
-  h.scrollTop = h.scrollHeight;
+function renderHistory(i){const h=$('h'+i); if(!h) return; h.innerHTML=contacts[i].log.map(m=>`<div class="line"><span class="${m.me?'me':'them'}">${m.me?esc($('nick').value||'Me'):esc(contacts[i].n)}</span> <span style="color:#888">(${m.time})</span><br>${m.t}</div>`).join('')||'<div style="color:#777">No messages yet. Say uh-oh.</div>'; h.scrollTop=h.scrollHeight;}
+function send(i){
+  const t=$('t'+i); const text=t.value.trim(); if(!text) return;
+  if(myStatus==='offline'){toast('You are offline. Change your status to send messages.'); return;}
+  const c=contacts[i]; c.log.push({me:true,t:esc(text),time:now()}); t.value=''; renderHistory(i);
+  if(c.s==='offline'){c.log.push({me:false,t:'<i>[User is offline. Message will be delivered via server.]</i>',time:now()}); renderHistory(i); return;}
+  const auto={away:'I am currently away from the computer. '+esc($('awayMsg').value||''),occupied:"Don't bother me now, I'm busy!",na:'I am not available right now.',dnd:'Please do not disturb me.'};
+  setTimeout(()=>{ const reply=auto[c.s]?`<i>[Auto-reply] ${auto[c.s]}</i>`:esc(lines[Math.floor(Math.random()*lines.length)]); c.log.push({me:false,t:reply,time:now()}); renderHistory(i); uhOh(); if(!$('msg'+i)||$('msg'+i).style.display==='none'){unread[i]=true; renderList(); toast(`Message from ${c.n}`);} },1200+Math.random()*1800);
 }
-
-function now() { const d = new Date(); return d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0'); }
-
-function send(i) {
-  const t = $('t' + i);
-  const text = t.value.trim();
-  if (!text) return;
-  if (myStatus === 'offline') { alert('You are offline. Change your status to send messages.'); return; }
-  const c = contacts[i];
-  c.log.push({ me: true, t: text, time: now() });
-  t.value = ''; renderHistory(i);
-  if (c.s === 'offline') { c.log.push({ me: false, t: '<i>[User is offline. Message will be delivered via server.]</i>', time: now() }); renderHistory(i); return; }
-  const autoMsgs = { away: 'I am currently away from the computer.', occupied: "Don't bother me now, I'm busy!", na: 'I am not available right now.', dnd: 'Please do not disturb me.' };
-  setTimeout(() => {
-    const reply = autoMsgs[c.s] ? `<i>[Auto-reply] ${autoMsgs[c.s]}</i>` : lines[Math.floor(Math.random() * lines.length)];
-    c.log.push({ me: false, t: reply, time: now() });
-    renderHistory(i); uhOh();
-  }, 1200 + Math.random() * 2000);
+function sendUrl(i){const u=prompt('Enter URL to send:','http://www.geocities.com/'); if(u){$('t'+i).value='🔗 '+u; send(i);}}
+function poke(i){$('t'+i).value='*nudges you*'; send(i);}
+function incoming(){
+  if(['offline','invisible','dnd'].includes(myStatus)) return;
+  const online=contacts.map((c,i)=>i).filter(i=>['online','ffc'].includes(contacts[i].s));
+  if(!online.length) return;
+  const i=online[Math.floor(Math.random()*online.length)];
+  contacts[i].log.push({me:false,t:esc(lines[Math.floor(Math.random()*lines.length)]),time:now()});
+  if($('msg'+i) && $('msg'+i).style.display!=='none') renderHistory(i); else {unread[i]=true; renderList(); toast(`Incoming message from ${contacts[i].n}`);} uhOh();
 }
-
-function sendUrl(i) {
-  const u = prompt('Enter URL to send:', 'http://www.geocities.com/');
-  if (u) { $('t' + i).value = '🔗 ' + u; send(i); }
-}
-
-function incoming() {
-  if (myStatus === 'offline' || myStatus === 'invisible') return;
-  const online = contacts.map((c, i) => i).filter(i => contacts[i].s === 'online' || contacts[i].s === 'ffc');
-  const i = online[Math.floor(Math.random() * online.length)];
-  contacts[i].log.push({ me: false, t: lines[Math.floor(Math.random() * lines.length)], time: now() });
-  if ($('msg' + i)) renderHistory(i); else { unread[i] = true; renderList(); toast(`Incoming message from ${contacts[i].n}`); }
-  uhOh();
-}
-
-function toast(msg) {
-  const w = document.createElement('div');
-  w.className = 'win toast';
-  w.innerHTML = `<div class="titlebar"><span>ICQ</span></div><div class="content">🌼 ${msg}<br><small>Double-click the flashing contact</small></div>`;
-  document.body.appendChild(w);
-  setTimeout(() => w.remove(), 3500);
-}
-
-function setStatus(s) {
-  myStatus = s;
-  $('flower').textContent = statusIcons[s];
-  $('trayIcon').textContent = statusIcons[s];
-  $('flower').style.transform = 'rotate(360deg)';
-  setTimeout(() => $('flower').style.transform = '', 500);
-}
-
-function addUser() {
-  const uin = prompt('Add user by ICQ#:');
-  if (!uin) return;
-  const nick = prompt('Nickname:', 'User' + uin) || 'User' + uin;
-  alert(`Authorization request sent to ${nick} (${uin}).`);
-  setTimeout(() => { contacts.push({ n: nick, uin, s: 'online', g: 'Friends', log: [] }); renderList(); toast(`${nick} authorized you and was added to your list.`); uhOh(); }, 2000);
-}
-function findUser() {
-  const q = prompt('Search ICQ White Pages (nickname or email):');
-  if (q) alert(`Found 3 users matching "${q}":\n\n${q}_88 (UIN 3392011)\n${q}Rulez (UIN 8810292)\nx${q}x (UIN 1209874)`);
-}
-function randomChat() {
-  const n = ['SurferDude', 'xXGothGirlXx', 'Pokemon_Fan', 'NetSurfer2000'][Math.floor(Math.random() * 4)];
-  contacts.push({ n, uin: String(Math.floor(Math.random() * 9e7)), s: 'ffc', g: 'Friends', log: [{ me: false, t: 'hi! found u via random chat 🙂', time: now() }] });
-  renderList(); openMsg(contacts.length - 1); uhOh();
-}
-
-function drag(w) {
-  const bar = w.querySelector('.titlebar');
-  bar.onmousedown = e => {
-    if (e.target.tagName === 'BUTTON') return;
-    w.style.zIndex = ++z;
-    const ox = e.clientX - w.offsetLeft, oy = e.clientY - w.offsetTop;
-    document.onmousemove = m => { w.style.left = (m.clientX - ox) + 'px'; w.style.top = (m.clientY - oy) + 'px'; };
-    document.onmouseup = () => document.onmousemove = null;
-  };
-}
+function toast(msg){const w=document.createElement('div'); w.className='win toast'; w.style.zIndex=++z; w.innerHTML=`<div class="titlebar"><span>ICQ</span><span class="tb-btns"><button onclick="this.closest('.win').remove()">×</button></span></div><div class="content">🌼 ${esc(msg)}<br><small>Double-click the flashing contact</small></div>`; document.body.appendChild(w); setTimeout(()=>w.remove(),3500);}
+function setStatus(s){myStatus=s; $('flower').textContent=statusIcons[s]; $('trayIcon').textContent=statusIcons[s]; $('flower').style.transform='rotate(360deg)'; setTimeout(()=>{$('flower').style.transform='';},500); if(s==='offline') toast('You are now offline.');}
+function addUser(){const uin=prompt('Add user by ICQ#:'); if(!uin) return; const nick=prompt('Nickname:','User'+uin)||('User'+uin); toast(`Authorization request sent to ${nick} (${uin}).`); setTimeout(()=>{contacts.push({n:nick,uin:String(uin),s:'online',g:'Friends',log:[]}); renderList(); toast(`${nick} authorized you.`); uhOh();},1600);}
+function findUser(){const q=prompt('Search ICQ White Pages (nickname or email):'); if(q) alert(`Found 3 users matching "${q}":\n\n${q}_88 (UIN 3392011)\n${q}Rulez (UIN 8810292)\nx${q}x (UIN 1209874)`);}
+function randomChat(){const n=['SurferDude','xXGothGirlXx','Pokemon_Fan','NetSurfer2000'][Math.floor(Math.random()*4)]; contacts.push({n,uin:String(Math.floor(Math.random()*9e7)),s:'ffc',g:'Friends',log:[{me:false,t:'hi! found u via random chat 🙂',time:now()}]}); renderList(); openMsg(contacts.length-1); uhOh();}
+function saveNick(){toast('Nickname saved: '+$('nick').value);}
+function toggleMain(){$('mainBody').style.display=$('mainBody').style.display==='none'?'block':'none';}
+function showMain(){$('main').style.display='block'; $('mainBody').style.display='block'; $('main').style.zIndex=++z;}
+function drag(w){const bar=w.querySelector('.titlebar'); bar.onmousedown=e=>{ if(e.target.tagName==='BUTTON'||window.innerWidth<=900) return; w.style.zIndex=++z; const ox=e.clientX-w.offsetLeft, oy=e.clientY-w.offsetTop; document.onmousemove=m=>{w.style.left=Math.max(0,m.clientX-ox)+'px'; w.style.top=Math.max(0,m.clientY-oy)+'px';}; document.onmouseup=()=>document.onmousemove=null;};}
 drag($('main')); drag($('infoWin'));
-
-setInterval(() => $('clock').textContent = now(), 1000);
-setInterval(incoming, 14000);
-setTimeout(incoming, 4000);
+setInterval(()=>{$('clock').textContent=now();},1000);
+setInterval(incoming,14000); setTimeout(incoming,4000);
 renderList();
 </script>
 

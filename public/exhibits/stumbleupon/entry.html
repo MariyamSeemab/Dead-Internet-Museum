@@ -1,491 +1,187 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StumbleUpon - Discover the Best of the Web</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: #f4f4f4;
-            overflow: hidden;
-        }
-
-        .stumble-container {
-            width: 100%;
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .toolbar {
-            background: linear-gradient(to bottom, #eb4f24, #d94520);
-            padding: 10px 20px;
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-        }
-
-        .logo {
-            font-size: 24px;
-            font-weight: bold;
-            color: white;
-            font-family: 'Trebuchet MS', sans-serif;
-        }
-
-        .stumble-btn {
-            background: white;
-            color: #eb4f24;
-            border: none;
-            padding: 10px 25px;
-            border-radius: 20px;
-            font-weight: bold;
-            font-size: 16px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-            transition: all 0.2s;
-        }
-
-        .stumble-btn:hover {
-            transform: scale(1.05);
-            box-shadow: 0 3px 8px rgba(0,0,0,0.3);
-        }
-
-        .stumble-btn:active {
-            transform: scale(0.98);
-        }
-
-        .thumbs {
-            display: flex;
-            gap: 10px;
-        }
-
-        .thumb-btn {
-            background: rgba(255,255,255,0.2);
-            border: 2px solid white;
-            color: white;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            font-size: 20px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.2s;
-        }
-
-        .thumb-btn:hover {
-            background: white;
-            color: #eb4f24;
-        }
-
-        .nav-buttons {
-            display: flex;
-            gap: 10px;
-            margin-left: auto;
-        }
-
-        .nav-btn {
-            background: rgba(255,255,255,0.2);
-            border: 1px solid white;
-            color: white;
-            padding: 8px 15px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 14px;
-        }
-
-        .nav-btn:hover {
-            background: rgba(255,255,255,0.3);
-        }
-
-        .content-frame {
-            flex: 1;
-            background: white;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .site-content {
-            width: 100%;
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-direction: column;
-            padding: 40px;
-            transition: opacity 0.3s;
-        }
-
-        .site-preview {
-            max-width: 800px;
-            text-align: center;
-        }
-
-        .site-image {
-            width: 100%;
-            max-width: 600px;
-            height: 400px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            border-radius: 10px;
-            margin-bottom: 30px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 100px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-        }
-
-        .site-title {
-            font-size: 32px;
-            font-weight: bold;
-            color: #333;
-            margin-bottom: 15px;
-        }
-
-        .site-url {
-            color: #eb4f24;
-            font-size: 14px;
-            margin-bottom: 15px;
-        }
-
-        .site-description {
-            color: #666;
-            font-size: 16px;
-            line-height: 1.6;
-            margin-bottom: 20px;
-        }
-
-        .site-tags {
-            display: flex;
-            gap: 8px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .tag {
-            background: #f0f0f0;
-            padding: 5px 12px;
-            border-radius: 15px;
-            font-size: 12px;
-            color: #666;
-        }
-
-        .stats-bar {
-            background: #2c3e50;
-            padding: 10px 20px;
-            color: white;
-            display: flex;
-            justify-content: space-around;
-            font-size: 12px;
-        }
-
-        .stat-item {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .stat-number {
-            font-weight: bold;
-            color: #eb4f24;
-        }
-
-        .loading-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(255,255,255,0.95);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            flex-direction: column;
-            z-index: 10;
-        }
-
-        .loading-overlay.active {
-            display: flex;
-        }
-
-        .spinner {
-            width: 60px;
-            height: 60px;
-            border: 5px solid #f0f0f0;
-            border-top: 5px solid #eb4f24;
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-        }
-
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        .loading-text {
-            margin-top: 20px;
-            color: #eb4f24;
-            font-size: 18px;
-            font-weight: bold;
-        }
-
-        .interest-selector {
-            background: rgba(255,255,255,0.2);
-            border: 1px solid white;
-            color: white;
-            padding: 8px 12px;
-            border-radius: 5px;
-            font-size: 14px;
-            cursor: pointer;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StumbleUpon - Discover the Best of the Web</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#f4f4f4;min-height:100vh}
+.stumble-container{width:100%;min-height:100vh;display:flex;flex-direction:column}
+.toolbar{background:linear-gradient(to bottom,#eb4f24,#d94520);padding:10px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 5px rgba(0,0,0,.2);flex-wrap:wrap}
+.logo{font-size:28px;font-weight:bold;color:#fff;font-family:'Trebuchet MS',sans-serif;margin-right:4px}
+.stumble-btn{background:#fff;color:#eb4f24;border:none;padding:10px 22px;border-radius:22px;font-weight:bold;font-size:16px;cursor:pointer;display:flex;align-items:center;gap:8px;box-shadow:0 2px 5px rgba(0,0,0,.2)}
+.stumble-btn:hover{transform:scale(1.03)}
+.thumbs{display:flex;gap:8px}
+.thumb-btn{background:rgba(255,255,255,.2);border:2px solid #fff;color:#fff;width:40px;height:40px;border-radius:50%;font-size:18px;cursor:pointer}
+.thumb-btn:hover,.thumb-btn.active{background:#fff;color:#eb4f24}
+.interest-selector,.nav-btn{background:rgba(255,255,255,.2);border:1px solid #fff;color:#fff;padding:8px 10px;border-radius:5px;font-size:13px;cursor:pointer}
+.interest-selector option{color:#333}
+.nav-buttons{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+.nav-btn:hover{background:rgba(255,255,255,.3)}
+.main{flex:1;display:flex;min-height:0}
+.content-frame{flex:1;background:#fff;position:relative;overflow:auto}
+.site-content{width:100%;min-height:100%;display:flex;align-items:center;justify-content:center;padding:30px}
+.site-preview{max-width:820px;width:100%;text-align:center}
+.site-image{width:100%;max-width:620px;height:360px;border-radius:12px;margin:0 auto 24px;display:flex;align-items:center;justify-content:center;font-size:96px;box-shadow:0 10px 30px rgba(0,0,0,.18);position:relative;overflow:hidden}
+.site-image .overlay{position:absolute;inset:auto 0 0 0;padding:14px;background:linear-gradient(transparent,rgba(0,0,0,.45));color:#fff;font-size:13px;text-align:left}
+.site-title{font-size:32px;font-weight:bold;color:#333;margin-bottom:10px}
+.site-url{color:#eb4f24;font-size:14px;margin-bottom:12px}
+.site-description{color:#555;font-size:16px;line-height:1.6;margin-bottom:16px}
+.site-tags{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:18px}
+.tag{background:#f0f0f0;padding:5px 12px;border-radius:15px;font-size:12px;color:#666}
+.actions-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.action{background:#eb4f24;color:#fff;border:none;padding:10px 14px;border-radius:8px;font-weight:bold;cursor:pointer}
+.action.secondary{background:#fff;color:#eb4f24;border:2px solid #eb4f24}
+.side{width:320px;border-left:1px solid #ddd;background:#fafafa;display:flex;flex-direction:column}
+.side.hidden{display:none}
+.side-head{padding:14px 16px;font-weight:bold;color:#333;border-bottom:1px solid #ddd;display:flex;justify-content:space-between;align-items:center}
+.side-body{padding:12px;overflow:auto;flex:1}
+.card{background:#fff;border:1px solid #e3e3e3;border-radius:8px;padding:10px;margin-bottom:10px}
+.card .t{font-weight:bold;color:#333;font-size:13px;margin-bottom:4px}
+.card .u{font-size:11px;color:#eb4f24;margin-bottom:6px;word-break:break-all}
+.card .m{font-size:11px;color:#777;margin-bottom:8px}
+.card .row{display:flex;gap:6px;flex-wrap:wrap}
+.small-btn{font-size:11px;padding:5px 8px;border-radius:6px;border:1px solid #ccc;background:#fff;cursor:pointer}
+.small-btn.primary{background:#eb4f24;color:#fff;border-color:#eb4f24}
+.stats-bar{background:#2c3e50;padding:10px 20px;color:#fff;display:flex;justify-content:space-around;font-size:12px;gap:10px;flex-wrap:wrap}
+.stat-item{display:flex;align-items:center;gap:5px}
+.stat-number{font-weight:bold;color:#eb4f24}
+.loading-overlay{position:absolute;inset:0;background:rgba(255,255,255,.95);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:10}
+.loading-overlay.active{display:flex}
+.spinner{width:56px;height:56px;border:5px solid #f0f0f0;border-top:5px solid #eb4f24;border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-text{margin-top:16px;color:#eb4f24;font-size:18px;font-weight:bold}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:10px 14px;border-radius:8px;font-size:13px;opacity:0;transition:.25s;z-index:50}
+.toast.show{opacity:1}
+.empty{color:#777;font-size:13px;text-align:center;padding:20px}
+@media (max-width:980px){.main{flex-direction:column}.side{width:100%;border-left:none;border-top:1px solid #ddd;max-height:320px}}
+@media (max-width:640px){.site-image{height:240px;font-size:72px}.site-title{font-size:26px}.nav-buttons{margin-left:0}.toolbar{padding-top:64px}}
+</style>
 </head>
 <body>
-    <div class="stumble-container">
-        <div class="toolbar">
-            <div class="logo">StumbleUpon</div>
-            
-            <button class="stumble-btn" onclick="stumble()">
-                <span style="font-size: 24px;">👍</span>
-                Stumble!
-            </button>
-
-            <div class="thumbs">
-                <button class="thumb-btn" onclick="thumbsUp()" title="I like it!">👍</button>
-                <button class="thumb-btn" onclick="thumbsDown()" title="Not for me">👎</button>
-            </div>
-
-            <select class="interest-selector" onchange="changeInterest()">
-                <option>All Interests</option>
-                <option>Technology</option>
-                <option>Art & Design</option>
-                <option>Humor</option>
-                <option>Science</option>
-                <option>Photography</option>
-                <option>History</option>
-                <option>Gaming</option>
-            </select>
-
-            <div class="nav-buttons">
-                <button class="nav-btn" onclick="goBack()">◄ Back</button>
-                <button class="nav-btn" onclick="goForward()">Forward ►</button>
-                <button class="nav-btn" onclick="showFavorites()">★ Favorites</button>
-            </div>
-        </div>
-
-        <div class="content-frame">
-            <div class="loading-overlay" id="loadingOverlay">
-                <div class="spinner"></div>
-                <div class="loading-text">Finding something amazing...</div>
-            </div>
-
-            <div class="site-content" id="siteContent">
-                <!-- Content will be loaded here -->
-            </div>
-        </div>
-
-        <div class="stats-bar">
-            <div class="stat-item">
-                <span>Sites Discovered:</span>
-                <span class="stat-number" id="sitesCount">0</span>
-            </div>
-            <div class="stat-item">
-                <span>Thumbs Up:</span>
-                <span class="stat-number" id="thumbsUpCount">0</span>
-            </div>
-            <div class="stat-item">
-                <span>Favorites:</span>
-                <span class="stat-number" id="favoritesCount">0</span>
-            </div>
-            <div class="stat-item">
-                <span>Community Members:</span>
-                <span class="stat-number">25,000,000+</span>
-            </div>
-        </div>
+<div class="stumble-container">
+  <div class="toolbar">
+    <div class="logo">StumbleUpon</div>
+    <button class="stumble-btn" onclick="stumble()"><span style="font-size:22px">⚡</span> Stumble!</button>
+    <div class="thumbs">
+      <button class="thumb-btn" id="upBtn" onclick="thumbsUp()" title="I like it!">👍</button>
+      <button class="thumb-btn" id="downBtn" onclick="thumbsDown()" title="Not for me">👎</button>
     </div>
+    <select class="interest-selector" id="interest" onchange="changeInterest()">
+      <option value="All">All Interests</option>
+      <option value="Technology">Technology</option>
+      <option value="Art & Design">Art & Design</option>
+      <option value="Humor">Humor</option>
+      <option value="Science">Science</option>
+      <option value="Photography">Photography</option>
+      <option value="History">History</option>
+      <option value="Gaming">Gaming</option>
+    </select>
+    <div class="nav-buttons">
+      <button class="nav-btn" onclick="goBack()">◄ Back</button>
+      <button class="nav-btn" onclick="goForward()">Forward ►</button>
+      <button class="nav-btn" onclick="togglePanel('favorites')">★ Favorites</button>
+      <button class="nav-btn" onclick="togglePanel('history')">🕘 History</button>
+    </div>
+  </div>
 
-    <script>
-        const websites = [
-            {
-                icon: '🎨',
-                title: 'Amazing Digital Art Gallery',
-                url: 'www.artgallery.com',
-                description: 'Discover stunning digital artwork from artists around the world. Browse thousands of unique pieces and get inspired.',
-                tags: ['Art', 'Design', 'Creative'],
-                gradient: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)'
-            },
-            {
-                icon: '🚀',
-                title: 'Space Exploration Timeline',
-                url: 'www.spacehistory.com',
-                description: 'An interactive timeline of humanity\'s journey into space, from Sputnik to Mars rovers and beyond.',
-                tags: ['Science', 'Space', 'History'],
-                gradient: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)'
-            },
-            {
-                icon: '📷',
-                title: 'Incredible Photography Blog',
-                url: 'www.lenscapture.com',
-                description: 'Breathtaking photographs from around the globe. Daily updates with tips and techniques from professional photographers.',
-                tags: ['Photography', 'Travel', 'Nature'],
-                gradient: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)'
-            },
-            {
-                icon: '😂',
-                title: 'Hilarious Internet Comics',
-                url: 'www.webcomics.com',
-                description: 'Start your day with a laugh! Fresh comics updated daily about tech, life, and everything in between.',
-                tags: ['Humor', 'Comics', 'Entertainment'],
-                gradient: 'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)'
-            },
-            {
-                icon: '🎮',
-                title: 'Retro Gaming Museum',
-                url: 'www.retrogames.com',
-                description: 'Nostalgia overload! Explore the history of video games with playable emulators and developer interviews.',
-                tags: ['Gaming', 'Retro', 'Technology'],
-                gradient: 'linear-gradient(135deg, #fa709a 0%, #fee140 100%)'
-            },
-            {
-                icon: '🔬',
-                title: 'Mind-Blowing Science Facts',
-                url: 'www.sciencedaily.com',
-                description: 'Discover fascinating scientific discoveries explained in simple terms. Updated with the latest research daily.',
-                tags: ['Science', 'Education', 'Learning'],
-                gradient: 'linear-gradient(135deg, #30cfd0 0%, #330867 100%)'
-            },
-            {
-                icon: '🏛️',
-                title: 'Ancient Civilizations',
-                url: 'www.ancienthistory.com',
-                description: 'Journey through time and explore the mysteries of ancient civilizations with interactive maps and 3D reconstructions.',
-                tags: ['History', 'Education', 'Culture'],
-                gradient: 'linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)'
-            },
-            {
-                icon: '🎬',
-                title: 'Hidden Movie Gems',
-                url: 'www.filmfinds.com',
-                description: 'Discover underrated movies you\'ve never heard of. Curated recommendations with trailers and reviews.',
-                tags: ['Movies', 'Entertainment', 'Reviews'],
-                gradient: 'linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%)'
-            }
-        ];
+  <div class="main">
+    <div class="content-frame">
+      <div class="loading-overlay" id="loadingOverlay"><div class="spinner"></div><div class="loading-text" id="loadingText">Finding something amazing...</div></div>
+      <div class="site-content"><div class="site-preview" id="siteContent"></div></div>
+    </div>
+    <aside class="side hidden" id="sidePanel">
+      <div class="side-head"><span id="sideTitle">Favorites</span><button class="small-btn" onclick="closePanel()">Close</button></div>
+      <div class="side-body" id="sideBody"></div>
+    </aside>
+  </div>
 
-        let currentIndex = -1;
-        let sitesDiscovered = 0;
-        let thumbsUpGiven = 0;
-        let favoritesSaved = 0;
-        let history = [];
+  <div class="stats-bar">
+    <div class="stat-item"><span>Stumbles:</span><span class="stat-number" id="sitesCount">0</span></div>
+    <div class="stat-item"><span>Thumbs Up:</span><span class="stat-number" id="thumbsUpCount">0</span></div>
+    <div class="stat-item"><span>Favorites:</span><span class="stat-number" id="favoritesCount">0</span></div>
+    <div class="stat-item"><span>Interest:</span><span class="stat-number" id="interestStat">All</span></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
 
-        function showSite(site) {
-            const content = document.getElementById('siteContent');
-            content.innerHTML = `
-                <div class="site-preview">
-                    <div class="site-image" style="background: ${site.gradient};">
-                        ${site.icon}
-                    </div>
-                    <div class="site-title">${site.title}</div>
-                    <div class="site-url">${site.url}</div>
-                    <div class="site-description">${site.description}</div>
-                    <div class="site-tags">
-                        ${site.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
-                    </div>
-                </div>
-            `;
-            content.style.opacity = '1';
-        }
+<script>
+const websites=[
+  {id:1,icon:'🎨',title:'Amazing Digital Art Gallery',url:'www.artgallery.com',description:'Discover stunning digital artwork from artists around the world. Browse curated collections, color studies, and surreal illustrations.',tags:['Art & Design','Creative'],gradient:'linear-gradient(135deg,#667eea 0%,#764ba2 100%)',note:'Curated by 12,403 stumblers'},
+  {id:2,icon:'🚀',title:'Space Exploration Timeline',url:'www.spacehistory.com',description:'An interactive timeline of humanity\'s journey into space, from Sputnik to Mars rovers and beyond.',tags:['Science','History'],gradient:'linear-gradient(135deg,#f093fb 0%,#f5576c 100%)',note:'A favorite in Science'},
+  {id:3,icon:'📷',title:'Incredible Photography Blog',url:'www.lenscapture.com',description:'Breathtaking photographs from around the globe, with behind-the-scenes stories and composition tips.',tags:['Photography','Art & Design'],gradient:'linear-gradient(135deg,#4facfe 0%,#00f2fe 100%)',note:'Photo of the day picks'},
+  {id:4,icon:'😂',title:'Hilarious Internet Comics',url:'www.webcomics.com',description:'Start your day with a laugh! Fresh comics about tech, life, and the absurdity of the internet.',tags:['Humor'],gradient:'linear-gradient(135deg,#43e97b 0%,#38f9d7 100%)',note:'Top-rated in Humor'},
+  {id:5,icon:'🎮',title:'Retro Gaming Museum',url:'www.retrogames.com',description:'Nostalgia overload! Explore the history of video games with screenshots, trivia, and forgotten classics.',tags:['Gaming','Technology'],gradient:'linear-gradient(135deg,#fa709a 0%,#fee140 100%)',note:'Press start to remember'},
+  {id:6,icon:'🔬',title:'Mind-Blowing Science Facts',url:'www.sciencedaily.com',description:'Fascinating scientific discoveries explained in plain language, from quantum weirdness to deep-sea creatures.',tags:['Science'],gradient:'linear-gradient(135deg,#30cfd0 0%,#330867 100%)',note:'Brain fuel'},
+  {id:7,icon:'🏛️',title:'Ancient Civilizations Archive',url:'www.ancienthistory.com',description:'Journey through time and explore the mysteries of ancient civilizations with maps, artifacts, and timelines.',tags:['History'],gradient:'linear-gradient(135deg,#a8edea 0%,#fed6e3 100%)',note:'History buffs loved this'},
+  {id:8,icon:'🎬',title:'Hidden Movie Gems',url:'www.filmfinds.com',description:'Discover underrated movies you\'ve never heard of. Curated recommendations with trailers and reviews.',tags:['Humor','Art & Design'],gradient:'linear-gradient(135deg,#ff9a9e 0%,#fecfef 100%)',note:'Weekend watchlist'},
+  {id:9,icon:'🛰️',title:'How the Internet Works',url:'www.packetpath.net',description:'A playful visual guide to packets, routers, and the invisible infrastructure behind every click.',tags:['Technology','Science'],gradient:'linear-gradient(135deg,#89f7fe 0%,#66a6ff 100%)',note:'Nerdy in the best way'},
+  {id:10,icon:'🧩',title:'Puzzle of the Day',url:'www.brainpuzzles.com',description:'A daily dose of logic puzzles, riddles, and optical illusions to keep your brain buzzing.',tags:['Gaming','Humor'],gradient:'linear-gradient(135deg,#f6d365 0%,#fda085 100%)',note:'One more puzzle...'}
+];
+let current=null, sitesDiscovered=0, thumbsUpGiven=0, favorites=[], history=[], historyIndex=-1, panel=null;
+const $=id=>document.getElementById(id);
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),1700);}
+function filteredSites(){const interest=$('interest').value; $('interestStat').textContent=interest; return interest==='All'?websites:websites.filter(s=>s.tags.includes(interest));}
+function showSite(site){
+  current=site;
+  $('siteContent').innerHTML=`
+    <div class="site-image" style="background:${site.gradient}">${site.icon}<div class="overlay">${site.note}</div></div>
+    <div class="site-title">${escapeHtml(site.title)}</div>
+    <div class="site-url">${escapeHtml(site.url)}</div>
+    <div class="site-description">${escapeHtml(site.description)}</div>
+    <div class="site-tags">${site.tags.map(t=>`<span class="tag">${escapeHtml(t)}</span>`).join('')}</div>
+    <div class="actions-row">
+      <button class="action secondary" onclick="saveFavorite()">★ Save to Favorites</button>
+      <button class="action secondary" onclick="shareSite()">Share</button>
+      <button class="action" onclick="stumble()">Stumble Again</button>
+    </div>`;
+  $('upBtn').classList.toggle('active', !!site.liked);
+  $('downBtn').classList.toggle('active', !!site.disliked);
+  renderPanel();
+}
+function escapeHtml(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function stumble(push=true){
+  const pool=filteredSites();
+  if(!pool.length){ $('siteContent').innerHTML='<div class="empty">No sites in this interest yet.</div>'; return; }
+  const overlay=$('loadingOverlay');
+  $('loadingText').textContent=['Finding something amazing...','Tuning your taste...','Digging through the web...','Serendipity loading...'][Math.floor(Math.random()*4)];
+  overlay.classList.add('active');
+  setTimeout(()=>{
+    let pick=pool[Math.floor(Math.random()*pool.length)];
+    if(pool.length>1 && current) { let tries=0; while(pick.id===current.id && tries<8){ pick=pool[Math.floor(Math.random()*pool.length)]; tries++; } }
+    if(push){ history = history.slice(0, historyIndex+1); history.push(pick.id); historyIndex=history.length-1; }
+    sitesDiscovered++; $('sitesCount').textContent=sitesDiscovered;
+    showSite(pick);
+    overlay.classList.remove('active');
+  }, 650+Math.random()*500);
+}
+function thumbsUp(){ if(!current) return toast('Stumble first!'); current.liked=true; current.disliked=false; thumbsUpGiven++; $('thumbsUpCount').textContent=thumbsUpGiven; $('upBtn').classList.add('active'); $('downBtn').classList.remove('active'); toast('You liked this. More like it coming up.'); setTimeout(()=>stumble(),350); }
+function thumbsDown(){ if(!current) return toast('Stumble first!'); current.disliked=true; current.liked=false; $('downBtn').classList.add('active'); $('upBtn').classList.remove('active'); toast('Noted. Skipping similar vibes.'); setTimeout(()=>stumble(),350); }
+function saveFavorite(){ if(!current) return; if(favorites.some(f=>f.id===current.id)) return toast('Already in favorites'); favorites.unshift({...current,savedAt:new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}); $('favoritesCount').textContent=favorites.length; toast('Saved to favorites'); if(panel==='favorites') renderPanel(); }
+function shareSite(){ if(!current) return; const text=`Check this out on StumbleUpon: ${current.title} (${current.url})`; navigator.clipboard && navigator.clipboard.writeText(text).catch(()=>{}); toast('Share text copied'); }
+function goBack(){ if(historyIndex>0){ historyIndex--; showSite(websites.find(s=>s.id===history[historyIndex])); toast('Back in your stumble history'); } else toast('No earlier stumble'); }
+function goForward(){ if(historyIndex < history.length-1){ historyIndex++; showSite(websites.find(s=>s.id===history[historyIndex])); toast('Forward in your stumble history'); } else stumble(); }
+function togglePanel(name){ panel = panel===name ? null : name; $('sidePanel').classList.toggle('hidden', !panel); if(panel){ $('sideTitle').textContent = panel==='favorites' ? 'Favorites' : 'History'; renderPanel(); } }
+function closePanel(){ panel=null; $('sidePanel').classList.add('hidden'); }
+function renderPanel(){
+  if(!panel) return;
+  const body=$('sideBody');
+  if(panel==='favorites'){
+    if(!favorites.length){ body.innerHTML='<div class="empty">No favorites yet. Save a stumble you love.</div>'; return; }
+    body.innerHTML=favorites.map(f=>`<div class="card"><div class="t">${escapeHtml(f.title)}</div><div class="u">${escapeHtml(f.url)}</div><div class="m">Saved ${f.savedAt}</div><div class="row"><button class="small-btn primary" onclick="openFavorite(${f.id})">Open</button><button class="small-btn" onclick="removeFavorite(${f.id})">Remove</button></div></div>`).join('');
+  } else {
+    const items=history.map(id=>websites.find(s=>s.id===id)).filter(Boolean).slice().reverse();
+    if(!items.length){ body.innerHTML='<div class="empty">Your stumble history will appear here.</div>'; return; }
+    body.innerHTML=items.map(s=>`<div class="card"><div class="t">${escapeHtml(s.title)}</div><div class="u">${escapeHtml(s.url)}</div><div class="row"><button class="small-btn primary" onclick="openFavorite(${s.id})">Open</button></div></div>`).join('');
+  }
+}
+function openFavorite(id){ const s=websites.find(w=>w.id===id); if(!s) return; showSite(s); const idx=history.lastIndexOf(id); if(idx>=0) historyIndex=idx; toast('Opened from panel'); }
+function removeFavorite(id){ favorites=favorites.filter(f=>f.id!==id); $('favoritesCount').textContent=favorites.length; renderPanel(); }
+function changeInterest(){ toast('Interest set to '+$('interest').value); stumble(); }
+window.addEventListener('load',()=>setTimeout(()=>stumble(),300));
+</script>
 
-        function stumble() {
-            const loading = document.getElementById('loadingOverlay');
-            const content = document.getElementById('siteContent');
-            
-            content.style.opacity = '0';
-            loading.classList.add('active');
-
-            setTimeout(() => {
-                currentIndex = Math.floor(Math.random() * websites.length);
-                showSite(websites[currentIndex]);
-                
-                sitesDiscovered++;
-                document.getElementById('sitesCount').textContent = sitesDiscovered;
-                
-                history.push(currentIndex);
-                
-                loading.classList.remove('active');
-            }, 1000 + Math.random() * 1000);
-        }
-
-        function thumbsUp() {
-            if (currentIndex === -1) {
-                alert('Click Stumble! first to discover a site!');
-                return;
-            }
-            
-            thumbsUpGiven++;
-            document.getElementById('thumbsUpCount').textContent = thumbsUpGiven;
-            
-            const btn = event.target;
-            btn.style.transform = 'scale(1.3)';
-            setTimeout(() => btn.style.transform = 'scale(1)', 200);
-            
-            setTimeout(stumble, 500);
-        }
-
-        function thumbsDown() {
-            if (currentIndex === -1) {
-                alert('Click Stumble! first to discover a site!');
-                return;
-            }
-            
-            const btn = event.target;
-            btn.style.transform = 'scale(1.3)';
-            setTimeout(() => btn.style.transform = 'scale(1)', 200);
-            
-            setTimeout(stumble, 500);
-        }
-
-        function goBack() {
-            if (history.length > 1) {
-                history.pop();
-                const prevIndex = history[history.length - 1];
-                showSite(websites[prevIndex]);
-            }
-        }
-
-        function goForward() {
-            stumble();
-        }
-
-        function showFavorites() {
-            favoritesSaved++;
-            document.getElementById('favoritesCount').textContent = favoritesSaved;
-            alert('Added to favorites! You have ' + favoritesSaved + ' saved sites.');
-        }
-
-        function changeInterest() {
-            stumble();
-        }
-
-        // Auto-stumble on load
-        window.addEventListener('load', () => {
-            setTimeout(stumble, 500);
-        });
-    </script>
-
-<!-- back-to-museum -->
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
 </body>
 </html>

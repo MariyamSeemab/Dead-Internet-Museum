@@ -5,80 +5,81 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Periscope</title>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    background: linear-gradient(135deg, #3fa4c4, #1b5f7a);
-    height: 100vh; display: flex; align-items: center; justify-content: center; gap: 50px;
-    font-family: 'Helvetica Neue', Arial, sans-serif;
-  }
-  .phone { width: 300px; height: 600px; background: #111; border-radius: 40px; padding: 14px; box-shadow: 0 25px 60px rgba(0,0,0,0.5); }
-  .screen { width: 100%; height: 100%; background: #f5f8fa; border-radius: 28px; overflow: hidden; position: relative; display: flex; flex-direction: column; }
-  .statusbar { height: 22px; display: flex; justify-content: space-between; padding: 4px 18px; font-size: 11px; font-weight: bold; background: #fff; }
-  .header { background: #fff; padding: 6px 12px 10px; display: flex; align-items: center; justify-content: center; position: relative; border-bottom: 1px solid #e1e8ed; }
-  .header .logo { width: 30px; height: 30px; border-radius: 50%; background: #3fa4c4; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 15px; }
-  .content { flex: 1; overflow-y: auto; }
-  .tabbar { display: flex; background: #fff; border-top: 1px solid #e1e8ed; }
-  .tabbar div { flex: 1; text-align: center; padding: 8px 0; cursor: pointer; font-size: 18px; color: #999; }
-  .tabbar div.on { color: #3fa4c4; }
-  .tabbar .cam { color: #fff; background: #d34836; border-radius: 50%; width: 40px; height: 40px; flex: none; margin: 2px 8px; display: flex; align-items: center; justify-content: center; }
-  .section { padding: 10px 12px 4px; font-size: 11px; color: #8899a6; font-weight: bold; text-transform: uppercase; }
-  .card { display: flex; gap: 10px; padding: 8px 12px; background: #fff; border-bottom: 1px solid #eef2f5; cursor: pointer; }
-  .card:hover { background: #eef7fa; }
-  .thumb { width: 64px; height: 64px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 28px; position: relative; flex-shrink: 0; }
-  .badge { position: absolute; bottom: 3px; left: 3px; font-size: 8px; font-weight: bold; color: #fff; padding: 1px 4px; border-radius: 3px; }
-  .badge.live { background: #d34836; } .badge.replay { background: #3fa4c4; }
-  .card .t { font-weight: bold; font-size: 13px; } .card .s { font-size: 11px; color: #8899a6; margin-top: 2px; }
-  .map { height: 100%; background: #cfe8f0; position: relative; overflow: hidden; }
-  .map .land { position: absolute; background: #b9d9b0; border-radius: 40%; }
-  .pin { position: absolute; width: 16px; height: 16px; border-radius: 50%; border: 2px solid #fff; cursor: pointer; transform: translate(-50%, -50%); box-shadow: 0 1px 4px rgba(0,0,0,0.4); }
-  .pin.live { background: #d34836; animation: pulse 1.5s infinite; } .pin.replay { background: #3fa4c4; }
-  @keyframes pulse { 50% { box-shadow: 0 0 0 8px rgba(211,72,54,0.2); } }
-  .watch { position: absolute; inset: 0; background: #000; color: #fff; display: none; flex-direction: column; z-index: 10; }
-  .watch.show { display: flex; }
-  .video { flex: 1; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
-  .video .bg { position: absolute; inset: 0; }
-  .video .em { position: relative; font-size: 100px; animation: sway 4s ease-in-out infinite; }
-  @keyframes sway { 50% { transform: translateX(8px) scale(1.04); } }
-  .top-ov { position: absolute; top: 28px; left: 10px; right: 10px; display: flex; justify-content: space-between; align-items: center; z-index: 3; }
-  .pill { background: rgba(0,0,0,0.45); border-radius: 14px; padding: 4px 9px; font-size: 12px; display: flex; gap: 6px; align-items: center; }
-  .pill .lv { background: #d34836; border-radius: 3px; padding: 0 4px; font-weight: bold; font-size: 10px; }
-  .pill .rp { background: #3fa4c4; border-radius: 3px; padding: 0 4px; font-weight: bold; font-size: 10px; }
-  .x { background: rgba(0,0,0,0.5); border: none; color: #fff; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; }
-  .chat { position: absolute; left: 8px; right: 70px; bottom: 54px; display: flex; flex-direction: column; gap: 4px; z-index: 3; }
-  .chat div { display: flex; gap: 5px; align-items: flex-start; animation: up 0.3s; }
-  .chat .dot { width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0; }
-  .chat .bubble { background: rgba(255,255,255,0.9); color: #222; border-radius: 8px; padding: 3px 7px; font-size: 11px; }
-  .chat .joined .bubble { background: rgba(0,0,0,0.4); color: #ddd; font-style: italic; }
-  @keyframes up { from { opacity: 0; transform: translateY(10px); } }
-  .hearts { position: absolute; right: 18px; bottom: 54px; width: 50px; height: 70%; pointer-events: none; z-index: 2; }
-  .heart { position: absolute; bottom: 0; font-size: 22px; animation: float 2.4s ease-out forwards; }
-  @keyframes float { 0% { transform: translate(0, 0) scale(0.5); opacity: 1; } 100% { transform: translate(var(--dx), -320px) scale(1.1); opacity: 0; } }
-  .tap-zone { position: absolute; inset: 60px 0 54px 0; z-index: 1; cursor: pointer; }
-  .scrub { display: none; padding: 4px 10px; background: rgba(0,0,0,0.85); align-items: center; gap: 6px; font-size: 10px; }
-  .scrub.show { display: flex; } .scrub input { flex: 1; }
-  .bottom { display: flex; gap: 6px; padding: 8px; background: rgba(0,0,0,0.85); }
-  .bottom input { flex: 1; border-radius: 16px; border: none; padding: 7px 12px; font-size: 12px; }
-  .bottom button { background: #3fa4c4; border: none; color: #fff; border-radius: 16px; padding: 0 12px; font-weight: bold; cursor: pointer; }
-  .profile { padding: 16px; text-align: center; }
-  .profile .big { width: 80px; height: 80px; border-radius: 50%; background: #3fa4c4; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 36px; margin: 0 auto 8px; }
-  .stats { display: flex; justify-content: space-around; margin: 12px 0; }
-  .stats b { display: block; font-size: 18px; color: #3fa4c4; }
-  .info { max-width: 360px; color: #fff; line-height: 1.6; font-size: 14px; }
-  .info h1 { font-size: 38px; margin-bottom: 8px; }
-  .info .box { background: rgba(0,0,0,0.2); padding: 10px; border-radius: 8px; margin-top: 10px; }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:linear-gradient(135deg,#3fa4c4,#1b5f7a);min-height:100vh;display:flex;align-items:center;justify-content:center;gap:40px;padding:20px;font-family:'Helvetica Neue',Arial,sans-serif}
+  .phone{width:320px;max-width:100%;height:640px;background:#111;border-radius:40px;padding:14px;box-shadow:0 25px 60px rgba(0,0,0,.5);flex-shrink:0}
+  .screen{width:100%;height:100%;background:#f5f8fa;border-radius:28px;overflow:hidden;position:relative;display:flex;flex-direction:column}
+  .statusbar{height:22px;display:flex;justify-content:space-between;padding:4px 18px;font-size:11px;font-weight:bold;background:#fff}
+  .header{background:#fff;padding:6px 12px 10px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e1e8ed}
+  .header .logo{width:30px;height:30px;border-radius:50%;background:#3fa4c4;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px}
+  .header .title{font-weight:bold;color:#243447;font-size:14px}
+  .header .icon{width:28px;height:28px;border:none;background:none;font-size:16px;cursor:pointer;color:#3fa4c4}
+  .content{flex:1;overflow-y:auto;background:#f5f8fa}
+  .tabbar{display:flex;background:#fff;border-top:1px solid #e1e8ed}
+  .tabbar div{flex:1;text-align:center;padding:8px 0;cursor:pointer;font-size:18px;color:#999;position:relative}
+  .tabbar div.on{color:#3fa4c4}
+  .tabbar .cam{color:#fff;background:#d34836;border-radius:50%;width:40px;height:40px;flex:none;margin:2px 8px;display:flex;align-items:center;justify-content:center}
+  .dot{position:absolute;top:4px;right:18px;width:8px;height:8px;background:#d34836;border-radius:50%}
+  .section{padding:10px 12px 4px;font-size:11px;color:#8899a6;font-weight:bold;text-transform:uppercase}
+  .card{display:flex;gap:10px;padding:8px 12px;background:#fff;border-bottom:1px solid #eef2f5;cursor:pointer}
+  .card:hover{background:#eef7fa}
+  .thumb{width:64px;height:64px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:28px;position:relative;flex-shrink:0}
+  .badge{position:absolute;bottom:3px;left:3px;font-size:8px;font-weight:bold;color:#fff;padding:1px 4px;border-radius:3px}
+  .badge.live{background:#d34836}.badge.replay{background:#3fa4c4}
+  .card .t{font-weight:bold;font-size:13px;color:#243447}.card .s{font-size:11px;color:#8899a6;margin-top:2px;line-height:1.35}
+  .search{padding:8px 12px;background:#fff;border-bottom:1px solid #e1e8ed}.search input{width:100%;padding:8px 10px;border-radius:16px;border:1px solid #d6e1e8;background:#f5f8fa;font-size:12px}
+  .map{height:100%;min-height:420px;background:#cfe8f0;position:relative;overflow:hidden}
+  .land{position:absolute;background:#b9d9b0;border-radius:40%}
+  .pin{position:absolute;width:16px;height:16px;border-radius:50%;border:2px solid #fff;cursor:pointer;transform:translate(-50%,-50%);box-shadow:0 1px 4px rgba(0,0,0,.4)}
+  .pin.live{background:#d34836;animation:pulse 1.5s infinite}.pin.replay{background:#3fa4c4}
+  @keyframes pulse{50%{box-shadow:0 0 0 8px rgba(211,72,54,.2)}}
+  .watch{position:absolute;inset:0;background:#000;color:#fff;display:none;flex-direction:column;z-index:20}
+  .watch.show{display:flex}
+  .video{flex:1;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+  .bg{position:absolute;inset:0}.em{position:relative;font-size:100px;animation:sway 4s ease-in-out infinite}
+  @keyframes sway{50%{transform:translateX(8px) scale(1.04)}}
+  .top-ov{position:absolute;top:28px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:center;z-index:3}
+  .pill{background:rgba(0,0,0,.45);border-radius:14px;padding:4px 9px;font-size:12px;display:flex;gap:6px;align-items:center;max-width:75%}
+  .pill .lv{background:#d34836;border-radius:3px;padding:0 4px;font-weight:bold;font-size:10px}.pill .rp{background:#3fa4c4;border-radius:3px;padding:0 4px;font-weight:bold;font-size:10px}
+  .x{background:rgba(0,0,0,.5);border:none;color:#fff;width:28px;height:28px;border-radius:50%;cursor:pointer}
+  .chat{position:absolute;left:8px;right:70px;bottom:54px;display:flex;flex-direction:column;gap:4px;z-index:3}
+  .chat div{display:flex;gap:5px;align-items:flex-start;animation:up .3s}
+  .chat .dotav{width:20px;height:20px;border-radius:50%;flex-shrink:0}
+  .chat .bubble{background:rgba(255,255,255,.9);color:#222;border-radius:8px;padding:3px 7px;font-size:11px;line-height:1.3}
+  .chat .joined .bubble{background:rgba(0,0,0,.4);color:#ddd;font-style:italic}
+  @keyframes up{from{opacity:0;transform:translateY(10px)}}
+  .hearts{position:absolute;right:18px;bottom:54px;width:50px;height:70%;pointer-events:none;z-index:2}
+  .heart{position:absolute;bottom:0;font-size:22px;animation:float 2.4s ease-out forwards}
+  @keyframes float{0%{transform:translate(0,0) scale(.5);opacity:1}100%{transform:translate(var(--dx),-320px) scale(1.1);opacity:0}}
+  .tap-zone{position:absolute;inset:60px 0 54px 0;z-index:1;cursor:pointer}
+  .scrub{display:none;padding:4px 10px;background:rgba(0,0,0,.85);align-items:center;gap:6px;font-size:10px}.scrub.show{display:flex}.scrub input{flex:1}
+  .bottom{display:flex;gap:6px;padding:8px;background:rgba(0,0,0,.85)} .bottom input{flex:1;border-radius:16px;border:none;padding:7px 12px;font-size:12px} .bottom button{background:#3fa4c4;border:none;color:#fff;border-radius:16px;padding:0 12px;font-weight:bold;cursor:pointer}
+  .profile{padding:16px;text-align:center}.profile .big{width:80px;height:80px;border-radius:50%;background:#3fa4c4;color:#fff;display:flex;align-items:center;justify-content:center;font-size:36px;margin:0 auto 8px}
+  .stats{display:flex;justify-content:space-around;margin:12px 0;font-size:11px;color:#8899a6}.stats b{display:block;font-size:18px;color:#3fa4c4}
+  .list-btn{display:block;width:100%;padding:10px;margin:8px 0;border:1px solid #d6e1e8;background:#fff;border-radius:8px;cursor:pointer;font-weight:bold;color:#243447}
+  .notif{padding:10px 12px;border-bottom:1px solid #eef2f5;background:#fff;font-size:12px;line-height:1.4}.notif small{color:#8899a6;display:block;margin-top:2px}
+  .sheet{position:absolute;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;z-index:30}.sheet.show{display:flex}
+  .sheet-inner{background:#fff;width:100%;border-radius:16px 16px 0 0;padding:16px}.sheet-inner h3{margin-bottom:10px;color:#243447}.sheet-inner input,.sheet-inner select{width:100%;padding:10px;border:1px solid #ccd6dd;border-radius:8px;margin-bottom:10px;font-size:13px}.sheet-inner .row{display:flex;gap:8px}.sheet-inner button{flex:1;padding:10px;border:none;border-radius:8px;font-weight:bold;cursor:pointer}.primary{background:#3fa4c4;color:#fff}.ghost{background:#eef3f5;color:#243447}
+  .info{max-width:360px;color:#fff;line-height:1.6;font-size:14px}
+  .info h1{font-size:38px;margin-bottom:8px}.info .box{background:rgba(0,0,0,.2);padding:10px;border-radius:8px;margin-top:10px}
+  @media (max-width:760px){body{flex-direction:column}.info{max-width:320px}}
 </style>
 </head>
 <body>
 <div class="phone"><div class="screen">
   <div class="statusbar"><span>Carrier</span><span id="clock">9:41</span><span>🔋</span></div>
-  <div class="header"><div class="logo">📍</div></div>
+  <div class="header">
+    <button class="icon" onclick="openSearch()">🔎</button>
+    <div class="title" id="headTitle">Watch</div>
+    <button class="icon" onclick="openNotifs()">🔔</button>
+  </div>
   <div class="content" id="content"></div>
   <div class="tabbar">
     <div id="t-list" class="on" onclick="go('list')">☰</div>
     <div id="t-map" onclick="go('map')">🌍</div>
-    <div class="cam" onclick="broadcast()">📹</div>
+    <div class="cam" onclick="openBroadcast()">📹</div>
     <div id="t-people" onclick="go('people')">👥</div>
-    <div id="t-me" onclick="go('me')">👤</div>
+    <div id="t-me" onclick="go('me')">👤<span class="dot" id="meDot" style="display:none"></span></div>
   </div>
 
   <div class="watch" id="watch">
@@ -92,125 +93,92 @@
     <div class="scrub" id="scrub"><span id="scrubT">0:00</span><input type="range" id="scrubR" min="0" max="100" value="0" oninput="scrubTo(this.value)"><span>replay</span></div>
     <div class="bottom"><input id="msg" placeholder="Say something..." onkeydown="if(event.key==='Enter')say()"><button onclick="say()">Send</button></div>
   </div>
+
+  <div class="sheet" id="sheet" onclick="if(event.target===this)closeSheet()"><div class="sheet-inner" id="sheetInner"></div></div>
 </div></div>
 
 <div class="info">
   <h1>Periscope</h1>
-  <p>Twitter bought Periscope before it launched and released it in March 2015, just after Meerkat. It had live video from your phone, a world map of broadcasts, and <b>hearts</b> that float up the screen every time viewers tap.</p>
-  <div class="box">🔁 Unlike Meerkat, broadcasts were saved as <b>replays</b> for 24 hours. Later they were kept forever. Replays even played back the chat in sync.</div>
-  <div class="box">💀 Twitter moved Periscope's features into the main Twitter app and shut Periscope down in March 2021.</div>
-  <p style="margin-top:10px"><b>Try:</b> tap the video to send hearts, chat, explore the map, watch a replay with the scrubber, or press 📹 to broadcast.</p>
+  <p>Twitter bought Periscope and launched it in 2015: live mobile video, a world map of broadcasts, replay for 24 hours, and floating hearts.</p>
+  <div class="box"><b>Try it:</b> watch a live stream or replay, tap to send hearts, chat, follow creators, search broadcasts, open notifications, and start your own broadcast.</div>
+  <div class="box">💀 Periscope was shut down in March 2021 as live video moved into Twitter/X.</div>
 </div>
 
 <script>
-const $ = id => document.getElementById(id);
-const colors = ['#e74c3c', '#3498db', '#2ecc71', '#f1c40f', '#9b59b6', '#1abc9c', '#e67e22'];
-const heartColors = ['❤️', '💙', '💚', '💛', '💜', '🧡'];
-const casts = [
-  { who: '@nasa', t: 'Live from mission control 🚀', em: '🚀', bg: 'linear-gradient(#000428,#004e92)', v: 18200, live: true, x: 28, y: 52, place: 'Houston, TX' },
-  { who: '@tokyo_walks', t: 'Shibuya crossing at night', em: '🌃', bg: 'linear-gradient(#41295a,#2f0743)', v: 950, live: true, x: 82, y: 40, place: 'Tokyo, Japan' },
-  { who: '@puppycam', t: 'Puppies napping 🐶', em: '🐶', bg: 'linear-gradient(#f6d365,#fda085)', v: 4300, live: true, x: 48, y: 30, place: 'London, UK' },
-  { who: '@safari_live', t: 'Elephants at the waterhole', em: '🐘', bg: 'linear-gradient(#c79081,#dfa579)', v: 2100, live: false, x: 55, y: 66, place: 'Kenya', dur: 300 },
-  { who: '@nycchef', t: 'Pizza dough tutorial', em: '🍕', bg: 'linear-gradient(#ff512f,#f09819)', v: 760, live: false, x: 30, y: 38, place: 'New York, NY', dur: 240 },
+const $=id=>document.getElementById(id);
+const colors=['#e74c3c','#3498db','#2ecc71','#f1c40f','#9b59b6','#1abc9c','#e67e22'];
+const heartColors=['❤️','💙','💚','💛','💜','🧡'];
+const casts=[
+  {id:1,who:'@nasa',t:'Live from mission control 🚀',em:'🚀',bg:'linear-gradient(#000428,#004e92)',v:18200,live:true,x:28,y:52,place:'Houston, TX'},
+  {id:2,who:'@tokyo_walks',t:'Shibuya crossing at night',em:'🌃',bg:'linear-gradient(#41295a,#2f0743)',v:950,live:true,x:82,y:40,place:'Tokyo, Japan'},
+  {id:3,who:'@puppycam',t:'Puppies napping 🐶',em:'🐶',bg:'linear-gradient(#f6d365,#fda085)',v:4300,live:true,x:48,y:30,place:'London, UK'},
+  {id:4,who:'@safari_live',t:'Elephants at the waterhole',em:'🐘',bg:'linear-gradient(#c79081,#dfa579)',v:2100,live:false,x:55,y:66,place:'Kenya',dur:180},
+  {id:5,who:'@nycchef',t:'Pizza dough tutorial',em:'🍕',bg:'linear-gradient(#ff512f,#f09819)',v:760,live:false,x:30,y:38,place:'New York, NY',dur:150},
 ];
-const users = ['@anna', '@marco_it', '@jp_fan', '@dave99', '@sarah.k', '@leo', '@br_user', '@kim'];
-const lines = ['hi from Brazil!! 🇧🇷', 'so cool', 'what camera is that?', 'love this ❤', 'say hi to me pls', 'where is this?', 'first!', 'amazing view', 'turn left!', 'hello from Italy'];
-let view = 'list', timers = [], cur = null, mine = false, following = new Set(['@nasa']), hearts = 0, myCasts = [];
-
-function go(v) {
-  view = v;
-  ['list', 'map', 'people', 'me'].forEach(k => $('t-' + k).classList.toggle('on', k === v));
-  const c = $('content');
-  if (v === 'list') {
-    c.innerHTML = `<div class="section">● Live</div>` + casts.filter(x => x.live).map(card).join('') +
-      `<div class="section">Replays (24h)</div>` + casts.filter(x => !x.live).map(card).join('');
-  } else if (v === 'map') {
-    c.innerHTML = `<div class="map"><div class="land" style="left:10%;top:20%;width:30%;height:50%"></div><div class="land" style="left:42%;top:15%;width:22%;height:30%"></div><div class="land" style="left:45%;top:48%;width:18%;height:35%"></div><div class="land" style="left:66%;top:20%;width:28%;height:40%"></div>
-      ${casts.map((x, i) => `<div class="pin ${x.live ? 'live' : 'replay'}" style="left:${x.x}%;top:${x.y}%" title="${x.t}" onclick="watch(${i})"></div>`).join('')}
+const users=['@anna','@marco_it','@jp_fan','@dave99','@sarah.k','@leo','@br_user','@kim'];
+const lines=['hi from Brazil!! 🇧🇷','so cool','what camera is that?','love this ❤','say hi to me pls','where is this?','first!','amazing view','turn left!','hello from Italy'];
+let view='list', timers=[], cur=null, mine=false, following=new Set(['@nasa']), hearts=0, myCasts=[], notifs=[{t:'@nasa is LIVE: Mission control 🚀',s:'just now'},{t:'@puppycam replay is available for 24 hours',s:'12m ago'}], search='';
+function stop(){timers.forEach(clearInterval);timers=[];}
+function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+function go(v){view=v;['list','map','people','me'].forEach(k=>$('t-'+k).classList.toggle('on',k===v)); $('headTitle').textContent={list:'Watch',map:'Map',people:'People',me:'Profile'}[v]||'Periscope'; render();}
+function filtered(){const q=search.toLowerCase(); return casts.filter(c=>!q||c.t.toLowerCase().includes(q)||c.who.toLowerCase().includes(q)||c.place.toLowerCase().includes(q));}
+function render(){
+  const c=$('content'); const arr=filtered();
+  if(view==='list'){
+    c.innerHTML=`<div class="search"><input placeholder="Search broadcasts or places..." value="${escAttr(search)}" oninput="search=this.value;render()"></div>
+    <div class="section">● Live</div>${arr.filter(x=>x.live).map(card).join('')||'<div class="notif">No live broadcasts match.</div>'}
+    <div class="section">Replays (24h)</div>${arr.filter(x=>!x.live).map(card).join('')||'<div class="notif">No replays match.</div>'}`;
+  } else if(view==='map'){
+    c.innerHTML=`<div class="map"><div class="land" style="left:10%;top:20%;width:30%;height:50%"></div><div class="land" style="left:42%;top:15%;width:22%;height:30%"></div><div class="land" style="left:45%;top:48%;width:18%;height:35%"></div><div class="land" style="left:66%;top:20%;width:28%;height:40%"></div>
+      ${arr.map(x=>`<div class="pin ${x.live?'live':'replay'}" style="left:${x.x}%;top:${x.y}%" title="${escAttr(x.t)}" onclick="watchId(${x.id})"></div>`).join('')}
       <div style="position:absolute;bottom:8px;left:8px;background:#fff;padding:4px 8px;border-radius:4px;font-size:10px"><span style="color:#d34836">●</span> Live <span style="color:#3fa4c4">●</span> Replay</div></div>`;
-  } else if (v === 'people') {
-    c.innerHTML = `<div class="section">Most loved</div>` + casts.map(x => `<div class="card" style="align-items:center"><div class="thumb" style="width:40px;height:40px;border-radius:50%;background:${x.bg};font-size:18px">${x.em}</div><div style="flex:1"><div class="t">${x.who}</div><div class="s">❤ ${(x.v * 37).toLocaleString()} hearts</div></div><button onclick="follow('${x.who}')" style="border:1px solid #3fa4c4;background:${following.has(x.who) ? '#3fa4c4;color:#fff' : '#fff;color:#3fa4c4'};border-radius:12px;padding:3px 10px;cursor:pointer">${following.has(x.who) ? 'Following' : 'Follow'}</button></div>`).join('');
-  } else {
-    c.innerHTML = `<div class="profile"><div class="big">🙂</div><b>@you</b><div class="stats"><div><b>${following.size}</b>following</div><div><b>${hearts.toLocaleString()}</b>hearts given</div><div><b>${myCasts.length}</b>broadcasts</div></div>
-      ${myCasts.length ? myCasts.map(m => `<div class="card"><div class="thumb" style="background:${m.bg}">${m.em}<span class="badge replay">REPLAY</span></div><div><div class="t">${m.t}</div><div class="s">${m.v} viewers · ❤ ${m.h}</div></div></div>`).join('') : '<p style="color:#8899a6">Tap 📹 to go live.</p>'}</div>`;
+  } else if(view==='people'){
+    c.innerHTML=`<div class="search"><input placeholder="Find people..." value="${escAttr(search)}" oninput="search=this.value;render()"></div><div class="section">Most loved</div>`+
+    arr.map(x=>`<div class="card" style="align-items:center"><div class="thumb" style="width:40px;height:40px;border-radius:50%;background:${x.bg};font-size:18px">${x.em}</div><div style="flex:1"><div class="t">${x.who}</div><div class="s">❤ ${(x.v*37).toLocaleString()} hearts</div></div><button onclick="event.stopPropagation();follow('${x.who}')" style="border:1px solid #3fa4c4;background:${following.has(x.who)?'#3fa4c4;color:#fff':'#fff;color:#3fa4c4'};border-radius:12px;padding:3px 10px;cursor:pointer">${following.has(x.who)?'Following':'Follow'}</button></div>`).join('');
+  } else if(view==='me'){
+    c.innerHTML=`<div class="profile"><div class="big">🙂</div><b>@you</b><div style="color:#8899a6;font-size:12px">Broadcasting from the museum</div><div class="stats"><div><b>${following.size}</b>following</div><div><b>${hearts.toLocaleString()}</b>hearts</div><div><b>${myCasts.length}</b>casts</div></div>
+    <button class="list-btn" onclick="openBroadcast()">Start a public broadcast</button>
+    <button class="list-btn" onclick="openNotifs()">Notifications ${notifs.length?`(${notifs.length})`:''}</button>
+    ${myCasts.length?`<div class="section" style="text-align:left;padding-left:0">Your replays</div>`+myCasts.map(m=>`<div class="card" onclick="openMine('${m.id}')"><div class="thumb" style="background:${m.bg}">${m.em}<span class="badge replay">REPLAY</span></div><div style="text-align:left"><div class="t">${esc(m.t)}</div><div class="s">${m.v} viewers · ❤ ${m.h}</div></div></div>`).join(''):'<p style="color:#8899a6;font-size:12px">No broadcasts yet. Tap 📹 to go live.</p>'}</div>`;
+  } else if(view==='notifs'){
+    c.innerHTML=`<div class="section">Notifications</div>`+(notifs.map(n=>`<div class="notif">${esc(n.t)}<small>${esc(n.s)}</small></div>`).join('')||'<div class="notif">No notifications.</div>')+`<div style="padding:12px"><button class="list-btn" onclick="notifs=[];$('meDot').style.display='none';go('me')">Clear notifications</button></div>`;
   }
 }
-function card(x) {
-  const i = casts.indexOf(x);
-  return `<div class="card" onclick="watch(${i})"><div class="thumb" style="background:${x.bg}">${x.em}<span class="badge ${x.live ? 'live' : 'replay'}">${x.live ? 'LIVE' : 'REPLAY'}</span></div><div><div class="t">${x.t}</div><div class="s">${x.who} · ${x.place}<br>👁 ${x.v.toLocaleString()} ${x.live ? 'watching' : 'viewers'}</div></div></div>`;
-}
-function follow(w) { following.has(w) ? following.delete(w) : following.add(w); go('people'); }
-
-function watch(i) { cur = casts[i]; mine = false; open(cur); }
-function open(x) {
-  stop();
-  $('who').textContent = x.who; $('em').textContent = x.em; $('bg').style.background = x.bg;
-  $('viewers').textContent = x.v; $('chat').innerHTML = ''; $('hearts').innerHTML = '';
-  $('state').className = x.live ? 'lv' : 'rp'; $('state').textContent = x.live ? 'LIVE' : 'REPLAY';
-  $('scrub').classList.toggle('show', !x.live);
+function card(x){return `<div class="card" onclick="watchId(${x.id})"><div class="thumb" style="background:${x.bg}">${x.em}<span class="badge ${x.live?'live':'replay'}">${x.live?'LIVE':'REPLAY'}</span></div><div><div class="t">${esc(x.t)}</div><div class="s">${esc(x.who)} · ${esc(x.place)}<br>👁 ${x.v.toLocaleString()} ${x.live?'watching':'viewers'}</div></div></div>`;}
+function follow(w){if(following.has(w)){following.delete(w);notifs.unshift({t:`You unfollowed ${w}`,s:'now'});} else {following.add(w);notifs.unshift({t:`You followed ${w}`,s:'now'});} $('meDot').style.display='block'; render();}
+function watchId(id){const x=casts.find(c=>c.id===id); if(x) open(x,false);}
+function openMine(id){const x=myCasts.find(c=>c.id===id); if(x) open(x,true);}
+function open(x,isMine){
+  stop(); cur=x; mine=isMine;
+  $('who').textContent=x.who; $('em').textContent=x.em; $('bg').style.background=x.bg; $('viewers').textContent=x.v; $('chat').innerHTML=''; $('hearts').innerHTML='';
+  $('state').className=x.live?'lv':'rp'; $('state').textContent=x.live?'LIVE':'REPLAY'; $('scrub').classList.toggle('show',!x.live);
   $('watch').classList.add('show');
-  if (x.live) {
-    timers.push(setInterval(() => $('viewers').textContent = Math.max(1, +$('viewers').textContent + Math.floor(Math.random() * 9) - 3), 1000));
-    timers.push(setInterval(randomEvent, 1200));
-    timers.push(setInterval(() => heart(false), 350));
+  if(x.live){
+    timers.push(setInterval(()=>{$('viewers').textContent=Math.max(1,+$('viewers').textContent+Math.floor(Math.random()*9)-3);},1000));
+    timers.push(setInterval(randomEvent,1200));
+    timers.push(setInterval(()=>heart(false),400));
   } else {
-    let t = 0;
-    $('scrubR').max = x.dur;
-    timers.push(setInterval(() => { t++; if (t > x.dur) return; $('scrubR').value = t; $('scrubT').textContent = fmt(t); if (t % 3 === 0) randomEvent(); if (t % 2 === 0) heart(false); }, 1000));
+    let t=0; $('scrubR').max=x.dur||150; $('scrubR').value=0; $('scrubT').textContent='0:00';
+    timers.push(setInterval(()=>{t++; if(t>(x.dur||150))return; $('scrubR').value=t; $('scrubT').textContent=fmt(t); if(t%3===0)randomEvent(); if(t%2===0)heart(false);},1000));
   }
 }
-function fmt(s) { return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
-function scrubTo(v) { $('scrubT').textContent = fmt(+v); $('chat').innerHTML = ''; addChat({ sys: true, t: `Replaying chat from ${fmt(+v)}` }); }
-function randomEvent() {
-  const u = users[Math.floor(Math.random() * users.length)];
-  if (Math.random() < 0.25) addChat({ u, joined: true, t: `${u} joined` });
-  else addChat({ u, t: lines[Math.floor(Math.random() * lines.length)] });
-}
-function addChat(m) {
-  const c = $('chat'); const d = document.createElement('div');
-  if (m.joined || m.sys) d.className = 'joined';
-  const col = colors[(m.u || 'x').length % colors.length];
-  d.innerHTML = `<span class="dot" style="background:${col}"></span><span class="bubble">${m.joined || m.sys ? m.t : `<b>${m.u}</b> ${m.t}`}</span>`;
-  c.appendChild(d);
-  while (c.children.length > 6) c.firstChild.remove();
-}
-function heart(isMe) {
-  const h = document.createElement('span');
-  h.className = 'heart';
-  h.textContent = isMe ? '❤️' : heartColors[Math.floor(Math.random() * heartColors.length)];
-  h.style.setProperty('--dx', (Math.random() * 40 - 20) + 'px');
-  h.style.left = (Math.random() * 20) + 'px';
-  $('hearts').appendChild(h);
-  setTimeout(() => h.remove(), 2400);
-  if (isMe) { hearts++; if (mine) myCasts[myCasts.length - 1].h++; }
-}
-function esc(t) { return t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])); }
-function say() {
-  const v = $('msg').value.trim(); if (!v) return;
-  addChat({ u: '@you', t: esc(v) }); $('msg').value = '';
-  if (cur && cur.live && Math.random() > 0.4) setTimeout(() => addChat({ u: cur.who, t: `hi @you! 👋` }), 1500);
-}
-function stop() { timers.forEach(clearInterval); timers = []; }
-function leave() {
-  stop(); $('watch').classList.remove('show');
-  if (mine) { mine = false; alert('Broadcast ended. Your replay is saved for 24 hours and will appear on your profile.'); go('me'); }
-}
-function broadcast() {
-  const t = prompt('What are you seeing now?', 'Hello Periscope!');
-  if (t === null) return;
-  mine = true; cur = null;
-  const x = { who: '@you', t: esc(t || 'Untitled'), em: '🤳', bg: 'linear-gradient(#3fa4c4,#1b5f7a)', v: 1, live: true, h: 0 };
-  myCasts.push(x);
-  open(x);
-  addChat({ sys: true, t: '📢 Your followers have been notified. Location: shared.' });
-  timers.push(setInterval(() => { x.v = +$('viewers').textContent; }, 1000));
-}
-
-setInterval(() => { const d = new Date(); $('clock').textContent = d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0'); }, 1000);
+function randomEvent(){const u=users[Math.floor(Math.random()*users.length)]; if(Math.random()<0.25)addChat({u,joined:true,t:`${u} joined`}); else addChat({u,t:lines[Math.floor(Math.random()*lines.length)]});}
+function addChat(m){const c=$('chat'); const d=document.createElement('div'); if(m.joined||m.sys)d.className='joined'; const col=colors[(m.u||'x').length%colors.length]; d.innerHTML=`<span class="dotav" style="background:${col}"></span><span class="bubble">${m.joined||m.sys?esc(m.t):`<b>${esc(m.u)}</b> ${esc(m.t)}`}</span>`; c.appendChild(d); while(c.children.length>6)c.firstChild.remove();}
+function heart(isMe){const h=document.createElement('span'); h.className='heart'; h.textContent=isMe?'❤️':heartColors[Math.floor(Math.random()*heartColors.length)]; h.style.setProperty('--dx',(Math.random()*40-20)+'px'); h.style.left=(Math.random()*20)+'px'; $('hearts').appendChild(h); setTimeout(()=>h.remove(),2400); if(isMe){hearts++; if(mine&&cur) cur.h=(cur.h||0)+1;}}
+function say(){const v=$('msg').value.trim(); if(!v)return; addChat({u:'@you',t:v}); $('msg').value=''; if(cur&&cur.live&&Math.random()>0.4) setTimeout(()=>addChat({u:cur.who,t:'hi @you! 👋'}),1200);}
+function scrubTo(v){$('scrubT').textContent=fmt(+v); $('chat').innerHTML=''; addChat({sys:true,t:`Replaying chat from ${fmt(+v)}`});}
+function leave(){stop(); $('watch').classList.remove('show'); if(mine){mine=false; notifs.unshift({t:'Your replay was saved for 24 hours.',s:'now'}); $('meDot').style.display='block'; go('me');}}
+function openSearch(){go('list'); setTimeout(()=>{const i=document.querySelector('.search input'); if(i)i.focus();},50);}
+function openNotifs(){view='notifs'; ['list','map','people','me'].forEach(k=>$('t-'+k).classList.remove('on')); $('headTitle').textContent='Notifications'; $('meDot').style.display='none'; render();}
+function openBroadcast(){$('sheet').classList.add('show'); $('sheetInner').innerHTML=`<h3>Go Live on Periscope</h3><input id="bTitle" placeholder="What are you seeing?" maxlength="60" value="Hello from the museum!"><select id="bPriv"><option value="public">Public</option><option value="followers">Followers only</option></select><div class="row"><button class="ghost" onclick="closeSheet()">Cancel</button><button class="primary" onclick="startBroadcast()">Start Broadcast</button></div>`;}
+function closeSheet(){$('sheet').classList.remove('show');}
+function startBroadcast(){const t=$('bTitle').value.trim()||'Untitled broadcast'; const priv=$('bPriv').value; closeSheet(); mine=true; const x={id:'m'+Date.now(),who:'@you',t,em:'🤳',bg:'linear-gradient(#3fa4c4,#1b5f7a)',v:1,live:true,h:0,dur:120}; cur=x; myCasts.unshift(x); open(x,true); addChat({sys:true,t:`📢 ${priv==='public'?'Public':'Followers-only'} broadcast started. Location shared.`}); notifs.unshift({t:`You went live: ${t}`,s:'now'}); $('meDot').style.display='block'; timers.push(setInterval(()=>{x.v=+$('viewers').textContent;},1000));}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function escAttr(s){return esc(s).replace(/"/g,'&quot;');}
+setInterval(()=>{const d=new Date(); $('clock').textContent=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');},1000);
 go('list');
 </script>
 
-<!-- back-to-museum -->
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
 </body>
 </html>

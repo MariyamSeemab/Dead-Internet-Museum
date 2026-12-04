@@ -1,691 +1,220 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Flickr - Photo Sharing</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: #0063dc;
-            color: #333;
-            font-size: 12px;
-        }
-
-        .flickr-header {
-            background: #0063dc;
-            padding: 12px 0;
-            border-bottom: 3px solid #0046a3;
-        }
-
-        .header-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 20px;
-        }
-
-        .flickr-logo {
-            font-size: 32px;
-            font-weight: bold;
-            color: white;
-            font-family: 'Courier New', monospace;
-        }
-
-        .flickr-logo .flick {
-            color: #ff0084;
-        }
-
-        .flickr-logo .r {
-            color: white;
-        }
-
-        .header-search {
-            flex: 1;
-            max-width: 500px;
-            margin: 0 30px;
-        }
-
-        .search-box {
-            width: 100%;
-            padding: 10px 15px;
-            border: 2px solid white;
-            border-radius: 5px;
-            font-size: 14px;
-        }
-
-        .header-nav {
-            display: flex;
-            gap: 15px;
-        }
-
-        .header-nav a {
-            color: white;
-            text-decoration: none;
-            font-size: 13px;
-            font-weight: bold;
-            padding: 8px 12px;
-            border-radius: 3px;
-            transition: all 0.3s;
-        }
-
-        .header-nav a:hover {
-            background: rgba(255,255,255,0.2);
-        }
-
-        .upload-btn {
-            background: #ff0084;
-            color: white;
-            padding: 10px 20px;
-            border: none;
-            border-radius: 5px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-
-        .upload-btn:hover {
-            background: #d6006f;
-        }
-
-        .main-container {
-            max-width: 1200px;
-            margin: 20px auto;
-            background: white;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-        }
-
-        .user-header {
-            background: linear-gradient(to right, #0063dc, #0046a3);
-            padding: 30px;
-            color: white;
-            display: flex;
-            align-items: center;
-            gap: 25px;
-        }
-
-        .user-avatar {
-            width: 100px;
-            height: 100px;
-            border-radius: 50%;
-            border: 4px solid white;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 48px;
-            color: white;
-        }
-
-        .user-info {
-            flex: 1;
-        }
-
-        .user-name {
-            font-size: 28px;
-            font-weight: bold;
-            margin-bottom: 5px;
-        }
-
-        .user-bio {
-            font-size: 14px;
-            opacity: 0.9;
-            margin-bottom: 15px;
-        }
-
-        .user-stats {
-            display: flex;
-            gap: 25px;
-        }
-
-        .user-stat {
-            font-size: 13px;
-        }
-
-        .user-stat strong {
-            font-size: 18px;
-            margin-right: 5px;
-        }
-
-        .content-tabs {
-            display: flex;
-            gap: 0;
-            border-bottom: 2px solid #e0e0e0;
-            background: #f5f5f5;
-        }
-
-        .content-tab {
-            padding: 15px 25px;
-            cursor: pointer;
-            font-size: 13px;
-            font-weight: bold;
-            color: #666;
-            border-bottom: 3px solid transparent;
-            transition: all 0.3s;
-        }
-
-        .content-tab.active {
-            background: white;
-            color: #0063dc;
-            border-bottom-color: #ff0084;
-        }
-
-        .content-tab:hover {
-            background: white;
-            color: #0063dc;
-        }
-
-        .content-area {
-            padding: 25px;
-        }
-
-        .photo-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-            gap: 15px;
-        }
-
-        .photo-card {
-            background: white;
-            border: 1px solid #e0e0e0;
-            border-radius: 5px;
-            overflow: hidden;
-            cursor: pointer;
-            transition: all 0.3s;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
-
-        .photo-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-            border-color: #0063dc;
-        }
-
-        .photo-thumbnail {
-            width: 100%;
-            height: 220px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 64px;
-            color: white;
-            position: relative;
-        }
-
-        .photo-info {
-            padding: 12px;
-            background: white;
-        }
-
-        .photo-title {
-            font-size: 13px;
-            font-weight: bold;
-            color: #333;
-            margin-bottom: 5px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .photo-meta {
-            display: flex;
-            justify-content: space-between;
-            font-size: 11px;
-            color: #999;
-        }
-
-        .photo-stats {
-            display: flex;
-            gap: 10px;
-        }
-
-        .sidebar {
-            width: 280px;
-            background: #f9f9f9;
-            padding: 20px;
-            border-left: 1px solid #e0e0e0;
-        }
-
-        .sidebar-section {
-            background: white;
-            border: 1px solid #e0e0e0;
-            border-radius: 5px;
-            padding: 15px;
-            margin-bottom: 15px;
-        }
-
-        .sidebar-title {
-            font-size: 14px;
-            font-weight: bold;
-            color: #333;
-            margin-bottom: 12px;
-            padding-bottom: 8px;
-            border-bottom: 2px solid #0063dc;
-        }
-
-        .photostream-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 8px;
-            margin-bottom: 8px;
-            background: #f9f9f9;
-            border-radius: 5px;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-
-        .photostream-item:hover {
-            background: #e8f4f8;
-        }
-
-        .photostream-thumb {
-            width: 50px;
-            height: 50px;
-            border-radius: 3px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-            color: white;
-        }
-
-        .photostream-info {
-            flex: 1;
-        }
-
-        .photostream-name {
-            font-size: 12px;
-            font-weight: bold;
-            color: #333;
-        }
-
-        .photostream-count {
-            font-size: 10px;
-            color: #666;
-        }
-
-        .tag-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 5px;
-        }
-
-        .tag {
-            background: #e8f4f8;
-            color: #0063dc;
-            padding: 4px 10px;
-            border-radius: 15px;
-            font-size: 11px;
-            cursor: pointer;
-            transition: all 0.3s;
-            border: 1px solid #c0ddf5;
-        }
-
-        .tag:hover {
-            background: #0063dc;
-            color: white;
-        }
-
-        .group-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 10px;
-            background: #f9f9f9;
-            border-radius: 5px;
-            margin-bottom: 8px;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-
-        .group-item:hover {
-            background: #e8f4f8;
-        }
-
-        .group-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 5px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-weight: bold;
-        }
-
-        .group-name {
-            font-size: 12px;
-            font-weight: bold;
-            color: #333;
-        }
-
-        .group-members {
-            font-size: 10px;
-            color: #666;
-        }
-
-        .comments-section {
-            margin-top: 20px;
-            padding-top: 20px;
-            border-top: 2px solid #e0e0e0;
-        }
-
-        .comment {
-            display: flex;
-            gap: 12px;
-            padding: 15px;
-            background: #f9f9f9;
-            border-radius: 5px;
-            margin-bottom: 12px;
-        }
-
-        .comment-avatar {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-weight: bold;
-            font-size: 16px;
-        }
-
-        .comment-content {
-            flex: 1;
-        }
-
-        .comment-author {
-            font-weight: bold;
-            color: #0063dc;
-            font-size: 12px;
-        }
-
-        .comment-date {
-            color: #999;
-            font-size: 10px;
-            margin-left: 8px;
-        }
-
-        .comment-text {
-            font-size: 12px;
-            line-height: 1.6;
-            color: #333;
-            margin-top: 5px;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: scale(0.95); }
-            to { opacity: 1; transform: scale(1); }
-        }
-
-        .photo-card {
-            animation: fadeIn 0.3s ease-out;
-        }
-
-        .photo-card:nth-child(1) { animation-delay: 0.05s; }
-        .photo-card:nth-child(2) { animation-delay: 0.1s; }
-        .photo-card:nth-child(3) { animation-delay: 0.15s; }
-        .photo-card:nth-child(4) { animation-delay: 0.2s; }
-        .photo-card:nth-child(5) { animation-delay: 0.25s; }
-        .photo-card:nth-child(6) { animation-delay: 0.3s; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flickr - Interactive Photostream</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,Helvetica,sans-serif;background:#eaf1f8;color:#222}
+.header{background:#0063dc;border-bottom:4px solid #0049a8;padding:12px 16px;position:sticky;top:0;z-index:40}
+.h-inner{max-width:1280px;margin:0 auto;display:flex;gap:14px;align-items:center}
+.logo{font:700 34px "Trebuchet MS",Arial,sans-serif;color:#fff}.logo .pink{color:#ff0084}
+.search{flex:1;max-width:460px}.search input{width:100%;padding:10px 12px;border:0;border-radius:4px;font:14px Arial}
+.h-nav{display:flex;gap:8px;flex-wrap:wrap}.h-nav button,.upload{border:0;border-radius:4px;padding:9px 12px;font:700 13px Arial;cursor:pointer}
+.h-nav button{background:rgba(255,255,255,.15);color:#fff}.h-nav button.active,.h-nav button:hover{background:rgba(255,255,255,.28)}
+.upload{background:#ff0084;color:#fff}
+.shell{max-width:1280px;margin:18px auto;padding:0 16px 90px}
+.profile{background:linear-gradient(90deg,#0063dc,#0a75e8);color:#fff;border-radius:8px 8px 0 0;padding:22px;display:flex;gap:18px;align-items:center}
+.avatar{width:96px;height:96px;border-radius:50%;border:4px solid #fff;background:linear-gradient(135deg,#667eea,#764ba2);display:flex;align-items:center;justify-content:center;font-size:42px}
+.pname{font-size:30px;font-weight:700}.pbio{opacity:.95;margin:4px 0 10px;font-size:14px}
+.stats{display:flex;gap:18px;flex-wrap:wrap;font-size:13px}.stats b{font-size:18px;margin-right:4px}
+.main{background:#fff;border:1px solid #d7e0ea;border-top:0;border-radius:0 0 8px 8px;overflow:hidden}
+.tabs{display:flex;gap:0;background:#f5f7fa;border-bottom:1px solid #dbe4ee;flex-wrap:wrap}
+.tabs button{padding:14px 18px;border:0;background:transparent;font:700 13px Arial;color:#666;cursor:pointer;border-bottom:3px solid transparent}
+.tabs button.active{color:#0063dc;background:#fff;border-bottom-color:#ff0084}
+.content{display:grid;grid-template-columns:1fr 290px}
+.left{padding:18px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.toolbar input,.toolbar select,.comment-box input,.upload-form input,.upload-form select{padding:10px;border:1px solid #ccd8e5;border-radius:4px;font:13px Arial}
+.toolbar input{flex:1;min-width:180px}
+.pill{background:#eef5ff;color:#0063dc;border:1px solid #cfe0f6;padding:6px 10px;border-radius:999px;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.photo{border:1px solid #dde5ef;border-radius:6px;overflow:hidden;background:#fff;cursor:pointer;transition:.2s}
+.photo:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(0,0,0,.12);border-color:#9dc0e8}
+.thumb{height:200px;display:flex;align-items:center;justify-content:center;font-size:64px;color:#fff;position:relative}
+.thumb .badge{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.45);font:700 11px Arial;padding:4px 7px;border-radius:999px}
+.info{padding:10px}
+.title{font-weight:700;font-size:13px;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta{display:flex;justify-content:space-between;font-size:11px;color:#777}
+.side{padding:18px;background:#f8fbff;border-left:1px solid #dde5ef}
+.card{background:#fff;border:1px solid #dde5ef;border-radius:6px;padding:14px;margin-bottom:14px}
+.card h3{font-size:14px;color:#0063dc;margin-bottom:10px;padding-bottom:8px;border-bottom:2px solid #dcecff}
+.tag{display:inline-block;margin:0 6px 6px 0;padding:5px 10px;border-radius:999px;background:#edf5ff;color:#0063dc;font-size:12px;cursor:pointer}
+.tag:hover{background:#0063dc;color:#fff}
+.list{display:grid;gap:8px}.item{padding:9px;background:#f6f9fd;border-radius:5px;font-size:12px;color:#445}
+.item b{color:#1f4f82}
+.modal{position:fixed;inset:0;background:rgba(10,20,35,.72);display:none;align-items:center;justify-content:center;padding:16px;z-index:80}
+.modal.show{display:flex}
+.lightbox{width:min(980px,100%);background:#fff;border-radius:8px;overflow:hidden;display:grid;grid-template-columns:1.3fr .7fr;max-height:92vh}
+.lb-media{background:#111;display:flex;align-items:center;justify-content:center;min-height:320px;color:#fff;font-size:110px;position:relative}
+.lb-body{padding:16px;overflow:auto}
+.lb-body h2{font-size:22px;margin-bottom:4px;color:#163f72}
+.lb-body .sub{font-size:12px;color:#777;margin-bottom:12px}
+.lb-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.btn{padding:9px 12px;border-radius:4px;border:1px solid #bfd3ea;background:#f5faff;color:#124f96;font:700 12px Arial;cursor:pointer}
+.btn.primary{background:#0063dc;color:#fff;border-color:#0063dc}
+.btn.pink{background:#ff0084;color:#fff;border-color:#ff0084}
+.comment{padding:10px 0;border-bottom:1px solid #edf1f5;font-size:13px}
+.comment .who{font-weight:700;color:#0063dc}.comment .time{font-size:11px;color:#888;margin-left:6px}
+.comment-box{display:flex;gap:8px;margin-top:12px}.comment-box input{flex:1}
+.close{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;font-size:22px;cursor:pointer}
+.upload-form{display:grid;gap:10px}
+.upload-form textarea{padding:10px;border:1px solid #ccd8e5;border-radius:4px;font:13px Arial;min-height:74px;resize:vertical}
+.empty{padding:28px;text-align:center;color:#678;font-size:14px}
+@media (max-width:980px){.content{grid-template-columns:1fr}.side{border-left:0;border-top:1px solid #dde5ef}.lightbox{grid-template-columns:1fr}.lb-media{min-height:260px;font-size:84px}}
+@media (max-width:640px){.h-inner{flex-wrap:wrap}.search{order:4;max-width:none;width:100%}.pname{font-size:24px}.profile{padding:18px}.avatar{width:74px;height:74px;font-size:34px}}
+</style>
 </head>
 <body>
-    <div class="flickr-header">
-        <div class="header-content">
-            <div class="flickr-logo">
-                <span class="flick">flick</span><span class="r">r</span>
-            </div>
-            <div class="header-search">
-                <input type="text" class="search-box" placeholder="Search photos, people, or groups" onkeypress="searchFlickr(event)">
-            </div>
-            <div class="header-nav">
-                <a href="#" onclick="navigate('explore')">Explore</a>
-                <a href="#" onclick="navigate('groups')">Groups</a>
-                <a href="#" onclick="navigate('contacts')">Contacts</a>
-            </div>
-            <button class="upload-btn" onclick="uploadPhoto()">Upload</button>
-        </div>
+<header class="header">
+  <div class="h-inner">
+    <div class="logo"><span class="pink">flick</span>r</div>
+    <div class="search"><input id="globalSearch" placeholder="Search photos, tags, or people..."></div>
+    <div class="h-nav">
+      <button class="active" data-view="photostream">Photostream</button>
+      <button data-view="albums">Albums</button>
+      <button data-view="favorites">Favorites</button>
     </div>
+    <button class="upload" id="openUpload">Upload</button>
+  </div>
+</header>
 
-    <div class="main-container">
-        <div class="user-header">
-            <div class="user-avatar">📷</div>
-            <div class="user-info">
-                <div class="user-name">PhotoEnthusiast2007</div>
-                <div class="user-bio">Capturing moments and sharing memories through photography</div>
-                <div class="user-stats">
-                    <div class="user-stat"><strong>1,247</strong> Photos</div>
-                    <div class="user-stat"><strong>532</strong> Contacts</div>
-                    <div class="user-stat"><strong>89</strong> Groups</div>
-                    <div class="user-stat"><strong>12.5k</strong> Views</div>
-                </div>
-            </div>
-        </div>
-
-        <div class="content-tabs">
-            <div class="content-tab active" onclick="switchTab('photostream')">Photostream</div>
-            <div class="content-tab" onclick="switchTab('sets')">Sets</div>
-            <div class="content-tab" onclick="switchTab('collections')">Collections</div>
-            <div class="content-tab" onclick="switchTab('galleries')">Galleries</div>
-            <div class="content-tab" onclick="switchTab('favorites')">Favorites</div>
-        </div>
-
-        <div class="content-area">
-            <div class="photo-grid">
-                <div class="photo-card" onclick="viewPhoto(1)">
-                    <div class="photo-thumbnail">🌅</div>
-                    <div class="photo-info">
-                        <div class="photo-title">Golden Hour Sunset</div>
-                        <div class="photo-meta">
-                            <div class="photo-stats">
-                                <span>❤️ 234</span>
-                                <span>💬 42</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="photo-card" onclick="viewPhoto(2)">
-                    <div class="photo-thumbnail">🏔️</div>
-                    <div class="photo-info">
-                        <div class="photo-title">Mountain Landscape</div>
-                        <div class="photo-meta">
-                            <div class="photo-stats">
-                                <span>❤️ 189</span>
-                                <span>💬 28</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="photo-card" onclick="viewPhoto(3)">
-                    <div class="photo-thumbnail">🌸</div>
-                    <div class="photo-info">
-                        <div class="photo-title">Spring Blossoms</div>
-                        <div class="photo-meta">
-                            <div class="photo-stats">
-                                <span>❤️ 312</span>
-                                <span>💬 56</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="photo-card" onclick="viewPhoto(4)">
-                    <div class="photo-thumbnail">🏙️</div>
-                    <div class="photo-info">
-                        <div class="photo-title">City Lights at Night</div>
-                        <div class="photo-meta">
-                            <div class="photo-stats">
-                                <span>❤️ 456</span>
-                                <span>💬 73</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="photo-card" onclick="viewPhoto(5)">
-                    <div class="photo-thumbnail">🌊</div>
-                    <div class="photo-info">
-                        <div class="photo-title">Ocean Waves</div>
-                        <div class="photo-meta">
-                            <div class="photo-stats">
-                                <span>❤️ 278</span>
-                                <span>💬 38</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="photo-card" onclick="viewPhoto(6)">
-                    <div class="photo-thumbnail">🌲</div>
-                    <div class="photo-info">
-                        <div class="photo-title">Forest Trail</div>
-                        <div class="photo-meta">
-                            <div class="photo-stats">
-                                <span>❤️ 201</span>
-                                <span>💬 31</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="photo-card" onclick="viewPhoto(7)">
-                    <div class="photo-thumbnail">🦋</div>
-                    <div class="photo-info">
-                        <div class="photo-title">Butterfly Macro</div>
-                        <div class="photo-meta">
-                            <div class="photo-stats">
-                                <span>❤️ 389</span>
-                                <span>💬 64</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="photo-card" onclick="viewPhoto(8)">
-                    <div class="photo-thumbnail">🌙</div>
-                    <div class="photo-info">
-                        <div class="photo-title">Moonlit Night</div>
-                        <div class="photo-meta">
-                            <div class="photo-stats">
-                                <span>❤️ 423</span>
-                                <span>💬 51</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="photo-card" onclick="viewPhoto(9)">
-                    <div class="photo-thumbnail">🏖️</div>
-                    <div class="photo-info">
-                        <div class="photo-title">Beach Paradise</div>
-                        <div class="photo-meta">
-                            <div class="photo-stats">
-                                <span>❤️ 567</span>
-                                <span>💬 89</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="photo-card" onclick="viewPhoto(10)">
-                    <div class="photo-thumbnail">🌺</div>
-                    <div class="photo-info">
-                        <div class="photo-title">Tropical Flower</div>
-                        <div class="photo-meta">
-                            <div class="photo-stats">
-                                <span>❤️ 345</span>
-                                <span>💬 47</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="photo-card" onclick="viewPhoto(11)">
-                    <div class="photo-thumbnail">🌈</div>
-                    <div class="photo-info">
-                        <div class="photo-title">Rainbow After Storm</div>
-                        <div class="photo-meta">
-                            <div class="photo-stats">
-                                <span>❤️ 512</span>
-                                <span>💬 76</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="photo-card" onclick="viewPhoto(12)">
-                    <div class="photo-thumbnail">⭐</div>
-                    <div class="photo-info">
-                        <div class="photo-title">Starry Sky</div>
-                        <div class="photo-meta">
-                            <div class="photo-stats">
-                                <span>❤️ 678</span>
-                                <span>💬 92</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+<div class="shell">
+  <div class="profile">
+    <div class="avatar">📷</div>
+    <div>
+      <div class="pname">PhotoEnthusiast2007</div>
+      <div class="pbio">Capturing moments, sharing memories, and overusing the word "bokeh".</div>
+      <div class="stats">
+        <div><b id="statPhotos">12</b>Photos</div>
+        <div><b id="statFavs">0</b>Favorites</div>
+        <div><b id="statComments">0</b>Comments</div>
+        <div><b id="statViews">12.5k</b>Views</div>
+      </div>
     </div>
+  </div>
+  <div class="main">
+    <div class="tabs">
+      <button class="active" data-view="photostream">Photostream</button>
+      <button data-view="albums">Albums</button>
+      <button data-view="favorites">Favorites</button>
+    </div>
+    <div class="content">
+      <div class="left">
+        <div class="toolbar">
+          <input id="filterInput" placeholder="Filter by title or #tag">
+          <select id="sortSel"><option value="new">Newest</option><option value="popular">Most liked</option><option value="views">Most viewed</option></select>
+          <span class="pill" id="viewLabel">Photostream</span>
+        </div>
+        <div class="grid" id="grid"></div>
+        <div class="empty" id="empty" style="display:none">No photos here. Try another filter or upload one.</div>
+      </div>
+      <aside class="side">
+        <div class="card">
+          <h3>Popular tags</h3>
+          <div id="tagCloud"></div>
+        </div>
+        <div class="card">
+          <h3>Albums</h3>
+          <div class="list" id="albumList"></div>
+        </div>
+        <div class="card">
+          <h3>Recent activity</h3>
+          <div class="list" id="activity"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
 
-    <script>
-        function navigate(section) {
-            alert(`Navigating to ${section}...`);
-        }
+<div class="modal" id="lightbox">
+  <div class="lightbox">
+    <div class="lb-media" id="lbMedia"><button class="close" id="closeLb">×</button><span id="lbEmoji">📷</span></div>
+    <div class="lb-body">
+      <h2 id="lbTitle"></h2>
+      <div class="sub" id="lbSub"></div>
+      <div class="lb-actions">
+        <button class="btn" id="prevPhoto">← Prev</button>
+        <button class="btn" id="nextPhoto">Next →</button>
+        <button class="btn pink" id="favBtn">♥ Favorite</button>
+      </div>
+      <div class="card" style="padding:12px;margin-bottom:12px"><b style="color:#0063dc;font-size:12px">Tags</b><div id="lbTags" style="margin-top:8px"></div></div>
+      <div><b style="color:#0063dc;font-size:13px">Comments</b><div id="comments"></div>
+        <div class="comment-box"><input id="commentInput" placeholder="Add a comment..."><button class="btn primary" id="addComment">Post</button></div>
+      </div>
+    </div>
+  </div>
+</div>
 
-        function searchFlickr(event) {
-            if (event.key === 'Enter') {
-                alert(`Searching for: ${event.target.value}`);
-            }
-        }
+<div class="modal" id="uploadModal">
+  <div class="lightbox" style="max-width:720px;grid-template-columns:1fr">
+    <div class="lb-body">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><h2 style="margin:0">Upload Photo</h2><button class="btn" id="closeUpload">Close</button></div>
+      <div class="upload-form">
+        <input id="upTitle" placeholder="Photo title">
+        <select id="upEmoji"><option value="🌅">🌅 Sunset</option><option value="🏙️">🏙️ City</option><option value="🌿">🌿 Nature</option><option value="🐈">🐈 Pet</option><option value="🚲">🚲 Street</option><option value="🍜">🍜 Food</option></select>
+        <select id="upAlbum"><option value="Travel">Travel</option><option value="Nature">Nature</option><option value="City Life">City Life</option><option value="Macro">Macro</option></select>
+        <input id="upTags" placeholder="tags: sunset, travel, summer">
+        <textarea id="upDesc" placeholder="Description"></textarea>
+        <button class="btn primary" id="publishUpload">Publish to Photostream</button>
+      </div>
+    </div>
+  </div>
+</div>
 
-        function uploadPhoto() {
-            alert('Opening photo uploader...\n\nSelect photos from your computer to share with the Flickr community!');
-        }
-
-        function switchTab(tab) {
-            document.querySelectorAll('.content-tab').forEach(t => t.classList.remove('active'));
-            event.target.classList.add('active');
-            alert(`Viewing ${tab}...`);
-        }
-
-        function viewPhoto(id) {
-            alert(`Opening photo #${id} in lightbox view...`);
-        }
-
-        function addFavorite(id) {
-            alert(`Photo #${id} added to favorites! ⭐`);
-        }
-
-        function addComment(id) {
-            const comment = prompt('Add a comment:');
-            if (comment) {
-                alert(`Comment added: "${comment}"`);
-            }
-        }
-    </script>
-
-<!-- back-to-museum -->
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+
+<script>
+const photos=[
+  {id:1,title:'Golden Hour Sunset',emoji:'🌅',album:'Travel',tags:['sunset','travel','golden'],likes:234,views:1200,fav:false,comments:[{who:'Maya',text:'That light is perfect!',time:'2d ago'}],desc:'Taken right before the sun dipped below the horizon.'},
+  {id:2,title:'Mountain Landscape',emoji:'🏔️',album:'Nature',tags:['mountain','nature','landscape'],likes:189,views:980,fav:false,comments:[{who:'Jon',text:'I can almost feel the cold air.',time:'3d ago'}],desc:'A quiet morning in the mountains.'},
+  {id:3,title:'Spring Blossoms',emoji:'🌸',album:'Nature',tags:['flowers','spring','macro'],likes:312,views:1500,fav:true,comments:[],desc:'Macro shot of blossoms in the park.'},
+  {id:4,title:'City Lights at Night',emoji:'🏙️',album:'City Life',tags:['city','night','lights'],likes:456,views:2400,fav:false,comments:[{who:'Alex',text:'Great long exposure!',time:'1d ago'}],desc:'Downtown after rain.'},
+  {id:5,title:'Ocean Waves',emoji:'🌊',album:'Travel',tags:['ocean','beach','water'],likes:278,views:1100,fav:false,comments:[],desc:'Long exposure experiment by the shore.'},
+  {id:6,title:'Forest Trail',emoji:'🌲',album:'Nature',tags:['forest','trail','green'],likes:201,views:860,fav:false,comments:[],desc:'A path that looked better in real life, but still nice.'},
+  {id:7,title:'Butterfly Macro',emoji:'🦋',album:'Macro',tags:['macro','butterfly','nature'],likes:389,views:1700,fav:false,comments:[],desc:'Patience and a very cooperative butterfly.'},
+  {id:8,title:'Moonlit Night',emoji:'🌙',album:'Nature',tags:['moon','night','sky'],likes:423,views:2100,fav:false,comments:[],desc:'Shot on a tripod with a timer.'},
+  {id:9,title:'Beach Paradise',emoji:'🏖️',album:'Travel',tags:['beach','travel','summer'],likes:567,views:3000,fav:false,comments:[],desc:'Postcard vibes.'},
+  {id:10,title:'Tropical Flower',emoji:'🌺',album:'Macro',tags:['flower','macro','tropical'],likes:345,views:1330,fav:false,comments:[],desc:'Color contrast straight from nature.'},
+  {id:11,title:'Rainbow After Storm',emoji:'🌈',album:'Nature',tags:['rainbow','storm','sky'],likes:512,views:2800,fav:false,comments:[],desc:'Worth getting soaked for.'},
+  {id:12,title:'Starry Sky',emoji:'⭐',album:'Nature',tags:['stars','night','sky'],likes:678,views:3500,fav:false,comments:[],desc:'No light pollution, just stars.'}
+];
+let view='photostream', currentId=null, activity=['<b>Maya</b> commented on Golden Hour Sunset','<b>Jon</b> favorited Mountain Landscape','You joined <b>Nature Lovers</b> group'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+function visible(){let list=[...photos]; const q=$('filterInput').value.trim().toLowerCase(); if(q){list=list.filter(p=>[p.title,p.album,p.desc,...p.tags].join(' ').toLowerCase().includes(q.replace(/^#/,'')));}
+  if(view==='favorites') list=list.filter(p=>p.fav);
+  if(view==='albums'){} // show all grouped by album filter through sort/search
+  const sort=$('sortSel').value; if(sort==='popular') list.sort((a,b)=>b.likes-a.likes); if(sort==='views') list.sort((a,b)=>b.views-a.views); if(sort==='new') list.sort((a,b)=>b.id-a.id);
+  return list;
+}
+function renderStats(){ $('statPhotos').textContent=photos.length; $('statFavs').textContent=photos.filter(p=>p.fav).length; $('statComments').textContent=photos.reduce((a,p)=>a+p.comments.length,0); }
+function renderTags(){const counts={}; photos.forEach(p=>p.tags.forEach(t=>counts[t]=(counts[t]||0)+1)); $('tagCloud').innerHTML=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,12).map(([t])=>`<span class="tag" data-tag="${t}">#${t}</span>`).join(''); $('tagCloud').querySelectorAll('.tag').forEach(t=>t.onclick=()=>{$('filterInput').value='#'+t.dataset.tag; render();});}
+function renderAlbums(){const counts={}; photos.forEach(p=>counts[p.album]=(counts[p.album]||0)+1); $('albumList').innerHTML=Object.entries(counts).map(([a,c])=>`<div class="item"><b>${esc(a)}</b><br>${c} photos</div>`).join('');}
+function renderActivity(){$('activity').innerHTML=activity.slice(0,5).map(a=>`<div class="item">${a}</div>`).join('');}
+function render(){renderStats(); renderTags(); renderAlbums(); renderActivity(); const list=visible(); $('viewLabel').textContent=view==='photostream'?'Photostream':view==='albums'?'Albums': 'Favorites'; $('grid').innerHTML=list.map(p=>`<div class="photo" data-id="${p.id}"><div class="thumb" style="background:linear-gradient(135deg,${colorFor(p.id)})"><span class="badge">${esc(p.album)}</span>${p.emoji}</div><div class="info"><div class="title">${esc(p.title)}</div><div class="meta"><span>❤️ ${p.likes} · 💬 ${p.comments.length}</span><span>${p.views.toLocaleString()} views</span></div></div></div>`).join(''); $('empty').style.display=list.length?'none':'block'; $('grid').querySelectorAll('.photo').forEach(el=>el.onclick=()=>openLightbox(+el.dataset.id)); }
+function colorFor(id){const pairs=[['#667eea','#764ba2'],['#f093fb','#f5576c'],['#4facfe','#00f2fe'],['#43e97b','#38f9d7'],['#fa709a','#fee140'],['#30cfd0','#330867']]; const p=pairs[id%pairs.length]; return p[0]+','+p[1];}
+function openLightbox(id){currentId=id; const p=photos.find(x=>x.id===id); if(!p) return; p.views++; $('lbEmoji').textContent=p.emoji; $('lbMedia').style.background=`linear-gradient(135deg,${colorFor(p.id)})`; $('lbTitle').textContent=p.title; $('lbSub').textContent=`${p.album} · ${p.views.toLocaleString()} views · ❤️ ${p.likes} · ${p.desc}`; $('favBtn').textContent=p.fav?'★ Favorited':'♥ Favorite'; $('lbTags').innerHTML=p.tags.map(t=>`<span class="tag" data-tag="${t}">#${t}</span>`).join(''); $('lbTags').querySelectorAll('.tag').forEach(t=>t.onclick=()=>{closeLightbox(); $('filterInput').value='#'+t.dataset.tag; render();}); renderComments(p); $('lightbox').classList.add('show'); renderStats(); }
+function renderComments(p){$('comments').innerHTML=p.comments.length?p.comments.map(c=>`<div class="comment"><span class="who">${esc(c.who)}</span><span class="time">${esc(c.time)}</span><div>${esc(c.text)}</div></div>`).join(''):'<div class="comment" style="color:#777">No comments yet. Be the first.</div>';}
+function closeLightbox(){$('lightbox').classList.remove('show');}
+$('closeLb').onclick=closeLightbox; $('lightbox').addEventListener('click',e=>{if(e.target.id==='lightbox') closeLightbox();});
+$('prevPhoto').onclick=()=>{const list=visible(); const idx=list.findIndex(p=>p.id===currentId); if(idx>0) openLightbox(list[idx-1].id);};
+$('nextPhoto').onclick=()=>{const list=visible(); const idx=list.findIndex(p=>p.id===currentId); if(idx>=0 && idx<list.length-1) openLightbox(list[idx+1].id);};
+$('favBtn').onclick=()=>{const p=photos.find(x=>x.id===currentId); if(!p) return; p.fav=!p.fav; p.likes+=p.fav?1:-1; activity.unshift(`You ${p.fav?'favorited':'unfavorited'} <b>${esc(p.title)}</b>`); openLightbox(p.id); render();};
+$('addComment').onclick=()=>{const p=photos.find(x=>x.id===currentId); const text=$('commentInput').value.trim(); if(!p||!text) return; p.comments.push({who:'You',text,time:'just now'}); $('commentInput').value=''; activity.unshift(`You commented on <b>${esc(p.title)}</b>`); openLightbox(p.id); render();};
+$('commentInput').addEventListener('keydown',e=>{if(e.key==='Enter') $('addComment').click();});
+
+function setView(v){view=v; document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v)); render();}
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view));
+$('filterInput').oninput=render; $('globalSearch').addEventListener('input',e=>{$('filterInput').value=e.target.value; render();}); $('sortSel').onchange=render;
+
+$('openUpload').onclick=()=>$('uploadModal').classList.add('show');
+$('closeUpload').onclick=()=>$('uploadModal').classList.remove('show');
+$('uploadModal').addEventListener('click',e=>{if(e.target.id==='uploadModal') $('uploadModal').classList.remove('show');});
+$('publishUpload').onclick=()=>{const title=$('upTitle').value.trim(); if(!title){$('upTitle').focus(); return;} const tags=$('upTags').value.split(',').map(t=>t.trim().replace(/^#/,'')).filter(Boolean); const p={id:Math.max(...photos.map(p=>p.id))+1,title,emoji:$('upEmoji').value,album:$('upAlbum').value,tags:tags.length?tags:['new'],likes:0,views:1,fav:false,comments:[],desc:$('upDesc').value.trim()||'Fresh upload to the photostream.'}; photos.unshift(p); activity.unshift(`You uploaded <b>${esc(p.title)}</b>`); $('upTitle').value=''; $('upTags').value=''; $('upDesc').value=''; $('uploadModal').classList.remove('show'); setView('photostream'); openLightbox(p.id); };
+
+render();
+</script>
 </body>
 </html>

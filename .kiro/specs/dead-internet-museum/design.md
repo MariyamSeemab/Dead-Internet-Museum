@@ -74,20 +74,16 @@ interface ExhibitManifest {
 
 ## Exhibit integrity check: `scripts/validate-exhibits.mjs`
 
-Node script with no dependencies, so it runs in CI and in Kiro hooks.
+Node script with no dependencies, so it runs in CI and from npm scripts.
 
-1. Read `src/main.ts` as text and extract:
-   - `customExhibitFolders` pairs (`'NN.ext': 'folder'`);
-   - every object literal with an `id:` and `yearsActive:` (manifests), plus the summary, `whyItDied` and `whatReplacedIt` strings;
-   - the key of each `exhibitMap` entry.
-2. Read `public/metadata.json`; for each file apply the same legacy-key rule as `legacyArtworkKey()` and require a folder.
-3. Require `public/exhibits/<folder>/entry.html` for every referenced folder.
-4. For each `exhibitMap` key also present in `customExhibitFolders`, require `id === folder`.
-5. Require `yearsActive[0] ≤ yearsActive[1] ≤ 2026` and no "Coming soon" text.
-6. Warn about folders in `public/exhibits/` that nothing references.
-7. Print a summary; `process.exit(1)` on any error.
+1. Read `src/main.ts` as text and extract the `customExhibitFolders` mapping.
+2. Read `public/metadata.json` and apply the app's legacy-key lookup to each painting.
+3. For explicitly mapped paintings, require `public/exhibits/<folder>/entry.html`. Unmapped paintings are permitted to use the `auto-exhibit.html` fallback and produce a warning instead of an error.
+4. Scan standalone exhibit `manifest.json` files for placeholder text and invalid `yearsActive` ranges.
+5. Warn about exhibit folders in `public/exhibits/` that nothing references.
+6. Print a summary; `process.exit(1)` on any error.
 
-Parsing `main.ts` as text keeps the manifests in one place for the app, at the cost of relying on the existing literal formatting. The check fails loudly if it finds no mappings, so a format change cannot pass silently.
+The current check does not parse the manifest objects embedded in `src/main.ts`, verify their IDs against folders, or validate every Requirement 6 rule. Those content checks remain a separate quality task. The mapping parser relies on the existing literal format and warns if it cannot find the mapping.
 
 ## Build pipeline
 

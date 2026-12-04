@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Snapchat Stories Origin (2013)</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#000;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:16px}
+.device{width:min(375px,100%);height:680px;background:#fff;border-radius:30px;overflow:hidden;box-shadow:0 20px 60px rgba(255,255,255,.12);position:relative}
+.screen{position:absolute;inset:0;display:none;flex-direction:column}.screen.on{display:flex}
+.camera-view{flex:1;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);position:relative;display:flex;align-items:center;justify-content:center;font-size:88px;overflow:hidden}
+.top-bar{position:absolute;top:18px;left:0;right:0;padding:0 16px;display:flex;justify-content:space-between;align-items:center;z-index:10}
+.ghost-logo{width:40px;height:40px;background:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.top-actions{display:flex;gap:10px}.top-btn{width:38px;height:38px;background:rgba(0,0,0,.28);border-radius:50%;border:none;color:#fff;font-size:18px;cursor:pointer;backdrop-filter:blur(10px)}
+.stories-row{position:absolute;top:74px;left:0;right:0;padding:0 12px;display:flex;gap:12px;overflow-x:auto;z-index:10}.stories-row::-webkit-scrollbar{display:none}
+.story-item{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;flex-shrink:0}
+.story-avatar{width:58px;height:58px;border-radius:50%;background:#fff;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;font-size:24px;position:relative}
+.story-avatar.has-story{border-color:#fffc00;border-width:4px}.story-avatar.my-story{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff}
+.story-name{font-size:10px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5);font-weight:600;max-width:60px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.add-badge{position:absolute;bottom:-2px;right:-2px;width:20px;height:20px;background:#0eadff;border-radius:50%;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff}
+.caption{position:absolute;left:16px;right:16px;bottom:120px;color:#fff;font-size:24px;font-weight:700;text-align:center;text-shadow:0 2px 8px rgba(0,0,0,.5);padding:8px;word-break:break-word}
+.capture-controls{position:absolute;bottom:24px;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:14px;z-index:10}
+.capture-btn{width:72px;height:72px;border-radius:50%;background:#fff;border:5px solid rgba(255,255,255,.35);cursor:pointer}
+.bottom-actions{display:flex;gap:28px}.bottom-btn{width:40px;height:40px;background:rgba(0,0,0,.28);border-radius:50%;border:none;color:#fff;font-size:20px;cursor:pointer;backdrop-filter:blur(10px)}
+.filter-pill{position:absolute;bottom:112px;right:14px;background:rgba(0,0,0,.35);color:#fff;padding:6px 10px;border-radius:999px;font-size:11px;cursor:pointer}
+.compose{position:absolute;left:12px;right:12px;bottom:108px;background:rgba(0,0,0,.35);padding:8px;border-radius:10px;display:flex;gap:6px;z-index:10}
+.compose input{flex:1;padding:8px;border:none;border-radius:8px;font-size:13px}.compose button{padding:8px 10px;border:none;border-radius:8px;background:#fffc00;font-weight:700;cursor:pointer}
+.nav{height:56px;border-top:1px solid #eee;display:flex;background:#fff}.nav button{flex:1;border:none;background:#fff;font-size:20px;cursor:pointer;position:relative}.nav button.on{background:#fafafa}
+.nav .badge{position:absolute;top:8px;right:28%;background:#0eadff;color:#fff;font-size:10px;padding:1px 5px;border-radius:999px}
+.list-screen{flex:1;overflow:auto;background:#fff}.list-head{padding:16px;font-size:22px;font-weight:700;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center}
+.item{padding:12px 16px;border-bottom:1px solid #f1f1f1;display:flex;gap:10px;align-items:center;cursor:pointer}.item:hover{background:#fafafa}
+.av{width:44px;height:44px;border-radius:50%;background:#eee;display:flex;align-items:center;justify-content:center;font-size:20px}
+.meta{flex:1;min-width:0}.meta b{display:block;font-size:14px;color:#111}.meta span{font-size:12px;color:#777}
+.pill{padding:6px 10px;border-radius:999px;border:none;background:#fffc00;font-weight:700;cursor:pointer;font-size:12px}.pill.gray{background:#eee}
+.chat-log{flex:1;overflow:auto;padding:12px;background:#f7f7f7}.bubble{max-width:75%;padding:8px 10px;border-radius:12px;margin-bottom:8px;font-size:13px;line-height:1.4}.bubble.me{margin-left:auto;background:#0eadff;color:#fff}.bubble.them{background:#fff;border:1px solid #eee}
+.chat-input{padding:10px;border-top:1px solid #eee;display:flex;gap:8px;background:#fff}.chat-input input{flex:1;padding:10px;border:1px solid #ddd;border-radius:20px}.chat-input button{padding:10px 14px;border:none;border-radius:20px;background:#fffc00;font-weight:700;cursor:pointer}
+.story-viewer{position:absolute;inset:0;background:#000;display:none;z-index:100}.story-viewer.on{display:block}
+.story-content{width:100%;height:100%;position:relative;display:flex;align-items:center;justify-content:center;font-size:72px}
+.story-header{position:absolute;top:16px;left:0;right:0;padding:0 14px;z-index:10}
+.story-progress{display:flex;gap:4px;margin-bottom:10px}.progress-bar{flex:1;height:3px;background:rgba(255,255,255,.3);border-radius:2px;overflow:hidden}.progress-fill{height:100%;background:#fff;width:0%}
+.story-user{display:flex;align-items:center;gap:10px;color:#fff}.story-user-avatar{width:34px;height:34px;border-radius:50%;background:#fff;color:#333;display:flex;align-items:center;justify-content:center;font-size:16px}
+.story-user-info{flex:1}.story-username{font-size:14px;font-weight:600}.story-time{font-size:11px;opacity:.8}
+.story-close{background:none;border:none;color:#fff;font-size:28px;cursor:pointer}
+.story-text{position:absolute;left:16px;right:16px;bottom:90px;color:#fff;font-size:30px;font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,.6);text-align:center;word-break:break-word}
+.story-nav{position:absolute;top:0;bottom:0;width:50%}.story-nav.prev{left:0}.story-nav.next{right:0}
+.story-reply{position:absolute;left:12px;right:12px;bottom:18px;display:flex;gap:8px}.story-reply input{flex:1;padding:10px;border:none;border-radius:20px}.story-reply button{padding:10px 12px;border:none;border-radius:20px;background:#fffc00;font-weight:700}
+.toast{position:absolute;left:50%;bottom:72px;transform:translateX(-50%);background:rgba(0,0,0,.85);color:#fff;padding:10px 14px;border-radius:20px;font-size:12px;display:none;z-index:120}.toast.show{display:block}
+.small{font-size:12px;color:#777;padding:0 16px 12px}
+</style>
+</head>
+<body>
+<div class="device">
+  <div class="screen on" id="screen-camera">
+    <div class="camera-view" id="cameraView">
+      <span id="cameraIcon">📸</span>
+      <div class="top-bar">
+        <div class="ghost-logo">👻</div>
+        <div class="top-actions">
+          <button class="top-btn" onclick="cycleFilter()" title="Filter">⚡</button>
+          <button class="top-btn" onclick="openScreen('friends')" title="Friends">🔍</button>
+        </div>
+      </div>
+      <div class="stories-row" id="storiesRow"></div>
+      <div class="caption" id="captionPreview"></div>
+      <div class="filter-pill" id="filterName" onclick="cycleFilter()">Filter: Normal</div>
+      <div class="compose"><input id="captionInput" placeholder="Add a caption..." maxlength="50" oninput="$('captionPreview').textContent=this.value"><button onclick="postStory()">Add to Story</button></div>
+      <div class="capture-controls">
+        <div class="bottom-actions">
+          <button class="bottom-btn" onclick="openScreen('chat')">💬</button>
+          <button class="capture-btn" onclick="takeSnap()"></button>
+          <button class="bottom-btn" onclick="openScreen('stories')">📂</button>
+        </div>
+      </div>
+    </div>
+    <div class="nav">
+      <button class="on" onclick="openScreen('camera')">📷</button>
+      <button onclick="openScreen('chat')">💬<span class="badge" id="chatBadge">2</span></button>
+      <button onclick="openScreen('stories')">📖</button>
+      <button onclick="openScreen('friends')">👥</button>
+    </div>
+  </div>
+
+  <div class="screen" id="screen-chat">
+    <div class="list-head">Chat <button class="pill gray" onclick="openScreen('camera')">Camera</button></div>
+    <div class="list-screen" id="chatList"></div>
+    <div class="nav">
+      <button onclick="openScreen('camera')">📷</button>
+      <button class="on" onclick="openScreen('chat')">💬</button>
+      <button onclick="openScreen('stories')">📖</button>
+      <button onclick="openScreen('friends')">👥</button>
+    </div>
+  </div>
+
+  <div class="screen" id="screen-thread">
+    <div class="list-head"><button class="pill gray" onclick="openScreen('chat')">Back</button><span id="threadName">Chat</span><span></span></div>
+    <div class="chat-log" id="chatLog"></div>
+    <div class="chat-input"><input id="chatMsg" placeholder="Send a chat" onkeydown="if(event.key==='Enter')sendChat()"><button onclick="sendChat()">Send</button></div>
+  </div>
+
+  <div class="screen" id="screen-stories">
+    <div class="list-head">Stories <button class="pill gray" onclick="openScreen('camera')">Camera</button></div>
+    <div class="small">Stories disappear after 24 hours. Tap to watch.</div>
+    <div class="list-screen" id="storyList"></div>
+    <div class="nav">
+      <button onclick="openScreen('camera')">📷</button>
+      <button onclick="openScreen('chat')">💬</button>
+      <button class="on" onclick="openScreen('stories')">📖</button>
+      <button onclick="openScreen('friends')">👥</button>
+    </div>
+  </div>
+
+  <div class="screen" id="screen-friends">
+    <div class="list-head">Friends <button class="pill gray" onclick="openScreen('camera')">Camera</button></div>
+    <div class="small">Add friends to send snaps and see stories.</div>
+    <div class="list-screen" id="friendList"></div>
+    <div class="nav">
+      <button onclick="openScreen('camera')">📷</button>
+      <button onclick="openScreen('chat')">💬</button>
+      <button onclick="openScreen('stories')">📖</button>
+      <button class="on" onclick="openScreen('friends')">👥</button>
+    </div>
+  </div>
+
+  <div class="story-viewer" id="storyViewer">
+    <div class="story-content" id="storyContent">
+      <span id="storyEmoji">📸</span>
+      <div class="story-text" id="storyText"></div>
+    </div>
+    <div class="story-header">
+      <div class="story-progress" id="storyProgress"></div>
+      <div class="story-user">
+        <div class="story-user-avatar" id="storyAvatar">📸</div>
+        <div class="story-user-info"><div class="story-username" id="storyUsername">Story</div><div class="story-time" id="storyTime">just now</div></div>
+        <button class="story-close" onclick="closeStory()">×</button>
+      </div>
+    </div>
+    <div class="story-nav prev" onclick="prevStory()"></div>
+    <div class="story-nav next" onclick="nextStory()"></div>
+    <div class="story-reply"><input id="storyReply" placeholder="Send a reply..." onkeydown="if(event.key==='Enter')replyStory()"><button onclick="replyStory()">Send</button></div>
+  </div>
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const FILTERS=[{name:'Normal',bg:'linear-gradient(135deg,#667eea 0%,#764ba2 100%)',emoji:'📸'},{name:'Warm',bg:'linear-gradient(135deg,#f6d365 0%,#fda085 100%)',emoji:'🌅'},{name:'Cool',bg:'linear-gradient(135deg,#4facfe 0%,#00f2fe 100%)',emoji:'❄️'},{name:'Party',bg:'linear-gradient(135deg,#f093fb 0%,#f5576c 100%)',emoji:'🎉'}];
+let filter=0;
+const friends=[
+  {id:'me',name:'My Story',av:'🙂',added:true,hasStory:false,story:[]},
+  {id:'s1',name:'Sarah',av:'📸',added:true,hasStory:true,story:[{emoji:'📸',bg:'linear-gradient(135deg,#f093fb 0%,#f5576c 100%)',text:'Coffee time ☕',time:'2h ago'}]},
+  {id:'s2',name:'Mike',av:'🎉',added:true,hasStory:true,story:[{emoji:'🎉',bg:'linear-gradient(135deg,#4facfe 0%,#00f2fe 100%)',text:'Party tonight! 🎊',time:'4h ago'}]},
+  {id:'s3',name:'Emily',av:'🌟',added:true,hasStory:true,story:[{emoji:'🌟',bg:'linear-gradient(135deg,#43e97b 0%,#38f9d7 100%)',text:'Best day ever!',time:'6h ago'}]},
+  {id:'s4',name:'David',av:'🎵',added:false,hasStory:true,story:[{emoji:'🎵',bg:'linear-gradient(135deg,#fa709a 0%,#fee140 100%)',text:'Concert vibes 🎸',time:'8h ago'}]},
+  {id:'s5',name:'Lisa',av:'☕',added:false,hasStory:false,story:[]}
+];
+const chats={
+  s1:[{from:'them',text:'Did you see my story?'},{from:'me',text:'Yes! looks fun'}],
+  s2:[{from:'them',text:'You coming tonight?'}]
+};
+let currentThread='s1', storyQueue=[], storyIndex=0, storyTimer=null, storyProgress=0;
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1800);}
+function openScreen(name){['camera','chat','stories','friends','thread'].forEach(s=>$('screen-'+s).classList.toggle('on',s===name)); if(name==='chat')renderChats(); if(name==='stories')renderStories(); if(name==='friends')renderFriends(); if(name==='camera')renderStoriesRow();}
+function cycleFilter(){filter=(filter+1)%FILTERS.length; const f=FILTERS[filter]; $('cameraView').style.background=f.bg; $('cameraIcon').textContent=f.emoji; $('filterName').textContent='Filter: '+f.name;}
+function takeSnap(){const f=FILTERS[filter]; $('cameraView').style.background=f.bg; $('cameraIcon').textContent=f.emoji; toast('Snap captured. Add a caption and post to your Story!');}
+function postStory(){const text=$('captionInput').value.trim(); const f=FILTERS[filter]; const me=friends.find(x=>x.id==='me'); me.story.unshift({emoji:f.emoji,bg:f.bg,text:text||'My snap',time:'just now'}); me.hasStory=true; $('captionInput').value=''; $('captionPreview').textContent=''; renderStoriesRow(); renderStories(); toast('Added to My Story (disappears in 24h).');}
+function renderStoriesRow(){ $('storiesRow').innerHTML=friends.filter(f=>f.id==='me'||f.added).map(f=>`<div class="story-item" onclick="${f.id==='me'?'postStoryPrompt()':`openFriendStory('${f.id}')`}"><div class="story-avatar ${f.id==='me'?'my-story':''} ${f.hasStory?'has-story':''}"><span>${f.id==='me'?'Me':f.av}</span>${f.id==='me'?'<div class="add-badge">+</div>':''}</div><div class="story-name">${f.id==='me'?'My Story':f.name}</div></div>`).join('');}
+function postStoryPrompt(){toast('Take a snap, write a caption, then tap Add to Story.');}
+function renderChats(){ $('chatList').innerHTML=friends.filter(f=>f.added&&f.id!=='me').map(f=>{const c=chats[f.id]||[]; const last=c[c.length-1]; return `<div class="item" onclick="openThread('${f.id}')"><div class="av">${f.av}</div><div class="meta"><b>${f.name}</b><span>${last?(last.from==='me'?'You: ':'')+last.text:'Tap to start chatting'}</span></div><span style="font-size:12px;color:#999">›</span></div>`;}).join(''); $('chatBadge').style.display='none';}
+function openThread(id){currentThread=id; const f=friends.find(x=>x.id===id); $('threadName').textContent=f.name; renderThread(); openScreen('thread');}
+function renderThread(){const log=chats[currentThread]||[]; $('chatLog').innerHTML=log.map(m=>`<div class="bubble ${m.from==='me'?'me':'them'}">${esc(m.text)}</div>`).join('') || '<div style="color:#777;font-size:12px;text-align:center;padding:20px">No messages yet. Say hi.</div>'; $('chatLog').scrollTop=$('chatLog').scrollHeight;}
+function sendChat(){const inp=$('chatMsg'); const text=inp.value.trim(); if(!text)return; (chats[currentThread]=chats[currentThread]||[]).push({from:'me',text}); inp.value=''; renderThread(); setTimeout(()=>{(chats[currentThread]=chats[currentThread]||[]).push({from:'them',text:randReply()}); if($('screen-thread').classList.contains('on')) renderThread(); else {$('chatBadge').style.display='block'; renderChats();}},900);}
+function randReply(){return ['lol','no way 😭','send me a snap','that\'s wild','on my way!'][Math.floor(Math.random()*5)];}
+function renderStories(){ $('storyList').innerHTML=friends.filter(f=>f.added || f.hasStory).map(f=>`<div class="item" onclick="openFriendStory('${f.id}')"><div class="av" style="border:${f.hasStory?'3px solid #fffc00':'2px solid #eee'}">${f.av}</div><div class="meta"><b>${f.name}</b><span>${f.hasStory?f.story.length+' snap'+(f.story.length>1?'s':'')+' • '+f.story[0].time:'No story'}</span></div>${f.hasStory?'<button class="pill">View</button>':''}</div>`).join('');}
+function renderFriends(){ $('friendList').innerHTML=friends.filter(f=>f.id!=='me').map(f=>`<div class="item"><div class="av">${f.av}</div><div class="meta"><b>${f.name}</b><span>${f.added?'Added':'Tap add to follow stories'}</span></div><button class="pill ${f.added?'gray':''}" onclick="toggleFriend('${f.id}',event)">${f.added?'Remove':'Add'}</button></div>`).join('');}
+function toggleFriend(id,e){e.stopPropagation(); const f=friends.find(x=>x.id===id); f.added=!f.added; renderFriends(); renderStoriesRow(); renderChats(); toast(f.added?`Added ${f.name}.`:`Removed ${f.name}.`);}
+function openFriendStory(id){const f=friends.find(x=>x.id===id); if(!f.hasStory||!f.story.length){toast(f.name+' has no story right now.'); return;} storyQueue=f.story.map(s=>({...s,name:f.name,av:f.av})); storyIndex=0; $('storyViewer').classList.add('on'); showStory();}
+function showStory(){clearInterval(storyTimer); const s=storyQueue[storyIndex]; if(!s){closeStory();return;} $('storyContent').style.background=s.bg; $('storyEmoji').textContent=s.emoji; $('storyText').textContent=s.text; $('storyAvatar').textContent=s.av; $('storyUsername').textContent=s.name; $('storyTime').textContent=s.time; $('storyProgress').innerHTML=storyQueue.map((_,i)=>`<div class="progress-bar"><div class="progress-fill" style="width:${i<storyIndex?100:i>storyIndex?0:0}%" id="pf-${i}"></div></div>`).join(''); storyProgress=0; storyTimer=setInterval(()=>{storyProgress+=2; const pf=$('pf-'+storyIndex); if(pf) pf.style.width=Math.min(100,storyProgress)+'%'; if(storyProgress>=100) nextStory();},80);}
+function nextStory(){if(storyIndex<storyQueue.length-1){storyIndex++; showStory();} else closeStory();}
+function prevStory(){if(storyIndex>0){storyIndex--; showStory();}}
+function closeStory(){clearInterval(storyTimer); $('storyViewer').classList.remove('on');}
+function replyStory(){const inp=$('storyReply'); const txt=inp.value.trim(); if(!txt)return; inp.value=''; const name=$('storyUsername').textContent; const f=friends.find(x=>x.name===name); if(f){(chats[f.id]=chats[f.id]||[]).push({from:'me',text:'Reply to story: '+txt}); $('chatBadge').style.display='block';} toast('Reply sent to '+name+'.');}
+function esc(s){return String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+renderStoriesRow(); renderChats(); renderStories(); renderFriends();
+</script>
+
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

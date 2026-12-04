@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Twitter Spaces (2020-2023)</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:linear-gradient(to bottom,#7856ff 0%,#120b2a 45%,#000 100%);min-height:100vh;color:#fff;padding:20px 14px 40px}
+.app{max-width:980px;margin:0 auto;display:grid;grid-template-columns:280px 1fr;gap:16px}
+.sidebar,.stage{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:24px;backdrop-filter:blur(12px);overflow:hidden}
+.sidebar{padding:18px;align-self:start}
+.brand{font-size:13px;font-weight:700;letter-spacing:.08em;color:#d7ccff;text-transform:uppercase;margin-bottom:14px}
+.room{width:100%;text-align:left;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#fff;padding:12px;border-radius:14px;margin-bottom:10px;cursor:pointer}
+.room.active,.room:hover{background:rgba(120,86,255,.35);border-color:rgba(191,173,255,.7)}
+.room .t{display:block;font-weight:700;font-size:14px;margin-bottom:4px}.room .m{font-size:12px;color:#d6d0ea}
+.stats{margin-top:14px;padding:14px;background:rgba(0,0,0,.2);border-radius:14px;font-size:13px;line-height:1.7;color:#ddd6ff}
+.stats strong{color:#fff}
+.stage{padding:22px;position:relative}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:18px}
+.live{display:inline-flex;align-items:center;gap:8px;background:rgba(255,77,109,.18);color:#ffd9df;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700;margin-bottom:10px}
+.dot{width:8px;height:8px;border-radius:50%;background:#ff5d7a;box-shadow:0 0 0 4px rgba(255,93,122,.18);animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.1;margin-bottom:8px}.sub{color:#d8d2ef;font-size:14px;line-height:1.5}
+.pill{background:rgba(255,255,255,.08);padding:10px 12px;border-radius:14px;font-size:13px;min-width:120px;text-align:center}
+.pill b{display:block;font-size:20px;margin-bottom:2px}
+.speakers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0}
+.speaker{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:14px 10px;text-align:center;position:relative}
+.avatar{width:74px;height:74px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:34px;background:linear-gradient(135deg,#fff,#d8ccff);color:#28184f;border:4px solid transparent}
+.speaker.talking .avatar{border-color:#9d87ff;box-shadow:0 0 0 6px rgba(157,135,255,.18)}
+.speaker .name{font-size:13px;font-weight:700}.speaker .role{font-size:11px;color:#cbc3e6;margin-top:3px}
+.badge{position:absolute;top:10px;right:10px;font-size:10px;background:#2fda88;color:#082314;padding:3px 7px;border-radius:999px;font-weight:700}
+.panel-grid{display:grid;grid-template-columns:1fr 320px;gap:14px}
+.card{background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:14px}
+.card h2{font-size:14px;margin-bottom:10px;color:#efeaff}
+.feed{height:250px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding-right:4px}
+.msg{padding:10px 11px;border-radius:12px;background:rgba(255,255,255,.06);font-size:13px;line-height:1.45}
+.msg .who{font-weight:700;color:#d9ceff;margin-right:6px}.msg.sys{color:#d8d2ef;background:rgba(120,86,255,.14)}
+.react-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.react-row button,.controls button,.send-row button{border:0;border-radius:999px;cursor:pointer;font-weight:700}
+.react-row button{background:rgba(255,255,255,.1);color:#fff;padding:8px 12px;font-size:13px}
+.react-row button:hover,.controls button:hover,.send-row button:hover{filter:brightness(1.08)}
+.send-row{display:flex;gap:8px;margin-top:10px}
+.send-row input{flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:#fff;padding:11px 12px;border-radius:12px;font-size:14px}
+.send-row input::placeholder{color:#bdb3d8}
+.send-row button{background:#7856ff;color:#fff;padding:0 16px}
+.requests{display:flex;flex-direction:column;gap:8px;max-height:250px;overflow:auto}
+.req{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;background:rgba(255,255,255,.05);border-radius:12px;font-size:13px}
+.req small{display:block;color:#cfc6e8;margin-top:2px}
+.req button{background:#2fda88;color:#082314;padding:7px 10px;font-size:12px}
+.req button:disabled{opacity:.45;cursor:default}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.controls button{padding:12px 16px;font-size:14px;background:#fff;color:#1b1238}
+.controls button.secondary{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.14)}
+.controls button.danger{background:#ff4d6d;color:#fff}
+.controls button.active{background:#2fda88;color:#082314}
+.note{margin-top:12px;font-size:12px;color:#cfc6e8;min-height:18px}
+@media (max-width:900px){.app{grid-template-columns:1fr}.panel-grid{grid-template-columns:1fr}.sidebar{order:2}}
+@media (max-width:560px){.speakers{grid-template-columns:repeat(2,minmax(0,1fr))}.stage,.sidebar{padding:16px}body{padding-top:64px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">Spaces Lobby</div>
+    <button class="room active" data-room="future"><span class="t">The Future of Social Media</span><span class="m">Tech • Live debate</span></button>
+    <button class="room" data-room="music"><span class="t">Late Night Music Lounge</span><span class="m">Chill • Listening party</span></button>
+    <button class="room" data-room="founders"><span class="t">Founders After Dark</span><span class="m">Startup stories • Q&A</span></button>
+    <div class="stats">
+      <div><strong id="statListeners">1,247</strong> listening</div>
+      <div><strong id="statSpeakers">3</strong> speakers on stage</div>
+      <div><strong id="statRequests">2</strong> open requests</div>
+      <div style="margin-top:8px;color:#cfc6e8">Tip: request the mic, react, or hop between rooms.</div>
+    </div>
+  </aside>
+
+  <main class="stage">
+    <div class="top">
+      <div>
+        <div class="live"><span class="dot"></span> LIVE SPACE</div>
+        <h1 id="roomTitle">The Future of Social Media</h1>
+        <p class="sub" id="roomDesc">A live audio hangout where hosts, speakers, and listeners shape the conversation in real time.</p>
+      </div>
+      <div class="pill"><b id="listenerCount">1,247</b>listeners</div>
+    </div>
+
+    <section class="speakers" id="speakers"></section>
+
+    <div class="panel-grid">
+      <section class="card">
+        <h2>Live Chat & Reactions</h2>
+        <div class="feed" id="feed" aria-live="polite"></div>
+        <div class="react-row">
+          <button data-react="💜">💜 Cheer</button>
+          <button data-react="🔥">🔥 Fire</button>
+          <button data-react="👏">👏 Clap</button>
+          <button data-react="😂">😂 Laugh</button>
+        </div>
+        <div class="send-row">
+          <input id="chatInput" type="text" maxlength="120" placeholder="Send a message..." aria-label="Chat message">
+          <button id="sendBtn">Send</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Speaker Requests</h2>
+        <div class="requests" id="requests"></div>
+        <p class="note" id="note">You're listening in the audience.</p>
+      </section>
+    </div>
+
+    <div class="controls">
+      <button id="requestBtn">✋ Request to speak</button>
+      <button id="muteBtn" class="secondary active">🎤 Mic muted</button>
+      <button id="leaveBtn" class="danger">✌️ Leave space</button>
+    </div>
+  </main>
+</div>
+
+<script>
+(function(){
+  const rooms={
+    future:{title:'The Future of Social Media',desc:'A live audio hangout where hosts, speakers, and listeners shape the conversation in real time.',listeners:1247,speakers:[{name:'Host',emoji:'🎙️',role:'Host',talking:true},{name:'Maya',emoji:'👩‍💻',role:'Speaker',talking:false},{name:'Jamal',emoji:'👨‍🚀',role:'Speaker',talking:false}],requests:[{name:'Ari',emoji:'🧑',status:'Waiting'},{name:'Nina',emoji:'👩',status:'Waiting'}],feed:[{who:'Host',text:'Welcome in! What should replace the timeline?',sys:false},{who:'Maya',text:'Smaller rooms feel more human.',sys:false}]},
+    music:{title:'Late Night Music Lounge',desc:'Producers swap stories, drop reactions, and pass the mic between sets.',listeners:842,speakers:[{name:'DJ Nova',emoji:'🎧',role:'Host',talking:true},{name:'Luca',emoji:'🎸',role:'Speaker',talking:false},{name:'Rae',emoji:'🎹',role:'Speaker',talking:false}],requests:[{name:'BeatsByMo',emoji:'🧑‍🎤',status:'Waiting'}],feed:[{who:'DJ Nova',text:'Dropping a lo-fi loop next.',sys:false},{who:'Rae',text:'That bassline is clean.',sys:false}]},
+    founders:{title:'Founders After Dark',desc:'Candid startup lessons, live questions, and rapid-fire founder advice.',listeners:563,speakers:[{name:'Host',emoji:'🎙️',role:'Host',talking:false},{name:'Priya',emoji:'👩‍💼',role:'Speaker',talking:true},{name:'Sam',emoji:'🧔',role:'Speaker',talking:false}],requests:[{name:'Devon',emoji:'👨‍💻',status:'Waiting'},{name:'Kim',emoji:'👩‍🔬',status:'Waiting'}],feed:[{who:'Priya',text:'Ship small. Listen fast.',sys:false},{who:'Sam',text:'Your first users are your roadmap.',sys:false}]}
+  };
+  let current='future';
+  let joined=true, muted=true, handRaised=false, onStage=false;
+  const speakersEl=document.getElementById('speakers'), feedEl=document.getElementById('feed'), reqEl=document.getElementById('requests');
+  const note=document.getElementById('note');
+
+  function room(){return rooms[current];}
+  function renderRooms(){document.querySelectorAll('.room').forEach(b=>b.classList.toggle('active',b.dataset.room===current));}
+  function renderSpeakers(){
+    const r=room();
+    speakersEl.innerHTML=r.speakers.map(s=>`<div class="speaker ${s.talking?'talking':''}"><div class="avatar">${s.emoji}</div><div class="name">${s.name}</div><div class="role">${s.role}</div>${s.talking?'<span class="badge">LIVE</span>':''}</div>`).join('');
+    document.getElementById('statSpeakers').textContent=r.speakers.length;
+  }
+  function renderFeed(){
+    const r=room();
+    feedEl.innerHTML=r.feed.map(m=>`<div class="msg ${m.sys?'sys':''}">${m.sys?m.text:`<span class="who">${m.who}</span>${m.text}`}</div>`).join('');
+    feedEl.scrollTop=feedEl.scrollHeight;
+  }
+  function renderRequests(){
+    const r=room();
+    reqEl.innerHTML=r.requests.length?r.requests.map((q,i)=>`<div class="req"><div>${q.emoji} ${q.name}<small>${q.status}</small></div><button data-approve="${i}" ${q.status!=='Waiting'?'disabled':''}>Approve</button></div>`).join(''):'<div class="msg sys">No pending requests right now.</div>';
+    document.getElementById('statRequests').textContent=r.requests.filter(rq=>rq.status==='Waiting').length;
+    reqEl.querySelectorAll('[data-approve]').forEach(btn=>btn.onclick=()=>approve(+btn.dataset.approve));
+  }
+  function renderMeta(){
+    const r=room();
+    document.getElementById('roomTitle').textContent=r.title;
+    document.getElementById('roomDesc').textContent=r.desc;
+    document.getElementById('listenerCount').textContent=r.listeners.toLocaleString();
+    document.getElementById('statListeners').textContent=r.listeners.toLocaleString();
+    document.getElementById('requestBtn').textContent = !joined ? 'Join space' : onStage ? '🎙️ On stage' : handRaised ? '✋ Request sent' : '✋ Request to speak';
+    document.getElementById('requestBtn').disabled = joined && onStage;
+    document.getElementById('muteBtn').textContent = muted ? '🎤 Mic muted' : '🎤 Mic live';
+    document.getElementById('muteBtn').classList.toggle('active', !muted);
+    document.getElementById('leaveBtn').textContent = joined ? '✌️ Leave space' : '↩️ Rejoin space';
+  }
+  function pushFeed(who,text,sys){room().feed.push({who,text,sys}); if(room().feed.length>40) room().feed.shift(); renderFeed();}
+  function renderAll(){renderRooms();renderSpeakers();renderFeed();renderRequests();renderMeta();}
+
+  function approve(i){
+    const r=room(); const req=r.requests[i]; if(!req || req.status!=='Waiting') return;
+    req.status='Approved'; r.speakers.push({name:req.name,emoji:req.emoji,role:'Speaker',talking:false});
+    pushFeed('System',`${req.name} was invited to speak.`,true);
+    if(req.name==='You'){onStage=true; handRaised=false; muted=true; note.textContent='You are on stage. Unmute when ready.';}
+    renderAll();
+  }
+
+  document.querySelectorAll('.room').forEach(btn=>btn.addEventListener('click',()=>{
+    current=btn.dataset.room; handRaised=false; onStage=false; muted=true; joined=true;
+    note.textContent='Switched rooms. You are listening in the audience.';
+    renderAll();
+  }));
+
+  document.getElementById('requestBtn').onclick=()=>{
+    const r=room();
+    if(!joined){joined=true; note.textContent='You rejoined the space.'; pushFeed('System','You rejoined the space.',true); renderAll(); return;}
+    if(onStage||handRaised) return;
+    handRaised=true; r.requests.push({name:'You',emoji:'🫵',status:'Waiting'});
+    pushFeed('System','You requested to speak.',true); note.textContent='Request sent. A host can approve you.'; renderAll();
+  };
+
+  document.getElementById('muteBtn').onclick=()=>{
+    if(!joined){note.textContent='Join the space first.';return;}
+    if(!onStage){note.textContent='You need to be a speaker to unmute.';return;}
+    muted=!muted; note.textContent=muted?'Your mic is muted.':'Your mic is live. Say something!'; renderMeta();
+  };
+
+  document.getElementById('leaveBtn').onclick=()=>{
+    joined=!joined;
+    if(!joined){handRaised=false; onStage=false; muted=true; note.textContent='You left the space. Audio paused.'; pushFeed('System','You left the space.',true);}
+    else {note.textContent='You rejoined the space.'; pushFeed('System','You rejoined the space.',true);}
+    renderAll();
+  };
+
+  document.querySelectorAll('[data-react]').forEach(b=>b.onclick=()=>{
+    if(!joined){note.textContent='Join the space to react.';return;}
+    const r=room(); r.listeners=Math.max(0,r.listeners + Math.floor(Math.random()*7-2));
+    pushFeed('You',`reacted ${b.dataset.react}`,false); renderMeta();
+  });
+
+  function sendChat(){
+    const inp=document.getElementById('chatInput'); const text=inp.value.trim(); if(!text) return;
+    if(!joined){note.textContent='Join the space to chat.';return;}
+    pushFeed('You',text.replace(/[<>]/g,''),false); inp.value='';
+    if(onStage && !muted){ note.textContent='Shared to the room as a live speaker.'; }
+  }
+  document.getElementById('sendBtn').onclick=sendChat;
+  document.getElementById('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter') sendChat();});
+
+  // Simulated live activity
+  const simMsgs=['This take is spicy.','Can we get a replay?','Great point!','Inviting more speakers soon.','The vibes are immaculate.'];
+  setInterval(()=>{
+    const r=room(); if(!joined) return;
+    // rotate talking speaker
+    if(r.speakers.length){r.speakers.forEach(s=>s.talking=false); r.speakers[Math.floor(Math.random()*r.speakers.length)].talking=true;}
+    r.listeners=Math.max(20,r.listeners+Math.floor(Math.random()*11-4));
+    if(Math.random()>0.45) pushFeed(['Alex','Sky','Jordan','Casey'][Math.floor(Math.random()*4)], simMsgs[Math.floor(Math.random()*simMsgs.length)], false);
+    renderSpeakers(); renderMeta();
+  }, 4500);
+
+  renderAll();
+})();
+</script>
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

@@ -1,431 +1,231 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Netscape Navigator 4.0</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: #c0c0c0;
-            overflow: hidden;
-        }
-
-        .browser-window {
-            width: 100%;
-            height: 100vh;
-            background: #c0c0c0;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .title-bar {
-            background: linear-gradient(to bottom, #000080, #1084d0);
-            color: white;
-            padding: 3px 5px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-size: 11px;
-            font-weight: bold;
-        }
-
-        .title-bar-buttons {
-            display: flex;
-            gap: 2px;
-        }
-
-        .title-btn {
-            width: 16px;
-            height: 14px;
-            background: #c0c0c0;
-            border: 1px solid white;
-            font-size: 9px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-        }
-
-        .menu-bar {
-            background: #c0c0c0;
-            border-bottom: 1px solid #808080;
-            padding: 2px;
-            display: flex;
-            gap: 10px;
-            font-size: 11px;
-        }
-
-        .menu-item {
-            padding: 2px 8px;
-            cursor: pointer;
-        }
-
-        .menu-item:hover {
-            background: #000080;
-            color: white;
-        }
-
-        .toolbar {
-            background: #c0c0c0;
-            padding: 5px;
-            border-bottom: 2px groove #808080;
-            display: flex;
-            gap: 3px;
-            align-items: center;
-        }
-
-        .toolbar-btn {
-            background: #c0c0c0;
-            border: 2px outset #ffffff;
-            padding: 3px 8px;
-            font-size: 10px;
-            cursor: pointer;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 2px;
-        }
-
-        .toolbar-btn:active {
-            border-style: inset;
-        }
-
-        .toolbar-icon {
-            width: 24px;
-            height: 24px;
-            background: #808080;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 16px;
-        }
-
-        .address-bar {
-            background: #c0c0c0;
-            padding: 5px;
-            border-bottom: 2px groove #808080;
-            display: flex;
-            gap: 5px;
-            align-items: center;
-            font-size: 11px;
-        }
-
-        .address-input {
-            flex: 1;
-            border: 2px inset #ffffff;
-            padding: 3px;
-            background: white;
-            font-family: monospace;
-        }
-
-        .content-area {
-            flex: 1;
-            background: white;
-            overflow-y: auto;
-            position: relative;
-        }
-
-        .netscape-page {
-            padding: 20px;
-            font-family: 'Times New Roman', serif;
-        }
-
-        .netscape-logo {
-            text-align: center;
-            padding: 30px;
-            background: linear-gradient(135deg, #000080, #0000ff);
-        }
-
-        .netscape-logo h1 {
-            color: white;
-            font-size: 48px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-            letter-spacing: 3px;
-        }
-
-        .nav-links {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            padding: 15px;
-            background: #d4d4d4;
-            border: 2px outset #ffffff;
-        }
-
-        .nav-links a {
-            color: #0000ff;
-            text-decoration: underline;
-            cursor: pointer;
-            font-size: 14px;
-        }
-
-        .nav-links a:hover {
-            color: #ff0000;
-        }
-
-        .news-section {
-            padding: 20px;
-        }
-
-        .news-item {
-            margin-bottom: 20px;
-            padding: 10px;
-            border-left: 3px solid #000080;
-        }
-
-        .blink {
-            animation: blink 1s infinite;
-        }
-
-        @keyframes blink {
-            0%, 49% { opacity: 1; }
-            50%, 100% { opacity: 0; }
-        }
-
-        .marquee-container {
-            background: #ffff00;
-            padding: 5px;
-            border: 2px solid #000;
-            margin: 20px 0;
-        }
-
-        .status-bar {
-            background: #c0c0c0;
-            border-top: 1px solid #ffffff;
-            padding: 2px 5px;
-            font-size: 10px;
-            display: flex;
-            gap: 10px;
-        }
-
-        .status-panel {
-            border: 1px inset #808080;
-            padding: 1px 5px;
-        }
-
-        .loading-bar {
-            width: 200px;
-            height: 12px;
-            border: 1px inset #808080;
-            background: white;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .loading-progress {
-            height: 100%;
-            background: #000080;
-            width: 0%;
-            transition: width 0.3s;
-        }
-
-        table {
-            border: 2px outset #c0c0c0;
-            margin: 10px 0;
-        }
-
-        td {
-            border: 1px solid #808080;
-            padding: 5px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Netscape Navigator 4.0</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#808080;overflow:hidden}
+.browser-window{width:100%;height:100vh;background:#c0c0c0;display:flex;flex-direction:column}
+.title-bar{background:linear-gradient(to bottom,#000080,#1084d0);color:#fff;padding:3px 5px;display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:bold}
+.title-bar-buttons{display:flex;gap:2px}.title-btn{width:16px;height:14px;background:#c0c0c0;border:1px solid #fff;color:#000;font-size:9px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.menu-bar{background:#c0c0c0;border-bottom:1px solid #808080;padding:2px 5px;display:flex;gap:2px;font-size:11px;flex-wrap:wrap}
+.menu-item{padding:2px 8px;cursor:pointer;position:relative}.menu-item:hover{background:#000080;color:#fff}
+.menu-drop{display:none;position:absolute;top:100%;left:0;background:#c0c0c0;border:2px outset #fff;min-width:170px;z-index:20;color:#000}
+.menu-item.open .menu-drop{display:block}.menu-drop div{padding:4px 10px;font-size:11px}.menu-drop div:hover{background:#000080;color:#fff}
+.toolbar{background:#c0c0c0;padding:5px;border-bottom:2px groove #808080;display:flex;gap:3px;align-items:center;flex-wrap:wrap}
+.toolbar-btn{background:#c0c0c0;border:2px outset #fff;padding:3px 8px;font-size:10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:52px}
+.toolbar-btn:active,.toolbar-btn.active{border-style:inset}.toolbar-btn[disabled]{opacity:.45;cursor:default}
+.toolbar-icon{width:24px;height:24px;background:#808080;display:flex;align-items:center;justify-content:center;font-size:16px;color:#000}
+.address-bar{background:#c0c0c0;padding:5px;border-bottom:2px groove #808080;display:flex;gap:5px;align-items:center;font-size:11px}
+.address-input{flex:1;border:2px inset #fff;padding:3px;background:#fff;font-family:monospace;font-size:12px}
+.go-btn{background:#c0c0c0;border:2px outset #fff;padding:3px 10px;font-size:11px;cursor:pointer}
+.content-area{flex:1;background:#fff;overflow:auto;position:relative}
+.netscape-page{padding:20px;font-family:"Times New Roman",serif;color:#000}
+.netscape-logo{text-align:center;padding:30px;background:linear-gradient(135deg,#000080,#0000ff)}
+.netscape-logo h1{color:#fff;font-size:48px;text-shadow:2px 2px 4px rgba(0,0,0,.5);letter-spacing:3px}
+.nav-links{display:flex;justify-content:center;gap:20px;padding:15px;background:#d4d4d4;border:2px outset #fff;flex-wrap:wrap}
+.nav-links a{color:#00f;text-decoration:underline;cursor:pointer;font-size:14px}.nav-links a:hover{color:red}
+.news-section{padding:20px}.news-item{margin-bottom:20px;padding:10px;border-left:3px solid #000080}
+.blink{animation:blink 1s infinite}@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+.marquee-container{background:#ff0;padding:5px;border:2px solid #000;margin:20px 0}
+.status-bar{background:#c0c0c0;border-top:1px solid #fff;padding:2px 5px;font-size:10px;display:flex;gap:10px;align-items:center}
+.status-panel{border:1px inset #808080;padding:1px 5px;flex:1;min-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.loading-bar{width:180px;height:12px;border:1px inset #808080;background:#fff;position:relative;overflow:hidden}
+.loading-progress{height:100%;background:#000080;width:0%;transition:width .15s}
+table{border:2px outset #c0c0c0;margin:10px 0;width:100%;border-collapse:collapse}td,th{border:1px solid #808080;padding:5px;font-size:14px}th{background:#d4d4d4;text-align:left}
+.page-box{border:2px groove #c0c0c0;padding:15px;background:#f4f4f4;margin:12px 0}
+.form-row{margin:8px 0}.form-row label{display:block;font-size:13px;margin-bottom:2px}.form-row input,.form-row textarea,.form-row select{width:100%;max-width:420px;border:2px inset #fff;padding:4px;font-family:Arial;font-size:13px}
+.btn95{background:#c0c0c0;border:2px outset #fff;padding:4px 10px;font-size:12px;cursor:pointer}.btn95:active{border-style:inset}
+.bookmarks{background:#dfdfdf;border-bottom:2px groove #808080;padding:4px 8px;font-size:11px;display:flex;gap:10px;flex-wrap:wrap}
+.bookmarks a{color:#000080;cursor:pointer;text-decoration:underline}
+.sidebar-layout{display:grid;grid-template-columns:180px 1fr;gap:16px}
+.link-list a{display:block;color:#00f;margin:5px 0;cursor:pointer}
+.history li{font-size:13px;margin:4px 0}
+.mail-list{width:100%}.mail-list td{font-size:13px}.mail-list tr:hover{background:#eef}
+@media (max-width:700px){.sidebar-layout{grid-template-columns:1fr}.netscape-logo h1{font-size:34px}.loading-bar{width:100px}.toolbar-btn{min-width:46px;padding:3px 4px}}
+</style>
 </head>
 <body>
-    <div class="browser-window">
-        <div class="title-bar">
-            <span>🌐 Netscape: Welcome to Netscape</span>
-            <div class="title-bar-buttons">
-                <div class="title-btn">_</div>
-                <div class="title-btn">□</div>
-                <div class="title-btn">×</div>
-            </div>
-        </div>
+<div class="browser-window">
+  <div class="title-bar">
+    <span id="titleText">🌐 Netscape: Welcome to Netscape</span>
+    <div class="title-bar-buttons"><div class="title-btn">_</div><div class="title-btn">□</div><div class="title-btn">×</div></div>
+  </div>
+  <div class="menu-bar" id="menuBar">
+    <div class="menu-item" data-menu="file">File<div class="menu-drop"><div data-action="home">New Window (Home)</div><div data-action="mail">Open Mail</div><div data-action="print">Print...</div></div></div>
+    <div class="menu-item" data-menu="edit">Edit<div class="menu-drop"><div data-action="select">Select All</div><div data-action="find">Find in Page</div></div></div>
+    <div class="menu-item" data-menu="view">View<div class="menu-drop"><div data-action="reload">Reload</div><div data-action="source">View Source</div></div></div>
+    <div class="menu-item" data-menu="go">Go<div class="menu-drop"><div data-action="back">Back</div><div data-action="forward">Forward</div><div data-action="history">History</div></div></div>
+    <div class="menu-item" data-menu="bookmarks">Bookmarks<div class="menu-drop"><div data-nav="http://home.netscape.com/">Netscape Home</div><div data-nav="http://www.yahoo.com/">Yahoo!</div><div data-nav="http://www.altavista.digital.com/">AltaVista</div></div></div>
+    <div class="menu-item" data-menu="help">Help<div class="menu-drop"><div data-action="about">About Netscape</div></div></div>
+  </div>
+  <div class="toolbar">
+    <button class="toolbar-btn" id="backBtn" onclick="goBack()"><div class="toolbar-icon">←</div><span>Back</span></button>
+    <button class="toolbar-btn" id="fwdBtn" onclick="goForward()"><div class="toolbar-icon">→</div><span>Forward</span></button>
+    <button class="toolbar-btn" onclick="reload()"><div class="toolbar-icon">⟳</div><span>Reload</span></button>
+    <button class="toolbar-btn" onclick="goHome()"><div class="toolbar-icon">🏠</div><span>Home</span></button>
+    <button class="toolbar-btn" onclick="navigate('http://search.netscape.com/')"><div class="toolbar-icon">🔍</div><span>Search</span></button>
+    <button class="toolbar-btn" onclick="window.print()"><div class="toolbar-icon">🖨</div><span>Print</span></button>
+    <button class="toolbar-btn" onclick="navigate('mailto:inbox')"><div class="toolbar-icon">✉</div><span>Mail</span></button>
+  </div>
+  <div class="bookmarks"><b>Bookmarks:</b> <a onclick="navigate('http://home.netscape.com/')">Netscape</a><a onclick="navigate('http://www.yahoo.com/')">Yahoo!</a><a onclick="navigate('http://www.spacejam.com/1996/')">Space Jam</a><a onclick="navigate('http://search.netscape.com/')">Search</a><a onclick="navigate('mailto:inbox')">Mail</a></div>
+  <div class="address-bar">
+    <span>Location:</span>
+    <input type="text" class="address-input" id="addressBar" value="http://home.netscape.com/">
+    <button class="go-btn" onclick="navigate(document.getElementById('addressBar').value)">Go</button>
+  </div>
+  <div class="content-area" id="contentArea"></div>
+  <div class="status-bar">
+    <div class="status-panel" id="status">Document: Done</div>
+    <div class="loading-bar"><div class="loading-progress" id="loadingBar"></div></div>
+    <div class="status-panel" style="max-width:140px">Navigator 4.0</div>
+  </div>
+</div>
 
-        <div class="menu-bar">
-            <div class="menu-item">File</div>
-            <div class="menu-item">Edit</div>
-            <div class="menu-item">View</div>
-            <div class="menu-item">Go</div>
-            <div class="menu-item">Communicator</div>
-            <div class="menu-item">Help</div>
-        </div>
+<script>
+const pages={
+  'http://home.netscape.com/':{title:'Welcome to Netscape',render:homePage},
+  'http://home.netscape.com/news':{title:"What's New",render:newsPage},
+  'http://home.netscape.com/cool':{title:"What's Cool",render:coolPage},
+  'http://home.netscape.com/destinations':{title:'Destinations',render:destPage},
+  'http://home.netscape.com/people':{title:'People',render:peoplePage},
+  'http://home.netscape.com/software':{title:'Software',render:softwarePage},
+  'http://search.netscape.com/':{title:'Netscape Search',render:searchPage},
+  'http://www.yahoo.com/':{title:'Yahoo!',render:yahooPage},
+  'http://www.spacejam.com/1996/':{title:'Space Jam',render:spaceJamPage},
+  'http://www.altavista.digital.com/':{title:'AltaVista',render:altavistaPage},
+  'mailto:inbox':{title:'Netscape Mail',render:mailPage},
+  'about:history':{title:'History',render:historyPage}
+};
+let history=['http://home.netscape.com/'], histIndex=0, mailSent=[], downloads=[];
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function normalize(url){
+  url=(url||'').trim(); if(!url) return 'http://home.netscape.com/';
+  if(url==='mailto:inbox'||url.startsWith('about:')) return url;
+  if(!/^https?:\/\//i.test(url)&&!url.startsWith('mailto:')) url='http://'+url;
+  return url;
+}
+function pageFor(url){
+  if(pages[url]) return url;
+  const u=url.toLowerCase();
+  if(u.includes('yahoo')) return 'http://www.yahoo.com/';
+  if(u.includes('altavista')) return 'http://www.altavista.digital.com/';
+  if(u.includes('spacejam')) return 'http://www.spacejam.com/1996/';
+  if(u.includes('search')) return 'http://search.netscape.com/';
+  if(u.includes('netscape.com/news')) return 'http://home.netscape.com/news';
+  if(u.includes('netscape.com/cool')) return 'http://home.netscape.com/cool';
+  if(u.includes('netscape.com/destinations')) return 'http://home.netscape.com/destinations';
+  if(u.includes('netscape.com/people')) return 'http://home.netscape.com/people';
+  if(u.includes('netscape.com/software')) return 'http://home.netscape.com/software';
+  return 'notfound:'+url;
+}
+function navigate(url, push=true){
+  url=normalize(url); const key=pageFor(url);
+  if(push){ history=history.slice(0,histIndex+1); history.push(key.startsWith('notfound:')?url:key); histIndex=history.length-1; }
+  loadCurrent();
+}
+function loadCurrent(){
+  const raw=history[histIndex]; const key=pageFor(raw);
+  $('addressBar').value=key.startsWith('notfound:')?raw:key;
+  $('backBtn').disabled=histIndex===0; $('fwdBtn').disabled=histIndex>=history.length-1;
+  fakeLoad(()=>{
+    if(key.startsWith('notfound:')) renderNotFound(raw);
+    else { const p=pages[key]; $('titleText').textContent='🌐 Netscape: '+p.title; $('contentArea').innerHTML=p.render(); bindContent(); }
+    $('status').textContent='Document: Done';
+  });
+}
+function fakeLoad(done){
+  const bar=$('loadingBar'); $('status').textContent='Connecting...'; bar.style.width='0%'; let p=0;
+  const t=setInterval(()=>{ p+=Math.random()*18+8; bar.style.width=Math.min(100,p)+'%'; if(p>=100){clearInterval(t); setTimeout(()=>{bar.style.width='0%';},250); done();}},90);
+}
+function reload(){ loadCurrent(); }
+function goBack(){ if(histIndex>0){histIndex--; loadCurrent();} }
+function goForward(){ if(histIndex<history.length-1){histIndex++; loadCurrent();} }
+function goHome(){ navigate('http://home.netscape.com/'); }
+function bindContent(){
+  document.querySelectorAll('[data-go]').forEach(el=>el.onclick=()=>navigate(el.dataset.go));
+  const sf=$('searchForm'); if(sf) sf.onsubmit=e=>{e.preventDefault(); const q=$('searchQ').value.trim(); renderSearchResults(q);};
+  const mf=$('mailForm'); if(mf) mf.onsubmit=e=>{e.preventDefault(); sendMail();};
+}
+function homePage(){return `<div class="netscape-page"><div class="netscape-logo"><h1>NETSCAPE</h1><p style="color:white;margin-top:10px">Welcome to Netscape Navigator 4.0</p></div>
+  <div class="nav-links"><a data-go="http://home.netscape.com/news">What's New</a><a data-go="http://home.netscape.com/cool">What's Cool</a><a data-go="http://home.netscape.com/destinations">Destinations</a><a data-go="http://home.netscape.com/people">People</a><a data-go="http://home.netscape.com/software">Software</a></div>
+  <div class="marquee-container"><marquee behavior="scroll" direction="left" scrollamount="3">⭐ Download Netscape Communicator 4.0 - Now with Email, Newsgroups, and HTML Composer! ⭐</marquee></div>
+  <div class="news-section"><h2><span class="blink">★</span> What's New on the Net <span class="blink">★</span></h2>
+    <div class="news-item"><h3><a data-go="http://home.netscape.com/news">🔥 Netscape Wins Browser Wars!</a></h3><p>Netscape Navigator continues to dominate with 80% market share. The best way to experience the World Wide Web!</p></div>
+    <div class="news-item"><h3><a data-go="http://home.netscape.com/software">💻 JavaScript Revolution</a></h3><p>Dynamic web pages are here! JavaScript brings interactivity to websites like never before.</p></div>
+    <div class="news-item"><h3><a data-go="http://www.spacejam.com/1996/">🌟 Cool Site of the Day</a></h3><p>Check out amazing websites hand-picked by our editors. Today's featured site: Space Jam!</p></div>
+    <table><tr><th>Category</th><th>Popular Sites</th></tr>
+      <tr><td>Search</td><td><a data-go="http://www.yahoo.com/">Yahoo!</a>, <a data-go="http://www.altavista.digital.com/">AltaVista</a>, <a data-go="http://search.netscape.com/">Netscape Search</a></td></tr>
+      <tr><td>News</td><td><a data-go="http://home.netscape.com/news">CNN-style News Portal</a>, <a data-go="http://home.netscape.com/destinations">Web Directory</a></td></tr>
+      <tr><td>Entertainment</td><td><a data-go="http://www.spacejam.com/1996/">Space Jam</a>, <a data-go="http://home.netscape.com/cool">Cool Sites</a></td></tr></table>
+    <center style="margin-top:30px"><img src="data:image/svg+xml,%3Csvg width='88' height='31' xmlns='http://www.w3.org/2000/svg'%3E%3Crect fill='%23000080' width='88' height='31'/%3E%3Ctext x='44' y='20' font-family='Arial' font-size='10' fill='white' text-anchor='middle'%3ENetscape Now!%3C/text%3E%3C/svg%3E" alt="Netscape Now!"><p style="color:#808080;font-size:10px;margin-top:20px">Best viewed with Netscape Navigator 4.0 or higher<br>© 1997 Netscape Communications Corporation</p></center>
+  </div></div>`;}
+function newsPage(){return `<div class="netscape-page"><h1>What's New</h1><p><i>Updated daily by Netscape's editorial team.</i></p>
+  <div class="page-box"><h3>Browser Market Update</h3><p>Netscape Navigator 4.0 ships with Communicator, Messenger, and Composer. The web is moving fast.</p></div>
+  <div class="page-box"><h3>JavaScript 1.2</h3><p>Developers can now make pages react to user input. Click buttons, validate forms, and animate elements!</p><button class="btn95" onclick="alert('You clicked a JavaScript button in 1997!')">Try a JS button</button></div>
+  <div class="page-box"><h3>Today's Links</h3><ul><li><a data-go="http://www.yahoo.com/">Yahoo! directory adds new categories</a></li><li><a data-go="http://www.spacejam.com/1996/">Space Jam site still slammin'</a></li><li><a data-go="http://home.netscape.com/software">Download Communicator 4.0</a></li></ul></div><p><a data-go="http://home.netscape.com/">← Back to Home</a></p></div>`;}
+function coolPage(){return `<div class="netscape-page"><h1>What's Cool</h1><p>Hand-picked sites from around the World Wide Web.</p>
+  <div class="page-box"><h3>⭐ Cool Site of the Day: Space Jam</h3><p>A movie website with stars, planets, and downloadable sounds. The future is here.</p><p><a data-go="http://www.spacejam.com/1996/">Visit Space Jam</a></p></div>
+  <div class="page-box"><h3>Search the Web</h3><p>Find anything with Yahoo! or AltaVista.</p><p><a data-go="http://www.yahoo.com/">Yahoo!</a> | <a data-go="http://www.altavista.digital.com/">AltaVista</a></p></div>
+  <div class="page-box"><h3>Build Your Own Homepage</h3><p>Got GeoCities? Put blinking text on it. Everyone will visit. Probably.</p></div><p><a data-go="http://home.netscape.com/">← Back to Home</a></p></div>`;}
+function destPage(){return `<div class="netscape-page"><h1>Destinations</h1><div class="sidebar-layout"><div class="link-list page-box"><b>Categories</b><a data-go="http://search.netscape.com/">Search</a><a data-go="http://home.netscape.com/news">News</a><a data-go="http://home.netscape.com/cool">Entertainment</a><a data-go="http://home.netscape.com/software">Software</a><a data-go="mailto:inbox">Email</a></div>
+  <div><div class="page-box"><h3>Web Directory</h3><p>The web is organized into categories. Click a destination to explore.</p><table><tr><th>Topic</th><th>Description</th></tr><tr><td><a data-go="http://search.netscape.com/">Computers</a></td><td>Browsers, plugins, shareware</td></tr><tr><td><a data-go="http://home.netscape.com/news">News & Media</a></td><td>Headlines from around the world</td></tr><tr><td><a data-go="http://www.spacejam.com/1996/">Arts & Entertainment</a></td><td>Movies, music, fan pages</td></tr></table></div></div></div><p><a data-go="http://home.netscape.com/">← Back to Home</a></p></div>`;}
+function peoplePage(){return `<div class="netscape-page"><h1>People</h1><div class="page-box"><h3>Netscape Mail</h3><p>Check your inbox, compose messages, and join the email revolution.</p><button class="btn95" data-go="mailto:inbox">Open Inbox</button></div>
+  <div class="page-box"><h3>Newsgroups</h3><p>Discuss anything in Usenet. <i>alt.fan.netscape</i> is popping off.</p></div>
+  <div class="page-box"><h3>Address Book</h3><table><tr><th>Name</th><th>Email</th></tr><tr><td>Webmaster</td><td>webmaster@netscape.com</td></tr><tr><td>Mom</td><td>mom@aol.com</td></tr><tr><td>Cool Dude Dave</td><td>dave@hotmail.com</td></tr></table></div><p><a data-go="http://home.netscape.com/">← Back to Home</a></p></div>`;}
+function softwarePage(){return `<div class="netscape-page"><h1>Software</h1><div class="page-box"><h3>Netscape Communicator 4.0</h3><p>Browser, email, newsgroups, and Composer in one suite.</p><button class="btn95" onclick="download('Netscape Communicator 4.0')">Download (12.4 MB)</button></div>
+  <div class="page-box"><h3>Plugins</h3><ul><li>RealPlayer <button class="btn95" onclick="download('RealPlayer')">Download</button></li><li>Shockwave <button class="btn95" onclick="download('Shockwave')">Download</button></li><li>WinZip <button class="btn95" onclick="download('WinZip')">Download</button></li></ul></div>
+  <div class="page-box"><h3>Downloads</h3><div id="dlList">${downloads.length?downloads.map(d=>`<div>✅ ${esc(d)}</div>`).join(''):'<i>No downloads yet.</i>'}</div></div><p><a data-go="http://home.netscape.com/">← Back to Home</a></p></div>`;}
+function searchPage(){return `<div class="netscape-page"><h1>Netscape Search</h1><div class="page-box"><form id="searchForm"><div class="form-row"><label for="searchQ">Search the web:</label><input id="searchQ" type="text" placeholder="cats, space jam, web rings..."></div><button class="btn95" type="submit">Search</button> <button class="btn95" type="button" onclick="$('searchQ').value='';$('searchResults').innerHTML='<i>Enter a query.</i>'">Clear</button></form></div><div class="page-box"><h3>Results</h3><div id="searchResults"><i>Try searching for "space jam", "netscape", or "cats".</i></div></div><p><a data-go="http://home.netscape.com/">← Back to Home</a></p></div>`;}
+function yahooPage(){return `<div class="netscape-page"><h1 style="color:#c00;font-family:Arial">YAHOO!</h1><div class="page-box"><p><b>The web directory.</b></p><ul><li><a data-go="http://home.netscape.com/news">News</a></li><li><a data-go="http://home.netscape.com/cool">Entertainment</a></li><li><a data-go="http://search.netscape.com/">Computers & Internet</a></li><li><a data-go="http://www.spacejam.com/1996/">Movies - Space Jam</a></li></ul></div><p><a data-go="http://home.netscape.com/">← Back to Netscape Home</a></p></div>`;}
+function altavistaPage(){return `<div class="netscape-page"><h1 style="font-family:Arial">AltaVista</h1><div class="page-box"><p>The most powerful search engine on the web.</p><p><button class="btn95" data-go="http://search.netscape.com/">Try a search</button></p></div><p><a data-go="http://home.netscape.com/">← Back to Netscape Home</a></p></div>`;}
+function spaceJamPage(){return `<div class="netscape-page" style="background:#000;color:#0f0;font-family:'Courier New',monospace;min-height:100%"><center><h1 style="color:#ff0;font-size:42px">SPACE JAM</h1><p style="color:#f0f;margin:10px 0">★ Come on and slam, and welcome to the jam ★</p><div style="border:3px dashed #0f0;padding:20px;margin:20px auto;max-width:500px"><p>🌎 Planet B-Ball</p><p style="margin:10px 0">🏀 Bugs Bunny vs Monstars</p><p>🎵 Download the theme song (realplayer required)</p><button class="btn95" onclick="alert('RealPlayer plugin not installed!')">Play Trailer</button></div><p><a data-go="http://home.netscape.com/" style="color:#0ff">Back to Earth</a></p></center></div>`;}
+function mailPage(){const rows=[{from:'webmaster@netscape.com',subj:'Welcome to Netscape Mail!'},{from:'mom@aol.com',subj:'Call me when you get this'}].concat(mailSent.map(m=>({from:'To: '+m.to,subj:m.subj+' (Sent)'})));
+  return `<div class="netscape-page"><h1>Netscape Mail</h1><div class="sidebar-layout"><div class="page-box link-list"><b>Folders</b><a onclick="navigate('mailto:inbox')">Inbox (${2+mailSent.length})</a><a onclick="$('composeBox').scrollIntoView({behavior:'smooth'})">Compose</a><a data-go="about:history">History</a></div>
+  <div><div class="page-box"><h3>Inbox</h3><table class="mail-list"><tr><th>From</th><th>Subject</th></tr>${rows.map(r=>`<tr><td>${esc(r.from)}</td><td>${esc(r.subj)}</td></tr>`).join('')}</table></div>
+  <div class="page-box" id="composeBox"><h3>Compose Message</h3><form id="mailForm"><div class="form-row"><label>To</label><input id="mailTo" value="mom@aol.com"></div><div class="form-row"><label>Subject</label><input id="mailSubj" value="Hello from the web!"></div><div class="form-row"><label>Message</label><textarea id="mailBody" rows="4">Hi! I am sending this from Netscape Navigator.</textarea></div><button class="btn95" type="submit">Send</button></form><div id="mailStatus" style="margin-top:8px;font-size:12px;color:green"></div></div></div></div></div>`;}
+function historyPage(){return `<div class="netscape-page"><h1>History</h1><div class="page-box"><ul class="history">${history.map((h,i)=>`<li>${i===histIndex?'<b>→ </b>':''}<a data-go="${esc(h)}">${esc(h)}</a></li>`).join('')}</ul></div><p><a data-go="http://home.netscape.com/">← Back to Home</a></p></div>`;}
+function renderNotFound(url){$('titleText').textContent='🌐 Netscape: Not Found'; $('contentArea').innerHTML=`<div class="netscape-page"><h1>404 Not Found</h1><div class="page-box"><p>The requested URL was not found on this server.</p><p><code>${esc(url)}</code></p><p style="margin-top:10px">Try the <a data-go="http://home.netscape.com/">Netscape home page</a> or <a data-go="http://search.netscape.com/">search</a>.</p></div></div>`; bindContent(); $('status').textContent='Document: Done';}
+function renderSearchResults(q){
+  const db=[{t:'Space Jam - Official Site',u:'http://www.spacejam.com/1996/',d:'Come on and slam!'},{t:'Netscape Home',u:'http://home.netscape.com/',d:'Welcome to the internet.'},{t:'Yahoo! Directory',u:'http://www.yahoo.com/',d:'A directory of the World Wide Web.'},{t:'AltaVista Search',u:'http://www.altavista.digital.com/',d:'Search the web.'},{t:'Cats on the Web',u:'http://home.netscape.com/cool',d:'Cool feline content and more.'}];
+  const ql=q.toLowerCase(); const res=q?db.filter(r=>(r.t+r.d+r.u).toLowerCase().includes(ql)):db;
+  $('searchResults').innerHTML=res.length?res.map(r=>`<div style="margin:10px 0"><a data-go="${r.u}">${esc(r.t)}</a><div style="font-size:12px;color:green">${esc(r.u)}</div><div style="font-size:13px">${esc(r.d)}</div></div>`).join(''):`<i>No results for "${esc(q)}". Try "space jam".</i>`;
+  bindContent();
+}
+function sendMail(){
+  const to=$('mailTo').value.trim(), subj=$('mailSubj').value.trim()||'(no subject)', body=$('mailBody').value.trim();
+  if(!to){$('mailStatus').textContent='Please enter a recipient.'; return;}
+  mailSent.push({to,subj,body}); $('mailStatus').textContent='Message sent!'; setTimeout(()=>navigate('mailto:inbox'),500);
+}
+function download(name){ downloads.push(name); $('status').textContent='Downloaded '+name; if($('dlList')) $('dlList').innerHTML=downloads.map(d=>`<div>✅ ${esc(d)}</div>`).join(''); }
 
-        <div class="toolbar">
-            <div class="toolbar-btn" onclick="goBack()">
-                <div class="toolbar-icon">←</div>
-                <span>Back</span>
-            </div>
-            <div class="toolbar-btn" onclick="goForward()">
-                <div class="toolbar-icon">→</div>
-                <span>Forward</span>
-            </div>
-            <div class="toolbar-btn" onclick="reload()">
-                <div class="toolbar-icon">⟳</div>
-                <span>Reload</span>
-            </div>
-            <div class="toolbar-btn" onclick="goHome()">
-                <div class="toolbar-icon">🏠</div>
-                <span>Home</span>
-            </div>
-            <div class="toolbar-btn">
-                <div class="toolbar-icon">🔍</div>
-                <span>Search</span>
-            </div>
-            <div class="toolbar-btn">
-                <div class="toolbar-icon">📄</div>
-                <span>Print</span>
-            </div>
-            <div class="toolbar-btn">
-                <div class="toolbar-icon">✉</div>
-                <span>Mail</span>
-            </div>
-        </div>
-
-        <div class="address-bar">
-            <span>Location:</span>
-            <input type="text" class="address-input" id="addressBar" value="http://home.netscape.com/">
-            <button class="toolbar-btn" onclick="navigate()">Go</button>
-        </div>
-
-        <div class="content-area" id="contentArea">
-            <div class="netscape-page">
-                <div class="netscape-logo">
-                    <h1>NETSCAPE</h1>
-                    <p style="color: white; margin-top: 10px;">Welcome to Netscape Navigator 4.0</p>
-                </div>
-
-                <div class="nav-links">
-                    <a onclick="showPage('news')">What's New</a>
-                    <a onclick="showPage('cool')">What's Cool</a>
-                    <a onclick="showPage('destinations')">Destinations</a>
-                    <a onclick="showPage('people')">People</a>
-                    <a onclick="showPage('software')">Software</a>
-                </div>
-
-                <div class="marquee-container">
-                    <marquee behavior="scroll" direction="left" scrollamount="3">
-                        ⭐ Download Netscape Communicator 4.0 - Now with Email, Newsgroups, and HTML Composer! ⭐
-                    </marquee>
-                </div>
-
-                <div class="news-section">
-                    <h2><span class="blink">★</span> What's New on the Net <span class="blink">★</span></h2>
-                    
-                    <div class="news-item">
-                        <h3><a>🔥 Netscape Wins Browser Wars!</a></h3>
-                        <p>Netscape Navigator continues to dominate with 80% market share. 
-                        The best way to experience the World Wide Web!</p>
-                    </div>
-
-                    <div class="news-item">
-                        <h3><a>💻 JavaScript Revolution</a></h3>
-                        <p>Dynamic web pages are here! JavaScript brings interactivity to websites like never before.</p>
-                    </div>
-
-                    <div class="news-item">
-                        <h3><a>🌟 Cool Site of the Day</a></h3>
-                        <p>Check out amazing websites hand-picked by our editors. Today's featured site: Space Jam!</p>
-                    </div>
-
-                    <table width="100%">
-                        <tr bgcolor="#d4d4d4">
-                            <td><b>Category</b></td>
-                            <td><b>Popular Sites</b></td>
-                        </tr>
-                        <tr>
-                            <td>Search</td>
-                            <td><a>Yahoo!</a>, <a>AltaVista</a>, <a>Excite</a></td>
-                        </tr>
-                        <tr>
-                            <td>News</td>
-                            <td><a>CNN</a>, <a>MSNBC</a>, <a>BBC Online</a></td>
-                        </tr>
-                        <tr>
-                            <td>Entertainment</td>
-                            <td><a>RealAudio</a>, <a>Shockwave</a>, <a>IUMA</a></td>
-                        </tr>
-                    </table>
-
-                    <center>
-                        <p style="margin-top: 30px;">
-                            <img src="data:image/svg+xml,%3Csvg width='88' height='31' xmlns='http://www.w3.org/2000/svg'%3E%3Crect fill='%23000080' width='88' height='31'/%3E%3Ctext x='44' y='20' font-family='Arial' font-size='10' fill='white' text-anchor='middle'%3ENetscape Now!%3C/text%3E%3C/svg%3E" alt="Netscape Now!">
-                        </p>
-                        <p style="color: #808080; font-size: 10px; margin-top: 20px;">
-                            Best viewed with Netscape Navigator 4.0 or higher<br>
-                            © 1997 Netscape Communications Corporation
-                        </p>
-                    </center>
-                </div>
-            </div>
-        </div>
-
-        <div class="status-bar">
-            <div class="status-panel" id="status">Document: Done</div>
-            <div class="loading-bar">
-                <div class="loading-progress" id="loadingBar"></div>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        function goBack() {
-            document.getElementById('status').textContent = 'No previous page';
-        }
-
-        function goForward() {
-            document.getElementById('status').textContent = 'No next page';
-        }
-
-        function reload() {
-            const bar = document.getElementById('loadingBar');
-            document.getElementById('status').textContent = 'Reloading...';
-            bar.style.width = '0%';
-            
-            let progress = 0;
-            const interval = setInterval(() => {
-                progress += 10;
-                bar.style.width = progress + '%';
-                if (progress >= 100) {
-                    clearInterval(interval);
-                    document.getElementById('status').textContent = 'Document: Done';
-                    setTimeout(() => bar.style.width = '0%', 500);
-                }
-            }, 100);
-        }
-
-        function goHome() {
-            document.getElementById('addressBar').value = 'http://home.netscape.com/';
-            reload();
-        }
-
-        function navigate() {
-            reload();
-        }
-
-        function showPage(page) {
-            const messages = {
-                news: "Loading What's New...",
-                cool: "Loading What's Cool...",
-                destinations: "Loading Destinations...",
-                people: "Loading People...",
-                software: "Loading Software Downloads..."
-            };
-            document.getElementById('status').textContent = messages[page] || 'Loading...';
-            reload();
-        }
-
-        // Auto-reload animation on load
-        window.addEventListener('load', () => {
-            setTimeout(reload, 500);
-        });
-    </script>
+// Menus
+document.querySelectorAll('.menu-item').forEach(item=>{
+  item.addEventListener('click',e=>{
+    const was=item.classList.contains('open');
+    document.querySelectorAll('.menu-item').forEach(i=>i.classList.remove('open'));
+    if(!was) item.classList.add('open');
+    e.stopPropagation();
+  });
+});
+document.addEventListener('click',()=>document.querySelectorAll('.menu-item').forEach(i=>i.classList.remove('open')));
+document.querySelectorAll('.menu-drop [data-nav]').forEach(el=>el.onclick=()=>navigate(el.dataset.nav));
+document.querySelectorAll('.menu-drop [data-action]').forEach(el=>el.onclick=()=>{
+  const a=el.dataset.action;
+  if(a==='home') goHome(); if(a==='mail') navigate('mailto:inbox'); if(a==='print') window.print();
+  if(a==='reload') reload(); if(a==='back') goBack(); if(a==='forward') goForward();
+  if(a==='history') navigate('about:history'); if(a==='source') { $('contentArea').innerHTML=`<div class="netscape-page"><h1>View Source</h1><div class="page-box"><pre style="white-space:pre-wrap;font-size:12px">&lt;html&gt;\n &lt;head&gt;&lt;title&gt;${esc(pages[pageFor(history[histIndex])]?.title||'Document')}&lt;/title&gt;&lt;/head&gt;\n &lt;body&gt;\n  &lt;h1&gt;Welcome to 1997&lt;/h1&gt;\n  &lt;!-- This page is best viewed in Netscape Navigator --&gt;\n &lt;/body&gt;\n&lt;/html&gt;</pre></div><p><a data-go="${esc(history[histIndex])}">← Back</a></p></div>`; bindContent(); }
+  if(a==='about') alert('Netscape Navigator 4.0\n\nThe browser that brought the web to everyone.\n\nBest viewed at 800x600.');
+  if(a==='find') { const q=prompt('Find in page:'); if(q) window.find && window.find(q); }
+  if(a==='select') document.execCommand && document.execCommand('selectAll');
+});
+$('addressBar').addEventListener('keydown',e=>{ if(e.key==='Enter') navigate($('addressBar').value); });
+window.navigate=navigate; window.reload=reload; window.goBack=goBack; window.goForward=goForward; window.goHome=goHome; window.download=download;
+loadCurrent();
+</script>
 
 <!-- back-to-museum -->
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>

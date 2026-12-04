@@ -1,689 +1,170 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>del.icio.us - Social Bookmarking</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Lucida Grande', Verdana, Arial, sans-serif;
-            background: #fff;
-            color: #333;
-            font-size: 12px;
-        }
-
-        .delicious-header {
-            background: #3271cb;
-            padding: 10px 0;
-            border-bottom: 3px solid #1a4d8f;
-        }
-
-        .header-content {
-            max-width: 1000px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 20px;
-        }
-
-        .delicious-logo {
-            font-size: 28px;
-            font-weight: bold;
-            color: white;
-            font-family: Georgia, serif;
-        }
-
-        .delicious-logo .del {
-            color: white;
-        }
-
-        .delicious-logo .icio {
-            color: #a8d8ff;
-        }
-
-        .delicious-logo .us {
-            color: white;
-        }
-
-        .header-search {
-            flex: 1;
-            max-width: 400px;
-            margin: 0 20px;
-        }
-
-        .search-box {
-            width: 100%;
-            padding: 8px 12px;
-            border: 2px solid #1a4d8f;
-            border-radius: 4px;
-            font-size: 13px;
-        }
-
-        .header-nav {
-            display: flex;
-            gap: 15px;
-        }
-
-        .header-nav a {
-            color: white;
-            text-decoration: none;
-            font-size: 12px;
-            font-weight: bold;
-            padding: 6px 10px;
-            border-radius: 3px;
-            transition: all 0.3s;
-        }
-
-        .header-nav a:hover {
-            background: rgba(255,255,255,0.2);
-        }
-
-        .main-container {
-            max-width: 1000px;
-            margin: 20px auto;
-            display: grid;
-            grid-template-columns: 700px 280px;
-            gap: 20px;
-            padding: 0 20px;
-        }
-
-        .content-area {
-            background: white;
-        }
-
-        .page-title {
-            font-size: 24px;
-            color: #333;
-            margin-bottom: 15px;
-            padding-bottom: 10px;
-            border-bottom: 2px solid #3271cb;
-        }
-
-        .tab-nav {
-            display: flex;
-            gap: 5px;
-            margin-bottom: 20px;
-            border-bottom: 1px solid #ddd;
-        }
-
-        .tab {
-            padding: 8px 15px;
-            background: #f0f0f0;
-            border: 1px solid #ddd;
-            border-bottom: none;
-            cursor: pointer;
-            font-size: 12px;
-            font-weight: bold;
-            color: #666;
-            border-radius: 5px 5px 0 0;
-            transition: all 0.3s;
-        }
-
-        .tab.active {
-            background: white;
-            color: #3271cb;
-            border-bottom: 2px solid white;
-            margin-bottom: -1px;
-        }
-
-        .tab:hover {
-            background: #e8f4f8;
-        }
-
-        .bookmark-item {
-            padding: 15px;
-            border-bottom: 1px solid #e8e8e8;
-            transition: all 0.3s;
-        }
-
-        .bookmark-item:hover {
-            background: #f9f9f9;
-        }
-
-        .bookmark-title {
-            font-size: 14px;
-            font-weight: bold;
-            color: #3271cb;
-            margin-bottom: 5px;
-            cursor: pointer;
-            text-decoration: none;
-            display: inline-block;
-        }
-
-        .bookmark-title:hover {
-            text-decoration: underline;
-        }
-
-        .bookmark-url {
-            font-size: 11px;
-            color: #666;
-            margin-bottom: 8px;
-        }
-
-        .bookmark-description {
-            font-size: 12px;
-            color: #333;
-            line-height: 1.5;
-            margin-bottom: 8px;
-        }
-
-        .bookmark-meta {
-            display: flex;
-            gap: 15px;
-            font-size: 11px;
-            color: #999;
-        }
-
-        .bookmark-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 5px;
-            margin-top: 8px;
-        }
-
-        .tag {
-            background: #e8f4f8;
-            color: #3271cb;
-            padding: 3px 8px;
-            border-radius: 3px;
-            font-size: 11px;
-            text-decoration: none;
-            border: 1px solid #c0ddf5;
-            transition: all 0.3s;
-            cursor: pointer;
-        }
-
-        .tag:hover {
-            background: #3271cb;
-            color: white;
-        }
-
-        .bookmark-actions {
-            display: flex;
-            gap: 10px;
-            margin-top: 8px;
-        }
-
-        .action-link {
-            font-size: 11px;
-            color: #3271cb;
-            text-decoration: none;
-            cursor: pointer;
-        }
-
-        .action-link:hover {
-            text-decoration: underline;
-        }
-
-        .sidebar {
-            background: white;
-        }
-
-        .sidebar-section {
-            background: #f9f9f9;
-            border: 1px solid #e0e0e0;
-            border-radius: 5px;
-            padding: 12px;
-            margin-bottom: 15px;
-        }
-
-        .sidebar-title {
-            font-size: 13px;
-            font-weight: bold;
-            color: #333;
-            margin-bottom: 10px;
-            padding-bottom: 8px;
-            border-bottom: 2px solid #3271cb;
-        }
-
-        .tag-cloud {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            padding: 5px 0;
-        }
-
-        .cloud-tag {
-            color: #3271cb;
-            text-decoration: none;
-            font-size: 11px;
-            cursor: pointer;
-        }
-
-        .cloud-tag:hover {
-            text-decoration: underline;
-        }
-
-        .cloud-tag.size-1 { font-size: 11px; }
-        .cloud-tag.size-2 { font-size: 13px; }
-        .cloud-tag.size-3 { font-size: 15px; font-weight: bold; }
-        .cloud-tag.size-4 { font-size: 17px; font-weight: bold; }
-
-        .user-info {
-            text-align: center;
-            padding: 10px;
-        }
-
-        .user-avatar {
-            width: 80px;
-            height: 80px;
-            border-radius: 5px;
-            background: linear-gradient(135deg, #3271cb, #1a4d8f);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 10px;
-            font-size: 36px;
-            color: white;
-        }
-
-        .user-name {
-            font-size: 16px;
-            font-weight: bold;
-            color: #333;
-            margin-bottom: 5px;
-        }
-
-        .user-stats {
-            display: flex;
-            justify-content: space-around;
-            margin-top: 10px;
-            padding-top: 10px;
-            border-top: 1px solid #e0e0e0;
-        }
-
-        .stat {
-            text-align: center;
-        }
-
-        .stat-number {
-            font-weight: bold;
-            font-size: 16px;
-            color: #3271cb;
-        }
-
-        .stat-label {
-            font-size: 10px;
-            color: #666;
-        }
-
-        .network-item {
-            padding: 8px;
-            margin-bottom: 5px;
-            background: white;
-            border: 1px solid #e0e0e0;
-            border-radius: 3px;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-
-        .network-item:hover {
-            background: #e8f4f8;
-            border-color: #3271cb;
-        }
-
-        .network-name {
-            font-size: 12px;
-            font-weight: bold;
-            color: #3271cb;
-        }
-
-        .network-count {
-            font-size: 10px;
-            color: #666;
-        }
-
-        .add-bookmark-btn {
-            background: #3271cb;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-weight: bold;
-            font-size: 12px;
-            width: 100%;
-            margin-bottom: 15px;
-            transition: all 0.3s;
-        }
-
-        .add-bookmark-btn:hover {
-            background: #1a4d8f;
-        }
-
-        .popular-tags {
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-        }
-
-        .popular-tag-item {
-            display: flex;
-            justify-content: space-between;
-            padding: 5px;
-            font-size: 11px;
-        }
-
-        .popular-tag-name {
-            color: #3271cb;
-            cursor: pointer;
-        }
-
-        .popular-tag-name:hover {
-            text-decoration: underline;
-        }
-
-        .popular-tag-count {
-            color: #999;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .bookmark-item {
-            animation: fadeIn 0.3s ease-out;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>del.icio.us - Social Bookmarking</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Lucida Grande',Verdana,Arial,sans-serif;background:#fff;color:#333;font-size:12px}
+.delicious-header{background:#3271cb;padding:10px 0;border-bottom:3px solid #1a4d8f}
+.header-content{max-width:1040px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 20px;gap:12px;flex-wrap:wrap}
+.delicious-logo{font-size:28px;font-weight:700;color:#fff;font-family:Georgia,serif}.delicious-logo .icio{color:#a8d8ff}
+.header-search{flex:1;max-width:380px;min-width:220px}.search-box{width:100%;padding:8px 12px;border:2px solid #1a4d8f;border-radius:4px;font-size:13px}
+.header-nav{display:flex;gap:10px;flex-wrap:wrap}.header-nav a{color:#fff;text-decoration:none;font-size:12px;font-weight:700;padding:6px 10px;border-radius:3px}.header-nav a.active,.header-nav a:hover{background:rgba(255,255,255,.2)}
+.main-container{max-width:1040px;margin:20px auto;display:grid;grid-template-columns:1fr 290px;gap:20px;padding:0 20px}
+.page-title{font-size:24px;color:#333;margin-bottom:15px;padding-bottom:10px;border-bottom:2px solid #3271cb;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.tab-nav{display:flex;gap:5px;margin-bottom:16px;border-bottom:1px solid #ddd;flex-wrap:wrap}
+.tab{padding:8px 15px;background:#f0f0f0;border:1px solid #ddd;border-bottom:0;cursor:pointer;font-size:12px;font-weight:700;color:#666;border-radius:5px 5px 0 0}.tab.active{background:#fff;color:#3271cb;margin-bottom:-1px;border-bottom:2px solid #fff}
+.bookmark-item{padding:15px;border-bottom:1px solid #e8e8e8}.bookmark-item:hover{background:#f9f9f9}
+.bookmark-title{font-size:14px;font-weight:700;color:#3271cb;margin-bottom:4px;cursor:pointer;text-decoration:none;display:inline-block}.bookmark-title:hover{text-decoration:underline}
+.bookmark-url{font-size:11px;color:#666;margin-bottom:8px;word-break:break-all}
+.bookmark-description{font-size:12px;color:#333;line-height:1.5;margin-bottom:8px}
+.bookmark-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.tag{background:#e8f4f8;color:#3271cb;padding:3px 8px;border-radius:3px;font-size:11px;border:1px solid #c0ddf5;cursor:pointer}.tag:hover{background:#3271cb;color:#fff}
+.bookmark-meta{display:flex;gap:12px;font-size:11px;color:#888;margin-top:8px;flex-wrap:wrap}
+.bookmark-actions{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap}.action-link{font-size:11px;color:#3271cb;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+.sidebar-section{background:#f9f9f9;border:1px solid #e0e0e0;border-radius:5px;padding:12px;margin-bottom:15px}
+.sidebar-title{font-size:13px;font-weight:700;color:#333;margin-bottom:10px;padding-bottom:8px;border-bottom:2px solid #3271cb}
+.add-bookmark-btn{background:#3271cb;color:#fff;border:0;padding:10px 20px;border-radius:5px;cursor:pointer;font-weight:700;font-size:12px;width:100%;margin-bottom:15px}
+.user-info{text-align:center;padding:6px}.user-avatar{width:76px;height:76px;border-radius:5px;background:linear-gradient(135deg,#3271cb,#1a4d8f);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:34px;color:#fff}
+.user-name{font-size:16px;font-weight:700;margin-bottom:5px}.user-stats{display:flex;justify-content:space-around;margin-top:10px;padding-top:10px;border-top:1px solid #e0e0e0}
+.stat-number{font-weight:700;font-size:16px;color:#3271cb}.stat-label{font-size:10px;color:#666}
+.tag-cloud{display:flex;flex-wrap:wrap;gap:8px}.cloud-tag{color:#3271cb;cursor:pointer;text-decoration:none}.cloud-tag:hover{text-decoration:underline}
+.size-1{font-size:11px}.size-2{font-size:13px}.size-3{font-size:15px;font-weight:700}.size-4{font-size:17px;font-weight:700}
+.network-item,.popular-tag-item{padding:7px;margin-bottom:5px;background:#fff;border:1px solid #e0e0e0;border-radius:3px;cursor:pointer;display:flex;justify-content:space-between;gap:8px}
+.network-item:hover,.popular-tag-item:hover{background:#e8f4f8;border-color:#3271cb}
+.network-name,.popular-tag-name{font-size:12px;font-weight:700;color:#3271cb}.network-count,.popular-tag-count{font-size:10px;color:#666}
+.empty{padding:20px;color:#777;background:#fafafa;border:1px dashed #ccc}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}.modal.active{display:flex}
+.modal-content{background:#fff;border:1px solid #ccc;border-radius:6px;max-width:520px;width:100%;padding:18px}
+.field{margin-bottom:10px}.field label{display:block;font-weight:700;margin-bottom:4px}.field input,.field textarea{width:100%;padding:8px;border:1px solid #ccc;border-radius:4px;font:inherit}.field textarea{min-height:70px;resize:vertical}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end}.btn{padding:8px 12px;border-radius:4px;border:1px solid #999;background:#eee;cursor:pointer;font-weight:700}.btn.primary{background:#3271cb;color:#fff;border-color:#1a4d8f}
+.toast{position:fixed;bottom:18px;right:18px;background:#214d86;color:#fff;padding:10px 14px;border-radius:6px;font-size:12px;opacity:0;transform:translateY(8px);transition:.2s;z-index:99}.toast.show{opacity:1;transform:none}
+@media (max-width:900px){.main-container{grid-template-columns:1fr}}
+@media (max-width:520px){.header-content,.main-container{padding:0 12px}.delicious-logo{font-size:24px}}
+</style>
 </head>
 <body>
-    <div class="delicious-header">
-        <div class="header-content">
-            <div class="delicious-logo">
-                <span class="del">del</span><span class="icio">.icio</span><span class="us">.us</span>
-            </div>
-            <div class="header-search">
-                <input type="text" class="search-box" placeholder="Search bookmarks..." onkeypress="searchBookmarks(event)">
-            </div>
-            <div class="header-nav">
-                <a href="#" onclick="navigate('home')">home</a>
-                <a href="#" onclick="navigate('popular')">popular</a>
-                <a href="#" onclick="navigate('recent')">recent</a>
-                <a href="#" onclick="navigate('network')">network</a>
-                <a href="#" onclick="navigate('settings')">settings</a>
-            </div>
-        </div>
+<div class="delicious-header">
+  <div class="header-content">
+    <div class="delicious-logo"><span class="del">del</span><span class="icio">.icio</span><span class="us">.us</span></div>
+    <div class="header-search"><input type="text" class="search-box" id="search" placeholder="Search bookmarks..."></div>
+    <div class="header-nav">
+      <a href="#" data-nav="home" class="active">home</a>
+      <a href="#" data-nav="popular">popular</a>
+      <a href="#" data-nav="recent">recent</a>
+      <a href="#" data-nav="network">network</a>
+      <a href="#" data-nav="settings">settings</a>
     </div>
+  </div>
+</div>
 
-    <div class="main-container">
-        <div class="content-area">
-            <h1 class="page-title">Your Bookmarks</h1>
-
-            <div class="tab-nav">
-                <div class="tab active" onclick="switchTab('all')">all</div>
-                <div class="tab" onclick="switchTab('recent')">recent</div>
-                <div class="tab" onclick="switchTab('popular')">popular</div>
-                <div class="tab" onclick="switchTab('unread')">unread</div>
-            </div>
-
-            <div id="bookmarksList">
-                <div class="bookmark-item">
-                    <a class="bookmark-title" href="#" onclick="openBookmark(1)">GitHub - The world's largest code hosting platform</a>
-                    <div class="bookmark-url">github.com</div>
-                    <div class="bookmark-description">
-                        Amazing platform for hosting and collaborating on code. Essential for any developer working on open source or team projects.
-                    </div>
-                    <div class="bookmark-tags">
-                        <span class="tag" onclick="filterByTag('programming')">programming</span>
-                        <span class="tag" onclick="filterByTag('development')">development</span>
-                        <span class="tag" onclick="filterByTag('git')">git</span>
-                        <span class="tag" onclick="filterByTag('opensource')">opensource</span>
-                    </div>
-                    <div class="bookmark-meta">
-                        <span>Saved 2 days ago</span>
-                        <span>•</span>
-                        <span>42 people</span>
-                    </div>
-                    <div class="bookmark-actions">
-                        <a class="action-link" onclick="editBookmark(1)">edit</a>
-                        <a class="action-link" onclick="deleteBookmark(1)">delete</a>
-                        <a class="action-link" onclick="shareBookmark(1)">share</a>
-                    </div>
-                </div>
-
-                <div class="bookmark-item">
-                    <a class="bookmark-title" href="#" onclick="openBookmark(2)">CSS-Tricks - Tips and Tutorials for Web Designers</a>
-                    <div class="bookmark-url">css-tricks.com</div>
-                    <div class="bookmark-description">
-                        Comprehensive resource for learning CSS techniques, responsive design, and modern web development practices.
-                    </div>
-                    <div class="bookmark-tags">
-                        <span class="tag" onclick="filterByTag('css')">css</span>
-                        <span class="tag" onclick="filterByTag('webdesign')">webdesign</span>
-                        <span class="tag" onclick="filterByTag('tutorials')">tutorials</span>
-                    </div>
-                    <div class="bookmark-meta">
-                        <span>Saved 1 week ago</span>
-                        <span>•</span>
-                        <span>156 people</span>
-                    </div>
-                    <div class="bookmark-actions">
-                        <a class="action-link" onclick="editBookmark(2)">edit</a>
-                        <a class="action-link" onclick="deleteBookmark(2)">delete</a>
-                        <a class="action-link" onclick="shareBookmark(2)">share</a>
-                    </div>
-                </div>
-
-                <div class="bookmark-item">
-                    <a class="bookmark-title" href="#" onclick="openBookmark(3)">Stack Overflow - Developer Q&A Community</a>
-                    <div class="bookmark-url">stackoverflow.com</div>
-                    <div class="bookmark-description">
-                        The go-to place for programmers to find answers to coding questions. Massive community of developers helping each other.
-                    </div>
-                    <div class="bookmark-tags">
-                        <span class="tag" onclick="filterByTag('programming')">programming</span>
-                        <span class="tag" onclick="filterByTag('qa')">qa</span>
-                        <span class="tag" onclick="filterByTag('community')">community</span>
-                        <span class="tag" onclick="filterByTag('resources')">resources</span>
-                    </div>
-                    <div class="bookmark-meta">
-                        <span>Saved 2 weeks ago</span>
-                        <span>•</span>
-                        <span>892 people</span>
-                    </div>
-                    <div class="bookmark-actions">
-                        <a class="action-link" onclick="editBookmark(3)">edit</a>
-                        <a class="action-link" onclick="deleteBookmark(3)">delete</a>
-                        <a class="action-link" onclick="shareBookmark(3)">share</a>
-                    </div>
-                </div>
-
-                <div class="bookmark-item">
-                    <a class="bookmark-title" href="#" onclick="openBookmark(4)">A List Apart - Web Design and Development Articles</a>
-                    <div class="bookmark-url">alistapart.com</div>
-                    <div class="bookmark-description">
-                        Thoughtful articles about web standards, design principles, and the craft of building for the web.
-                    </div>
-                    <div class="bookmark-tags">
-                        <span class="tag" onclick="filterByTag('webdesign')">webdesign</span>
-                        <span class="tag" onclick="filterByTag('standards')">standards</span>
-                        <span class="tag" onclick="filterByTag('articles')">articles</span>
-                    </div>
-                    <div class="bookmark-meta">
-                        <span>Saved 3 weeks ago</span>
-                        <span>•</span>
-                        <span>234 people</span>
-                    </div>
-                    <div class="bookmark-actions">
-                        <a class="action-link" onclick="editBookmark(4)">edit</a>
-                        <a class="action-link" onclick="deleteBookmark(4)">delete</a>
-                        <a class="action-link" onclick="shareBookmark(4)">share</a>
-                    </div>
-                </div>
-
-                <div class="bookmark-item">
-                    <a class="bookmark-title" href="#" onclick="openBookmark(5)">Smashing Magazine - Web Design Resources</a>
-                    <div class="bookmark-url">smashingmagazine.com</div>
-                    <div class="bookmark-description">
-                        Professional resource for web designers and developers with articles, books, and conferences.
-                    </div>
-                    <div class="bookmark-tags">
-                        <span class="tag" onclick="filterByTag('webdesign')">webdesign</span>
-                        <span class="tag" onclick="filterByTag('resources')">resources</span>
-                        <span class="tag" onclick="filterByTag('inspiration')">inspiration</span>
-                    </div>
-                    <div class="bookmark-meta">
-                        <span>Saved 1 month ago</span>
-                        <span>•</span>
-                        <span>567 people</span>
-                    </div>
-                    <div class="bookmark-actions">
-                        <a class="action-link" onclick="editBookmark(5)">edit</a>
-                        <a class="action-link" onclick="deleteBookmark(5)">delete</a>
-                        <a class="action-link" onclick="shareBookmark(5)">share</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="sidebar">
-            <button class="add-bookmark-btn" onclick="addBookmark()">+ Add Bookmark</button>
-
-            <div class="sidebar-section">
-                <div class="user-info">
-                    <div class="user-avatar">🔖</div>
-                    <div class="user-name">webmaster2007</div>
-                    <div class="user-stats">
-                        <div class="stat">
-                            <div class="stat-number">847</div>
-                            <div class="stat-label">bookmarks</div>
-                        </div>
-                        <div class="stat">
-                            <div class="stat-number">234</div>
-                            <div class="stat-label">tags</div>
-                        </div>
-                        <div class="stat">
-                            <div class="stat-number">156</div>
-                            <div class="stat-label">network</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="sidebar-section">
-                <div class="sidebar-title">Your Tags</div>
-                <div class="tag-cloud">
-                    <a class="cloud-tag size-4" onclick="filterByTag('programming')">programming</a>
-                    <a class="cloud-tag size-3" onclick="filterByTag('webdesign')">webdesign</a>
-                    <a class="cloud-tag size-3" onclick="filterByTag('resources')">resources</a>
-                    <a class="cloud-tag size-2" onclick="filterByTag('tutorials')">tutorials</a>
-                    <a class="cloud-tag size-2" onclick="filterByTag('css')">css</a>
-                    <a class="cloud-tag size-2" onclick="filterByTag('javascript')">javascript</a>
-                    <a class="cloud-tag size-1" onclick="filterByTag('php')">php</a>
-                    <a class="cloud-tag size-1" onclick="filterByTag('mysql')">mysql</a>
-                    <a class="cloud-tag size-1" onclick="filterByTag('git')">git</a>
-                    <a class="cloud-tag size-2" onclick="filterByTag('tools')">tools</a>
-                    <a class="cloud-tag size-1" onclick="filterByTag('frameworks')">frameworks</a>
-                    <a class="cloud-tag size-3" onclick="filterByTag('inspiration')">inspiration</a>
-                </div>
-            </div>
-
-            <div class="sidebar-section">
-                <div class="sidebar-title">Your Network</div>
-                <div class="network-item" onclick="viewNetwork('jessica')">
-                    <div class="network-name">jessica</div>
-                    <div class="network-count">342 bookmarks</div>
-                </div>
-                <div class="network-item" onclick="viewNetwork('mike_dev')">
-                    <div class="network-name">mike_dev</div>
-                    <div class="network-count">567 bookmarks</div>
-                </div>
-                <div class="network-item" onclick="viewNetwork('sarah_design')">
-                    <div class="network-name">sarah_design</div>
-                    <div class="network-count">891 bookmarks</div>
-                </div>
-                <div class="network-item" onclick="viewNetwork('david_code')">
-                    <div class="network-name">david_code</div>
-                    <div class="network-count">423 bookmarks</div>
-                </div>
-            </div>
-
-            <div class="sidebar-section">
-                <div class="sidebar-title">Popular Tags</div>
-                <div class="popular-tags">
-                    <div class="popular-tag-item">
-                        <span class="popular-tag-name" onclick="filterByTag('web2.0')">web2.0</span>
-                        <span class="popular-tag-count">(15,234)</span>
-                    </div>
-                    <div class="popular-tag-item">
-                        <span class="popular-tag-name" onclick="filterByTag('tools')">tools</span>
-                        <span class="popular-tag-count">(12,890)</span>
-                    </div>
-                    <div class="popular-tag-item">
-                        <span class="popular-tag-name" onclick="filterByTag('software')">software</span>
-                        <span class="popular-tag-count">(11,456)</span>
-                    </div>
-                    <div class="popular-tag-item">
-                        <span class="popular-tag-name" onclick="filterByTag('design')">design</span>
-                        <span class="popular-tag-count">(10,234)</span>
-                    </div>
-                    <div class="popular-tag-item">
-                        <span class="popular-tag-name" onclick="filterByTag('blog')">blog</span>
-                        <span class="popular-tag-count">(9,567)</span>
-                    </div>
-                </div>
-            </div>
-        </div>
+<div class="main-container">
+  <div class="content-area">
+    <h1 class="page-title"><span id="pageTitle">Your Bookmarks</span><span style="font-size:12px;color:#666" id="resultMeta"></span></h1>
+    <div class="tab-nav" id="tabs">
+      <div class="tab active" data-tab="all">all</div>
+      <div class="tab" data-tab="recent">recent</div>
+      <div class="tab" data-tab="popular">popular</div>
+      <div class="tab" data-tab="unread">unread</div>
     </div>
+    <div id="bookmarksList"></div>
+  </div>
 
-    <script>
-        function navigate(section) {
-            alert(`Navigating to ${section}...`);
-        }
+  <div class="sidebar">
+    <button class="add-bookmark-btn" id="addBtn">+ Add Bookmark</button>
+    <div class="sidebar-section">
+      <div class="user-info">
+        <div class="user-avatar">🔖</div>
+        <div class="user-name">webmaster2007</div>
+        <div class="user-stats">
+          <div class="stat"><div class="stat-number" id="statBookmarks">0</div><div class="stat-label">bookmarks</div></div>
+          <div class="stat"><div class="stat-number" id="statTags">0</div><div class="stat-label">tags</div></div>
+          <div class="stat"><div class="stat-number">156</div><div class="stat-label">network</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="sidebar-section"><div class="sidebar-title">Your Tags</div><div class="tag-cloud" id="tagCloud"></div></div>
+    <div class="sidebar-section"><div class="sidebar-title">Your Network</div><div id="network"></div></div>
+    <div class="sidebar-section"><div class="sidebar-title">Popular Tags</div><div id="popularTags"></div></div>
+  </div>
+</div>
 
-        function searchBookmarks(event) {
-            if (event.key === 'Enter') {
-                alert(`Searching for: ${event.target.value}`);
-            }
-        }
+<div class="modal" id="modal"><div class="modal-content">
+  <h2 id="modalTitle" style="margin-bottom:12px;color:#3271cb">Add Bookmark</h2>
+  <form id="form">
+    <div class="field"><label>Title</label><input id="fTitle" required maxlength="100"></div>
+    <div class="field"><label>URL</label><input id="fUrl" required placeholder="https://example.com"></div>
+    <div class="field"><label>Description</label><textarea id="fDesc" maxlength="200"></textarea></div>
+    <div class="field"><label>Tags (comma separated)</label><input id="fTags" placeholder="webdesign, css, tools"></div>
+    <div class="modal-actions"><button type="button" class="btn" id="cancel">Cancel</button><button class="btn primary" type="submit">Save</button></div>
+  </form>
+</div></div>
+<div class="toast" id="toast"></div>
 
-        function switchTab(tab) {
-            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-            event.target.classList.add('active');
-            alert(`Showing ${tab} bookmarks...`);
-        }
+<script>
+let bookmarks=[
+  {id:1,title:"GitHub - The world's largest code hosting platform",url:'https://github.com',desc:'Amazing platform for hosting and collaborating on code. Essential for any developer working on open source or team projects.',tags:['programming','development','git','opensource'],saved:'2 days ago',people:42,unread:false,owner:'you'},
+  {id:2,title:'CSS-Tricks - Tips and Tutorials for Web Designers',url:'https://css-tricks.com',desc:'Comprehensive resource for learning CSS techniques, responsive design, and modern web development practices.',tags:['css','webdesign','tutorials'],saved:'1 week ago',people:156,unread:true,owner:'you'},
+  {id:3,title:'Stack Overflow - Developer Q&A Community',url:'https://stackoverflow.com',desc:'The go-to place for programmers to find answers to coding questions. Massive community of developers helping each other.',tags:['programming','qa','community','resources'],saved:'2 weeks ago',people:892,unread:false,owner:'you'},
+  {id:4,title:'A List Apart - Web Design and Development Articles',url:'https://alistapart.com',desc:'Thoughtful articles about web standards, design principles, and the craft of building for the web.',tags:['webdesign','standards','articles'],saved:'3 weeks ago',people:234,unread:false,owner:'you'},
+  {id:5,title:'Smashing Magazine - Web Design Resources',url:'https://smashingmagazine.com',desc:'Professional resource for web designers and developers with articles, books, and conferences.',tags:['webdesign','resources','inspiration'],saved:'1 month ago',people:567,unread:true,owner:'you'}
+];
+const networkUsers=[
+  {name:'jessica',count:342,tag:'design'},
+  {name:'mike_dev',count:567,tag:'programming'},
+  {name:'sarah_design',count:891,tag:'inspiration'},
+  {name:'david_code',count:423,tag:'tools'}
+];
+const popular=[['web2.0',15234],['tools',12890],['software',11456],['design',10234],['blog',9567]];
+let tab='all', query='', activeTag='', activeNav='home', editingId=null;
+const $=id=>document.getElementById(id);
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1800);}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function allTags(){const m={}; bookmarks.forEach(b=>b.tags.forEach(t=>m[t]=(m[t]||0)+1)); return m;}
+function filtered(){
+  let list=[...bookmarks];
+  if(activeNav==='network') list=list.filter(b=>b.owner!=='you');
+  if(activeNav==='popular') list=list.filter(b=>b.people>300);
+  if(activeNav==='recent') list=list.filter(b=>/day|week/.test(b.saved) || b.owner!=='you');
+  if(tab==='recent') list=list.filter(b=>/day|week|just now/.test(b.saved));
+  if(tab==='popular') list=list.filter(b=>b.people>=200);
+  if(tab==='unread') list=list.filter(b=>b.unread);
+  if(activeTag) list=list.filter(b=>b.tags.includes(activeTag));
+  if(query){ const q=query.toLowerCase(); list=list.filter(b=>b.title.toLowerCase().includes(q)||b.desc.toLowerCase().includes(q)||b.url.toLowerCase().includes(q)||b.tags.some(t=>t.includes(q))); }
+  return list;
+}
+function render(){
+  const list=filtered();
+  $('resultMeta').textContent=`${list.length} shown${activeTag?` · tag: ${activeTag}`:''}`;
+  $('pageTitle').textContent=activeNav==='network'?'Network Bookmarks':activeNav==='popular'?'Popular on del.icio.us':activeNav==='recent'?'Recent Bookmarks':'Your Bookmarks';
+  $('bookmarksList').innerHTML=list.map(b=>`<div class="bookmark-item"><a class="bookmark-title" href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.title)}</a><div class="bookmark-url">${esc(b.url)}</div><div class="bookmark-description">${esc(b.desc)}</div><div class="bookmark-tags">${b.tags.map(t=>`<span class="tag" onclick="setTag('${esc(t)}')">${esc(t)}</span>`).join('')}</div><div class="bookmark-meta"><span>Saved ${esc(b.saved)}</span><span>•</span><span>${b.people} people</span><span>•</span><span>${b.unread?'unread':'read'}</span>${b.owner!=='you'?`<span>•</span><span>from ${esc(b.owner)}</span>`:''}</div><div class="bookmark-actions">${b.owner==='you'?`<button class="action-link" onclick="editBookmark(${b.id})">edit</button><button class="action-link" onclick="deleteBookmark(${b.id})">delete</button>`:''}<button class="action-link" onclick="toggleRead(${b.id})">${b.unread?'mark read':'mark unread'}</button><button class="action-link" onclick="copyLink(${b.id})">copy link</button></div></div>`).join('') || `<div class="empty">No bookmarks match this view. Try clearing filters or adding a bookmark.</div>`;
+  const tags=allTags(); const entries=Object.entries(tags).sort((a,b)=>b[1]-a[1]);
+  $('statBookmarks').textContent=bookmarks.filter(b=>b.owner==='you').length;
+  $('statTags').textContent=entries.length;
+  $('tagCloud').innerHTML=entries.map(([t,c])=>`<a class="cloud-tag ${c>3?'size-4':c>2?'size-3':c>1?'size-2':'size-1'}" onclick="setTag('${esc(t)}')">${esc(t)}</a>`).join('');
+  $('network').innerHTML=networkUsers.map(n=>`<div class="network-item" onclick="viewNetwork('${n.name}','${n.tag}')"><span class="network-name">${n.name}</span><span class="network-count">${n.count} bookmarks</span></div>`).join('');
+  $('popularTags').innerHTML=popular.map(([t,c])=>`<div class="popular-tag-item" onclick="setTag('${t}')"><span class="popular-tag-name">${t}</span><span class="popular-tag-count">(${c.toLocaleString()})</span></div>`).join('');
+}
+window.setTag=function(t){ activeTag=(activeTag===t?'':t); render(); toast(activeTag?`Tag filter: ${t}`:'Tag filter cleared'); }
+window.toggleRead=function(id){ const b=bookmarks.find(x=>x.id===id); b.unread=!b.unread; render(); toast(b.unread?'Marked unread':'Marked read'); }
+window.copyLink=async function(id){ const b=bookmarks.find(x=>x.id===id); try{await navigator.clipboard.writeText(b.url); toast('Link copied');}catch{prompt('Copy link:',b.url);} }
+window.deleteBookmark=function(id){ if(!confirm('Delete this bookmark?')) return; bookmarks=bookmarks.filter(b=>b.id!==id); render(); toast('Bookmark deleted'); }
+window.editBookmark=function(id){ const b=bookmarks.find(x=>x.id===id); editingId=id; $('modalTitle').textContent='Edit Bookmark'; $('fTitle').value=b.title; $('fUrl').value=b.url; $('fDesc').value=b.desc; $('fTags').value=b.tags.join(', '); $('modal').classList.add('active'); }
+window.viewNetwork=function(name,tag){ if(!bookmarks.some(b=>b.owner===name)){ bookmarks.unshift({id:Date.now(),title:`${name}'s favorite ${tag} links`,url:`https://del.icio.us/${name}`,desc:`A curated set of ${tag} bookmarks shared in your network.`,tags:[tag,'network'],saved:'just now',people:120,unread:true,owner:name}); } activeNav='network'; activeTag=''; query=''; document.querySelectorAll('.header-nav a').forEach(a=>a.classList.toggle('active',a.dataset.nav==='network')); render(); toast(`Viewing ${name}'s network bookmarks`); }
 
-        function openBookmark(id) {
-            alert(`Opening bookmark #${id}...`);
-        }
+$('search').addEventListener('input',e=>{ query=e.target.value.trim(); render(); });
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{ document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active')); t.classList.add('active'); tab=t.dataset.tab; render(); });
+document.querySelectorAll('.header-nav a').forEach(a=>a.onclick=(e)=>{ e.preventDefault(); document.querySelectorAll('.header-nav a').forEach(x=>x.classList.remove('active')); a.classList.add('active'); activeNav=a.dataset.nav; if(activeNav==='settings'){ alert('Settings\n\n• Export bookmarks\n• Import bookmarks\n• Manage network\n• Make private\n\n(Classic del.icio.us options simulated)'); activeNav='home'; document.querySelector('[data-nav="home"]').classList.add('active'); a.classList.remove('active'); } render(); });
 
-        function filterByTag(tag) {
-            alert(`Filtering bookmarks by tag: ${tag}`);
-        }
+$('addBtn').onclick=()=>{ editingId=null; $('modalTitle').textContent='Add Bookmark'; $('form').reset(); $('modal').classList.add('active'); };
+$('cancel').onclick=()=>$('modal').classList.remove('active');
+$('modal').onclick=e=>{ if(e.target===$('modal')) $('modal').classList.remove('active'); };
+$('form').onsubmit=e=>{ e.preventDefault(); const data={ title:$('fTitle').value.trim(), url:$('fUrl').value.trim(), desc:$('fDesc').value.trim(), tags:$('fTags').value.split(',').map(t=>t.trim().toLowerCase()).filter(Boolean) }; if(!/^https?:\/\//i.test(data.url)) data.url='https://'+data.url; if(editingId){ Object.assign(bookmarks.find(b=>b.id===editingId),data); toast('Bookmark updated'); } else { bookmarks.unshift({id:Date.now(),...data,saved:'just now',people:1,unread:false,owner:'you'}); toast('Bookmark added'); } $('modal').classList.remove('active'); render(); };
 
-        function editBookmark(id) {
-            alert(`Editing bookmark #${id}...`);
-        }
-
-        function deleteBookmark(id) {
-            if (confirm(`Delete bookmark #${id}?`)) {
-                alert('Bookmark deleted!');
-            }
-        }
-
-        function shareBookmark(id) {
-            alert(`Sharing bookmark #${id}...`);
-        }
-
-        function addBookmark() {
-            const url = prompt('Enter URL to bookmark:');
-            if (url) {
-                alert(`Bookmark added: ${url}`);
-            }
-        }
-
-        function viewNetwork(user) {
-            alert(`Viewing ${user}'s bookmarks...`);
-        }
-    </script>
+render();
+</script>
 
 <!-- back-to-museum -->
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Discord Servers (2015-2024)</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI','Whitney',Arial,sans-serif;background:#36393f;height:100vh;overflow:hidden;color:#dcddde}
+.app{display:flex;height:100vh}
+.servers{width:72px;background:#202225;padding:12px 0;display:flex;flex-direction:column;gap:8px;align-items:center;overflow-y:auto}
+.server-icon{width:48px;height:48px;border-radius:50%;background:#5865f2;display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer;transition:.2s;position:relative;flex-shrink:0}
+.server-icon:hover,.server-icon.active{border-radius:15px}
+.server-icon.active::before{content:'';position:absolute;left:-12px;width:4px;height:36px;background:#fff;border-radius:0 4px 4px 0}
+.server-sep{width:32px;height:2px;background:#36393f;border-radius:2px;margin:2px 0}
+.sidebar{width:240px;background:#2f3136;display:flex;flex-direction:column;min-width:0}
+.server-name{padding:15px;font-weight:700;border-bottom:1px solid #202225;color:#fff;display:flex;justify-content:space-between;align-items:center}
+.channels{flex:1;padding:10px;overflow-y:auto}
+.ch-group{font-size:11px;font-weight:700;color:#96989d;text-transform:uppercase;margin:12px 6px 4px;display:flex;justify-content:space-between;align-items:center}
+.channel{padding:8px 10px;color:#96989d;cursor:pointer;border-radius:4px;font-size:14px;margin-bottom:2px;display:flex;align-items:center;gap:6px}
+.channel:hover{background:#393c43;color:#dcddde}
+.channel.active{background:#393c43;color:#fff}
+.channel .hash{color:#72767d;font-size:16px;width:18px;text-align:center}
+.user-bar{padding:10px;background:#292b2f;display:flex;align-items:center;gap:8px}
+.avatar{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.user-meta{flex:1;min-width:0}.user-meta .n{font-size:13px;font-weight:600;color:#fff}.user-meta .s{font-size:11px;color:#b9bbbe}
+.user-bar button{background:none;border:0;color:#b9bbbe;cursor:pointer;font-size:16px;padding:4px;border-radius:4px}.user-bar button:hover{background:#393c43;color:#fff}
+.main{flex:1;display:flex;flex-direction:column;min-width:0;background:#36393f}
+.channel-header{padding:12px 16px;border-bottom:1px solid #202225;color:#fff;font-weight:600;display:flex;align-items:center;gap:10px}
+.channel-header .topic{color:#b9bbbe;font-size:12px;font-weight:400;border-left:1px solid #4f545c;padding-left:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.header-actions{margin-left:auto;display:flex;gap:8px}.header-actions button{background:#4f545c;color:#fff;border:0;padding:6px 10px;border-radius:4px;cursor:pointer;font-size:12px}.header-actions button:hover{background:#5865f2}
+.content-row{flex:1;display:flex;min-height:0}
+.messages{flex:1;padding:16px 16px 0;overflow-y:auto}
+.message{display:flex;gap:14px;margin-bottom:18px}
+.msg-avatar{width:40px;height:40px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:20px}
+.msg-body{flex:1;min-width:0}
+.msg-author{color:#fff;font-weight:600;font-size:15px}.msg-time{color:#72767d;font-size:12px;margin-left:8px;font-weight:400}
+.msg-text{color:#dcddde;font-size:15px;line-height:1.45;margin-top:2px;word-wrap:break-word}
+.reactions{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.reaction{background:#2f3136;border:1px solid #40444b;color:#dcddde;padding:2px 8px;border-radius:8px;font-size:12px;cursor:pointer}.reaction:hover{border-color:#5865f2}.reaction.mine{background:#3b405a;border-color:#5865f2}
+.typing{height:22px;padding:0 16px;font-size:12px;color:#b9bbbe}
+.input-area{padding:0 16px 20px}
+.input-wrap{background:#40444b;border-radius:8px;display:flex;align-items:center;padding:0 10px}
+.input-wrap input{background:transparent;border:0;color:#fff;width:100%;padding:12px 6px;font-size:14px;outline:none}
+.input-wrap button{background:none;border:0;color:#b9bbbe;font-size:18px;cursor:pointer;padding:6px}.input-wrap button:hover{color:#fff}
+.members{width:220px;background:#2f3136;padding:12px;overflow-y:auto;border-left:1px solid #202225}
+.member-group{font-size:11px;font-weight:700;color:#96989d;text-transform:uppercase;margin:8px 4px}
+.member{display:flex;align-items:center;gap:8px;padding:6px;border-radius:4px;font-size:13px;color:#b9bbbe}.member:hover{background:#393c43;color:#fff}
+.dot{width:10px;height:10px;border-radius:50%;margin-left:auto;flex-shrink:0}.dot.online{background:#3ba55d}.dot.idle{background:#faa61a}.dot.off{background:#747f8d}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:100}
+.modal{background:#36393f;width:min(420px,92vw);border-radius:8px;padding:20px;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.modal h3{color:#fff;margin-bottom:12px}.modal input,.modal select{width:100%;padding:10px;background:#202225;border:1px solid #202225;color:#fff;border-radius:4px;margin-bottom:10px;font-size:14px}
+.modal .actions{display:flex;gap:8px;justify-content:flex-end}.modal .actions button{padding:8px 14px;border:0;border-radius:4px;cursor:pointer;font-weight:600}
+.primary{background:#5865f2;color:#fff}.ghost{background:#4f545c;color:#fff}
+.empty{padding:30px;text-align:center;color:#72767d}
+@media (max-width:980px){.members{display:none}}
+@media (max-width:720px){.sidebar{width:200px}.header-actions{display:none}}
+@media (max-width:560px){.servers{width:56px}.server-icon{width:40px;height:40px;font-size:18px}.sidebar{display:none}.sidebar.open{display:flex;position:fixed;left:56px;top:0;bottom:0;z-index:60;width:240px}.mobile-toggle{display:inline-flex!important}}
+.mobile-toggle{display:none;background:none;border:0;color:#fff;font-size:20px;cursor:pointer;margin-right:4px}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="servers" id="serverList"></div>
+  <div class="sidebar" id="sidebar">
+    <div class="server-name"><span id="serverName"></span><span style="color:#b9bbbe;font-size:18px">⌄</span></div>
+    <div class="channels" id="channelList"></div>
+    <div class="user-bar">
+      <div class="avatar" style="background:#5865f2">😎</div>
+      <div class="user-meta"><div class="n">you</div><div class="s" id="userStatus">Online</div></div>
+      <button onclick="cycleStatus()" title="Change status">●</button>
+      <button onclick="openSettings()" title="Settings">⚙</button>
+    </div>
+  </div>
+  <div class="main">
+    <div class="channel-header">
+      <button class="mobile-toggle" onclick="$('sidebar').classList.toggle('open')">☰</button>
+      <span style="color:#72767d;font-size:22px">#</span><span id="channelName"></span>
+      <span class="topic" id="channelTopic"></span>
+      <div class="header-actions">
+        <button onclick="toggleMembers()" id="membersBtn">Members</button>
+        <button onclick="openInvite()">Invite</button>
+      </div>
+    </div>
+    <div class="content-row">
+      <div style="flex:1;display:flex;flex-direction:column;min-width:0">
+        <div class="messages" id="messages"></div>
+        <div class="typing" id="typing"></div>
+        <div class="input-area"><div class="input-wrap"><button onclick="addEmoji()">😊</button><input id="msgInput" placeholder="Message #general" maxlength="300" onkeydown="if(event.key==='Enter')sendMsg()"><button onclick="sendMsg()">➤</button></div></div>
+      </div>
+      <div class="members" id="membersPane"></div>
+    </div>
+  </div>
+</div>
+<div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeModal()"><div class="modal" id="modal"></div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const servers=[
+  {id:'game',name:'Gamer Lounge',icon:'🎮',color:'#5865f2',topic:'Hang out and play',channels:[
+    {id:'general',name:'general',topic:'General chat for everyone',type:'text',msgs:[{u:'User123',a:'👤',c:'#5865f2',t:'Today at 2:30 PM',m:'Hey everyone! Welcome to the server 🎉'},{u:'GameMaster',a:'👋',c:'#43b581',t:'Today at 2:32 PM',m:'Anyone up for gaming tonight?'}]},
+    {id:'random',name:'random',topic:'Anything goes',type:'text',msgs:[{u:'MemeLord',a:'🐸',c:'#faa61a',t:'Today at 1:10 PM',m:'just dropped the funniest meme in #memes'},{u:'Pixel',a:'🧊',c:'#eb459e',t:'Today at 1:12 PM',m:'I saw it. 10/10.'}]},
+    {id:'gaming',name:'gaming',topic:'LFG, clips, and patch notes',type:'text',msgs:[{u:'GameMaster',a:'👋',c:'#43b581',t:'Today at 3:00 PM',m:'Raid starts in 30. Who\'s in?'},{u:'Rogue',a:'🗡️',c:'#ed4245',t:'Today at 3:01 PM',m:'I\'m in. Need a healer?'}]},
+    {id:'voice',name:'Voice Channel',topic:'Hop in and talk',type:'voice',msgs:[{u:'System',a:'🔊',c:'#5865f2',t:'Today at 12:00 PM',m:'Voice channel ready. Click "Join Voice" to simulate joining.'}]}
+  ],members:[{n:'User123',a:'👤',c:'#5865f2',s:'online'},{n:'GameMaster',a:'👋',c:'#43b581',s:'online'},{n:'MemeLord',a:'🐸',c:'#faa61a',s:'idle'},{n:'Rogue',a:'🗡️',c:'#ed4245',s:'off'}]},
+  {id:'art',name:'Art Corner',icon:'🎨',color:'#43b581',topic:'Share your art',channels:[
+    {id:'showcase',name:'showcase',topic:'Post finished work',type:'text',msgs:[{u:'Painter',a:'🖌️',c:'#43b581',t:'Today at 11:00 AM',m:'Finished a new pixel piece today!'},{u:'Sketchy',a:'✏️',c:'#faa61a',t:'Today at 11:05 AM',m:'Love the colors. What palette did you use?'}]},
+    {id:'feedback',name:'feedback',topic:'Kind, useful critique',type:'text',msgs:[{u:'Sketchy',a:'✏️',c:'#faa61a',t:'Yesterday at 6:40 PM',m:'Any thoughts on this composition?'}]},
+    {id:'resources',name:'resources',topic:'Brushes, refs, tutorials',type:'text',msgs:[{u:'ModBot',a:'🤖',c:'#5865f2',t:'Pinned',m:'Share only resources you have rights to share.'}]}
+  ],members:[{n:'Painter',a:'🖌️',c:'#43b581',s:'online'},{n:'Sketchy',a:'✏️',c:'#faa61a',s:'online'},{n:'ModBot',a:'🤖',c:'#5865f2',s:'online'}]},
+  {id:'study',name:'Study Group',icon:'📚',color:'#faa61a',topic:'Learn together',channels:[
+    {id:'homework',name:'homework-help',topic:'Ask clear questions',type:'text',msgs:[{u:'Alex',a:'🧠',c:'#5865f2',t:'Today at 4:00 PM',m:'Can someone explain Big-O in plain English?'},{u:'TutorT',a:'📘',c:'#43b581',t:'Today at 4:02 PM',m:'Think: how does runtime grow as input grows?'}]},
+    {id:'focus',name:'focus-room',topic:'Quiet coworking',type:'voice',msgs:[{u:'System',a:'🔊',c:'#5865f2',t:'Today',m:'Focus room open. Join Voice to start a timer.'}]}
+  ],members:[{n:'Alex',a:'🧠',c:'#5865f2',s:'online'},{n:'TutorT',a:'📘',c:'#43b581',s:'idle'},{n:'Lena',a:'📝',c:'#eb459e',s:'off'}]}
+];
+let state={server:servers[0].id,channel:servers[0].channels[0].id,status:'Online',showMembers:true,voice:false,typingTimer:null};
+function curServer(){return servers.find(s=>s.id===state.server);}
+function curChannel(){return curServer().channels.find(c=>c.id===state.channel);}
+function renderServers(){ $('serverList').innerHTML=servers.map(s=>`<div class="server-icon ${s.id===state.server?'active':''}" style="background:${s.color}" title="${s.name}" onclick="selectServer('${s.id}')">${s.icon}</div>`).join('')+'<div class="server-sep"></div><div class="server-icon" style="background:#36393f;color:#3ba55d;font-size:28px" title="Add Server" onclick="openAddServer()">+</div>'; }
+function selectServer(id){state.server=id;const s=curServer();state.channel=s.channels[0].id;state.voice=false;render();$('sidebar').classList.remove('open');}
+function renderChannels(){const s=curServer();$('serverName').textContent=s.name;$('channelList').innerHTML=`<div class="ch-group"><span>Text Channels</span><span style="cursor:pointer" onclick="openAddChannel()">+</span></div>`+s.channels.filter(c=>c.type==='text').map(c=>`<div class="channel ${c.id===state.channel?'active':''}" onclick="selectChannel('${c.id}')"><span class="hash">#</span><span>${c.name}</span></div>`).join('')+`<div class="ch-group"><span>Voice Channels</span></div>`+s.channels.filter(c=>c.type==='voice').map(c=>`<div class="channel ${c.id===state.channel?'active':''}" onclick="selectChannel('${c.id}')"><span class="hash">🔊</span><span>${c.name}</span></div>`).join('');}
+function selectChannel(id){state.channel=id;state.voice=false;renderChannels();renderMain();$('sidebar').classList.remove('open');}
+function renderMain(){const c=curChannel();$('channelName').textContent=c.name;$('channelTopic').textContent=c.topic;$('msgInput').placeholder=c.type==='voice'?'Voice channels have no text input...':`Message #${c.name}`;$('msgInput').disabled=c.type==='voice';renderMessages();renderMembers();}
+function renderMessages(){const c=curChannel();const box=$('messages');if(c.type==='voice'){box.innerHTML=`<div class="empty"><div style="font-size:48px;margin-bottom:10px">🔊</div><h3 style="color:#fff;margin-bottom:8px">${c.name}</h3><p style="margin-bottom:14px">${c.topic}</p><button class="primary" style="padding:10px 16px;border:0;border-radius:4px;cursor:pointer;font-weight:600" onclick="joinVoice()">${state.voice?'Leave Voice':'Join Voice'}</button><div id="voiceState" style="margin-top:14px;color:#b9bbbe">${state.voice?'Connected. You are "speaking" in a simulated room.':'Not connected.'}</div></div>`;return;}
+box.innerHTML=c.msgs.map((m,i)=>`<div class="message"><div class="msg-avatar" style="background:${m.c}">${m.a}</div><div class="msg-body"><div><span class="msg-author">${esc(m.u)}</span><span class="msg-time">${m.t}</span></div><div class="msg-text">${esc(m.m)}</div><div class="reactions" id="r-${i}">${renderReacts(m,i)}</div></div></div>`).join('')||'<div class="empty">No messages yet. Say hi!</div>';box.scrollTop=box.scrollHeight;}
+function renderReacts(m,i){const r=m.reacts||{};return Object.keys(r).map(k=>`<span class="reaction ${r[k].mine?'mine':''}" onclick="toggleReact(${i},'${k}')">${k} ${r[k].count}</span>`).join('')+`<span class="reaction" onclick="promptReact(${i})">+ React</span>`;}
+function promptReact(i){const emojis=['👍','😂','🔥','❤️','🎉'];openModal(`<h3>Add Reaction</h3><div style="display:flex;gap:8px;flex-wrap:wrap">${emojis.map(e=>`<button class="primary" style="font-size:20px;padding:8px 12px" onclick="addReact(${i},'${e}')">${e}</button>`).join('')}</div><div class="actions" style="margin-top:14px"><button class="ghost" onclick="closeModal()">Close</button></div>`);}
+function addReact(i,e){const m=curChannel().msgs[i];m.reacts=m.reacts||{};const r=m.reacts[e]=m.reacts[e]||{count:0,mine:false};if(!r.mine){r.count++;r.mine=true;}closeModal();renderMessages();}
+function toggleReact(i,e){const r=curChannel().msgs[i].reacts[e];r.mine=!r.mine;r.count+=r.mine?1:-1;if(r.count<=0)delete curChannel().msgs[i].reacts[e];renderMessages();}
+function renderMembers(){const pane=$('membersPane');if(!state.showMembers){pane.style.display='none';return;}pane.style.display='block';const s=curServer();const groups={online:[],idle:[],off:[]};s.members.forEach(m=>groups[m.s].push(m));pane.innerHTML=['online','idle','off'].map(g=>{const label=g==='online'?'Online':g==='idle'?'Idle':'Offline';const arr=groups[g];if(!arr.length)return '';return `<div class="member-group">${label} — ${arr.length}</div>`+arr.map(m=>`<div class="member"><div class="avatar" style="background:${m.c};width:28px;height:28px;font-size:14px">${m.a}</div><span style="color:${g==='off'?'#72767d':'#dcddde'}">${m.n}</span><span class="dot ${g}"></span></div>`).join('');}).join('');}
+function toggleMembers(){state.showMembers=!state.showMembers;$('membersBtn').textContent=state.showMembers?'Hide Members':'Members';renderMembers();}
+function sendMsg(){const inp=$('msgInput');const text=inp.value.trim();if(!text||inp.disabled)return;const c=curChannel();c.msgs.push({u:'you',a:'😎',c:'#5865f2',t:timeNow(),m:text});inp.value='';renderMessages();simulateReply(text);}
+function simulateReply(text){const c=curChannel();$('typing').textContent='Someone is typing...';clearTimeout(state.typingTimer);state.typingTimer=setTimeout(()=>{ $('typing').textContent=''; const pool=['Nice!','lol','I agree.','Can you share more?','That\'s wild.','brb','🔥']; const u=curServer().members.find(m=>m.n!=='you')||{n:'Bot',a:'🤖',c:'#5865f2'}; let r=pool[Math.floor(Math.random()*pool.length)]; if(/hello|hi|hey/i.test(text)) r='Hey! 👋'; if(/\?/.test(text)) r='Good question — let me think.'; c.msgs.push({u:u.n,a:u.a,c:u.c,t:timeNow(),m:r}); renderMessages(); },900+Math.random()*900);}
+function addEmoji(){const inp=$('msgInput');inp.value+=(inp.value?' ':'')+'🙂';inp.focus();}
+function joinVoice(){state.voice=!state.voice;renderMessages();}
+function cycleStatus(){const order=['Online','Idle','Do Not Disturb','Invisible'];state.status=order[(order.indexOf(state.status)+1)%order.length];$('userStatus').textContent=state.status;}
+function openInvite(){copyText('discord.gg/dead-internet-museum');openModal(`<h3>Invite People</h3><p style="color:#b9bbbe;margin-bottom:10px">Share this invite link:</p><input value="discord.gg/dead-internet-museum" readonly onclick="this.select()"><div class="actions"><button class="ghost" onclick="closeModal()">Close</button><button class="primary" onclick="copyText('discord.gg/dead-internet-museum');closeModal()">Copy</button></div>`);}
+function openAddServer(){openModal(`<h3>Create a Server</h3><input id="nsName" placeholder="Server name" maxlength="30"><div class="actions"><button class="ghost" onclick="closeModal()">Cancel</button><button class="primary" onclick="addServer()">Create</button></div>`);}
+function addServer(){const name=$('nsName').value.trim();if(!name)return;const id='s'+Date.now();servers.push({id,name,icon:name[0].toUpperCase(),color:'#5865f2',topic:'A new server',channels:[{id:'general',name:'general',topic:'Welcome!',type:'text',msgs:[{u:'System',a:'🤖',c:'#5865f2',t:timeNow(),m:'Welcome to '+name+'!'}]}],members:[{n:'you',a:'😎',c:'#5865f2',s:'online'}]});state.server=id;state.channel='general';closeModal();render();}
+function openAddChannel(){openModal(`<h3>Create Text Channel</h3><input id="ncName" placeholder="channel-name" maxlength="24"><div class="actions"><button class="ghost" onclick="closeModal()">Cancel</button><button class="primary" onclick="addChannel()">Create</button></div>`);}
+function addChannel(){let name=$('ncName').value.trim().toLowerCase().replace(/\s+/g,'-').replace(/[^a-z0-9-]/g,'');if(!name)return;const s=curServer();const id='c'+Date.now();s.channels.unshift({id,name,topic:'New channel',type:'text',msgs:[{u:'System',a:'🤖',c:'#5865f2',t:timeNow(),m:'Channel #'+name+' created.'}]});state.channel=id;closeModal();render();}
+function openSettings(){openModal(`<h3>User Settings</h3><label style="font-size:12px;color:#b9bbbe">Status</label><select id="stSel"><option ${state.status==='Online'?'selected':''}>Online</option><option ${state.status==='Idle'?'selected':''}>Idle</option><option ${state.status==='Do Not Disturb'?'selected':''}>Do Not Disturb</option><option ${state.status==='Invisible'?'selected':''}>Invisible</option></select><div class="actions"><button class="ghost" onclick="closeModal()">Cancel</button><button class="primary" onclick="saveSettings()">Save</button></div>`);}
+function saveSettings(){state.status=$('stSel').value;$('userStatus').textContent=state.status;closeModal();}
+function openModal(html){$('modal').innerHTML=html;$('modalBg').style.display='flex';}
+function closeModal(){$('modalBg').style.display='none';}
+function copyText(t){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}ta.remove();}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function timeNow(){return 'Today at '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});}
+function render(){renderServers();renderChannels();renderMain();}
+render();
+</script>
+
+<!-- back-to-museum -->
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

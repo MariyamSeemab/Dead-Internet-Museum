@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Path - Personal Network</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#000;color:#fff;min-height:100vh;display:flex;justify-content:center;padding:16px}
+.device{width:min(390px,100%);min-height:720px;background:#1a1a1a;border-radius:30px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5);position:relative;border:1px solid #333}
+.status{height:24px;background:rgba(0,0,0,.3);display:flex;justify-content:space-between;padding:0 14px;align-items:center;font-size:11px}
+.header{background:linear-gradient(135deg,#ee0979 0%,#ff6a00 100%);padding:18px;text-align:center;position:relative}
+.logo{font-size:32px;font-weight:700;letter-spacing:2px}.tag{font-size:11px;opacity:.92;text-transform:uppercase;letter-spacing:1px}
+.badge{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.25);padding:6px 10px;border-radius:20px;font-size:11px;font-weight:600}
+.screen{height:560px;overflow:auto;background:#0a0a0a;padding-bottom:70px}.screen::-webkit-scrollbar{width:0}
+.notice{background:rgba(238,9,121,.18);border:1px solid rgba(238,9,121,.35);padding:8px 12px;border-radius:20px;font-size:11px;margin:12px;text-align:center;color:#ff9d63}
+.post{background:#1a1a1a;margin:10px;border-radius:15px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.ph{padding:14px;display:flex;align-items:center;gap:12px}.av{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;flex-shrink:0}
+.name{font-weight:600;font-size:15px}.time{font-size:12px;color:#888}.type{font-size:11px;color:#aaa;margin-top:2px}
+.pc{padding:0 14px 14px}.txt{line-height:1.5;margin-bottom:10px;font-size:14px}
+.img{width:100%;height:180px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:52px;margin-bottom:10px;background:linear-gradient(135deg,#667eea,#764ba2)}
+.meta{font-size:12px;color:#aaa;display:flex;gap:6px;align-items:center;margin-top:6px}
+.music{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.05);padding:10px;border-radius:8px;margin-top:10px}
+.art{width:40px;height:40px;background:linear-gradient(135deg,#f093fb,#f5576c);border-radius:4px}
+.pa{display:flex;padding:12px 14px;border-top:1px solid rgba(255,255,255,.1);gap:16px}
+.act{font-size:13px;color:#888;cursor:pointer}.act.on{color:#ee0979}
+.comments{padding:0 14px 14px;display:grid;gap:6px}.comment{background:rgba(255,255,255,.05);padding:8px;border-radius:8px;font-size:12px;line-height:1.4}.comment b{color:#ffab91}
+.fab{position:absolute;right:18px;bottom:78px;width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#ee0979,#ff6a00);display:flex;align-items:center;justify-content:center;font-size:30px;cursor:pointer;box-shadow:0 8px 20px rgba(238,9,121,.4);z-index:5}
+.wheel{position:absolute;right:22px;bottom:145px;display:none;flex-direction:column;gap:10px;z-index:5}.wheel.show{display:flex}
+.wbtn{width:48px;height:48px;border-radius:50%;background:rgba(40,40,40,.95);border:1px solid rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer}
+.nav{position:absolute;left:0;right:0;bottom:0;height:62px;background:#1a1a1a;display:flex;border-top:1px solid rgba(255,255,255,.1)}
+.nav button{flex:1;background:none;border:none;color:#888;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;font-size:10px}
+.nav button .i{font-size:22px}.nav button.on{color:#fff}
+.list{padding:12px;display:grid;gap:10px}
+.card{background:#1a1a1a;border-radius:12px;padding:12px}
+.friend{display:flex;align-items:center;gap:10px}.friend .meta{margin:0;font-size:12px;color:#aaa}
+.smallbtn{background:#333;color:#fff;border:1px solid #555;border-radius:6px;padding:6px 10px;font-size:12px;cursor:pointer}.smallbtn.primary{background:#ee0979;border-color:#ee0979}
+input,textarea,select{width:100%;background:#111;color:#fff;border:1px solid #444;border-radius:8px;padding:9px;font:inherit}
+textarea{min-height:72px;resize:vertical}
+.modal{position:absolute;inset:0;background:rgba(0,0,0,.72);display:none;align-items:flex-end;z-index:20}.modal.show{display:flex}
+.sheet{background:#1b1b1b;width:100%;border-radius:20px 20px 0 0;padding:16px;display:grid;gap:10px;border-top:1px solid #333}
+.sheet h3{font-size:16px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+</style>
+</head>
+<body>
+<div class="device">
+  <div class="status"><span>9:41 AM</span><span>●●●●● 100%</span></div>
+  <div class="header"><div class="logo">Path</div><div class="tag">Share life with those who matter</div><div class="badge" id="friendCount">12 of 50</div></div>
+  <div class="screen" id="screen"></div>
+  <div class="wheel" id="wheel">
+    <button class="wbtn" onclick="openComposer('thought')">💭</button>
+    <button class="wbtn" onclick="openComposer('photo')">📷</button>
+    <button class="wbtn" onclick="openComposer('location')">📍</button>
+    <button class="wbtn" onclick="openComposer('music')">🎵</button>
+    <button class="wbtn" onclick="openComposer('sleep')">😴</button>
+  </div>
+  <div class="fab" id="fab">+</div>
+  <div class="nav">
+    <button class="on" data-tab="timeline" onclick="switchTab('timeline')"><span class="i">📖</span>Timeline</button>
+    <button data-tab="friends" onclick="switchTab('friends')"><span class="i">👥</span>Friends</button>
+    <button data-tab="activity" onclick="switchTab('activity')"><span class="i">🔔</span>Activity</button>
+    <button data-tab="settings" onclick="switchTab('settings')"><span class="i">⚙️</span>Settings</button>
+  </div>
+  <div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet" id="sheet"></div></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let tab='timeline', wheel=false, nextId=7;
+let posts=[
+  {id:1,author:'Sarah',initial:'S',color:'#667eea',type:'photo',icon:'📷',text:'Perfect morning at the farmer\'s market!',image:'🌻',location:'Union Square Market',time:'2 hours ago',likes:8,liked:false,comments:[{u:'You',t:'Looks amazing!'}]},
+  {id:2,author:'Mike',initial:'M',color:'#f093fb',type:'music',icon:'🎵',text:'This song has been on repeat all day',song:'Rolling in the Deep',artist:'Adele',time:'5 hours ago',likes:12,liked:false,comments:[]},
+  {id:3,author:'Emily',initial:'E',color:'#4facfe',type:'thought',icon:'💭',text:'Sometimes you just need to take a step back and appreciate how far you\'ve come.',time:'8 hours ago',likes:15,liked:true,comments:[{u:'Sarah',t:'Needed this.'}]},
+  {id:4,author:'David',initial:'D',color:'#43e97b',type:'location',icon:'📍',text:'Sunday brunch with the family!',location:'Blue Bottle Coffee',image:'☕',time:'12 hours ago',likes:6,liked:false,comments:[]},
+  {id:5,author:'Lisa',initial:'L',color:'#fa709a',type:'sleep',icon:'😴',text:'Finally got a full 8 hours. Feeling recharged!',time:'14 hours ago',likes:9,liked:false,comments:[]},
+  {id:6,author:'James',initial:'J',color:'#fee140',type:'movie',icon:'🎬',text:'Movie night! This one was incredible.',image:'🎥',time:'1 day ago',likes:11,liked:false,comments:[]}
+];
+let friends=[{name:'Sarah',initial:'S',color:'#667eea',close:true},{name:'Mike',initial:'M',color:'#f093fb',close:true},{name:'Emily',initial:'E',color:'#4facfe',close:true},{name:'David',initial:'D',color:'#43e97b',close:false},{name:'Lisa',initial:'L',color:'#fa709a',close:true},{name:'James',initial:'J',color:'#fee140',close:false}];
+let activity=['Emily liked your moment.','Mike commented: "Nice!"','You added Lisa to your close circle.'];
+let settings={private:true,autoplay:false,location:true};
+function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+function switchTab(t){tab=t;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));render();}
+function render(){ $('friendCount').textContent=friends.length+' of 50'; if(tab==='timeline') renderTimeline(); if(tab==='friends') renderFriends(); if(tab==='activity') renderActivity(); if(tab==='settings') renderSettings(); }
+function renderTimeline(){ $('screen').innerHTML=`<div class="notice">🔒 Your private journal with your closest ${friends.length} people</div>`+posts.map(p=>`
+  <article class="post"><div class="ph"><div class="av" style="background:linear-gradient(135deg,${p.color},${p.color}dd)">${p.initial}</div><div><div class="name">${esc(p.author)}</div><div class="time">${p.time}</div><div class="type">${p.icon} ${p.type}</div></div></div>
+  <div class="pc"><div class="txt">${esc(p.text)}</div>${p.image?`<div class="img">${p.image}</div>`:''}${p.location?`<div class="meta">📍 ${esc(p.location)}</div>`:''}${p.song?`<div class="music"><div class="art"></div><div><div style="font-weight:600;font-size:13px">${esc(p.song)}</div><div style="font-size:12px;color:#888">${esc(p.artist||'Unknown')}</div></div></div>`:''}</div>
+  <div class="pa"><div class="act ${p.liked?'on':''}" onclick="toggleLike(${p.id})">${p.liked?'❤️':'🤍'} ${p.likes}</div><div class="act" onclick="commentPrompt(${p.id})">💬 ${p.comments.length}</div><div class="act" onclick="sharePost(${p.id})">↗ Share</div></div>
+  ${p.comments.length?`<div class="comments">${p.comments.map(c=>`<div class="comment"><b>${esc(c.u)}</b> ${esc(c.t)}</div>`).join('')}</div>`:''}</article>`).join(''); }
+function renderFriends(){ $('screen').innerHTML=`<div class="list"><div class="card"><div style="font-weight:600;margin-bottom:8px">Add a friend</div><div class="row"><input id="friendName" placeholder="Name"><button class="smallbtn primary" onclick="addFriend()">Add</button></div></div>${friends.map((f,i)=>`<div class="card friend"><div class="av" style="background:linear-gradient(135deg,${f.color},${f.color}dd);width:40px;height:40px;font-size:16px">${f.initial}</div><div style="flex:1"><div style="font-weight:600">${esc(f.name)}</div><div class="meta">${f.close?'Close friend':'Friend'}</div></div><button class="smallbtn" onclick="toggleClose(${i})">${f.close?'Close':'Make close'}</button><button class="smallbtn" onclick="removeFriend(${i})">Remove</button></div>`).join('')}</div>`; }
+function renderActivity(){ $('screen').innerHTML=`<div class="list">${activity.map(a=>`<div class="card" style="font-size:13px;color:#ddd">🔔 ${esc(a)}</div>`).join('')}</div>`; }
+function renderSettings(){ $('screen').innerHTML=`<div class="list"><div class="card"><div style="font-weight:600;margin-bottom:10px">Settings</div>
+  <label style="display:flex;justify-content:space-between;margin-bottom:10px;font-size:13px"><span>Private journal</span><input type="checkbox" ${settings.private?'checked':''} onchange="settings.private=this.checked;note('Private setting updated')"></label>
+  <label style="display:flex;justify-content:space-between;margin-bottom:10px;font-size:13px"><span>Auto-play music moments</span><input type="checkbox" ${settings.autoplay?'checked':''} onchange="settings.autoplay=this.checked;note('Playback setting updated')"></label>
+  <label style="display:flex;justify-content:space-between;font-size:13px"><span>Show location on posts</span><input type="checkbox" ${settings.location?'checked':''} onchange="settings.location=this.checked;note('Location setting updated')"></label></div>
+  <div class="card"><div style="font-weight:600;margin-bottom:8px">Your profile</div><div style="font-size:13px;color:#bbb;line-height:1.6">Name: You<br>Close circle: ${friends.filter(f=>f.close).length} friends<br>Moments shared: ${posts.filter(p=>p.author==='You').length}</div></div></div>`; }
+function toggleLike(id){ const p=posts.find(x=>x.id===id); p.liked=!p.liked; p.likes+=p.liked?1:-1; if(p.liked) activity.unshift(`You liked ${p.author}'s ${p.type} moment.`); render(); }
+function commentPrompt(id){ const p=posts.find(x=>x.id===id); openModal(`<h3>Comment on ${esc(p.author)}'s moment</h3><textarea id="cText" placeholder="Write something kind..."></textarea><button class="smallbtn primary" onclick="submitComment(${id})">Post comment</button>`); setTimeout(()=>$('cText').focus(),50); }
+function submitComment(id){ const t=$('cText').value.trim(); if(!t) return; const p=posts.find(x=>x.id===id); p.comments.push({u:'You',t}); activity.unshift(`You commented on ${p.author}'s moment.`); closeModal(); render(); }
+function sharePost(id){ const p=posts.find(x=>x.id===id); activity.unshift(`You shared ${p.author}'s moment privately.`); note('Shared privately to your close friends.'); }
+function addFriend(){ const name=$('friendName').value.trim(); if(!name) return; const colors=['#667eea','#f093fb','#4facfe','#43e97b','#fa709a','#fee140']; friends.unshift({name,initial:name[0].toUpperCase(),color:colors[friends.length%colors.length],close:true}); activity.unshift(`You added ${name} to Path.`); render(); }
+function toggleClose(i){ friends[i].close=!friends[i].close; activity.unshift(`${friends[i].name} is ${friends[i].close?'now':'no longer'} a close friend.`); render(); }
+function removeFriend(i){ activity.unshift(`You removed ${friends[i].name} from your Path.`); friends.splice(i,1); render(); }
+function openComposer(type){ wheel=false; $('wheel').classList.remove('show'); $('fab').textContent='+';
+  const labels={thought:'Thought',photo:'Photo',location:'Place',music:'Music',sleep:'Sleep'}; const icons={thought:'💭',photo:'📷',location:'📍',music:'🎵',sleep:'😴'};
+  openModal(`<h3>${icons[type]} Share a ${labels[type]}</h3><textarea id="mText" placeholder="What's happening?"></textarea>${type==='location'?'<input id="mLoc" placeholder="Location">':''}${type==='music'?'<div class="row"><input id="mSong" placeholder="Song"><input id="mArtist" placeholder="Artist"></div>':''}<button class="smallbtn primary" onclick="publish('${type}')">Post moment</button>`); setTimeout(()=>$('mText').focus(),50); }
+function publish(type){ const text=$('mText').value.trim()||`Shared a ${type} moment.`; const icons={thought:'💭',photo:'📷',location:'📍',music:'🎵',sleep:'😴'}; const p={id:nextId++,author:'You',initial:'Y',color:'#ee0979',type,icon:icons[type],text,time:'Just now',likes:0,liked:false,comments:[]};
+  if(type==='photo') p.image='📷'; if(type==='sleep') p.image='😴'; if(type==='location'){p.image='📍'; p.location=$('mLoc')?.value.trim()||'Somewhere special';} if(type==='music'){p.song=$('mSong')?.value.trim()||'Untitled track'; p.artist=$('mArtist')?.value.trim()||'Unknown artist';}
+  posts.unshift(p); activity.unshift(`You shared a ${type} moment.`); closeModal(); tab='timeline'; switchTab('timeline'); }
+function openModal(html){ $('sheet').innerHTML=html; $('modal').classList.add('show'); }
+function closeModal(){ $('modal').classList.remove('show'); }
+function note(msg){ activity.unshift(msg); if(tab==='activity') render(); else { const n=document.createElement('div'); n.style.cssText='position:absolute;left:50%;bottom:76px;transform:translateX(-50%);background:#333;color:#fff;padding:8px 12px;border-radius:999px;font-size:12px;z-index:30'; n.textContent=msg; document.querySelector('.device').appendChild(n); setTimeout(()=>n.remove(),1600); } }
+$('fab').onclick=()=>{ wheel=!wheel; $('wheel').classList.toggle('show',wheel); $('fab').textContent=wheel?'×':'+'; };
+render();
+</script>
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

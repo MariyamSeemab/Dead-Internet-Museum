@@ -1,524 +1,176 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>mIRC - Internet Relay Chat</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Courier New', monospace;
-            background: #c0c0c0;
-            overflow: hidden;
-        }
-
-        .mirc-window {
-            width: 100%;
-            height: 100vh;
-            background: #c0c0c0;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .title-bar {
-            background: linear-gradient(to bottom, #000080, #1084d0);
-            color: white;
-            padding: 3px 5px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-family: 'MS Sans Serif', Arial;
-            font-size: 11px;
-            font-weight: bold;
-        }
-
-        .title-bar-buttons {
-            display: flex;
-            gap: 2px;
-        }
-
-        .title-btn {
-            width: 16px;
-            height: 14px;
-            background: #c0c0c0;
-            border: 1px solid white;
-            font-size: 9px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .menu-bar {
-            background: #c0c0c0;
-            padding: 2px;
-            border-bottom: 1px solid #808080;
-            font-family: 'MS Sans Serif', Arial;
-            font-size: 11px;
-            display: flex;
-            gap: 10px;
-        }
-
-        .menu-item {
-            padding: 2px 8px;
-            cursor: pointer;
-        }
-
-        .menu-item:hover {
-            background: #000080;
-            color: white;
-        }
-
-        .toolbar {
-            background: #c0c0c0;
-            padding: 3px;
-            border-bottom: 2px groove #808080;
-            display: flex;
-            gap: 2px;
-        }
-
-        .toolbar-btn {
-            padding: 3px 6px;
-            background: #c0c0c0;
-            border: 2px outset #ffffff;
-            font-size: 10px;
-            cursor: pointer;
-        }
-
-        .toolbar-btn:active {
-            border-style: inset;
-        }
-
-        .main-content {
-            flex: 1;
-            display: flex;
-            overflow: hidden;
-        }
-
-        .sidebar {
-            width: 150px;
-            background: white;
-            border-right: 2px groove #808080;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .channel-list {
-            flex: 1;
-            overflow-y: auto;
-            padding: 5px;
-            font-size: 11px;
-        }
-
-        .channel-item {
-            padding: 2px 5px;
-            cursor: pointer;
-            margin-bottom: 1px;
-        }
-
-        .channel-item:hover {
-            background: #d4d0c8;
-        }
-
-        .channel-item.active {
-            background: #000080;
-            color: white;
-        }
-
-        .user-list {
-            width: 120px;
-            background: white;
-            border-left: 2px groove #808080;
-            padding: 5px;
-            overflow-y: auto;
-            font-size: 11px;
-        }
-
-        .user-item {
-            padding: 2px;
-            cursor: pointer;
-        }
-
-        .user-item:hover {
-            background: #d4d0c8;
-        }
-
-        .user-prefix {
-            color: #0000ff;
-            font-weight: bold;
-        }
-
-        .chat-area {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            background: white;
-        }
-
-        .chat-messages {
-            flex: 1;
-            padding: 5px;
-            overflow-y: auto;
-            font-size: 11px;
-            line-height: 1.4;
-            background: white;
-        }
-
-        .message {
-            margin-bottom: 2px;
-        }
-
-        .timestamp {
-            color: #808080;
-        }
-
-        .nick {
-            font-weight: bold;
-        }
-
-        .nick-join { color: #00aa00; }
-        .nick-quit { color: #aa0000; }
-        .nick-action { color: #aa00aa; }
-        .nick-notice { color: #0000aa; }
-        .nick-me { color: #ff0000; }
-
-        .system-message {
-            color: #008000;
-        }
-
-        .action-message {
-            color: #aa00aa;
-            font-style: italic;
-        }
-
-        .input-area {
-            border-top: 2px groove #808080;
-            padding: 5px;
-            display: flex;
-            gap: 5px;
-            background: #c0c0c0;
-        }
-
-        .message-input {
-            flex: 1;
-            padding: 2px 5px;
-            border: 2px inset #ffffff;
-            font-family: 'Courier New', monospace;
-            font-size: 11px;
-        }
-
-        .send-btn {
-            padding: 2px 15px;
-            background: #c0c0c0;
-            border: 2px outset #ffffff;
-            font-family: 'MS Sans Serif', Arial;
-            font-size: 11px;
-            cursor: pointer;
-        }
-
-        .send-btn:active {
-            border-style: inset;
-        }
-
-        .status-bar {
-            background: #c0c0c0;
-            border-top: 1px solid #ffffff;
-            padding: 2px 5px;
-            font-family: 'MS Sans Serif', Arial;
-            font-size: 10px;
-            display: flex;
-            justify-content: space-between;
-        }
-
-        .status-panel {
-            border: 1px inset #808080;
-            padding: 1px 5px;
-        }
-
-        .color-picker {
-            display: none;
-            position: absolute;
-            bottom: 60px;
-            left: 10px;
-            background: #c0c0c0;
-            border: 2px outset #ffffff;
-            padding: 5px;
-            gap: 3px;
-            flex-wrap: wrap;
-            width: 150px;
-        }
-
-        .color-btn {
-            width: 20px;
-            height: 20px;
-            border: 1px solid #000;
-            cursor: pointer;
-        }
-
-        .channel-topic {
-            padding: 5px;
-            background: #d4d0c8;
-            border-bottom: 2px groove #808080;
-            font-size: 10px;
-            font-style: italic;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>mIRC - Internet Relay Chat</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Courier New',monospace;background:#c0c0c0;overflow:hidden}
+.mirc-window{width:100%;height:100vh;background:#c0c0c0;display:flex;flex-direction:column}
+.title-bar{background:linear-gradient(to bottom,#000080,#1084d0);color:#fff;padding:3px 5px;display:flex;align-items:center;justify-content:space-between;font-family:'MS Sans Serif',Arial;font-size:11px;font-weight:bold}
+.title-bar-buttons{display:flex;gap:2px}.title-btn{width:16px;height:14px;background:#c0c0c0;border:1px solid #fff;font-size:9px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#000}
+.menu-bar{background:#c0c0c0;padding:2px;border-bottom:1px solid #808080;font-family:'MS Sans Serif',Arial;font-size:11px;display:flex;gap:10px;flex-wrap:wrap}
+.menu-item{padding:2px 8px;cursor:pointer}.menu-item:hover{background:#000080;color:#fff}
+.toolbar{background:#c0c0c0;padding:3px;border-bottom:2px groove #808080;display:flex;gap:4px;flex-wrap:wrap}
+.toolbar-btn{padding:3px 8px;background:#c0c0c0;border:2px outset #fff;font-size:10px;cursor:pointer;font-family:'MS Sans Serif',Arial}
+.toolbar-btn:active{border-style:inset}
+.main-content{flex:1;display:flex;overflow:hidden;min-height:0}
+.sidebar{width:160px;background:#fff;border-right:2px groove #808080;display:flex;flex-direction:column}
+.channel-list{flex:1;overflow-y:auto;padding:5px;font-size:11px}
+.channel-item{padding:3px 5px;cursor:pointer;margin-bottom:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.channel-item:hover{background:#d4d0c8}.channel-item.active{background:#000080;color:#fff}
+.user-list{width:140px;background:#fff;border-left:2px groove #808080;padding:5px;overflow-y:auto;font-size:11px}
+.user-item{padding:2px;cursor:pointer}.user-item:hover{background:#d4d0c8}
+.user-prefix{color:#0000ff;font-weight:bold}
+.chat-area{flex:1;display:flex;flex-direction:column;background:#fff;min-width:0}
+.channel-topic{padding:5px;background:#d4d0c8;border-bottom:2px groove #808080;font-size:10px;font-style:italic}
+.chat-messages{flex:1;padding:5px;overflow-y:auto;font-size:11px;line-height:1.45;background:#fff}
+.message{margin-bottom:2px;word-wrap:break-word}.timestamp{color:#808080}.nick{font-weight:bold}
+.system-message{color:#008000}.action-message{color:#aa00aa;font-style:italic}
+.input-area{border-top:2px groove #808080;padding:5px;display:flex;gap:5px;background:#c0c0c0}
+.message-input{flex:1;padding:3px 5px;border:2px inset #fff;font-family:'Courier New',monospace;font-size:11px}
+.send-btn{padding:2px 15px;background:#c0c0c0;border:2px outset #fff;font-family:'MS Sans Serif',Arial;font-size:11px;cursor:pointer}
+.send-btn:active{border-style:inset}
+.status-bar{background:#c0c0c0;border-top:1px solid #fff;padding:2px 5px;font-family:'MS Sans Serif',Arial;font-size:10px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.status-panel{border:1px inset #808080;padding:1px 5px;background:#d4d0c8}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.25);display:none;align-items:center;justify-content:center;z-index:20}
+.modal.open{display:flex}.modal-box{background:#c0c0c0;border:2px outset #fff;padding:12px;width:min(420px,92vw);font-family:'MS Sans Serif',Arial;font-size:12px}
+.modal-box h3{margin-bottom:8px}.modal-box input,.modal-box select{width:100%;padding:4px;margin:4px 0 8px;border:2px inset #fff;font:12px Arial}
+.modal-row{display:flex;gap:8px;justify-content:flex-end}
+@media (max-width:760px){.sidebar{width:120px}.user-list{width:110px}}
+@media (max-width:560px){.main-content{flex-direction:column}.sidebar,.user-list{width:100%;max-height:110px;border-right:0;border-left:0;border-bottom:2px groove #808080}.user-list{border-top:2px groove #808080}}
+</style>
 </head>
 <body>
-    <div class="mirc-window">
-        <div class="title-bar">
-            <span>mIRC - #internet-museum</span>
-            <div class="title-bar-buttons">
-                <div class="title-btn">_</div>
-                <div class="title-btn">□</div>
-                <div class="title-btn">×</div>
-            </div>
-        </div>
-
-        <div class="menu-bar">
-            <div class="menu-item">File</div>
-            <div class="menu-item">Edit</div>
-            <div class="menu-item">View</div>
-            <div class="menu-item">Favorites</div>
-            <div class="menu-item">Tools</div>
-            <div class="menu-item">Window</div>
-            <div class="menu-item">Help</div>
-        </div>
-
-        <div class="toolbar">
-            <button class="toolbar-btn" onclick="showServers()">Connect</button>
-            <button class="toolbar-btn">Setup</button>
-            <button class="toolbar-btn">Colors</button>
-            <button class="toolbar-btn">Sounds</button>
-            <button class="toolbar-btn">Scripts</button>
-        </div>
-
-        <div class="main-content">
-            <div class="sidebar">
-                <div class="channel-list">
-                    <div style="font-weight: bold; margin-bottom: 5px;">Channels</div>
-                    <div class="channel-item active">#internet-museum</div>
-                    <div class="channel-item">#90s-nostalgia</div>
-                    <div class="channel-item">#tech-talk</div>
-                    <div class="channel-item">#mp3-share</div>
-                    <div class="channel-item">#programming</div>
-                    <div class="channel-item">#gaming</div>
-                    <div class="channel-item">#music</div>
-                    <div style="font-weight: bold; margin: 10px 0 5px 0;">Queries</div>
-                    <div class="channel-item">@OpUser</div>
-                </div>
-            </div>
-
-            <div class="chat-area">
-                <div class="channel-topic">
-                    Topic: Welcome to #internet-museum - Preserving dead internet technologies | No spam | Be nice!
-                </div>
-
-                <div class="chat-messages" id="chatMessages">
-                    <div class="message system-message">*** Now talking in #internet-museum</div>
-                    <div class="message system-message">*** Topic is 'Welcome to #internet-museum - Preserving dead internet technologies | No spam | Be nice!'</div>
-                    <div class="message system-message">*** Set by OpUser on Mon Jan 15 14:23:42</div>
-                    <div class="message">
-                        <span class="timestamp">[14:30]</span>
-                        <span class="nick" style="color: #0000ff;">@OpUser</span>
-                        <span>Hey everyone! Welcome to the museum!</span>
-                    </div>
-                    <div class="message">
-                        <span class="timestamp">[14:31]</span>
-                        <span class="nick" style="color: #00aa00;">+VoicedUser</span>
-                        <span>Can't believe Geocities is gone :(</span>
-                    </div>
-                    <div class="message">
-                        <span class="timestamp">[14:32]</span>
-                        <span class="nick" style="color: #aa0000;">RegularUser</span>
-                        <span>Remember when we all used AIM?</span>
-                    </div>
-                    <div class="message action-message">
-                        <span class="timestamp">[14:33]</span>
-                        * <span style="color: #aa00aa;">NostalgicGuy</span> misses the old internet
-                    </div>
-                    <div class="message">
-                        <span class="timestamp">[14:34]</span>
-                        <span class="nick" style="color: #ff8800;">OldSchool</span>
-                        <span>IRC is still alive! Best chat protocol ever!</span>
-                    </div>
-                    <div class="message system-message">*** NewUser has joined #internet-museum</div>
-                    <div class="message">
-                        <span class="timestamp">[14:35]</span>
-                        <span class="nick" style="color: #0000ff;">@OpUser</span>
-                        <span>Welcome NewUser!</span>
-                    </div>
-                    <div class="message">
-                        <span class="timestamp">[14:36]</span>
-                        <span class="nick" style="color: #8800aa;">TechNerd</span>
-                        <span>Anyone remember Napster? Those were the days...</span>
-                    </div>
-                    <div class="message">
-                        <span class="timestamp">[14:37]</span>
-                        <span class="nick" style="color: #aa0000;">RegularUser</span>
-                        <span>And Winamp! It really whips the llama's ass!</span>
-                    </div>
-                    <div class="message">
-                        <span class="timestamp">[14:38]</span>
-                        <span class="nick" style="color: #00aa00;">+VoicedUser</span>
-                        <span>LOL yes! And customizing your MySpace page with HTML</span>
-                    </div>
-                </div>
-
-                <div class="input-area">
-                    <input type="text" class="message-input" id="messageInput" placeholder="Type message here..." onkeypress="handleEnter(event)">
-                    <button class="send-btn" onclick="sendMessage()">Send</button>
-                </div>
-            </div>
-
-            <div class="user-list">
-                <div style="font-weight: bold; margin-bottom: 5px;">Users (12)</div>
-                <div class="user-item"><span class="user-prefix">@</span>OpUser</div>
-                <div class="user-item"><span class="user-prefix">+</span>VoicedUser</div>
-                <div class="user-item">RegularUser</div>
-                <div class="user-item">NostalgicGuy</div>
-                <div class="user-item">OldSchool</div>
-                <div class="user-item">TechNerd</div>
-                <div class="user-item">NewUser</div>
-                <div class="user-item">DigitalArchive</div>
-                <div class="user-item">RetroFan</div>
-                <div class="user-item">CodeMonkey</div>
-                <div class="user-item">WebMaster</div>
-                <div class="user-item" style="color: #ff0000; font-weight: bold;">You</div>
-            </div>
-        </div>
-
-        <div class="status-bar">
-            <div class="status-panel">Connected to irc.efnet.org</div>
-            <div class="status-panel">Lag: 0.5s</div>
-            <div class="status-panel">mIRC v6.35</div>
-        </div>
+<div class="mirc-window">
+  <div class="title-bar">
+    <span id="titleText">mIRC - #internet-museum</span>
+    <div class="title-bar-buttons"><div class="title-btn">_</div><div class="title-btn">□</div><div class="title-btn">×</div></div>
+  </div>
+  <div class="menu-bar"><div class="menu-item" onclick="openConnect()">File</div><div class="menu-item" onclick="addSystem('Edit menu: scripts, aliases, and nostalgia not included.')">Edit</div><div class="menu-item" onclick="addSystem('View menu: fonts are permanently Courier New.')">View</div><div class="menu-item" onclick="openConnect()">Favorites</div><div class="menu-item" onclick="openConnect()">Tools</div><div class="menu-item" onclick="addSystem('Window list: '+Object.keys(channels).join(', '))">Window</div><div class="menu-item" onclick="addSystem('Help: try /help, /nick, /join, /me, /clear')">Help</div></div>
+  <div class="toolbar">
+    <button class="toolbar-btn" onclick="openConnect()">Connect</button>
+    <button class="toolbar-btn" onclick="changeNick()">Nick</button>
+    <button class="toolbar-btn" onclick="joinPrompt()">Join</button>
+    <button class="toolbar-btn" onclick="addSystem('Sound: *door open* *door close*')">Sounds</button>
+    <button class="toolbar-btn" onclick="addSystem('Scripts loaded: none. You are safe.')">Scripts</button>
+  </div>
+  <div class="main-content">
+    <div class="sidebar"><div class="channel-list" id="channelList"></div></div>
+    <div class="chat-area">
+      <div class="channel-topic" id="topic"></div>
+      <div class="chat-messages" id="chatMessages"></div>
+      <div class="input-area">
+        <input type="text" class="message-input" id="messageInput" placeholder="Type message or /help..." onkeydown="if(event.key==='Enter')sendMessage()">
+        <button class="send-btn" onclick="sendMessage()">Send</button>
+      </div>
     </div>
+    <div class="user-list" id="userList"></div>
+  </div>
+  <div class="status-bar">
+    <div class="status-panel" id="statusConn">Connected to irc.efnet.org</div>
+    <div class="status-panel" id="statusNick">Nick: You</div>
+    <div class="status-panel">mIRC v6.35</div>
+  </div>
+</div>
 
-    <script>
-        const myNick = 'You';
-        const nickColors = ['#0000ff', '#00aa00', '#aa0000', '#aa00aa', '#ff8800', '#8800aa', '#00aaaa'];
+<div class="modal" id="connectModal"><div class="modal-box">
+  <h3>Connect to server</h3>
+  <label>Server</label><select id="serverSel"><option>irc.efnet.org</option><option>irc.undernet.org</option><option>irc.dalnet.org</option><option>irc.freenode.net</option></select>
+  <label>Nickname</label><input id="nickInput" value="You">
+  <label>Channel</label><input id="joinInput" value="#internet-museum">
+  <div class="modal-row"><button class="toolbar-btn" onclick="closeConnect()">Cancel</button><button class="toolbar-btn" onclick="doConnect()">Connect</button></div>
+</div></div>
 
-        function getRandomNick() {
-            const nicks = ['OpUser', 'VoicedUser', 'RegularUser', 'NostalgicGuy', 'OldSchool', 'TechNerd'];
-            return nicks[Math.floor(Math.random() * nicks.length)];
-        }
+<script>
+let myNick='You'; let current='#internet-museum'; let server='irc.efnet.org';
+const channels={
+  '#internet-museum':{topic:'Welcome to #internet-museum - Preserving dead internet technologies | No spam | Be nice!', users:['@OpUser','+VoicedUser','RegularUser','NostalgicGuy','OldSchool','TechNerd','NewUser','DigitalArchive'], messages:[]},
+  '#90s-nostalgia':{topic:'AIM away messages, Geocities, and dial-up sounds', users:['@RetroMod','WebSurfer','AOLKid','MIDI_Fan'], messages:[]},
+  '#tech-talk':{topic:'Hardware, software, and why your RAM is never enough', users:['@Sysop','CodeMonkey','LinuxGuy','WebMaster'], messages:[]},
+  '#mp3-share':{topic:'Share your favorite 128kbps bangers', users:['@NapsterFan','WinampLover','DJ_Byte'], messages:[]}
+};
+const nickColors=['#0000ff','#00aa00','#aa0000','#aa00aa','#ff8800','#8800aa','#008888'];
+const $=s=>document.querySelector(s);
+function ts(){const d=new Date(); return `[${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}]`;}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function colorFor(n){let h=0; for(const c of n) h+=c.charCodeAt(0); return nickColors[h%nickColors.length];}
+function seed(){
+  addMsg('#internet-museum',{type:'sys',text:'*** Now talking in #internet-museum'},false);
+  addMsg('#internet-museum',{type:'sys',text:"*** Topic is 'Welcome to #internet-museum - Preserving dead internet technologies | No spam | Be nice!'"},false);
+  addMsg('#internet-museum',{type:'chat',nick:'@OpUser',text:'Hey everyone! Welcome to the museum!'},false);
+  addMsg('#internet-museum',{type:'chat',nick:'+VoicedUser',text:"Can't believe Geocities is gone :("},false);
+  addMsg('#internet-museum',{type:'action',nick:'NostalgicGuy',text:'misses the old internet'},false);
+  addMsg('#90s-nostalgia',{type:'sys',text:'*** Now talking in #90s-nostalgia'},false);
+  addMsg('#90s-nostalgia',{type:'chat',nick:'AOLKid',text:'*door open* *door close*'},false);
+  addMsg('#tech-talk',{type:'sys',text:'*** Now talking in #tech-talk'},false);
+  addMsg('#tech-talk',{type:'chat',nick:'CodeMonkey',text:'Anyone compiling kernels tonight?'},false);
+  addMsg('#mp3-share',{type:'sys',text:'*** Now talking in #mp3-share'},false);
+  addMsg('#mp3-share',{type:'chat',nick:'WinampLover',text:'It really whips the llama\'s ass!'},false);
+}
+function addMsg(ch,msg,renderNow=true){channels[ch].messages.push({...msg,time:ts()}); if(renderNow && ch===current) renderChat();}
+function addSystem(text){addMsg(current,{type:'sys',text});}
+function renderChannels(){
+  const list=$('#channelList'); list.innerHTML='<div style="font-weight:bold;margin-bottom:5px">Channels</div>';
+  Object.keys(channels).forEach(ch=>{const d=document.createElement('div'); d.className='channel-item'+(ch===current?' active':''); d.textContent=ch; d.onclick=()=>switchChannel(ch); list.appendChild(d);});
+  list.innerHTML += '<div style="font-weight:bold;margin:10px 0 5px 0">Queries</div>';
+  ['@OpUser','NostalgicGuy'].forEach(n=>{const d=document.createElement('div'); d.className='channel-item'; d.textContent=n; d.onclick=()=>pmUser(n.replace('@','')); list.appendChild(d);});
+}
+function renderUsers(){
+  const ch=channels[current]; const el=$('#userList');
+  el.innerHTML=`<div style="font-weight:bold;margin-bottom:5px">Users (${ch.users.length+1})</div>` +
+    ch.users.map(u=>`<div class="user-item" onclick="pmUser('${esc(u.replace(/^[@+]/,''))}')">${/^[@+]/.test(u)?`<span class="user-prefix">${u[0]}</span>${esc(u.slice(1))}`:esc(u)}</div>`).join('') +
+    `<div class="user-item" style="color:#ff0000;font-weight:bold" onclick="changeNick()">${esc(myNick)}</div>`;
+}
+function renderChat(){
+  const ch=channels[current]; $('#topic').textContent='Topic: '+ch.topic; $('#titleText').textContent='mIRC - '+current;
+  $('#chatMessages').innerHTML=ch.messages.map(m=>{
+    if(m.type==='sys') return `<div class="message system-message"><span class="timestamp">${m.time}</span> ${esc(m.text)}</div>`;
+    if(m.type==='action') return `<div class="message action-message"><span class="timestamp">${m.time}</span> * <span style="color:${colorFor(m.nick)}">${esc(m.nick)}</span> ${esc(m.text)}</div>`;
+    const c=m.nick===myNick?'#ff0000':colorFor(m.nick);
+    return `<div class="message"><span class="timestamp">${m.time}</span> <span class="nick" style="color:${c}">${esc(m.nick)}</span> <span>${esc(m.text)}</span></div>`;
+  }).join('');
+  $('#chatMessages').scrollTop=$('#chatMessages').scrollHeight;
+  $('#statusNick').textContent='Nick: '+myNick; $('#statusConn').textContent='Connected to '+server;
+  renderChannels(); renderUsers();
+}
+function switchChannel(ch){current=ch; renderChat();}
+function sendMessage(){
+  const input=$('#messageInput'); const text=input.value.trim(); if(!text) return; input.value='';
+  if(text.startsWith('/')) return handleCommand(text);
+  addMsg(current,{type:'chat',nick:myNick,text});
+  setTimeout(()=>autoReply(text), 700+Math.random()*1200);
+}
+function handleCommand(cmd){
+  const parts=cmd.split(/\s+/); const c=parts[0].toLowerCase();
+  if(c==='/me'){ const a=cmd.slice(4).trim(); if(a) addMsg(current,{type:'action',nick:myNick,text:a}); }
+  else if(c==='/nick'){ const n=parts[1]; if(!n) return addSystem('Usage: /nick newname'); const old=myNick; myNick=n.slice(0,16); addMsg(current,{type:'sys',text:`*** ${old} is now known as ${myNick}`}); renderChat(); }
+  else if(c==='/join'){ const ch=parts[1]; if(!ch) return addSystem('Usage: /join #channel'); const name=ch.startsWith('#')?ch:'#'+ch; if(!channels[name]) channels[name]={topic:'New channel',users:['@ChanServ'],messages:[{type:'sys',text:`*** Now talking in ${name}`,time:ts()}]}; addMsg(name,{type:'sys',text:`*** ${myNick} has joined ${name}`},false); switchChannel(name); }
+  else if(c==='/clear'){ channels[current].messages=[]; renderChat(); }
+  else if(c==='/help'){ addSystem('Commands: /nick name, /join #channel, /me action, /clear, /help'); }
+  else { addSystem('*** Unknown command: '+c); }
+}
+function autoReply(userText){
+  const ch=channels[current]; const pool=ch.users.map(u=>u.replace(/^[@+]/,'')).filter(u=>u!==myNick);
+  const nick=pool[Math.floor(Math.random()*pool.length)]||'Guest';
+  const replies=['lol','true','I remember that','same here','anyone got the .wav for that?','brb','ASL?','dial-up noises intensify'];
+  const t=userText.toLowerCase(); let r=replies[Math.floor(Math.random()*replies.length)];
+  if(t.includes('hello')||t.includes('hi')) r='hey!';
+  if(t.includes('?')) r='good question... let me search AltaVista';
+  addMsg(current,{type:'chat',nick,text:r});
+}
+function openConnect(){$('#nickInput').value=myNick; $('#joinInput').value=current; $('#serverSel').value=server; $('#connectModal').classList.add('open');}
+function closeConnect(){$('#connectModal').classList.remove('open');}
+function doConnect(){server=$('#serverSel').value; myNick=$('#nickInput').value.trim()||myNick; const ch=$('#joinInput').value.trim()||current; closeConnect(); addSystem(`*** Connected to ${server} as ${myNick}`); handleCommand('/join '+ch); renderChat();}
+function changeNick(){const n=prompt('New nickname:',myNick); if(n) handleCommand('/nick '+n.trim());}
+function joinPrompt(){const c=prompt('Join channel:', '#90s-nostalgia'); if(c) handleCommand('/join '+c.trim());}
+function pmUser(n){ if(n===myNick) return; const ch='@'+n; if(!channels[ch]) channels[ch]={topic:'Private conversation with '+n,users:[n],messages:[{type:'sys',text:`*** Private chat with ${n}`,time:ts()}]}; switchChannel(ch); }
 
-        function getRandomColor() {
-            return nickColors[Math.floor(Math.random() * nickColors.length)];
-        }
+seed(); renderChat();
+setInterval(()=>{ const ch=current; const pool=channels[ch].users.map(u=>u.replace(/^[@+]/,'')); const nick=pool[Math.floor(Math.random()*pool.length)]; const lines=['Anyone remember Winamp skins?','brb, mom needs the phone','My ICQ number is 12345678','Downloading at 4.2 KB/s...','Geocities forever','/me loads another MIDI']; const line=lines[Math.floor(Math.random()*lines.length)]; if(Math.random()<0.35){ if(line.startsWith('/me ')) addMsg(ch,{type:'action',nick,text:line.slice(4)}); else addMsg(ch,{type:'chat',nick,text:line}); } }, 9000);
+</script>
 
-        function getTimestamp() {
-            const now = new Date();
-            const hours = now.getHours().toString().padStart(2, '0');
-            const mins = now.getMinutes().toString().padStart(2, '0');
-            return `[${hours}:${mins}]`;
-        }
-
-        function addMessage(nick, text, type = 'normal') {
-            const chatMessages = document.getElementById('chatMessages');
-            const message = document.createElement('div');
-            message.className = 'message';
-
-            if (type === 'system') {
-                message.className = 'message system-message';
-                message.textContent = text;
-            } else if (type === 'action') {
-                message.className = 'message action-message';
-                message.innerHTML = `<span class="timestamp">${getTimestamp()}</span> * <span style="color: ${getRandomColor()};">${nick}</span> ${text}`;
-            } else {
-                const color = nick === myNick ? '#ff0000' : getRandomColor();
-                message.innerHTML = `
-                    <span class="timestamp">${getTimestamp()}</span>
-                    <span class="nick" style="color: ${color};">${nick}</span>
-                    <span>${text}</span>
-                `;
-            }
-
-            chatMessages.appendChild(message);
-            chatMessages.scrollTop = chatMessages.scrollHeight;
-        }
-
-        function sendMessage() {
-            const input = document.getElementById('messageInput');
-            const text = input.value.trim();
-
-            if (!text) return;
-
-            // Handle commands
-            if (text.startsWith('/')) {
-                handleCommand(text);
-            } else {
-                addMessage(myNick, text);
-                // Simulate random response
-                setTimeout(() => {
-                    const responses = [
-                        'That\'s so true!',
-                        'I remember that!',
-                        'Good times...',
-                        'LOL',
-                        'Agreed!',
-                        'The internet was better back then'
-                    ];
-                    addMessage(getRandomNick(), responses[Math.floor(Math.random() * responses.length)]);
-                }, 1000 + Math.random() * 2000);
-            }
-
-            input.value = '';
-        }
-
-        function handleCommand(cmd) {
-            const parts = cmd.toLowerCase().split(' ');
-            const command = parts[0];
-
-            if (command === '/me') {
-                const action = cmd.substring(4);
-                addMessage(myNick, action, 'action');
-            } else if (command === '/quit') {
-                addMessage('', '*** You have quit IRC', 'system');
-            } else if (command === '/nick') {
-                addMessage('', `*** You are now known as ${parts[1]}`, 'system');
-            } else if (command === '/join') {
-                addMessage('', `*** You have joined ${parts[1]}`, 'system');
-            } else {
-                addMessage('', `*** Unknown command: ${command}`, 'system');
-            }
-        }
-
-        function handleEnter(event) {
-            if (event.key === 'Enter') {
-                sendMessage();
-            }
-        }
-
-        function showServers() {
-            alert('mIRC Server List\n\nConnected to: irc.efnet.org\n\nOther servers:\n• irc.undernet.org\n• irc.dalnet.org\n• irc.freenode.net\n• irc.quakenet.org');
-        }
-
-        // Simulate random chat activity
-        setInterval(() => {
-            if (Math.random() < 0.3) {
-                const messages = [
-                    'Anyone have the latest Winamp skins?',
-                    'Check out my new Geocities page!',
-                    'BRB, phone call',
-                    'ASL?',
-                    'Download speed: 5 KB/s... patience...',
-                    'My ICQ number is 12345678',
-                    'Flash games were the best!',
-                    'Remember Real Player buffering forever?'
-                ];
-                addMessage(getRandomNick(), messages[Math.floor(Math.random() * messages.length)]);
-            }
-        }, 8000);
-    </script>
-
-<!-- back-to-museum -->
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
 </body>
 </html>

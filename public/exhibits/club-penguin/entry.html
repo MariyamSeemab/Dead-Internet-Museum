@@ -1,244 +1,308 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Club Penguin - Waddle around and meet new friends!</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Comic Sans MS', cursive; background: #00a8e8; overflow: hidden; }
-        .game-container { width: 100%; height: 100vh; display: flex; flex-direction: column; }
-        .top-bar { background: linear-gradient(to bottom, #0077b6, #00a8e8); padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.3); }
-        .logo { font-size: 28px; font-weight: bold; color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
-        .coins { background: #ffd700; color: #000; padding: 8px 15px; border-radius: 20px; font-weight: bold; font-size: 16px; box-shadow: 0 3px 10px rgba(0,0,0,0.3); }
-        .game-area { flex: 1; position: relative; overflow: hidden; background: linear-gradient(to bottom, #87ceeb 0%, #e0f6ff 50%, #ffffff 100%); }
-        .room-view { width: 100%; height: 100%; position: relative; display: flex; align-items: center; justify-content: center; }
-        .room-bg { width: 100%; height: 100%; background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><rect fill="%2387ceeb" width="800" height="600"/><ellipse cx="400" cy="500" rx="300" ry="80" fill="%23d0e8f0"/><rect fill="%2300a8e8" x="0" y="400" width="800" height="200"/></svg>') center/cover; position: relative; }
-        .penguin { width: 80px; height: 100px; position: absolute; cursor: pointer; transition: all 0.3s; }
-        .penguin:hover { transform: scale(1.1); }
-        .penguin-body { width: 60px; height: 70px; background: #0077b6; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; position: relative; border: 3px solid #000; margin: 0 auto; }
-        .penguin-belly { width: 40px; height: 50px; background: white; border-radius: 50%; position: absolute; top: 15px; left: 10px; border: 2px solid #000; }
-        .penguin-eye { width: 12px; height: 15px; background: #000; border-radius: 50%; position: absolute; top: 10px; }
-        .penguin-eye-left { left: 12px; }
-        .penguin-eye-right { right: 12px; }
-        .penguin-beak { width: 0; height: 0; border-left: 8px solid transparent; border-right: 8px solid transparent; border-top: 12px solid #ff8c00; position: absolute; top: 25px; left: 22px; }
-        .penguin-feet { width: 25px; height: 15px; background: #ff8c00; border-radius: 50%; position: absolute; bottom: -10px; border: 2px solid #000; }
-        .penguin-feet-left { left: 5px; }
-        .penguin-feet-right { right: 5px; }
-        .penguin-name { position: absolute; bottom: -25px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.7); color: white; padding: 3px 8px; border-radius: 10px; font-size: 11px; white-space: nowrap; }
-        .chat-bubble { position: absolute; background: white; padding: 10px 15px; border-radius: 15px; border: 3px solid #000; font-size: 13px; max-width: 200px; box-shadow: 0 3px 10px rgba(0,0,0,0.3); }
-        .chat-bubble::after { content: ''; position: absolute; bottom: -15px; left: 20px; width: 0; height: 0; border-left: 10px solid transparent; border-right: 10px solid transparent; border-top: 15px solid #000; }
-        .bottom-toolbar { background: linear-gradient(to top, #0077b6, #00a8e8); padding: 15px 20px; display: flex; justify-content: space-around; box-shadow: 0 -2px 10px rgba(0,0,0,0.3); }
-        .tool-btn { background: white; border: 3px solid #000; padding: 10px 20px; border-radius: 15px; cursor: pointer; font-weight: bold; font-size: 14px; transition: all 0.2s; box-shadow: 0 3px 0 #000; }
-        .tool-btn:hover { background: #ffd700; transform: translateY(-2px); box-shadow: 0 5px 0 #000; }
-        .tool-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #000; }
-        .sidebar { position: absolute; right: 0; top: 0; bottom: 0; width: 250px; background: rgba(255,255,255,0.95); border-left: 3px solid #000; padding: 15px; overflow-y: auto; }
-        .room-list { margin-bottom: 20px; }
-        .room-title { font-weight: bold; margin-bottom: 10px; color: #0077b6; font-size: 16px; }
-        .room-item { background: #e0f6ff; padding: 8px; margin-bottom: 5px; border-radius: 8px; cursor: pointer; border: 2px solid #0077b6; }
-        .room-item:hover { background: #ffd700; }
-        .room-count { float: right; color: #666; font-size: 12px; }
-        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); align-items: center; justify-content: center; z-index: 1000; }
-        .modal.show { display: flex; }
-        .modal-content { background: white; padding: 30px; border-radius: 20px; border: 5px solid #000; max-width: 500px; text-align: center; }
-        .modal-title { font-size: 24px; font-weight: bold; color: #0077b6; margin-bottom: 15px; }
-        .modal-text { font-size: 14px; margin-bottom: 20px; }
-        .modal-btn { background: #0077b6; color: white; border: 3px solid #000; padding: 10px 25px; border-radius: 15px; cursor: pointer; font-weight: bold; margin: 5px; }
-        .emote-btn { font-size: 24px; background: none; border: none; cursor: pointer; margin: 5px; }
-        .emote-btn:hover { transform: scale(1.3); }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Club Penguin - Waddle around and meet new friends!</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Trebuchet MS','Comic Sans MS',Arial,sans-serif;background:#0b78b0;min-height:100vh;color:#123}
+button,input,select{font:inherit}
+.game{min-height:100vh;display:flex;flex-direction:column}
+.topbar{background:linear-gradient(#0288c7,#00a0df);padding:10px 14px;display:flex;align-items:center;gap:12px;color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.25);z-index:20;flex-wrap:wrap}
+.logo{font-size:28px;font-weight:900;text-shadow:2px 2px 0 rgba(0,0,0,.25);letter-spacing:.5px}
+.coins{margin-left:auto;background:#ffd54d;color:#222;padding:8px 14px;border-radius:20px;font-weight:900;border:2px solid #704b00}
+.player-chip{background:rgba(255,255,255,.2);padding:6px 10px;border-radius:16px;font-size:13px}
+.main{flex:1;display:grid;grid-template-columns:1fr 250px;min-height:0}
+.stage{position:relative;overflow:hidden;min-height:560px;background:linear-gradient(#8fd3ff 0%,#dff6ff 58%,#f8feff 58%,#eefcff 100%)}
+.room-art{position:absolute;inset:0;pointer-events:none}
+.ground{position:absolute;left:-5%;right:-5%;bottom:0;height:36%;background:linear-gradient(#fafdff,#d7edf6);border-top:4px solid rgba(255,255,255,.8)}
+.iceberg-water{position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(#4fc3f7,#0288d1)}
+.sign{position:absolute;top:18px;left:18px;background:rgba(0,0,0,.45);color:#fff;padding:8px 12px;border-radius:12px;font-weight:800;font-size:14px;backdrop-filter:blur(4px)}
+.room-desc{position:absolute;top:54px;left:18px;background:rgba(255,255,255,.85);padding:6px 10px;border-radius:10px;font-size:12px;max-width:min(420px,70vw)}
+#penguins{position:absolute;inset:0}
+.penguin{position:absolute;width:84px;height:112px;cursor:pointer;transition:left .6s,top .6s,transform .15s}
+.penguin:hover{transform:scale(1.04)}
+.penguin .body{width:62px;height:72px;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;margin:0 auto;border:3px solid #111;position:relative}
+.penguin .belly{position:absolute;width:40px;height:50px;background:#fff;border:2px solid #111;border-radius:50%;top:14px;left:9px}
+.penguin .eye{position:absolute;width:10px;height:13px;background:#111;border-radius:50%;top:10px}.eye.l{left:12px}.eye.r{right:12px}
+.penguin .beak{position:absolute;top:24px;left:22px;border-left:8px solid transparent;border-right:8px solid transparent;border-top:12px solid #ff9800}
+.penguin .feet{position:absolute;bottom:24px;width:24px;height:14px;background:#ff9800;border:2px solid #111;border-radius:50%}.feet.l{left:16px}.feet.r{right:44px}
+.penguin .name{position:absolute;bottom:0;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.72);color:#fff;font-size:11px;padding:3px 8px;border-radius:10px;white-space:nowrap}
+.bubble{position:absolute;bottom:104px;left:50%;transform:translateX(-50%);background:#fff;border:3px solid #111;border-radius:14px;padding:8px 10px;font-size:12px;max-width:170px;box-shadow:0 3px 10px rgba(0,0,0,.2)}
+.bubble:after{content:'';position:absolute;left:24px;bottom:-12px;border-left:8px solid transparent;border-right:8px solid transparent;border-top:12px solid #111}
+.me-ring{outline:3px solid #ffd54d;outline-offset:3px;border-radius:18px}
+.sidebar{background:rgba(255,255,255,.96);border-left:3px solid #083b5e;padding:12px;overflow:auto}
+.side-title{font-weight:900;color:#036;font-size:15px;margin:10px 0 8px}
+.side-title:first-child{margin-top:0}
+.room-item,.list-item{background:#e4f7ff;border:2px solid #0b78b0;padding:8px;border-radius:10px;margin-bottom:6px;cursor:pointer;font-size:13px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.room-item:hover,.list-item:hover{background:#fff3a3}
+.room-item.active{background:#ffd54d}
+.small{font-size:11px;color:#456}
+.toolbar{background:linear-gradient(#00a0df,#0277bd);padding:10px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;box-shadow:0 -2px 10px rgba(0,0,0,.2)}
+.tool{background:#fff;border:3px solid #111;padding:10px 14px;border-radius:14px;font-weight:800;cursor:pointer;box-shadow:0 3px 0 #111}
+.tool:hover{background:#ffd54d;transform:translateY(-1px)}.tool:active{transform:translateY(2px);box-shadow:0 1px 0 #111}
+.chatbar{background:#eaf9ff;padding:8px 12px;display:flex;gap:8px;border-top:2px solid #8ac7e6}
+.chatbar input{flex:1;padding:10px;border:2px solid #0b78b0;border-radius:10px}
+.chatbar button{background:#0277bd;color:#fff;border:2px solid #083b5e;padding:10px 14px;border-radius:10px;font-weight:800;cursor:pointer}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:100;align-items:center;justify-content:center;padding:16px}
+.modal.show{display:flex}
+.modal-card{background:#fff;border:5px solid #111;border-radius:18px;max-width:560px;width:100%;max-height:80vh;overflow:auto;padding:18px}
+.modal-card h2{color:#036;margin-bottom:8px}.modal-card p{font-size:13px;line-height:1.5;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.item{background:#eefaff;border:2px solid #9ad;padding:10px;border-radius:12px;font-size:13px}
+.item button{margin-top:8px;width:100%;background:#0277bd;color:#fff;border:none;padding:7px;border-radius:8px;cursor:pointer;font-weight:700}
+.item button.owned{background:#7cb342}
+.close{background:#036;color:#fff;border:none;padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:700}
+.game-area{background:#083b5e;color:#fff;border-radius:12px;padding:12px}
+#catchCanvas{width:100%;max-width:420px;height:260px;background:linear-gradient(#bfefff,#eaffff 70%,#fff 70%);display:block;border-radius:10px;border:3px solid #111;margin:10px auto;touch-action:none}
+.log{background:rgba(255,255,255,.8);border-radius:10px;padding:8px;font-size:12px;max-height:120px;overflow:auto}
+.log div{padding:3px 0;border-bottom:1px dotted #abc}
+@media (max-width:860px){.main{grid-template-columns:1fr}.sidebar{border-left:none;border-top:3px solid #083b5e;max-height:280px}.stage{min-height:480px}}
+@media (max-width:560px){.logo{font-size:22px}.tool{padding:9px 10px;font-size:13px}.penguin{transform:scale(.92);transform-origin:bottom center}.penguin:hover{transform:scale(.96)}}
+</style>
 </head>
 <body>
-    <div class="game-container">
-        <div class="top-bar">
-            <div class="logo">🐧 CLUB PENGUIN</div>
-            <div class="coins">💰 Coins: 1,247</div>
-        </div>
+<div class="game">
+  <div class="topbar">
+    <div class="logo">🐧 CLUB PENGUIN</div>
+    <div class="player-chip" id="playerChip">Waddling as <b>BluePuffle42</b></div>
+    <div class="coins">💰 <span id="coins">1247</span></div>
+  </div>
 
-        <div class="game-area">
-            <div class="room-view">
-                <div class="room-bg">
-                    <!-- Penguins in the room -->
-                    <div class="penguin" style="left: 30%; top: 40%;" onclick="clickPenguin(this)">
-                        <div class="penguin-body" style="background: #ff0066;">
-                            <div class="penguin-belly"></div>
-                            <div class="penguin-eye penguin-eye-left"></div>
-                            <div class="penguin-eye penguin-eye-right"></div>
-                            <div class="penguin-beak"></div>
-                        </div>
-                        <div class="penguin-feet penguin-feet-left"></div>
-                        <div class="penguin-feet penguin-feet-right"></div>
-                        <div class="penguin-name">Snowball123</div>
-                    </div>
-
-                    <div class="penguin" style="left: 50%; top: 50%;" onclick="clickPenguin(this)">
-                        <div class="penguin-body" style="background: #0077b6;">
-                            <div class="penguin-belly"></div>
-                            <div class="penguin-eye penguin-eye-left"></div>
-                            <div class="penguin-eye penguin-eye-right"></div>
-                            <div class="penguin-beak"></div>
-                        </div>
-                        <div class="penguin-feet penguin-feet-left"></div>
-                        <div class="penguin-feet penguin-feet-right"></div>
-                        <div class="penguin-name">IceCool99</div>
-                        <div class="chat-bubble" style="bottom: 110px; left: -50px;">
-                            Waddle on! 🐧
-                        </div>
-                    </div>
-
-                    <div class="penguin" style="left: 70%; top: 45%;" onclick="clickPenguin(this)">
-                        <div class="penguin-body" style="background: #00ff00;">
-                            <div class="penguin-belly"></div>
-                            <div class="penguin-eye penguin-eye-left"></div>
-                            <div class="penguin-eye penguin-eye-right"></div>
-                            <div class="penguin-beak"></div>
-                        </div>
-                        <div class="penguin-feet penguin-feet-left"></div>
-                        <div class="penguin-feet penguin-feet-right"></div>
-                        <div class="penguin-name">PuffleKing</div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="sidebar">
-                <div class="room-list">
-                    <div class="room-title">🗺️ ROOMS</div>
-                    <div class="room-item" onclick="changeRoom('Town')">
-                        Town <span class="room-count">👥 24</span>
-                    </div>
-                    <div class="room-item" onclick="changeRoom('Plaza')">
-                        Plaza <span class="room-count">👥 18</span>
-                    </div>
-                    <div class="room-item" onclick="changeRoom('Coffee Shop')">
-                        Coffee Shop <span class="room-count">👥 12</span>
-                    </div>
-                    <div class="room-item" onclick="changeRoom('Night Club')">
-                        Night Club <span class="room-count">👥 31</span>
-                    </div>
-                    <div class="room-item" onclick="changeRoom('Pet Shop')">
-                        Pet Shop <span class="room-count">👥 9</span>
-                    </div>
-                    <div class="room-item" onclick="changeRoom('Pizza Parlor')">
-                        Pizza Parlor <span class="room-count">👥 15</span>
-                    </div>
-                    <div class="room-item" onclick="changeRoom('Iceberg')">
-                        Iceberg <span class="room-count">👥 7</span>
-                    </div>
-                    <div class="room-item" onclick="changeRoom('Mine')">
-                        Mine <span class="room-count">👥 11</span>
-                    </div>
-                </div>
-
-                <div class="room-list">
-                    <div class="room-title">🎮 GAMES</div>
-                    <div class="room-item" onclick="playGame('Cart Surfer')">🛷 Cart Surfer</div>
-                    <div class="room-item" onclick="playGame('Puffle Rescue')">🐕 Puffle Rescue</div>
-                    <div class="room-item" onclick="playGame('Ice Fishing')">🎣 Ice Fishing</div>
-                    <div class="room-item" onclick="playGame('Pizzatron 3000')">🍕 Pizzatron 3000</div>
-                </div>
-            </div>
-        </div>
-
-        <div class="bottom-toolbar">
-            <button class="tool-btn" onclick="showActions()">💬 Chat</button>
-            <button class="tool-btn" onclick="showEmotes()">😊 Emotes</button>
-            <button class="tool-btn" onclick="showIgloo()">🏠 Igloo</button>
-            <button class="tool-btn" onclick="showPuffles()">🐕 Puffles</button>
-            <button class="tool-btn" onclick="showShop()">🛍️ Shop</button>
-        </div>
+  <div class="main">
+    <div class="stage" id="stage">
+      <div class="room-art" id="roomArt"></div>
+      <div class="sign" id="roomName">Town</div>
+      <div class="room-desc" id="roomDesc"></div>
+      <div id="penguins"></div>
     </div>
+    <aside class="sidebar">
+      <div class="side-title">🗺️ Rooms</div>
+      <div id="roomList"></div>
+      <div class="side-title">🎮 Minigames</div>
+      <div class="list-item" onclick="openGame('catch')"><span>🪙 Coin Catch</span><span class="small">play</span></div>
+      <div class="list-item" onclick="openGame('dance')"><span>💃 Dance Contest</span><span class="small">play</span></div>
+      <div class="side-title">📜 Activity</div>
+      <div class="log" id="log"></div>
+    </aside>
+  </div>
 
-    <div class="modal" id="actionModal">
-        <div class="modal-content">
-            <div class="modal-title">🐧 Club Penguin Actions</div>
-            <div class="modal-text">Choose an action:</div>
-            <div>
-                <button class="emote-btn" onclick="doEmote('wave')">👋</button>
-                <button class="emote-btn" onclick="doEmote('dance')">💃</button>
-                <button class="emote-btn" onclick="doEmote('sit')">🪑</button>
-                <button class="emote-btn" onclick="doEmote('snowball')">⚪</button>
-            </div>
-            <button class="modal-btn" onclick="closeModal()">Close</button>
-        </div>
+  <div class="chatbar">
+    <input id="chatInput" placeholder="Say something..." maxlength="60" aria-label="Chat message">
+    <button onclick="sendChat()">Send</button>
+  </div>
+  <div class="toolbar">
+    <button class="tool" onclick="openEmotes()">😊 Emotes</button>
+    <button class="tool" onclick="openIgloo()">🏠 Igloo</button>
+    <button class="tool" onclick="openPuffles()">🐾 Puffles</button>
+    <button class="tool" onclick="openShop()">🛍️ Shop</button>
+    <button class="tool" onclick="throwSnowball()">⚪ Snowball</button>
+  </div>
+</div>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="modal-card" id="modalCard"></div></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let coins=1247;
+let currentRoom='Town';
+let inventory={hats:[],colors:[],furniture:['Bean Bag','Poster']};
+let equipped={hat:'None',color:'#0077b6'};
+let puffles=[{name:'Bouncer',color:'Red',mood:80},{name:'Chill',color:'Blue',mood:70},{name:'Princess',color:'Pink',mood:90}];
+const rooms={
+  Town:{desc:'The busy heart of the island. Penguins gather before heading to parties and games.',bg:'town',npcs:[{n:'Snowball123',c:'#ff0066',x:24,y:48,msg:'Waddle on!'},{n:'IceCool99',c:'#0077b6',x:48,y:52,msg:'Anyone for Cart Surfer?'},{n:'PuffleKing',c:'#00aa55',x:70,y:46,msg:'My puffle just did a flip!'}]},
+  Plaza:{desc:'Puffle Hotel vibes and pizza nearby. A good place to show off your outfit.',bg:'plaza',npcs:[{n:'DJFrost',c:'#6a1b9a',x:28,y:50,msg:'Party at the Night Club!'},{n:'SliceMaster',c:'#ef6c00',x:58,y:47,msg:'Pizza emote when?'},{n:'AgentP',c:'#00838f',x:72,y:54,msg:'Shh. Secret mission.'}]},
+  'Coffee Shop':{desc:'Warm drinks, bean bags, and the smooth sound of the coffee shop music.',bg:'coffee',npcs:[{n:'MochaMax',c:'#5d4037',x:30,y:54,msg:'Anyone read the newspaper?'},{n:'BeanBagGal',c:'#ad1457',x:55,y:50,msg:'I could sit here all day.'},{n:'BaristaBob',c:'#37474f',x:73,y:52,msg:'Fresh java!'}]},
+  'Night Club':{desc:'Neon lights, loud beats, and constant dancing.',bg:'club',npcs:[{n:'DiscoDot',c:'#00c853',x:26,y:52,msg:'Hit the dance floor!'},{n:'GlowPeng',c:'#d500f9',x:50,y:46,msg:'This song is a banger.'},{n:'RooftopRex',c:'#2979ff',x:72,y:50,msg:'Catch me at DJ3K.'}]},
+  'Pet Shop':{desc:'Home of the puffles. Adopt, feed, and play.',bg:'pet',npcs:[{n:'PufflePro',c:'#ff7043',x:30,y:52,msg:'Puffles need love!'},{n:'PinkFan',c:'#ec407a',x:52,y:48,msg:'My pink puffle is dramatic.'},{n:'TrainerT',c:'#7cb342',x:70,y:53,msg:'Try feeding your puffles.'}]},
+  Pizza:{desc:'Hot pizza, booths, and the famous Pizzatron 3000 in spirit.',bg:'pizza',npcs:[{n:'ChefChill',c:'#c62828',x:28,y:52,msg:'Extra anchovies?'},{n:'BoothBuddy',c:'#1565c0',x:52,y:49,msg:'Save me a slice!'},{n:'CoinHunter',c:'#f9a825',x:74,y:53,msg:'I just won 200 coins!'}]},
+  Iceberg:{desc:'A lonely floating chunk of ice. Can you tip it? Probably not. But you can try.',bg:'iceberg',npcs:[{n:'TipperTom',c:'#00897b',x:35,y:54,msg:'TIP THE ICEBERG!!!'},{n:'MythBuster',c:'#455a64',x:62,y:50,msg:'It tipped once. I swear.'}]}
+};
+const roomOrder=['Town','Plaza','Coffee Shop','Night Club','Pet Shop','Pizza','Iceberg'];
+const shopItems=[
+  {id:'party',name:'Party Hat',type:'hat',cost:150,emoji:'🎉'},
+  {id:'shades',name:'Sunglasses',type:'hat',cost:75,emoji:'🕶️'},
+  {id:'guitar',name:'Guitar',type:'hat',cost:350,emoji:'🎸'},
+  {id:'viking',name:'Viking Helmet',type:'hat',cost:500,emoji:'⛑️'},
+  {id:'red',name:'Red Color',type:'color',cost:60,emoji:'🔴',value:'#d32f2f'},
+  {id:'green',name:'Green Color',type:'color',cost:60,emoji:'🟢',value:'#2e7d32'}
+];
+function log(msg){const d=document.createElement('div');d.innerHTML=msg; $('log').prepend(d); while($('log').children.length>8) $('log').lastChild.remove();}
+function setCoins(n){coins=Math.max(0,n); $('coins').textContent=coins;}
+function roomArt(room){
+  if(room.bg==='iceberg') return `<div class="iceberg-water"></div><div style="position:absolute;left:15%;right:15%;bottom:30%;height:18%;background:#eefcff;border-radius:50% 50% 20px 20px;border:4px solid #cfeff7"></div>`;
+  if(room.bg==='club') return `<div class="ground" style="background:linear-gradient(#3b2063,#25104b)"></div><div style="position:absolute;inset:0;background:radial-gradient(circle at 20% 20%,rgba(255,0,255,.25),transparent 25%),radial-gradient(circle at 80% 30%,rgba(0,255,255,.2),transparent 25%),radial-gradient(circle at 50% 60%,rgba(255,255,0,.12),transparent 30%)"></div>`;
+  if(room.bg==='coffee') return `<div class="ground" style="background:linear-gradient(#f7efe2,#dcc9a5)"></div><div style="position:absolute;left:8%;bottom:36%;font-size:54px">☕</div><div style="position:absolute;right:12%;bottom:36%;font-size:48px">🪑</div>`;
+  if(room.bg==='pet') return `<div class="ground"></div><div style="position:absolute;left:10%;bottom:36%;font-size:46px">🏠</div><div style="position:absolute;right:14%;bottom:36%;font-size:46px">🧸</div>`;
+  if(room.bg==='pizza') return `<div class="ground" style="background:linear-gradient(#fff8e1,#ffe0b2)"></div><div style="position:absolute;left:12%;bottom:36%;font-size:52px">🍕</div><div style="position:absolute;right:10%;bottom:36%;font-size:44px">🪑</div>`;
+  if(room.bg==='plaza') return `<div class="ground"></div><div style="position:absolute;left:10%;bottom:36%;font-size:50px">🏪</div><div style="position:absolute;right:12%;bottom:36%;font-size:50px">🎭</div>`;
+  return `<div class="ground"></div><div style="position:absolute;left:12%;bottom:36%;font-size:56px">🏔️</div><div style="position:absolute;right:16%;bottom:38%;font-size:42px">☁️</div>`;
+}
+function penguinHtml(p,isMe){
+  const hat= p.hat && p.hat!=='None' ? `<div style="position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:24px">${esc(p.hatEmoji||'🎩')}</div>`:'';
+  return `<div class="penguin ${isMe?'me-ring':''}" style="left:${p.x}%;top:${p.y}%" onclick="clickPenguin('${esc(p.n)}', ${isMe})">
+    ${p.msg?`<div class="bubble" id="bubble-${esc(p.n.replace(/\W/g,''))}">${esc(p.msg)}</div>`:''}
+    <div class="body" style="background:${p.c};position:relative">${hat}<div class="belly"></div><div class="eye l"></div><div class="eye r"></div><div class="beak"></div></div>
+    <div class="feet l"></div><div class="feet r"></div>
+    <div class="name">${esc(p.n)}</div>
+  </div>`;
+}
+function renderRoom(){
+  const r=rooms[currentRoom];
+  $('roomName').textContent=currentRoom;
+  $('roomDesc').textContent=r.desc;
+  $('roomArt').innerHTML=roomArt(r);
+  const me={n:'BluePuffle42',c:equipped.color,x:42,y:58,msg:window._myMsg||'',hat:equipped.hat,hatEmoji:shopItems.find(i=>i.name===equipped.hat)?.emoji};
+  const all=[...r.npcs.map(p=>({...p})),me];
+  $('penguins').innerHTML=all.map(p=>penguinHtml(p,p.n===me.n)).join('');
+  $('roomList').innerHTML=roomOrder.map(name=>`<div class="room-item ${name===currentRoom?'active':''}" onclick="changeRoom('${name}')"><span>${name}</span><span class="small">${rooms[name].npcs.length+1} penguins</span></div>`).join('');
+}
+function changeRoom(name){
+  if(!rooms[name]||name===currentRoom) return;
+  currentRoom=name; window._myMsg=''; renderRoom(); log(`Waddled to <b>${name}</b>.`);
+}
+function clickPenguin(name,isMe){
+  if(isMe){ log('That\'s you! Open Emotes or Shop to customize.'); return; }
+  const r=rooms[currentRoom]; const p=r.npcs.find(x=>x.n===name); if(!p) return;
+  const lines=[`"Wanna be friends?"`,`"Let's play a game!"`,`"Check out my igloo!"`,`"I love your puffle!"`,`"${p.msg}"`];
+  p.msg=lines[Math.floor(Math.random()*lines.length)].replace(/"/g,'');
+  renderRoom(); log(`You talked to <b>${name}</b>.`);
+  setTimeout(()=>{p.msg=''; if(rooms[currentRoom]===r) renderRoom();},2600);
+}
+function sendChat(){
+  const inp=$('chatInput'); const t=inp.value.trim(); if(!t) return;
+  window._myMsg=t; inp.value=''; renderRoom(); log(`You said: "${esc(t)}"`);
+  setTimeout(()=>{ if(window._myMsg===t){window._myMsg=''; renderRoom();}},3500);
+}
+$('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter') sendChat();});
+function openModal(html){$('modalCard').innerHTML=html; $('modal').classList.add('show');}
+function closeModal(){$('modal').classList.remove('show');}
+function openEmotes(){
+  openModal(`<h2>😊 Emotes & Actions</h2><p>Express yourself on the island.</p>
+    <div class="grid">
+      ${[['👋','Wave','waves'],['💃','Dance','dances'],['😂','Laugh','laughs'],['😮','Surprised','looks surprised'],['❤️','Heart','sends hearts']].map(e=>`<div class="item"><div style="font-size:28px">${e[0]}</div><b>${e[1]}</b><button onclick="doEmote('${e[2]}','${e[0]}')">Use</button></div>`).join('')}
+    </div><div style="margin-top:12px;text-align:right"><button class="close" onclick="closeModal()">Close</button></div>`);
+}
+function doEmote(verb,emoji){window._myMsg=`${emoji} *${verb}*`; renderRoom(); closeModal(); log(`You ${verb}.`); setTimeout(()=>{window._myMsg=''; renderRoom();},2600);}
+function throwSnowball(){
+  window._myMsg='⚪ *throws a snowball!*'; renderRoom(); log('You threw a snowball!');
+  setTimeout(()=>{window._myMsg=''; renderRoom();},2200);
+}
+function openIgloo(){
+  openModal(`<h2>🏠 Your Igloo</h2><p>Your cozy igloo is where friends can visit. Furniture you own:</p>
+    <div class="grid">${inventory.furniture.map(f=>`<div class="item"><b>${esc(f)}</b><div class="small">Placed in igloo</div></div>`).join('')}</div>
+    <p style="margin-top:10px">Buy more furniture in the shop to make it legendary.</p>
+    <div style="text-align:right"><button class="close" onclick="closeModal()">Close</button></div>`);
+}
+function openPuffles(){
+  openModal(`<h2>🐾 Your Puffles</h2><p>Feed and play with your puffles to keep them happy.</p>
+    <div class="grid">${puffles.map((p,i)=>`<div class="item"><div style="font-size:28px">${p.color==='Red'?'🔴':p.color==='Blue'?'🔵':'🩷'}</div><b>${esc(p.name)}</b><div class="small">${p.color} Puffle</div><div class="small">Mood: ${p.mood}/100</div><button onclick="feedPuffle(${i})">Feed (10 coins)</button></div>`).join('')}</div>
+    <div style="margin-top:12px;text-align:right"><button class="close" onclick="closeModal()">Close</button></div>`);
+}
+function feedPuffle(i){ if(coins<10){log('Not enough coins to feed your puffle.'); return;} setCoins(coins-10); puffles[i].mood=Math.min(100,puffles[i].mood+15); log(`Fed <b>${esc(puffles[i].name)}</b>. Mood is now ${puffles[i].mood}.`); openPuffles(); }
+function openShop(){
+  openModal(`<h2>🛍️ Gift Shop</h2><p>Spend coins on style. Items you buy can be equipped right away.</p>
+    <div class="grid">${shopItems.map(item=>{const owned=item.type==='hat'?inventory.hats.includes(item.name):inventory.colors.includes(item.name); const equippedNow=(item.type==='hat'&&equipped.hat===item.name)||(item.type==='color'&&equipped.color===item.value); return `<div class="item"><div style="font-size:28px">${item.emoji}</div><b>${item.name}</b><div class="small">${item.cost} coins</div><button class="${owned?'owned':''}" onclick="buyItem('${item.id}')">${equippedNow?'Equipped':owned?'Equip':'Buy'}</button></div>`;}).join('')}</div>
+    <div style="margin-top:12px;text-align:right"><button class="close" onclick="closeModal()">Close</button></div>`);
+}
+function buyItem(id){
+  const item=shopItems.find(i=>i.id===id); if(!item) return;
+  const owned=item.type==='hat'?inventory.hats.includes(item.name):inventory.colors.includes(item.name);
+  if(!owned){ if(coins<item.cost){log('Not enough coins. Play a minigame!'); return;} setCoins(coins-item.cost); if(item.type==='hat') inventory.hats.push(item.name); else inventory.colors.push(item.name); log(`Bought <b>${item.name}</b>.`); }
+  if(item.type==='hat') equipped.hat=item.name; else equipped.color=item.value;
+  renderRoom(); openShop();
+}
+function openGame(which){
+  if(which==='catch') openCatch();
+  else openDance();
+}
+function openCatch(){
+  openModal(`<h2>🪙 Coin Catch</h2><p>Move your penguin left/right to catch falling coins. Click or drag on the game area. Catch 10 coins to finish.</p>
+    <div class="game-area"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px"><span>Caught: <b id="catchScore">0</b>/10</span><span>Time: <b id="catchTime">20</b>s</span></div><canvas id="catchCanvas" width="420" height="260"></canvas></div>
+    <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end"><button class="close" onclick="startCatch()">Start</button><button class="close" style="background:#555" onclick="closeModal()">Close</button></div>`);
+}
+let catchState=null, catchRAF=null;
+function startCatch(){
+  const c=$('catchCanvas'); if(!c) return;
+  catchState={score:0,time:20,px:210,coins:[],last:performance.now(),over:false,spawn:0};
+  c.onmousemove=e=>{const r=c.getBoundingClientRect(); catchState.px=(e.clientX-r.left)*(420/r.width);};
+  c.ontouchmove=e=>{const r=c.getBoundingClientRect(); catchState.px=(e.touches[0].clientX-r.left)*(420/r.width); e.preventDefault();};
+  if(catchRAF) cancelAnimationFrame(catchRAF);
+  const loop=(now)=>{
+    if(!catchState||catchState.over) return;
+    const dt=Math.min(0.05,(now-catchState.last)/1000); catchState.last=now;
+    catchState.time-=dt; catchState.spawn-=dt;
+    if(catchState.spawn<=0){catchState.coins.push({x:20+Math.random()*380,y:-10,vy:70+Math.random()*70}); catchState.spawn=0.55;}
+    catchState.coins.forEach(co=>co.y+=co.vy*dt);
+    catchState.coins=catchState.coins.filter(co=>{
+      if(Math.abs(co.x-catchState.px)<26 && co.y>210 && co.y<245){catchState.score++; return false;}
+      return co.y<280;
+    });
+    $('catchScore').textContent=catchState.score;
+    $('catchTime').textContent=Math.max(0,catchState.time).toFixed(0);
+    const ctx=c.getContext('2d');
+    ctx.clearRect(0,0,420,260);
+    ctx.fillStyle='#7ec8e3'; ctx.fillRect(0,190,420,70);
+    ctx.font='24px Arial'; catchState.coins.forEach(co=>{ctx.fillText('🪙',co.x-12,co.y);});
+    ctx.fillText('🐧',catchState.px-16,232);
+    if(catchState.score>=10 || catchState.time<=0){
+      catchState.over=true; const reward=catchState.score*15; setCoins(coins+reward);
+      ctx.fillStyle='rgba(0,0,0,.5)'; ctx.fillRect(0,0,420,260);
+      ctx.fillStyle='#fff'; ctx.font='bold 28px Trebuchet MS'; ctx.textAlign='center';
+      ctx.fillText(catchState.score>=10?'Great job!':'Time up!',210,110);
+      ctx.font='20px Trebuchet MS'; ctx.fillText(`+${reward} coins`,210,145);
+      log(`Coin Catch finished: +${reward} coins.`);
+      return;
+    }
+    catchRAF=requestAnimationFrame(loop);
+  };
+  catchRAF=requestAnimationFrame(loop);
+}
+function openDance(){
+  openModal(`<h2>💃 Dance Contest</h2><p>Hit the beat! Press the button when the meter is in the green zone. 5 rounds.</p>
+    <div class="game-area">
+      <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px"><span>Round: <b id="danceRound">1</b>/5</span><span>Score: <b id="danceScore">0</b></span></div>
+      <div style="height:30px;background:#123;border-radius:15px;position:relative;overflow:hidden;border:2px solid #fff"><div style="position:absolute;left:60%;width:15%;top:0;bottom:0;background:#7cb342"></div><div id="danceMarker" style="position:absolute;top:-2px;bottom:-2px;width:8px;background:#ffd54d"></div></div>
+      <div style="text-align:center;margin-top:12px"><button class="close" onclick="danceHit()">Hit Beat!</button></div>
+      <div id="danceMsg" style="text-align:center;margin-top:10px;font-size:13px">Press Start to begin.</div>
     </div>
+    <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end"><button class="close" onclick="startDance()">Start</button><button class="close" style="background:#555" onclick="closeModal()">Close</button></div>`);
+}
+let dance=null, danceInt=null;
+function startDance(){
+  dance={round:1,score:0,pos:0,dir:1,active:true};
+  $('danceMsg').textContent='Go! Hit when the marker is green.';
+  if(danceInt) clearInterval(danceInt);
+  danceInt=setInterval(()=>{
+    if(!dance||!dance.active) return;
+    dance.pos+=dance.dir*3.2; if(dance.pos>100){dance.pos=100;dance.dir=-1;} if(dance.pos<0){dance.pos=0;dance.dir=1;}
+    const m=$('danceMarker'); if(m) m.style.left=`calc(${dance.pos}% - 4px)`;
+  },30);
+}
+function danceHit(){
+  if(!dance||!dance.active) return;
+  const inZone=dance.pos>=60&&dance.pos<=75;
+  if(inZone){dance.score+=25; $('danceMsg').textContent='Perfect! +25';}
+  else{ $('danceMsg').textContent='Miss! Try to time it.'; }
+  dance.round++;
+  $('danceScore').textContent=dance.score;
+  if(dance.round>5){
+    dance.active=false; clearInterval(danceInt);
+    const reward=dance.score; setCoins(coins+reward);
+    $('danceMsg').textContent=`Finished! You earned ${reward} coins.`;
+    $('danceRound').textContent='5'; log(`Dance Contest finished: +${reward} coins.`);
+  } else {$('danceRound').textContent=dance.round;}
+}
+setInterval(()=>{
+  const r=rooms[currentRoom];
+  r.npcs.forEach(p=>{ if(Math.random()<.2){ p.x=Math.max(8,Math.min(82,p.x+(Math.random()-.5)*8)); p.y=Math.max(42,Math.min(62,p.y+(Math.random()-.5)*4)); }});
+  renderRoom();
+},2600);
+renderRoom(); log('Welcome to Club Penguin! Waddle around and meet new friends.');
+</script>
 
-    <script>
-        function clickPenguin(penguin) {
-            const messages = [
-                "Wanna be friends?",
-                "Let's play a game!",
-                "Check out my igloo!",
-                "I love your puffle!",
-                "Waddle on!",
-                "See you at the Pizza Parlor!"
-            ];
-            alert('💬 ' + messages[Math.floor(Math.random() * messages.length)]);
-        }
-
-        function changeRoom(room) {
-            alert('🚪 Walking to ' + room + '...\n\nIn the real Club Penguin, you would waddle to ' + room + ' and meet new friends!');
-        }
-
-        function playGame(game) {
-            const coins = Math.floor(Math.random() * 100) + 50;
-            alert('🎮 Playing ' + game + '!\n\nYou earned ' + coins + ' coins! 💰');
-        }
-
-        function showActions() {
-            document.getElementById('actionModal').classList.add('show');
-        }
-
-        function showEmotes() {
-            alert('😊 Emotes\n\n• Wave 👋\n• Dance 💃\n• Sit down 🪑\n• Throw snowball ⚪\n• Jump 🦘\n• Blow kiss 💋');
-        }
-
-        function showIgloo() {
-            alert('🏠 Your Igloo\n\nFurnish your igloo and invite friends over! Buy furniture from the catalog with your coins.');
-        }
-
-        function showPuffles() {
-            alert('🐕 Your Puffles\n\nYou have:\n• Red Puffle "Bouncer"\n• Blue Puffle "Chill"\n• Pink Puffle "Princess"\n\nFeed and play with your puffles!');
-        }
-
-        function showShop() {
-            alert('🛍️ Gift Shop\n\nBuy clothes and accessories:\n• Party Hat - 150 coins\n• Sunglasses - 75 coins\n• Guitar - 350 coins\n• Viking Helmet - 500 coins');
-        }
-
-        function doEmote(emote) {
-            const emotes = {
-                wave: '👋 Waving!',
-                dance: '💃 Dancing!',
-                sit: '🪑 Sitting down!',
-                snowball: '⚪ Threw a snowball!'
-            };
-            alert(emotes[emote]);
-            closeModal();
-        }
-
-        function closeModal() {
-            document.getElementById('actionModal').classList.remove('show');
-        }
-
-        // Show shutdown message
-        setTimeout(() => {
-            if (confirm('💔 Club Penguin closed on March 29, 2017\n\nDisney shut down the game after 12 years. Millions of penguins said goodbye.\n\nClick OK to remember the fun times! 🐧')) {
-                alert('Waddle on, forever! 🐧💙\n\nClub Penguin 2005-2017');
-            }
-        }, 15000);
-
-        // Animate penguins randomly
-        setInterval(() => {
-            document.querySelectorAll('.penguin').forEach(p => {
-                if (Math.random() < 0.3) {
-                    const currentLeft = parseInt(p.style.left);
-                    const newLeft = currentLeft + (Math.random() - 0.5) * 10;
-                    p.style.left = Math.max(10, Math.min(80, newLeft)) + '%';
-                }
-            });
-        }, 2000);
-    </script>
-
-<!-- back-to-museum -->
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
 </body>
 </html>

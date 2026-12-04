@@ -1,468 +1,171 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Digg - What the Internet is talking about right now</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: #1c1c1c;
-            color: #e0e0e0;
-        }
-
-        .digg-container {
-            max-width: 1000px;
-            margin: 0 auto;
-            min-height: 100vh;
-        }
-
-        .header {
-            background: linear-gradient(to bottom, #2a2a2a, #1c1c1c);
-            padding: 15px 20px;
-            border-bottom: 3px solid #0066cc;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .logo {
-            font-size: 36px;
-            font-weight: bold;
-            color: #0066cc;
-            font-family: Georgia, serif;
-        }
-
-        .nav {
-            display: flex;
-            gap: 25px;
-        }
-
-        .nav-link {
-            color: #aaa;
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        .nav-link:hover {
-            color: #0066cc;
-        }
-
-        .nav-link.active {
-            color: #0066cc;
-        }
-
-        .tabs {
-            background: #252525;
-            padding: 10px 20px;
-            display: flex;
-            gap: 20px;
-            border-bottom: 1px solid #333;
-        }
-
-        .tab {
-            padding: 8px 15px;
-            cursor: pointer;
-            border-radius: 5px 5px 0 0;
-            font-size: 14px;
-            color: #aaa;
-        }
-
-        .tab:hover {
-            background: #2a2a2a;
-            color: #fff;
-        }
-
-        .tab.active {
-            background: #0066cc;
-            color: white;
-        }
-
-        .content {
-            padding: 20px;
-        }
-
-        .story {
-            background: #252525;
-            margin-bottom: 15px;
-            border-radius: 8px;
-            overflow: hidden;
-            border: 1px solid #333;
-            display: flex;
-            transition: all 0.2s;
-        }
-
-        .story:hover {
-            border-color: #0066cc;
-            box-shadow: 0 2px 10px rgba(0, 102, 204, 0.2);
-        }
-
-        .digg-button-area {
-            width: 80px;
-            background: #2a2a2a;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 15px 10px;
-            border-right: 1px solid #333;
-        }
-
-        .digg-btn {
-            width: 60px;
-            height: 60px;
-            background: linear-gradient(to bottom, #0066cc, #0055aa);
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-weight: bold;
-            margin-bottom: 5px;
-            transition: all 0.2s;
-        }
-
-        .digg-btn:hover {
-            background: linear-gradient(to bottom, #0077ee, #0066cc);
-            transform: scale(1.05);
-        }
-
-        .digg-btn:active {
-            transform: scale(0.95);
-        }
-
-        .digg-icon {
-            font-size: 24px;
-            margin-bottom: 2px;
-        }
-
-        .digg-count {
-            font-size: 16px;
-        }
-
-        .digg-label {
-            font-size: 10px;
-            color: #aaa;
-            text-transform: uppercase;
-        }
-
-        .story-content {
-            flex: 1;
-            padding: 15px;
-        }
-
-        .story-category {
-            display: inline-block;
-            background: #0066cc;
-            color: white;
-            padding: 3px 10px;
-            border-radius: 3px;
-            font-size: 11px;
-            margin-bottom: 10px;
-        }
-
-        .story-title {
-            font-size: 18px;
-            font-weight: bold;
-            color: #fff;
-            margin-bottom: 10px;
-            cursor: pointer;
-        }
-
-        .story-title:hover {
-            color: #0066cc;
-        }
-
-        .story-description {
-            color: #aaa;
-            font-size: 13px;
-            line-height: 1.5;
-            margin-bottom: 10px;
-        }
-
-        .story-meta {
-            display: flex;
-            gap: 15px;
-            font-size: 11px;
-            color: #666;
-        }
-
-        .story-meta span {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .comments-btn {
-            color: #0066cc;
-            cursor: pointer;
-        }
-
-        .comments-btn:hover {
-            text-decoration: underline;
-        }
-
-        .story-thumbnail {
-            width: 120px;
-            height: 90px;
-            background: linear-gradient(135deg, #333, #1c1c1c);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 40px;
-            margin: 15px;
-        }
-
-        .sidebar {
-            position: fixed;
-            right: 20px;
-            top: 120px;
-            width: 250px;
-            background: #252525;
-            border-radius: 8px;
-            padding: 15px;
-            border: 1px solid #333;
-        }
-
-        .sidebar-title {
-            font-size: 14px;
-            font-weight: bold;
-            margin-bottom: 10px;
-            color: #0066cc;
-        }
-
-        .sidebar-item {
-            padding: 8px 0;
-            border-bottom: 1px solid #333;
-            font-size: 12px;
-            cursor: pointer;
-        }
-
-        .sidebar-item:hover {
-            color: #0066cc;
-        }
-
-        .trending-number {
-            display: inline-block;
-            width: 20px;
-            height: 20px;
-            background: #0066cc;
-            color: white;
-            text-align: center;
-            line-height: 20px;
-            border-radius: 3px;
-            margin-right: 5px;
-            font-weight: bold;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digg - What the Internet is talking about right now</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#1c1c1c;color:#e0e0e0;padding-bottom:70px}
+.digg-container{max-width:1120px;margin:0 auto;min-height:100vh}
+.header{background:linear-gradient(to bottom,#2a2a2a,#1c1c1c);padding:15px 20px;border-bottom:3px solid #0066cc;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{font-size:36px;font-weight:bold;color:#0066cc;font-family:Georgia,serif}
+.nav{display:flex;gap:10px;flex-wrap:wrap}
+.nav-link{color:#aaa;text-decoration:none;font-size:13px;font-weight:bold;cursor:pointer;background:none;border:0;padding:6px 8px;border-radius:4px}
+.nav-link:hover,.nav-link.active{color:#fff;background:#0066cc22}
+.tabs{background:#252525;padding:10px 20px;display:flex;gap:8px;border-bottom:1px solid #333;flex-wrap:wrap}
+.tab{padding:8px 12px;cursor:pointer;border-radius:5px;font-size:13px;color:#aaa;background:none;border:0}
+.tab:hover{background:#2a2a2a;color:#fff}.tab.active{background:#0066cc;color:#fff}
+.main{display:grid;grid-template-columns:1fr 280px;gap:16px;padding:20px}
+.story{background:#252525;margin-bottom:15px;border-radius:8px;overflow:hidden;border:1px solid #333;display:flex;transition:.2s}
+.story:hover{border-color:#0066cc;box-shadow:0 2px 10px rgba(0,102,204,.2)}
+.digg-button-area{width:78px;background:#2a2a2a;display:flex;flex-direction:column;align-items:center;padding:15px 8px;border-right:1px solid #333}
+.digg-btn{width:58px;height:58px;background:linear-gradient(to bottom,#0066cc,#0055aa);border:none;border-radius:8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:bold;margin-bottom:5px}
+.digg-btn:hover{background:linear-gradient(to bottom,#0077ee,#0066cc)}.digg-btn.dugg{background:linear-gradient(to bottom,#00aa55,#008844)}
+.digg-icon{font-size:22px;line-height:1}.digg-count{font-size:15px}.digg-label{font-size:10px;color:#aaa;text-transform:uppercase}
+.story-content{flex:1;padding:14px;min-width:0}
+.story-category{display:inline-block;background:#0066cc;color:#fff;padding:3px 10px;border-radius:3px;font-size:11px;margin-bottom:8px}
+.story-title{font-size:18px;font-weight:bold;color:#fff;margin-bottom:8px;cursor:pointer}.story-title:hover{color:#4da3ff}
+.story-description{color:#aaa;font-size:13px;line-height:1.5;margin-bottom:10px}
+.story-meta{display:flex;gap:12px;font-size:11px;color:#777;flex-wrap:wrap}
+.link{color:#4da3ff;cursor:pointer;background:none;border:0;font:inherit}.link:hover{text-decoration:underline}
+.story-thumbnail{width:110px;min-height:90px;background:linear-gradient(135deg,#333,#1c1c1c);display:flex;align-items:center;justify-content:center;font-size:40px;margin:14px;border-radius:6px;flex:0 0 110px}
+.panel{background:#252525;border-radius:8px;padding:15px;border:1px solid #333;margin-bottom:14px}
+.panel h3{font-size:14px;margin-bottom:10px;color:#4da3ff}
+.input,textarea,select{width:100%;background:#1b1b1b;color:#eee;border:1px solid #444;border-radius:4px;padding:8px;font:13px Arial,sans-serif}
+textarea{min-height:70px;resize:vertical}
+.btn{background:#0066cc;color:#fff;border:0;padding:8px 12px;border-radius:4px;cursor:pointer;font-weight:bold;font-size:12px}
+.btn:hover{background:#1a7be0}.btn.secondary{background:#444}.btn.secondary:hover{background:#555}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.comments{margin-top:12px;padding-top:10px;border-top:1px solid #3a3a3a}
+.comment{background:#1f1f1f;border:1px solid #333;padding:8px 10px;border-radius:4px;margin-bottom:8px;font-size:12px}
+.comment .who{color:#4da3ff;font-weight:bold}
+.empty{padding:20px;text-align:center;color:#888;border:1px dashed #444;border-radius:8px}
+.small{font-size:12px;color:#888}
+.bury{color:#ff7777}
+@media (max-width:900px){.main{grid-template-columns:1fr}.story-thumbnail{display:none}}
+@media (max-width:560px){.story{flex-direction:column}.digg-button-area{width:auto;flex-direction:row;justify-content:flex-start;gap:10px;border-right:0;border-bottom:1px solid #333;padding:10px 14px}.digg-btn{margin-bottom:0}}
+</style>
 </head>
 <body>
-    <div class="digg-container">
-        <div class="header">
-            <div class="logo">digg</div>
-            <div class="nav">
-                <div class="nav-link active">Home</div>
-                <div class="nav-link">Top Stories</div>
-                <div class="nav-link">Upcoming</div>
-                <div class="nav-link">My News</div>
-                <div class="nav-link">Submit</div>
-            </div>
-        </div>
-
-        <div class="tabs">
-            <div class="tab active">Popular</div>
-            <div class="tab">Technology</div>
-            <div class="tab">Science</div>
-            <div class="tab">World News</div>
-            <div class="tab">Gaming</div>
-            <div class="tab">Entertainment</div>
-        </div>
-
-        <div class="content">
-            <div class="story">
-                <div class="digg-button-area">
-                    <button class="digg-btn" onclick="diggStory(this)">
-                        <div class="digg-icon">⬆</div>
-                        <div class="digg-count">1,247</div>
-                    </button>
-                    <div class="digg-label">diggs</div>
-                </div>
-                <div class="story-thumbnail">🚀</div>
-                <div class="story-content">
-                    <span class="story-category">TECHNOLOGY</span>
-                    <div class="story-title">New Internet Browser Promises to Change Everything</div>
-                    <div class="story-description">
-                        A revolutionary new web browser has been released that claims to be faster and more secure than anything we've seen before. Early adopters are praising its innovative features.
-                    </div>
-                    <div class="story-meta">
-                        <span>👤 submitted by TechGuru</span>
-                        <span>🕒 2 hours ago</span>
-                        <span class="comments-btn" onclick="showComments(458)">💬 458 comments</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="story">
-                <div class="digg-button-area">
-                    <button class="digg-btn" onclick="diggStory(this)">
-                        <div class="digg-icon">⬆</div>
-                        <div class="digg-count">892</div>
-                    </button>
-                    <div class="digg-label">diggs</div>
-                </div>
-                <div class="story-thumbnail">🎮</div>
-                <div class="story-content">
-                    <span class="story-category">GAMING</span>
-                    <div class="story-title">Classic Games That Defined a Generation</div>
-                    <div class="story-description">
-                        A nostalgic look back at the video games that shaped our childhoods. From Mario to Sonic, these games left a lasting impact on the gaming industry.
-                    </div>
-                    <div class="story-meta">
-                        <span>👤 submitted by GamerNostalgia</span>
-                        <span>🕒 4 hours ago</span>
-                        <span class="comments-btn" onclick="showComments(324)">💬 324 comments</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="story">
-                <div class="digg-button-area">
-                    <button class="digg-btn" onclick="diggStory(this)">
-                        <div class="digg-icon">⬆</div>
-                        <div class="digg-count">2,103</div>
-                    </button>
-                    <div class="digg-label">diggs</div>
-                </div>
-                <div class="story-thumbnail">🌍</div>
-                <div class="story-content">
-                    <span class="story-category">SCIENCE</span>
-                    <div class="story-title">Scientists Discover New Evidence of Ancient Civilization</div>
-                    <div class="story-description">
-                        Archaeologists have uncovered remarkable artifacts that could rewrite our understanding of early human history. The findings have stunned the scientific community.
-                    </div>
-                    <div class="story-meta">
-                        <span>👤 submitted by ScienceDaily</span>
-                        <span>🕒 6 hours ago</span>
-                        <span class="comments-btn" onclick="showComments(876)">💬 876 comments</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="story">
-                <div class="digg-button-area">
-                    <button class="digg-btn" onclick="diggStory(this)">
-                        <div class="digg-icon">⬆</div>
-                        <div class="digg-count">1,567</div>
-                    </button>
-                    <div class="digg-label">diggs</div>
-                </div>
-                <div class="story-thumbnail">😂</div>
-                <div class="story-content">
-                    <span class="story-category">ENTERTAINMENT</span>
-                    <div class="story-title">The Internet's Funniest Memes of All Time</div>
-                    <div class="story-description">
-                        From "All Your Base" to "Rickrolling", we countdown the most iconic and hilarious internet memes that have stood the test of time.
-                    </div>
-                    <div class="story-meta">
-                        <span>👤 submitted by MemeKing</span>
-                        <span>🕒 8 hours ago</span>
-                        <span class="comments-btn" onclick="showComments(1203)">💬 1,203 comments</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="story">
-                <div class="digg-button-area">
-                    <button class="digg-btn" onclick="diggStory(this)">
-                        <div class="digg-icon">⬆</div>
-                        <div class="digg-count">743</div>
-                    </button>
-                    <div class="digg-label">diggs</div>
-                </div>
-                <div class="story-thumbnail">🎬</div>
-                <div class="story-content">
-                    <span class="story-category">ENTERTAINMENT</span>
-                    <div class="story-title">Behind the Scenes: How Viral Videos Are Made</div>
-                    <div class="story-description">
-                        Ever wondered how those viral sensations come to be? We talk to creators about their process and what makes content go viral in the digital age.
-                    </div>
-                    <div class="story-meta">
-                        <span>👤 submitted by ViralExpert</span>
-                        <span>🕒 10 hours ago</span>
-                        <span class="comments-btn" onclick="showComments(192)">💬 192 comments</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="story">
-                <div class="digg-button-area">
-                    <button class="digg-btn" onclick="diggStory(this)">
-                        <div class="digg-icon">⬆</div>
-                        <div class="digg-count">3,241</div>
-                    </button>
-                    <div class="digg-label">diggs</div>
-                </div>
-                <div class="story-thumbnail">💻</div>
-                <div class="story-content">
-                    <span class="story-category">TECHNOLOGY</span>
-                    <div class="story-title">The Rise and Fall of Social Networks: A Timeline</div>
-                    <div class="story-description">
-                        From Friendster to MySpace to Facebook, we trace the evolution of social networking and explore what makes some platforms succeed while others fade away.
-                    </div>
-                    <div class="story-meta">
-                        <span>👤 submitted by DigitalHistory</span>
-                        <span>🕒 12 hours ago</span>
-                        <span class="comments-btn" onclick="showComments(2156)">💬 2,156 comments</span>
-                    </div>
-                </div>
-            </div>
-        </div>
+<div class="digg-container">
+  <div class="header">
+    <div class="logo">digg</div>
+    <div class="nav">
+      <button class="nav-link active" data-view="front">Front Page</button>
+      <button class="nav-link" data-view="upcoming">Upcoming</button>
+      <button class="nav-link" data-view="submit">Submit</button>
     </div>
+  </div>
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-cat="all">Popular</button>
+    <button class="tab" data-cat="Technology">Technology</button>
+    <button class="tab" data-cat="Science">Science</button>
+    <button class="tab" data-cat="World News">World News</button>
+    <button class="tab" data-cat="Gaming">Gaming</button>
+    <button class="tab" data-cat="Entertainment">Entertainment</button>
+  </div>
+  <div class="main">
+    <div>
+      <div class="panel" id="submitPanel" style="display:none">
+        <h3>Submit a Story</h3>
+        <div class="row" style="margin-bottom:8px"><input class="input" id="subTitle" placeholder="Story title" maxlength="100"></div>
+        <div class="row" style="margin-bottom:8px"><input class="input" id="subUrl" placeholder="URL (optional)"></div>
+        <div class="row" style="margin-bottom:8px"><select class="input" id="subCat"><option>Technology</option><option>Science</option><option>World News</option><option>Gaming</option><option>Entertainment</option></select></div>
+        <div class="row" style="margin-bottom:8px"><textarea class="input" id="subDesc" placeholder="Description"></textarea></div>
+        <button class="btn" id="submitBtn">Submit to Upcoming</button> <span class="small" id="submitMsg"></span>
+      </div>
+      <div id="feed"></div>
+    </div>
+    <aside>
+      <div class="panel">
+        <h3>Search & Sort</h3>
+        <input class="input" id="search" placeholder="Search stories..." style="margin-bottom:8px">
+        <select class="input" id="sort"><option value="hot">Hot</option><option value="new">Newest</option><option value="comments">Most comments</option></select>
+      </div>
+      <div class="panel">
+        <h3>Trending</h3>
+        <div id="trending" class="small"></div>
+      </div>
+      <div class="panel">
+        <h3>Digg Stats</h3>
+        <div class="small">Stories: <b id="stStories">0</b><br>Diggs: <b id="stDiggs">0</b><br>Comments: <b id="stComments">0</b></div>
+      </div>
+    </aside>
+  </div>
+</div>
 
-    <script>
-        function diggStory(button) {
-            const countEl = button.querySelector('.digg-count');
-            let count = parseInt(countEl.textContent.replace(',', ''));
-            count++;
-            countEl.textContent = count.toLocaleString();
-            
-            button.style.background = 'linear-gradient(to bottom, #00cc00, #009900)';
-            setTimeout(() => {
-                button.style.background = 'linear-gradient(to bottom, #0066cc, #0055aa)';
-            }, 300);
-        }
-
-        function showComments(count) {
-            alert(`${count} comments\n\nTop Comment:\n"This is exactly what the internet needed! Great article!"\n- PowerUser (892 diggs)\n\nAdd your comment below...`);
-        }
-
-        // Simulate new stories appearing
-        let storyCount = 0;
-        setInterval(() => {
-            if (storyCount++ < 3 && Math.random() < 0.3) {
-                const content = document.querySelector('.content');
-                const firstStory = content.querySelector('.story');
-                if (firstStory) {
-                    const newStoryCount = Math.floor(Math.random() * 500) + 100;
-                    // Flash effect for new story
-                    firstStory.style.border = '2px solid #00cc00';
-                    setTimeout(() => {
-                        firstStory.style.border = '1px solid #333';
-                    }, 1000);
-                }
-            }
-        }, 10000);
-    </script>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let state={view:'front',cat:'all',search:'',sort:'hot'};
+let stories=[
+ mk(1,'Technology','🚀','New Internet Browser Promises to Change Everything','A revolutionary new web browser has been released that claims to be faster and more secure than anything we\'ve seen before.','TechGuru',1247,458,2,true),
+ mk(2,'Gaming','🎮','Classic Games That Defined a Generation','A nostalgic look back at the video games that shaped our childhoods. From Mario to Sonic, these games left a lasting impact.','GamerNostalgia',892,324,4,true),
+ mk(3,'Science','🌍','Scientists Discover New Evidence of Ancient Civilization','Archaeologists have uncovered remarkable artifacts that could rewrite our understanding of early human history.','ScienceDaily',2103,876,6,true),
+ mk(4,'Entertainment','😂','The Internet\'s Funniest Memes of All Time','From "All Your Base" to "Rickrolling", we countdown the most iconic and hilarious internet memes.','MemeKing',1567,1203,8,true),
+ mk(5,'Entertainment','🎬','Behind the Scenes: How Viral Videos Are Made','Ever wondered how those viral sensations come to be? Creators talk about their process.','ViralExpert',743,192,10,true),
+ mk(6,'Technology','💻','The Rise and Fall of Social Networks: A Timeline','From Friendster to MySpace to Facebook, we trace the evolution of social networking.','DigitalHistory',3241,2156,12,true),
+ mk(7,'World News','📰','Community Builds Citywide Wi-Fi From Old Routers','A neighborhood project turned discarded hardware into a mesh network for everyone.','CivicHack',88,12,1,false)
+];
+let nextId=8;
+function mk(id,cat,thumb,title,desc,user,diggs,commentCount,hoursAgo,front){
+  return {id,cat,thumb,title,desc,user,diggs,dugg:false,buried:false,front,time:Date.now()-hoursAgo*3600000,comments:Array.from({length:Math.min(commentCount,3)},(_,i)=>({who:['PowerUser','Anonymous','WebFan'][i%3],text:['Great article!','This belongs on the front page.','I remember this.'][i%3]})),commentCount};
+}
+function visible(){
+  let list=stories.filter(s=>!s.buried);
+  if(state.view==='front') list=list.filter(s=>s.front);
+  if(state.view==='upcoming') list=list.filter(s=>!s.front);
+  if(state.cat!=='all') list=list.filter(s=>s.cat===state.cat);
+  if(state.search){ const q=state.search.toLowerCase(); list=list.filter(s=>(s.title+s.desc+s.user+s.cat).toLowerCase().includes(q)); }
+  if(state.sort==='new') list.sort((a,b)=>b.time-a.time);
+  else if(state.sort==='comments') list.sort((a,b)=>b.commentCount-a.commentCount);
+  else list.sort((a,b)=>b.diggs-a.diggs+(b.time-a.time)/1e8);
+  return list;
+}
+function render(){
+  $('submitPanel').style.display=state.view==='submit'?'block':'none';
+  const list=visible();
+  $('feed').innerHTML=list.length?list.map(s=>`<article class="story">
+    <div class="digg-button-area"><button class="digg-btn ${s.dugg?'dugg':''}" data-digg="${s.id}"><div class="digg-icon">⬆</div><div class="digg-count">${s.diggs.toLocaleString()}</div></button><div class="digg-label">${s.dugg?'dugg!':'diggs'}</div></div>
+    <div class="story-thumbnail">${s.thumb}</div>
+    <div class="story-content">
+      <span class="story-category">${esc(s.cat)}</span>
+      <div class="story-title" data-open="${s.id}">${esc(s.title)}</div>
+      <div class="story-description">${esc(s.desc)}</div>
+      <div class="story-meta"><span>👤 ${esc(s.user)}</span><span>🕒 ${timeAgo(s.time)}</span><span><button class="link" data-comments="${s.id}">💬 ${s.commentCount} comments</button></span><span><button class="link bury" data-bury="${s.id}">bury</button></span>${!s.front?'<span><button class="link" data-promote="'+s.id+'">promote</button></span>':''}</div>
+      <div class="comments" id="c-${s.id}" style="display:none">
+        <div>${s.comments.map(c=>`<div class="comment"><span class="who">${esc(c.who)}</span>: ${esc(c.text)}</div>`).join('')||'<div class="small">No comments yet.</div>'}</div>
+        <div class="row" style="margin-top:8px"><input class="input" id="ci-${s.id}" placeholder="Add a comment..." maxlength="140"><button class="btn" data-add-comment="${s.id}">Comment</button></div>
+      </div>
+    </div></article>`).join(''):`<div class="empty">No stories match this view. Try another category or submit one.</div>`;
+  $('stStories').textContent=stories.length;
+  $('stDiggs').textContent=stories.reduce((a,s)=>a+s.diggs,0).toLocaleString();
+  $('stComments').textContent=stories.reduce((a,s)=>a+s.commentCount,0).toLocaleString();
+  $('trending').innerHTML=[...stories].sort((a,b)=>b.diggs-a.diggs).slice(0,5).map((s,i)=>`<div style="margin-bottom:8px"><b style="color:#4da3ff">${i+1}.</b> ${esc(s.title.slice(0,42))}${s.title.length>42?'...':''}</div>`).join('');
+  bind();
+}
+function timeAgo(ts){const h=Math.floor((Date.now()-ts)/3600000); if(h<1) return 'just now'; if(h<24) return h+' hours ago'; return Math.floor(h/24)+' days ago';}
+function bind(){
+  document.querySelectorAll('[data-digg]').forEach(b=>b.onclick=()=>{const s=stories.find(x=>x.id==b.dataset.digg); if(s.dugg){s.dugg=false;s.diggs--;} else {s.dugg=true;s.diggs++; if(s.diggs>200 && !s.front) s.front=true;} render();});
+  document.querySelectorAll('[data-bury]').forEach(b=>b.onclick=()=>{const s=stories.find(x=>x.id==b.dataset.bury); s.buried=true; render();});
+  document.querySelectorAll('[data-promote]').forEach(b=>b.onclick=()=>{const s=stories.find(x=>x.id==b.dataset.promote); s.front=true; render();});
+  document.querySelectorAll('[data-comments],[data-open]').forEach(b=>b.onclick=()=>{const id=b.dataset.comments||b.dataset.open; const el=$('c-'+id); el.style.display=el.style.display==='none'?'block':'none';});
+  document.querySelectorAll('[data-add-comment]').forEach(b=>b.onclick=()=>{const id=+b.dataset.addComment; const inp=$('ci-'+id); const t=inp.value.trim(); if(!t) return; const s=stories.find(x=>x.id===id); s.comments.push({who:'You',text:t}); s.commentCount++; inp.value=''; render(); $('c-'+id).style.display='block';});
+}
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{state.view=b.dataset.view; document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x===b)); render();});
+document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{state.cat=b.dataset.cat; document.querySelectorAll('[data-cat]').forEach(x=>x.classList.toggle('active',x===b)); render();});
+$('search').oninput=e=>{state.search=e.target.value; render();};
+$('sort').onchange=e=>{state.sort=e.target.value; render();};
+$('submitBtn').onclick=()=>{
+  const title=$('subTitle').value.trim(), desc=$('subDesc').value.trim(), cat=$('subCat').value;
+  if(!title||!desc){$('submitMsg').textContent='Title and description required.'; return;}
+  stories.unshift({id:nextId++,cat,thumb:'🆕',title,desc,user:'You',diggs:1,dugg:true,buried:false,front:false,time:Date.now(),comments:[],commentCount:0});
+  $('subTitle').value=''; $('subUrl').value=''; $('subDesc').value=''; $('submitMsg').textContent='Submitted to Upcoming!';
+  state.view='upcoming'; document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view==='upcoming')); render();
+};
+render();
+</script>
 
 <!-- back-to-museum -->
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>

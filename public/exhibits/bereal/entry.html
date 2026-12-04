@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BeReal. - Your Friends for Real.</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#000;--panel:#111;--muted:#999;--line:#222;--accent:#fff}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#0a0a0a;color:#fff;min-height:100vh;display:flex;justify-content:center}
+.app{width:100%;max-width:430px;min-height:100vh;background:var(--bg);position:relative;padding-bottom:72px;box-shadow:0 0 40px rgba(0,0,0,.6)}
+.top{position:sticky;top:0;z-index:30;background:rgba(0,0,0,.92);backdrop-filter:blur(8px);border-bottom:1px solid #1a1a1a;padding:14px 16px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-weight:800;font-size:28px;letter-spacing:-.5px}.brand span{font-size:14px;vertical-align:top;margin-left:2px}
+.top-btn{background:none;border:none;color:#fff;font-size:20px;cursor:pointer;padding:4px}
+.screen{display:none}.screen.active{display:block}
+.banner{margin:14px 14px 0;background:#fff;color:#000;border-radius:18px;padding:18px;text-align:center}
+.banner .icon{font-size:44px;margin-bottom:8px}.banner h2{font-size:22px;margin-bottom:4px}
+.banner p{font-size:13px;color:#555;margin-bottom:14px;line-height:1.4}
+.timer{font-weight:800;font-size:18px;margin-bottom:12px;font-variant-numeric:tabular-nums}
+.btn{background:#000;color:#fff;border:none;padding:13px 22px;border-radius:999px;font-weight:700;font-size:15px;cursor:pointer;width:100%}
+.btn:hover{opacity:.9}.btn.light{background:#fff;color:#000}.btn.outline{background:transparent;border:1px solid #444;color:#fff}
+.btn.small{width:auto;padding:8px 14px;font-size:13px}
+.feed{padding:14px}.section-title{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:10px 2px 12px}
+.post{margin-bottom:26px}.post-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.avatar{width:38px;height:38px;border-radius:50%;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.user{font-weight:700;font-size:14px}.meta{font-size:12px;color:var(--muted);margin-top:2px}
+.post-card{position:relative;border-radius:18px;overflow:hidden;background:#1a1a1a;aspect-ratio:3/4}
+.main-shot{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:110px;background:linear-gradient(135deg,#667eea,#764ba2)}
+.selfie{position:absolute;top:12px;left:12px;width:28%;aspect-ratio:3/4;border-radius:12px;border:2px solid #000;background:#fff;display:flex;align-items:center;justify-content:center;font-size:42px;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.late-tag{position:absolute;bottom:12px;right:12px;background:rgba(0,0,0,.7);padding:5px 10px;border-radius:999px;font-size:11px;font-weight:700}
+.caption{font-size:14px;margin:10px 2px 0;line-height:1.4}.caption b{margin-right:6px}
+.actions{display:flex;gap:8px;padding:10px 2px 0;align-items:center;flex-wrap:wrap}
+.react{background:#1b1b1b;border:1px solid #2a2a2a;color:#fff;padding:6px 10px;border-radius:999px;font-size:16px;cursor:pointer}
+.react.mine{background:#fff;color:#000;border-color:#fff}
+.comment-toggle{margin-left:auto;color:var(--muted);font-size:12px;cursor:pointer;background:none;border:none}
+.comments{padding:8px 2px 0;display:none}.comments.open{display:block}
+.comment{font-size:13px;padding:4px 0;line-height:1.4}.comment b{margin-right:5px}
+.comment-row{display:flex;gap:8px;margin-top:8px}
+.comment-row input{flex:1;background:#151515;border:1px solid #2a2a2a;color:#fff;padding:10px 12px;border-radius:999px}
+.comment-row button{background:#fff;color:#000;border:none;padding:0 14px;border-radius:999px;font-weight:700;cursor:pointer}
+/* capture */
+.capture{padding:16px}.capture h2{font-size:24px;margin-bottom:4px}.capture p{color:var(--muted);font-size:13px;margin-bottom:16px;line-height:1.4}
+.cam-frame{position:relative;border-radius:22px;overflow:hidden;background:#181818;aspect-ratio:3/4;border:1px solid #2a2a2a;margin-bottom:14px}
+.cam-main{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:80px}
+.cam-main small{font-size:13px;color:#bbb}
+.cam-selfie{position:absolute;top:12px;left:12px;width:28%;aspect-ratio:3/4;border-radius:12px;border:2px solid #000;background:#222;display:flex;align-items:center;justify-content:center;font-size:36px;cursor:pointer}
+.cam-selfie::after{content:'tap';position:absolute;bottom:4px;font-size:9px;color:#ccc;text-transform:uppercase}
+.picker-label{font-size:12px;color:var(--muted);margin:10px 0 6px;text-transform:uppercase;letter-spacing:.06em}
+.picker{display:flex;gap:8px;flex-wrap:wrap}.pick{width:44px;height:44px;border-radius:10px;border:1px solid #333;background:#151515;font-size:24px;cursor:pointer}
+.pick.sel{border-color:#fff;background:#222}
+.field{margin-top:14px}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+.field input,.field textarea{width:100%;background:#151515;border:1px solid #2a2a2a;color:#fff;padding:11px 12px;border-radius:10px;font:inherit}
+.field textarea{min-height:70px;resize:vertical}
+.capture-actions{display:flex;gap:10px;margin-top:16px}.capture-actions .btn{flex:1}
+.posted-toast{margin:14px;background:#1a1a1a;border:1px solid #333;padding:14px;border-radius:14px;font-size:14px;display:none}
+.posted-toast.show{display:block}
+/* profile */
+.profile{padding:20px 16px}.prof-head{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.prof-av{width:72px;height:72px;border-radius:50%;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;font-size:36px}
+.prof-name{font-size:22px;font-weight:800}.prof-handle{color:var(--muted);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+.stat{background:#141414;border:1px solid #222;border-radius:14px;padding:14px;text-align:center}
+.stat .n{font-size:22px;font-weight:800}.stat .l{font-size:11px;color:var(--muted);margin-top:4px;text-transform:uppercase}
+.memories{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.mem{aspect-ratio:3/4;border-radius:10px;background:#181818;display:flex;align-items:center;justify-content:center;font-size:34px;position:relative;overflow:hidden}
+.mem small{position:absolute;bottom:4px;left:4px;right:4px;font-size:9px;color:#fff;background:rgba(0,0,0,.55);padding:2px 4px;border-radius:4px;text-align:center}
+/* friends */
+.friends{padding:16px}.friend{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #1a1a1a}
+.friend .info{flex:1}.friend .name{font-weight:700;font-size:14px}.friend .st{font-size:12px;color:var(--muted)}
+.friend button{background:#fff;color:#000;border:none;padding:7px 12px;border-radius:999px;font-weight:700;font-size:12px;cursor:pointer}
+.friend button.added{background:#222;color:#fff;border:1px solid #333}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:rgba(0,0,0,.96);border-top:1px solid #1a1a1a;display:flex;z-index:40}
+.nav button{flex:1;background:none;border:none;color:#777;padding:10px 0 12px;font-size:11px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.nav button .i{font-size:22px;line-height:1}.nav button.active{color:#fff}
+.empty{padding:40px 20px;text-align:center;color:#777;font-size:14px;line-height:1.5}
+@media (max-width:430px){.brand{font-size:24px}.main-shot{font-size:90px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <button class="top-btn" onclick="switchTab('friends')" title="Friends">👥</button>
+    <div class="brand">BeReal<span>.</span></div>
+    <button class="top-btn" onclick="switchTab('profile')" title="Profile">😊</button>
+  </div>
+
+  <div id="screen-feed" class="screen active">
+    <div class="banner" id="notifBanner">
+      <div class="icon">⚠️</div>
+      <h2>Time to BeReal.</h2>
+      <p>2 min left to capture a BeReal and see what your friends are up to!</p>
+      <div class="timer" id="timer">02:00</div>
+      <button class="btn" onclick="openCapture()">Post your BeReal</button>
+    </div>
+    <div class="posted-toast" id="postedToast"></div>
+    <div class="feed">
+      <div class="section-title">Today's BeReals</div>
+      <div id="feedList"></div>
+    </div>
+  </div>
+
+  <div id="screen-capture" class="screen">
+    <div class="capture">
+      <h2 id="captureTitle">Post a BeReal.</h2>
+      <p id="captureSub">Pick your back camera scene and front camera selfie. Late is better than never.</p>
+      <div class="cam-frame">
+        <div class="cam-main" id="camMain"><span id="mainEmoji">🌅</span><small id="mainLabel">Sunset walk</small></div>
+        <div class="cam-selfie" id="camSelfie" onclick="cycleSelfie()"><span id="selfieEmoji">😊</span></div>
+      </div>
+      <div class="picker-label">Back camera</div>
+      <div class="picker" id="mainPicker"></div>
+      <div class="picker-label">Front camera (tap selfie or pick)</div>
+      <div class="picker" id="selfiePicker"></div>
+      <div class="field"><label>Caption (optional)</label><input id="captionIn" maxlength="80" placeholder="What's happening, for real?"></div>
+      <div class="field"><label>Location</label><input id="locationIn" maxlength="40" placeholder="e.g. Portland, OR"></div>
+      <div class="capture-actions">
+        <button class="btn outline" onclick="switchTab('feed')">Cancel</button>
+        <button class="btn light" id="postBtn" onclick="submitBeReal()">Send it</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="screen-profile" class="screen">
+    <div class="profile">
+      <div class="prof-head">
+        <div class="prof-av" id="profAv">😎</div>
+        <div><div class="prof-name" id="profName">you</div><div class="prof-handle" id="profHandle">@bereal_you</div></div>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="n" id="streakN">3</div><div class="l">Streak</div></div>
+        <div class="stat"><div class="n" id="postsN">0</div><div class="l">Posts</div></div>
+        <div class="stat"><div class="n" id="friendsN">0</div><div class="l">Friends</div></div>
+      </div>
+      <div class="section-title" style="margin-left:0">Your Memories</div>
+      <div class="memories" id="memories"><div class="empty" style="grid-column:1/-1;padding:20px 0">Post your first BeReal to start memories.</div></div>
+      <div class="section-title" style="margin:20px 0 8px">Profile mood</div>
+      <div class="picker" id="moodPicker"></div>
+    </div>
+  </div>
+
+  <div id="screen-friends" class="screen">
+    <div class="friends">
+      <h2 style="font-size:24px;margin-bottom:4px">Friends</h2>
+      <p style="color:#999;font-size:13px;margin-bottom:12px">Add friends to see more BeReals in your feed.</p>
+      <div id="friendsList"></div>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <button class="active" data-tab="feed" onclick="switchTab('feed')"><span class="i">🏠</span>Feed</button>
+    <button data-tab="capture" onclick="openCapture()"><span class="i">📸</span>Post</button>
+    <button data-tab="friends" onclick="switchTab('friends')"><span class="i">👥</span>Friends</button>
+    <button data-tab="profile" onclick="switchTab('profile')"><span class="i">👤</span>Profile</button>
+  </nav>
+</div>
+
+<script>
+const MAIN_SCENES=[
+  {e:'🌅',l:'Sunset walk'},{e:'💻',l:'Working late'},{e:'🍜',l:'Dinner time'},{e:'📚',l:'Study mode'},
+  {e:'🐶',l:'With the dog'},{e:'☕',l:'Coffee break'},{e:'🎮',l:'Gaming'},{e:'🛋️',l:'Couch rot'}
+];
+const SELFIES=['😊','😎','😴','🤪','🫠','🥳','🤳','😌'];
+const MOODS=['😎','😊','🤠','🧃','🔥','🌙','💀','🫡'];
+let state={
+  tab:'feed',timeLeft:120,posted:false,late:false,mainIdx:0,selfieIdx:0,profileMood:'😎',
+  friends:[
+    {id:'sarah',name:'sarah_j',av:'👩',loc:'California',added:true},
+    {id:'mike',name:'mike.exe',av:'🧑',loc:'NYC',added:true},
+    {id:'luna',name:'luna_art',av:'🎨',loc:'Austin',added:false},
+    {id:'dev',name:'dev_dan',av:'🧔',loc:'Seattle',added:false}
+  ],
+  posts:[
+    {id:1,user:'sarah_j',av:'👩',time:'2h late',loc:'California',main:'🌅',selfie:'😊',caption:'caught the light finally',reactions:{'😍':2,'🔥':1},mine:null,comments:[{u:'mike.exe',t:'golden hour!'}]},
+    {id:2,user:'mike.exe',av:'🧑',time:'on time',loc:'NYC',main:'💻',selfie:'😴',caption:'shipping code and bad vibes',reactions:{'👍':1,'😂':2},mine:null,comments:[]}
+  ],
+  memories:[]
+};
+
+function $(id){return document.getElementById(id)}
+function switchTab(tab){
+  state.tab=tab;
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  const map={feed:'screen-feed',capture:'screen-capture',profile:'screen-profile',friends:'screen-friends'};
+  $(map[tab]||'screen-feed').classList.add('active');
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+  if(tab==='profile') renderProfile();
+  if(tab==='friends') renderFriends();
+}
+function openCapture(){switchTab('capture');renderCapture()}
+function fmtTime(s){const m=Math.floor(s/60),ss=s%60;return String(m).padStart(2,'0')+':'+String(ss).padStart(2,'0')}
+
+function tick(){
+  if(state.posted) return;
+  if(state.timeLeft>0){state.timeLeft--;$('timer').textContent=fmtTime(state.timeLeft);}
+  if(state.timeLeft===0){$('timer').textContent='Late!';$('captureSub').textContent='You missed the window, but you can still post late.';state.late=true;}
+}
+setInterval(tick,1000);
+
+function renderCapture(){
+  $('camMain').innerHTML=`<span id="mainEmoji">${MAIN_SCENES[state.mainIdx].e}</span><small id="mainLabel">${MAIN_SCENES[state.mainIdx].l}</small>`;
+  $('camMain').style.background=`linear-gradient(135deg,hsl(${state.mainIdx*45},55%,45%),hsl(${state.mainIdx*45+40},55%,30%))`;
+  $('camSelfie').innerHTML=`<span id="selfieEmoji">${SELFIES[state.selfieIdx]}</span>`;
+  $('mainPicker').innerHTML=MAIN_SCENES.map((s,i)=>`<button class="pick ${i===state.mainIdx?'sel':''}" onclick="setMain(${i})" title="${s.l}">${s.e}</button>`).join('');
+  $('selfiePicker').innerHTML=SELFIES.map((e,i)=>`<button class="pick ${i===state.selfieIdx?'sel':''}" onclick="setSelfie(${i})">${e}</button>`).join('');
+  $('captureTitle').textContent=state.posted?'Retake your BeReal.':'Post a BeReal.';
+  $('postBtn').textContent=state.posted?'Update BeReal':'Send it';
+}
+function setMain(i){state.mainIdx=i;renderCapture()}
+function setSelfie(i){state.selfieIdx=i;renderCapture()}
+function cycleSelfie(){state.selfieIdx=(state.selfieIdx+1)%SELFIES.length;renderCapture()}
+
+function submitBeReal(){
+  const caption=$('captionIn').value.trim();
+  const loc=$('locationIn').value.trim()||'Somewhere';
+  const post={
+    id:Date.now(),user:'you',av:state.profileMood,time:state.timeLeft===0||state.late?'late':'on time',loc,
+    main:MAIN_SCENES[state.mainIdx].e,selfie:SELFIES[state.selfieIdx],caption:caption||'just being real',
+    reactions:{},mine:null,comments:[],isMe:true
+  };
+  state.posts=state.posts.filter(p=>!p.isMe);
+  state.posts.unshift(post);
+  state.memories.unshift({main:post.main,selfie:post.selfie,time:new Date().toLocaleDateString(undefined,{month:'short',day:'numeric'})});
+  state.posted=true;
+  $('postedToast').className='posted-toast show';
+  $('postedToast').textContent=post.time==='late'?'You posted late — but you still showed up.':'Nice! You posted on time. Your friends can see you now.';
+  $('notifBanner').style.display='none';
+  $('captionIn').value='';$('locationIn').value='';
+  renderFeed(); renderProfile(); switchTab('feed');
+}
+
+function renderFeed(){
+  const el=$('feedList');
+  if(!state.posts.length){el.innerHTML='<div class="empty">No BeReals yet.</div>';return;}
+  el.innerHTML=state.posts.map(p=>{
+    const reacts=Object.entries(p.reactions).map(([e,n])=>`<button class="react ${p.mine===e?'mine':''}" onclick="reactPost(${p.id},'${e}')">${e} ${n}</button>`).join('');
+    const add=['😍','🔥','😂','👍'].filter(e=>!p.reactions[e]).map(e=>`<button class="react" onclick="reactPost(${p.id},'${e}')">${e}</button>`).join('');
+    return `<div class="post">
+      <div class="post-head"><div class="avatar">${p.av}</div><div><div class="user">${p.user}</div><div class="meta">${p.time} • ${p.loc}</div></div></div>
+      <div class="post-card"><div class="main-shot" style="background:linear-gradient(135deg,hsl(${(p.id%360)},55%,45%),hsl(${(p.id%360)+40},55%,30%))">${p.main}</div><div class="selfie">${p.selfie}</div>${p.time.includes('late')?'<div class="late-tag">⏰ Late</div>':''}</div>
+      <div class="caption"><b>${p.user}</b>${esc(p.caption||'')}</div>
+      <div class="actions">${reacts}${add}<button class="comment-toggle" onclick="toggleComments(${p.id})">💬 ${p.comments.length}</button></div>
+      <div class="comments" id="comments-${p.id}">
+        ${p.comments.map(c=>`<div class="comment"><b>${esc(c.u)}</b>${esc(c.t)}</div>`).join('')}
+        <div class="comment-row"><input id="cin-${p.id}" placeholder="Add a RealMoji comment..." maxlength="80" onkeydown="if(event.key==='Enter')addComment(${p.id})"><button onclick="addComment(${p.id})">Send</button></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function reactPost(id,emoji){
+  const p=state.posts.find(x=>x.id===id); if(!p) return;
+  if(p.mine===emoji){p.reactions[emoji]--; if(p.reactions[emoji]<=0) delete p.reactions[emoji]; p.mine=null;}
+  else { if(p.mine){p.reactions[p.mine]--; if(p.reactions[p.mine]<=0) delete p.reactions[p.mine];} p.reactions[emoji]=(p.reactions[emoji]||0)+1; p.mine=emoji; }
+  renderFeed();
+}
+function toggleComments(id){const el=$('comments-'+id); if(el) el.classList.toggle('open')}
+function addComment(id){
+  const inp=$('cin-'+id); if(!inp) return; const t=inp.value.trim(); if(!t) return;
+  const p=state.posts.find(x=>x.id===id); p.comments.push({u:'you',t}); inp.value=''; renderFeed();
+  $('comments-'+id).classList.add('open');
+}
+
+function renderProfile(){
+  $('profAv').textContent=state.profileMood;
+  $('postsN').textContent=state.posts.filter(p=>p.isMe).length;
+  $('friendsN').textContent=state.friends.filter(f=>f.added).length;
+  $('streakN').textContent=3 + state.posts.filter(p=>p.isMe).length;
+  const mem=$('memories');
+  if(!state.memories.length){mem.innerHTML='<div class="empty" style="grid-column:1/-1;padding:20px 0">Post your first BeReal to start memories.</div>';}
+  else {mem.innerHTML=state.memories.map(m=>`<div class="mem" style="background:linear-gradient(135deg,#334,#112)"><span>${m.main}</span><div class="selfie" style="width:34%;top:6px;left:6px;font-size:18px;border-width:1px">${m.selfie}</div><small>${m.time}</small></div>`).join('');}
+  $('moodPicker').innerHTML=MOODS.map(e=>`<button class="pick ${state.profileMood===e?'sel':''}" onclick="setMood('${e}')">${e}</button>`).join('');
+}
+function setMood(e){state.profileMood=e;renderProfile();renderFeed()}
+
+function renderFriends(){
+  $('friendsList').innerHTML=state.friends.map(f=>`<div class="friend">
+    <div class="avatar">${f.av}</div>
+    <div class="info"><div class="name">${f.name}</div><div class="st">${f.added?'Friends • '+f.loc:'Suggested • '+f.loc}</div></div>
+    <button class="${f.added?'added':''}" onclick="toggleFriend('${f.id}')">${f.added?'Friends':'Add'}</button>
+  </div>`).join('');
+}
+function toggleFriend(id){
+  const f=state.friends.find(x=>x.id===id); if(!f) return; f.added=!f.added;
+  if(f.added && !state.posts.some(p=>p.user===f.name)){
+    state.posts.push({id:Date.now()+Math.random(),user:f.name,av:f.av,time:'just now',loc:f.loc,main:MAIN_SCENES[Math.floor(Math.random()*MAIN_SCENES.length)].e,selfie:SELFIES[Math.floor(Math.random()*SELFIES.length)],caption:'new friend BeReal!',reactions:{'🔥':1},mine:null,comments:[]});
+  }
+  renderFriends(); renderFeed(); renderProfile();
+}
+
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+renderCapture(); renderFeed(); renderProfile(); renderFriends();
+</script>
+<!-- back-to-museum -->
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

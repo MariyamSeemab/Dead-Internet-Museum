@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ask.fm - Anonymous Questions</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#e5e5e5;padding:16px;color:#333}
+.container{max-width:680px;margin:0 auto;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.1)}
+.header{background:linear-gradient(135deg,#d32f2f 0%,#c62828 100%);color:#fff;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-size:30px;font-weight:800}.nav{display:flex;gap:14px;font-size:14px}
+.nav button{background:none;border:none;color:rgba(255,255,255,.85);cursor:pointer;font:inherit;padding-bottom:3px;border-bottom:2px solid transparent}
+.nav button.active{color:#fff;font-weight:700;border-color:#fff}
+.profile{padding:28px 20px;text-align:center;background:#f9f9f9;border-bottom:1px solid #e0e0e0}
+.avatar{width:96px;height:96px;border-radius:50%;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);display:flex;align-items:center;justify-content:center;font-size:44px;margin:0 auto 12px;color:#fff;font-weight:700}
+.username{font-size:24px;font-weight:700;margin-bottom:6px}.bio{color:#666;font-size:14px;margin-bottom:12px}
+.stats{display:flex;gap:24px;justify-content:center;font-size:14px;color:#666;flex-wrap:wrap}
+.stat strong{color:#d32f2f;font-size:20px;display:block}
+.profile-actions{margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.btn{padding:10px 16px;background:#d32f2f;color:#fff;border:none;border-radius:6px;font-weight:700;font-size:13px;cursor:pointer}
+.btn.gray{background:#eee;color:#333}.btn:disabled{background:#ccc;cursor:not-allowed}
+.ask-box{padding:22px;background:#fff;border-bottom:3px solid #d32f2f}
+.ask-title{font-size:16px;font-weight:700;margin-bottom:12px}
+.ask-input,.answer-input{width:100%;border:2px solid #e0e0e0;border-radius:8px;padding:14px;font-size:14px;resize:none;outline:none;font-family:inherit}
+.ask-input{min-height:96px;margin-bottom:12px}.answer-input{min-height:70px;margin-bottom:10px}
+.ask-input:focus,.answer-input:focus{border-color:#d32f2f}
+.ask-options{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.anon{display:flex;align-items:center;gap:10px;font-size:13px;color:#666}
+.toggle{width:48px;height:26px;background:#d32f2f;border-radius:13px;position:relative;cursor:pointer;transition:.3s}
+.toggle.off{background:#ccc}.knob{width:22px;height:22px;background:#fff;border-radius:50%;position:absolute;top:2px;left:2px;transition:.3s}
+.toggle.off .knob{left:24px}
+.count{font-size:12px;color:#888}
+.feed{padding:18px}
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:8px;padding:18px;margin-bottom:14px}
+.card.unanswered{background:#fffaf0;border-color:#ffd27a}
+.q-meta,.a-meta{display:flex;gap:8px;align-items:center;font-size:12px;color:#999;margin-bottom:8px;flex-wrap:wrap}
+.badge{background:#f0f0f0;padding:4px 10px;border-radius:12px;font-weight:600}
+.q-text{font-size:16px;line-height:1.5;font-weight:500;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid #f0f0f0}
+.a-meta{color:#d32f2f;font-weight:700}.a-text{font-size:15px;line-height:1.6;color:#555;margin-bottom:12px}
+.actions{display:flex;gap:16px;font-size:13px;color:#888;flex-wrap:wrap}
+.actions button{background:none;border:none;color:#888;cursor:pointer;font:inherit}
+.actions button:hover,.actions button.on{color:#d32f2f}
+.actions .time{margin-left:auto;color:#bbb;font-size:12px}
+.empty{padding:30px;text-align:center;color:#888;border:1px dashed #ddd;border-radius:8px}
+.toast{position:fixed;top:18px;left:50%;transform:translateX(-50%);background:#d32f2f;color:#fff;padding:12px 20px;border-radius:8px;font-weight:600;font-size:14px;z-index:100;opacity:0;transition:.2s}
+.toast.show{opacity:1}
+@media (max-width:560px){.header,.profile,.ask-box,.feed{padding-left:14px;padding-right:14px}.actions .time{margin-left:0;width:100%}}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="logo">ASK.fm</div>
+    <div class="nav">
+      <button data-view="inbox" class="active">Inbox</button>
+      <button data-view="answered">Answered</button>
+      <button data-view="profile">Profile</button>
+    </div>
+  </div>
+
+  <div class="profile">
+    <div class="avatar">JD</div>
+    <div class="username">@jordan_davis</div>
+    <div class="bio">Ask me anything. Honest answers, sometimes chaotic.</div>
+    <div class="stats">
+      <div class="stat"><strong id="statAnswers">0</strong><span>Answers</span></div>
+      <div class="stat"><strong id="statLikes">0</strong><span>Likes</span></div>
+      <div class="stat"><strong id="statFollowers">1204</strong><span>Followers</span></div>
+    </div>
+    <div class="profile-actions">
+      <button class="btn" id="followBtn">Follow</button>
+      <button class="btn gray" id="shareProfileBtn">Share profile</button>
+    </div>
+  </div>
+
+  <div class="ask-box" id="askBox">
+    <div class="ask-title">Ask me anything</div>
+    <textarea class="ask-input" id="questionInput" maxlength="300" placeholder="Type your question here..."></textarea>
+    <div class="ask-options">
+      <div class="anon"><span>Ask anonymously</span><div class="toggle" id="anonToggle"><div class="knob"></div></div><span class="count" id="charCount">0/300</span></div>
+      <button class="btn" id="askBtn" disabled>Ask</button>
+    </div>
+  </div>
+
+  <div class="feed" id="feed"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+let isAnon=true, following=false, view='inbox';
+let inbox=[
+  {id:1,q:"What's your dream job?",anon:true,time:'1h ago'},
+  {id:2,q:'Do you believe in love at first sight?',anon:true,time:'3h ago'}
+];
+let answered=[
+  {id:3,q:"What's the best advice you've ever received?",a:"Don't compare your chapter 1 to someone else's chapter 20. Everyone's on their own journey!",anon:true,time:'2h ago',likes:45,liked:false},
+  {id:4,q:'If you could have dinner with anyone dead or alive, who would it be?',a:'Probably my grandmother. I never got to really know her and I hear she was an amazing person.',anon:false,askedBy:'sarah_m',time:'5h ago',likes:23,liked:false},
+  {id:5,q:"What's your biggest fear?",a:'Honestly? Not living up to my potential. Sounds cliché but it keeps me motivated.',anon:true,time:'1d ago',likes:67,liked:false}
+];
+const $=id=>document.getElementById(id);
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),1800);}
+function totalLikes(){return answered.reduce((s,x)=>s+x.likes+(x.liked?1:0),0)}
+function updateStats(){$('statAnswers').textContent=answered.length;$('statLikes').textContent=totalLikes();$('statFollowers').textContent=1204+(following?1:0);}
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]))}
+
+function render(){
+  updateStats();
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
+  $('askBox').style.display = view==='profile' ? 'none' : 'block';
+  const feed=$('feed');
+  if(view==='inbox'){
+    feed.innerHTML = `<div style="font-weight:700;margin-bottom:12px;color:#555">Inbox · ${inbox.length} waiting</div>` + (inbox.map(item=>`
+      <div class="card unanswered">
+        <div class="q-meta"><span class="badge">${item.anon?'🎭 Anonymous':'👤 @'+item.askedBy}</span><span>${item.time}</span></div>
+        <div class="q-text" style="margin-bottom:10px;padding-bottom:0;border:none">${esc(item.q)}</div>
+        <textarea class="answer-input" id="ans-${item.id}" placeholder="Type your answer..."></textarea>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" onclick="answerQ(${item.id})">Answer</button><button class="btn gray" onclick="deleteInbox(${item.id})">Delete</button></div>
+      </div>`).join('') || '<div class="empty">No unanswered questions. Share your profile to get more!</div>');
+  } else if(view==='answered'){
+    feed.innerHTML = `<div style="font-weight:700;margin-bottom:12px;color:#555">Answered · ${answered.length}</div>` + (answered.map(item=>`
+      <div class="card">
+        <div class="q-meta"><span class="badge">${item.anon?'🎭 Anonymous':'👤 @'+item.askedBy}</span><span>${item.time}</span></div>
+        <div class="q-text">${esc(item.q)}</div>
+        <div class="a-meta">💬 @jordan_davis answered</div>
+        <div class="a-text">${esc(item.a)}</div>
+        <div class="actions">
+          <button class="${item.liked?'on':''}" onclick="likeA(${item.id})">${item.liked?'❤️':'🤍'} ${item.likes+(item.liked?1:0)}</button>
+          <button onclick="shareA(${item.id})">📤 Share</button>
+          <button onclick="deleteAnswered(${item.id})">🗑 Delete</button>
+          <span class="time">${item.time}</span>
+        </div>
+      </div>`).join('') || '<div class="empty">No answers yet.</div>');
+  } else {
+    feed.innerHTML = `<div class="card"><div style="font-weight:700;font-size:18px;margin-bottom:10px">Profile</div><div style="line-height:1.8;color:#555"><div><b>Handle:</b> @jordan_davis</div><div><b>Inbox:</b> ${inbox.length} unanswered</div><div><b>Answered:</b> ${answered.length}</div><div><b>Total likes:</b> ${totalLikes()}</div><div><b>Following:</b> ${following?'Yes':'No'}</div></div></div>
+    <div class="card"><div style="font-weight:700;margin-bottom:8px">About Ask.fm</div><div style="color:#555;line-height:1.7">Ask.fm (2010) let people ask questions anonymously or publicly. It was popular with teens, but anonymous messaging also raised serious safety concerns. This museum version keeps the Q&A format while letting you manage your inbox safely.</div></div>`;
+  }
+}
+
+window.answerQ=id=>{const item=inbox.find(x=>x.id===id); const ta=$('ans-'+id); const a=ta.value.trim(); if(!a) return toast('Write an answer first'); inbox=inbox.filter(x=>x.id!==id); answered.unshift({id:Date.now(),q:item.q,a,anon:item.anon,askedBy:item.askedBy,time:'Just now',likes:0,liked:false}); view='answered'; render(); toast('Answer posted');};
+window.deleteInbox=id=>{inbox=inbox.filter(x=>x.id!==id); render(); toast('Question deleted');};
+window.deleteAnswered=id=>{answered=answered.filter(x=>x.id!==id); render(); toast('Answer deleted');};
+window.likeA=id=>{const item=answered.find(x=>x.id===id); item.liked=!item.liked; render();};
+window.shareA=async id=>{const item=answered.find(x=>x.id===id); const text=`Q: ${item.q} — A: ${item.a}`; try{await navigator.clipboard.writeText(text); toast('Answer copied');}catch(e){toast('Copied to clipboard (simulated)');}};
+
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{view=b.dataset.view; render();});
+$('anonToggle').onclick=()=>{isAnon=!isAnon; $('anonToggle').classList.toggle('off',!isAnon);};
+$('questionInput').addEventListener('input',e=>{ $('charCount').textContent=e.target.value.length+'/300'; $('askBtn').disabled=!e.target.value.trim(); });
+$('askBtn').onclick=()=>{const q=$('questionInput').value.trim(); if(!q) return; inbox.unshift({id:Date.now(),q,anon:isAnon,askedBy:isAnon?null:'you',time:'Just now'}); $('questionInput').value=''; $('charCount').textContent='0/300'; $('askBtn').disabled=true; view='inbox'; render(); toast(`Question sent ${isAnon?'anonymously':'publicly'}`);};
+$('followBtn').onclick=()=>{following=!following; $('followBtn').textContent=following?'Following':'Follow'; $('followBtn').classList.toggle('gray',following); updateStats(); toast(following?'Following @jordan_davis':'Unfollowed');};
+$('shareProfileBtn').onclick=async()=>{try{await navigator.clipboard.writeText('https://ask.fm/jordan_davis'); toast('Profile link copied');}catch(e){toast('Profile link copied');}};
+
+render();
+</script>
+
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>

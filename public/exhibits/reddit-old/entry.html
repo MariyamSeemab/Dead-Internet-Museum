@@ -4,38 +4,195 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>reddit: the front page of the internet</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}body{background:#fff;font:normal x-small verdana,arial,helvetica,sans-serif;color:#222}
-#sr{background:#f0f0f0;border-bottom:1px solid #ccc;padding:2px 6px;font-size:10px;color:#555;white-space:nowrap;overflow:hidden}
-#hdr{background:#cee3f8;border-bottom:1px solid #5f99cf;padding:4px 8px;display:flex;align-items:end;gap:10px}
-#logo{font-size:28px;font-weight:bold;color:#000;letter-spacing:-1px}#logo span{color:#ff4500}
-.tab{background:#eff7ff;border:1px solid #5f99cf;border-bottom:0;padding:2px 8px;font-weight:bold;color:#369;margin-bottom:-1px}
-.user{margin-left:auto;font-size:11px;padding-bottom:4px} .user a{color:#369}
-.wrap{display:grid;grid-template-columns:1fr 300px;gap:10px;padding:10px}
-.post{display:flex;gap:8px;padding:6px 0;border-bottom:1px solid #eee}.rank{width:24px;color:#c6c6c6;font-size:16px;text-align:right}
-.votes{width:40px;text-align:center;color:#c6c6c6;font-size:13px;font-weight:bold}.votes .up{color:#ff8b60}.votes .down{color:#9494ff}
-.thumb{width:70px;height:52px;background:#eee;border:1px solid #ccc;display:flex;align-items:center;justify-content:center;color:#999;font-size:10px}
-.title a{color:#0000ff;font-size:16px;text-decoration:none}.title a:visited{color:#551a8b}
-.meta{color:#888;font-size:10px;margin-top:2px}.meta a{color:#369;text-decoration:none}
-.side .box{border:1px solid #ccc;margin-bottom:10px}.box h4{background:#cee3f8;padding:5px 8px;font-size:12px;color:#369}
-.box .inner{padding:8px;font-size:11px;line-height:1.5} .btn{display:block;background:#5f99cf;color:#fff;text-align:center;padding:7px;font-weight:bold;text-decoration:none;border-radius:3px;margin-bottom:6px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;font:normal x-small verdana,arial,helvetica,sans-serif;color:#222;min-height:100vh}
+a{color:#369;text-decoration:none;cursor:pointer}a:hover{text-decoration:underline}
+#sr{background:#f0f0f0;border-bottom:1px solid #ccc;padding:2px 6px;font-size:10px;color:#555;white-space:nowrap;overflow:auto}
+#sr span{cursor:pointer;margin-right:6px}#sr span:hover{text-decoration:underline}#sr span.on{color:#ff4500;font-weight:bold}
+#hdr{background:#cee3f8;border-bottom:1px solid #5f99cf;padding:4px 8px;display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap}
+#logo{font-size:28px;font-weight:bold;color:#000;letter-spacing:-1px;cursor:pointer}#logo span{color:#ff4500}
+.tab{background:#eff7ff;border:1px solid #5f99cf;border-bottom:0;padding:2px 8px;font-weight:bold;color:#369;margin-bottom:-1px;cursor:pointer;font-size:12px}.tab.on{background:#fff;color:#ff4500}
+.user{margin-left:auto;font-size:11px;padding-bottom:4px;white-space:nowrap}
+.wrap{display:grid;grid-template-columns:1fr 300px;gap:10px;padding:10px;max-width:1200px;margin:0 auto}
+.post{display:flex;gap:8px;padding:6px 0;border-bottom:1px solid #eee;align-items:flex-start}
+.rank{width:24px;color:#c6c6c6;font-size:16px;text-align:right;padding-top:4px;flex-shrink:0}
+.votes{width:44px;text-align:center;color:#c6c6c6;font-size:13px;font-weight:bold;flex-shrink:0;user-select:none}
+.arrow{cursor:pointer;font-size:14px;line-height:1;color:#c6c6c6}.arrow:hover{color:#888}.arrow.up.on{color:#ff8b60}.arrow.down.on{color:#9494ff}
+.score{padding:2px 0}.score.up{color:#ff8b60}.score.down{color:#9494ff}
+.thumb{width:70px;height:52px;background:#eee;border:1px solid #ccc;display:flex;align-items:center;justify-content:center;color:#999;font-size:10px;flex-shrink:0;overflow:hidden}
+.thumb .ic{font-size:22px}
+.body{flex:1;min-width:0}
+.title a{color:#0000ff;font-size:16px;text-decoration:none}.title a:visited{color:#551a8b}.title .domain{color:#888;font-size:10px;margin-left:4px}
+.meta{color:#888;font-size:10px;margin-top:2px;line-height:1.6}
+.meta .action{margin-right:6px;cursor:pointer}.meta .action:hover{text-decoration:underline}
+.tag{font-size:10px;padding:0 4px;border-radius:2px;margin-left:4px;background:#f0f0f0;color:#555}
+.expando{margin-top:8px;padding:10px;background:#fafafa;border:1px solid #eee;border-radius:3px;font-size:12px;line-height:1.6;color:#333}
+.comments{margin-top:8px;padding-left:12px;border-left:2px solid #eee}
+.cmt{padding:6px 0;font-size:11px;line-height:1.5}.cmt .ca{font-weight:bold;color:#369}.cmt .ct{color:#888;font-size:10px;margin-left:4px}.cmt p{margin-top:2px;color:#333}
+.cmt-form{display:flex;gap:6px;margin-top:8px}.cmt-form input{flex:1;padding:5px;border:1px solid #ccc;font-size:11px}.cmt-form button{padding:5px 8px;background:#5f99cf;color:#fff;border:1px solid #5f99cf;cursor:pointer;font-size:11px;font-weight:bold}
+.side .box{border:1px solid #ccc;margin-bottom:10px;background:#fff}.box h4{background:#cee3f8;padding:5px 8px;font-size:12px;color:#369}
+.box .inner{padding:8px;font-size:11px;line-height:1.5}
+.btn{display:block;background:#5f99cf;color:#fff;text-align:center;padding:7px;font-weight:bold;text-decoration:none;border-radius:3px;margin-bottom:6px;cursor:pointer;border:none;width:100%;font-size:11px}.btn:hover{background:#4a88be}
+.btn.secondary{background:#eff7ff;color:#369;border:1px solid #5f99cf}
+.search-side{width:100%;padding:6px;border:1px solid #ccc;font-size:11px;margin-bottom:8px}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;align-items:center;justify-content:center;z-index:1000;padding:16px}.modal-bg.show{display:flex}
+.modal{background:#fff;border:1px solid #5f99cf;width:min(560px,100%);box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.modal h3{background:#cee3f8;padding:10px 12px;color:#369;font-size:14px}
+.modal .body{padding:12px}.modal label{display:block;font-size:11px;font-weight:bold;margin:8px 0 4px;color:#444}
+.modal input,.modal textarea,.modal select{width:100%;padding:7px;border:1px solid #ccc;font:12px verdana,arial,sans-serif}.modal textarea{min-height:90px;resize:vertical}
+.modal .actions{display:flex;gap:8px;justify-content:flex-end;padding:0 12px 12px}.modal .actions button{padding:7px 12px;font-size:11px;font-weight:bold;cursor:pointer;border-radius:3px}
+.primary{background:#5f99cf;color:#fff;border:1px solid #5f99cf}.ghost{background:#fff;color:#369;border:1px solid #5f99cf}
+.toast{position:fixed;bottom:18px;right:18px;background:#333;color:#fff;padding:10px 14px;font-size:12px;border-radius:4px;z-index:1200;opacity:0;transition:.2s}.toast.show{opacity:1}
+.hidden-banner{padding:10px;background:#fff8dc;border:1px solid #e6db55;margin-bottom:10px;font-size:11px}
+@media (max-width:860px){.wrap{grid-template-columns:1fr}.side{order:-1}}
+@media (max-width:520px){.thumb{display:none}.rank{width:18px;font-size:14px}.title a{font-size:14px}}
 </style>
 </head>
 <body>
-<div id="sr">my subreddits - front - all - random - pics - funny - gaming - askreddit - worldnews - news - todayilearned - gifs</div>
-<div id="hdr"><div id="logo">reddit<span></span></div><div class="tab">hot</div><div class="tab" style="background:#fff">new</div><div class="tab" style="background:#fff">rising</div><div class="tab" style="background:#fff">controversial</div><div class="user"><a href="#">username</a> (1421) | <a href="#">preferences</a> | <a href="#">logout</a></div></div>
+<div id="sr">
+  <span class="on" onclick="setSub('front')">front</span><span onclick="setSub('all')">all</span><span onclick="setSub('pics')">r/pics</span><span onclick="setSub('funny')">r/funny</span><span onclick="setSub('gaming')">r/gaming</span><span onclick="setSub('askreddit')">r/AskReddit</span><span onclick="setSub('todayilearned')">r/todayilearned</span><span onclick="setSub('science')">r/science</span><span onclick="setSub('worldnews')">r/worldnews</span><span onclick="setSub('saved')">saved</span>
+</div>
+<div id="hdr">
+  <div id="logo" onclick="setSub('front')">reddit<span></span></div>
+  <div class="tab on" data-sort="hot" onclick="setSort('hot')">hot</div>
+  <div class="tab" data-sort="new" onclick="setSort('new')">new</div>
+  <div class="tab" data-sort="top" onclick="setSort('top')">top</div>
+  <div class="tab" data-sort="rising" onclick="setSort('rising')">rising</div>
+  <div class="tab" data-sort="controversial" onclick="setSort('controversial')">controversial</div>
+  <div class="user"><a onclick="toast('Preferences are simulated in this exhibit.')">username</a> (<span id="karma">1421</span>) | <a onclick="openSubmit('link')">submit</a> | <a onclick="toast('Logged out? In this museum, you never leave.')">logout</a></div>
+</div>
 <div class="wrap">
   <main>
-    <div class="post"><div class="rank">1</div><div class="votes"><div class="up">▲</div>5231<div class="down">▼</div></div><div class="thumb">img</div><div><div class="title"><a href="#">I took this photo of a foggy morning in my town</a> <span style="color:#888;font-size:10px">(i.imgur.com)</span></div><div class="meta">submitted 4 hours ago by <a href="#">photoguy</a> to <a href="#">r/pics</a> <br><a href="#"><b>842 comments</b></a> share save hide</div></div></div>
-    <div class="post"><div class="rank">2</div><div class="votes"><div class="up">▲</div>4102<div class="down">▼</div></div><div class="thumb">self</div><div><div class="title"><a href="#">TIL that the original Reddit was written in Lisp</a> <span style="color:#888;font-size:10px">(en.wikipedia.org)</span></div><div class="meta">submitted 5 hours ago by <a href="#">historynerd</a> to <a href="#">r/todayilearned</a> <br><a href="#"><b>233 comments</b></a> share save hide</div></div></div>
-    <div class="post"><div class="rank">3</div><div class="votes"><div class="up">▲</div>3890<div class="down">▼</div></div><div class="thumb">img</div><div><div class="title"><a href="#">When the code finally compiles on the first try</a> <span style="color:#888;font-size:10px">(i.imgur.com)</span></div><div class="meta">submitted 3 hours ago by <a href="#">devlife</a> to <a href="#">r/funny</a> <br><a href="#"><b>517 comments</b></a> share save hide</div></div></div>
+    <div id="hiddenBanner" class="hidden-banner" style="display:none"></div>
+    <div id="posts"></div>
   </main>
   <aside class="side">
-    <div class="box"><div class="inner"><a class="btn" href="#">Submit a new link</a><a class="btn" href="#">Submit a new text post</a></div></div>
-    <div class="box"><h4>about reddit</h4><div class="inner">The old Reddit: simple, dense, and community-powered. Upvotes decide what rises.</div></div>
+    <div class="box"><div class="inner">
+      <input class="search-side" id="search" placeholder="search reddit" oninput="render()">
+      <button class="btn" onclick="openSubmit('link')">Submit a new link</button>
+      <button class="btn secondary" onclick="openSubmit('self')">Submit a new text post</button>
+    </div></div>
+    <div class="box"><h4 id="sideTitle">front page</h4><div class="inner" id="sideDesc">The old Reddit: simple, dense, and community-powered. Upvotes decide what rises.</div></div>
+    <div class="box"><h4>subreddit stats</h4><div class="inner" id="sideStats"></div></div>
+    <div class="box"><h4>museum note</h4><div class="inner">This is a rebuilt interactive replica. Vote, sort, filter, submit posts, comment, save, and hide — no external services.</div></div>
   </aside>
 </div>
 
-<!-- back-to-museum -->
+<div class="modal-bg" id="modal" onclick="if(event.target===this)closeSubmit()">
+  <div class="modal">
+    <h3>submit to reddit</h3>
+    <div class="body">
+      <label>Type</label><select id="subType" onchange="syncSubmitType()"><option value="link">link</option><option value="self">text</option></select>
+      <label>Subreddit</label><select id="subSub"><option>pics</option><option>funny</option><option>gaming</option><option>AskReddit</option><option>todayilearned</option><option>science</option><option>worldnews</option></select>
+      <label>Title</label><input id="subTitle" maxlength="120" placeholder="an interesting title">
+      <div id="urlRow"><label>URL</label><input id="subUrl" placeholder="https://example.com"></div>
+      <div id="textRow" style="display:none"><label>Text</label><textarea id="subText" placeholder="what's on your mind?"></textarea></div>
+    </div>
+    <div class="actions"><button class="ghost" onclick="closeSubmit()">cancel</button><button class="primary" onclick="submitPost()">submit</button></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const S={
+  sub:'front',sort:'hot',search:'',
+  posts:[
+    mk('p1',1,'pics','photoguy','I took this photo of a foggy morning in my town','link','i.imgur.com','https://i.imgur.com/',4*3600,5231,842,'🖼️','The fog rolled in right before sunrise.'),
+    mk('p2',2,'todayilearned','historynerd','TIL that the original Reddit was written in Lisp','link','en.wikipedia.org','https://en.wikipedia.org/wiki/Reddit',5*3600,4102,233,'📚','It was later rewritten in Python for wider library support.'),
+    mk('p3',3,'funny','devlife','When the code finally compiles on the first try','link','i.imgur.com','https://i.imgur.com/',3*3600,3890,517,'😂','A rare and sacred moment.'),
+    mk('p4',4,'AskReddit','curious_cat','What is a dead internet feature you genuinely miss?','self','self.AskReddit','',2*3600,2104,901,'💬','For me: guestbooks, away messages, and weird personal homepages.'),
+    mk('p5',5,'gaming','retroplayer','Found my old save file after 12 years','self','self.gaming','',8*3600,1677,144,'🎮','The memory card still worked. I was not emotionally prepared.'),
+    mk('p6',6,'science','labcoat','New study maps how online communities preserve old norms','link','nature.com','https://nature.com',26*3600,942,88,'🔬','Researchers looked at moderation patterns across long-running forums.'),
+    mk('p7',7,'worldnews','globe','Archive project restores millions of early web pages','link','example.org','https://example.org',50*3600,3310,402,'🌍','Volunteers and institutions are rebuilding lost digital history.'),
+    mk('p8',8,'pics','analog','My local library still has a card catalog','link','i.redd.it','https://i.redd.it',90*60,1204,76,'🗂️','It smells like paper and time travel.')
+  ],
+  hidden:new Set(), saved:new Set(),
+  comments:{
+    p1:[c('foglover','2 hours ago','This looks like the opening shot of a mystery movie.'),c('earlybird','1 hour ago','Worth waking up for.')],
+    p4:[c('oldweb','1 hour ago','StumbleUpon toolbar. I found so much weird stuff.'),c('aimuser','44 minutes ago','Away messages with song lyrics.')],
+  }
+};
+function mk(id,rank,sub,user,title,type,domain,url,age,score,cc,ic,self){return {id,rank,sub,user,title,type,domain,url,age,score,base:score,cc,ic,self,vote:0,created:Date.now()-age*1000};}
+function c(user,when,text){return {user,when,text};}
+const $=id=>document.getElementById(id);
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1800);}
+function ago(sec){if(sec<60)return 'just now'; const m=Math.floor(sec/60); if(m<60)return m+' minute'+(m!==1?'s':'')+' ago'; const h=Math.floor(m/60); if(h<24)return h+' hour'+(h!==1?'s':'')+' ago'; const d=Math.floor(h/24); return d+' day'+(d!==1?'s':'')+' ago';}
+function visiblePosts(){
+  const q=($('search').value||'').toLowerCase().trim();
+  let arr=S.posts.filter(p=>!S.hidden.has(p.id));
+  if(S.sub==='saved') arr=arr.filter(p=>S.saved.has(p.id));
+  else if(S.sub!=='front'&&S.sub!=='all') arr=arr.filter(p=>p.sub.toLowerCase()===S.sub.toLowerCase());
+  if(q) arr=arr.filter(p=>p.title.toLowerCase().includes(q)||p.sub.toLowerCase().includes(q)||p.user.toLowerCase().includes(q));
+  arr=[...arr];
+  const age=p=> (Date.now()-p.created)/1000;
+  if(S.sort==='new') arr.sort((a,b)=>b.created-a.created);
+  else if(S.sort==='top') arr.sort((a,b)=>b.score-a.score);
+  else if(S.sort==='rising') arr.sort((a,b)=>(b.score/Math.max(1,age(b)/3600))-(a.score/Math.max(1,age(a)/3600)));
+  else if(S.sort==='controversial') arr.sort((a,b)=>(b.cc/Math.max(1,b.score))-(a.cc/Math.max(1,a.score)));
+  else arr.sort((a,b)=>b.score-a.score*0.02 - (a.score-a.score*0.02));
+  return arr;
+}
+function setSub(sub){S.sub=sub;document.querySelectorAll('#sr span').forEach(s=>s.classList.toggle('on',s.textContent.replace('r/','').toLowerCase()===sub.toLowerCase()||(sub==='front'&&s.textContent==='front')||(sub==='all'&&s.textContent==='all')||(sub==='saved'&&s.textContent==='saved')));render();}
+function setSort(sort){S.sort=sort;document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.sort===sort));render();}
+function vote(id,dir){const p=S.posts.find(x=>x.id===id); if(!p)return; const before=p.vote; p.vote = p.vote===dir?0:dir; p.score = p.base + p.vote; const delta=p.vote-before; S.karma=Math.max(0,1421+S.posts.reduce((a,x)=>a+x.vote,0)); $('karma').textContent=S.karma; render(); }
+function toggleSave(id){if(S.saved.has(id)){S.saved.delete(id);toast('Unsaved.');}else{S.saved.add(id);toast('Saved to your links.');} render();}
+function hidePost(id){S.hidden.add(id); toast('Post hidden.'); render();}
+function unhideAll(){S.hidden.clear(); render(); toast('Hidden posts restored.');}
+function toggleExpand(id){const p=S.posts.find(x=>x.id===id); p.expanded=!p.expanded; if(p.expanded) p.showComments=true; render();}
+function toggleComments(id){const p=S.posts.find(x=>x.id===id); p.showComments=!p.showComments; p.expanded=p.showComments||p.expanded; render();}
+function addComment(id){const inp=document.querySelector(`[data-cmt-input="${id}"]`); if(!inp) return; const txt=inp.value.trim(); if(!txt) return; (S.comments[id]=S.comments[id]||[]).unshift(c('you','just now',txt)); const p=S.posts.find(x=>x.id===id); p.cc++; inp.value=''; toast('Comment added.'); render();}
+function sharePost(p){const url=p.url||('https://old.reddit.com/r/'+p.sub+'/comments/'+p.id); navigator.clipboard&&navigator.clipboard.writeText(url).catch(()=>{}); toast('Link copied.');}
+function openSubmit(type){$('modal').classList.add('show');$('subType').value=type;syncSubmitType();}
+function closeSubmit(){$('modal').classList.remove('show');}
+function syncSubmitType(){const t=$('subType').value; $('urlRow').style.display=t==='link'?'block':'none'; $('textRow').style.display=t==='self'?'block':'none';}
+function submitPost(){
+  const type=$('subType').value, sub=$('subSub').value, title=$('subTitle').value.trim(); if(!title){toast('Title required.');return;}
+  const url=$('subUrl').value.trim(), text=$('subText').value.trim();
+  if(type==='link'&&!url){toast('Link posts need a URL.');return;}
+  const id='u'+Date.now();
+  const domain=type==='link'?(url.replace(/^https?:\/\//,'').split('/')[0]||'link'):'self.'+sub;
+  const post=mk(id,0,sub,'you',title,type,domain,type==='link'?url:'',0,1,0,'📝',text||'');
+  post.expanded=type==='self'; post.showComments=false;
+  S.posts.unshift(post); S.comments[id]=[];
+  closeSubmit(); $('subTitle').value=''; $('subUrl').value=''; $('subText').value='';
+  setSub(sub); setSort('new'); toast('Post submitted to r/'+sub+'.');
+}
+function render(){
+  const arr=visiblePosts();
+  $('hiddenBanner').style.display=S.hidden.size? 'block':'none';
+  $('hiddenBanner').innerHTML=`${S.hidden.size} post(s) hidden. <a onclick="unhideAll()">undo hide</a>`;
+  $('posts').innerHTML=arr.map((p,i)=>{const age=ago((Date.now()-p.created)/1000); const cm=S.comments[p.id]||[]; return `
+    <div class="post">
+      <div class="rank">${i+1}</div>
+      <div class="votes">
+        <div class="arrow up ${p.vote===1?'on':''}" onclick="vote('${p.id}',1)">▲</div>
+        <div class="score ${p.vote===1?'up':p.vote===-1?'down':''}">${p.score}</div>
+        <div class="arrow down ${p.vote===-1?'on':''}" onclick="vote('${p.id}',-1)">▼</div>
+      </div>
+      <div class="thumb"><div class="ic">${p.ic}</div></div>
+      <div class="body">
+        <div class="title"><a onclick="toggleExpand('${p.id}')">${esc(p.title)}</a><span class="domain">(${esc(p.domain)})</span><span class="tag">r/${esc(p.sub)}</span></div>
+        <div class="meta">submitted ${age} by <a>${esc(p.user)}</a> to <a onclick="setSub('${esc(p.sub)}')">r/${esc(p.sub)}</a><br>
+          <a class="action" onclick="toggleComments('${p.id}')"><b>${p.cc} comments</b></a>
+          <a class="action" onclick="sharePost(S.posts.find(x=>x.id==='${p.id}'))">share</a>
+          <a class="action" onclick="toggleSave('${p.id}')">${S.saved.has(p.id)?'unsave':'save'}</a>
+          <a class="action" onclick="hidePost('${p.id}')">hide</a>
+          ${p.type==='link'?`<a class="action" href="${esc(p.url)}" target="_blank" rel="noopener">open link</a>`:''}
+        </div>
+        ${p.expanded?`<div class="expando">${p.type==='self'?esc(p.self||''):`<b>Link:</b> ${esc(p.url)}<br><br>${esc(p.self||'')}`}</div>`:''}
+        ${p.showComments?`<div class="comments">${cm.map(m=>`<div class="cmt"><span class="ca">${esc(m.user)}</span><span class="ct">${esc(m.when)}</span><p>${esc(m.text)}</p></div>`).join('')||'<div class="cmt"><p style="color:#888">no comments yet</p></div>'}
+          <div class="cmt-form"><input data-cmt-input="${p.id}" placeholder="add a comment" maxlength="200" onkeydown="if(event.key==='Enter')addComment('${p.id}')"><button onclick="addComment('${p.id}')">save</button></div></div>`:''}
+      </div>
+    </div>`;}).join('') || `<div style="padding:20px;color:#777;font-size:12px">nothing here. try another subreddit, clear search, or submit a post.</div>`;
+  const title=S.sub==='front'?'front page':S.sub==='all'?'all posts':S.sub==='saved'?'saved posts':'r/'+S.sub;
+  $('sideTitle').textContent=title;
+  $('sideDesc').textContent=S.sub==='saved'?'Posts you saved for later.':S.sub==='front'?'The old Reddit: simple, dense, and community-powered. Upvotes decide what rises.':`Browsing ${title}. Sort by hot/new/top/rising/controversial.`;
+  $('sideStats').innerHTML=`<b>${arr.length}</b> visible posts<br><b>${S.saved.size}</b> saved<br><b>${S.hidden.size}</b> hidden<br><b>${S.karma}</b> karma`;
+}
+function esc(s){return String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));}
+render();
+</script>
+
 <div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
 </body>
 </html>

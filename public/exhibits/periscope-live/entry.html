@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Periscope Live (2015-2021)</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#111;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;color:#fff}
+.shell{width:min(100%,980px);display:grid;grid-template-columns:390px 1fr;gap:16px;align-items:stretch}
+.phone{width:100%;max-width:390px;aspect-ratio:375/667;background:#000;border-radius:28px;overflow:hidden;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.55);margin:0 auto}
+.live-view{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transition:background .4s}
+.scene{font-size:120px;filter:drop-shadow(0 8px 24px rgba(0,0,0,.35));transition:transform .3s}
+.live-badge{position:absolute;top:16px;left:16px;background:#e00;color:#fff;padding:7px 12px;border-radius:6px;font-weight:700;font-size:13px;display:flex;align-items:center;gap:7px}
+.live-badge.replay{background:#4a90d9}
+.live-dot{width:8px;height:8px;background:#fff;border-radius:50%;animation:pulse 1.6s infinite}
+.live-badge.replay .live-dot{animation:none}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.top-right{position:absolute;top:16px;right:16px;display:flex;gap:8px}
+.pill-ui{background:rgba(0,0,0,.55);backdrop-filter:blur(10px);padding:8px 12px;border-radius:20px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px}
+.broadcaster{position:absolute;top:68px;left:16px;right:16px;display:flex;align-items:center;gap:10px}
+.broadcaster-card{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.5);backdrop-filter:blur(10px);padding:8px 12px;border-radius:24px;min-width:0;flex:1}
+.avatar{width:38px;height:38px;border-radius:50%;background:#fff;color:#111;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.bname{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bmeta{font-size:11px;color:#ddd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.follow{background:#fff;color:#111;border:none;padding:8px 12px;border-radius:18px;font-weight:700;cursor:pointer;font-size:12px;flex-shrink:0}
+.follow.following{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.45)}
+.hearts{position:absolute;bottom:140px;right:14px;width:60px;height:280px;pointer-events:none;overflow:hidden}
+.heart{position:absolute;bottom:0;font-size:30px;animation:floatUp 2.8s ease-out forwards}
+@keyframes floatUp{0%{bottom:0;opacity:1;transform:translateX(0) scale(.2)}30%{opacity:1;transform:scale(1)}100%{bottom:280px;opacity:0;transform:translateX(var(--drift)) scale(.5)}}
+.comments{position:absolute;left:16px;right:90px;bottom:140px;max-height:260px;display:flex;flex-direction:column;gap:8px;overflow:hidden;justify-content:flex-end}
+.comment{background:rgba(0,0,0,.55);backdrop-filter:blur(10px);padding:9px 12px;border-radius:18px;font-size:13px;line-height:1.35;max-width:100%;animation:slide .2s ease-out}
+@keyframes slide{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.comment .author{font-weight:700;margin-right:5px}
+.controls{position:absolute;left:16px;right:16px;bottom:16px;display:flex;gap:8px;align-items:center}
+.comment-input{flex:1;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.18);border-radius:24px;padding:12px 14px;color:#fff;font:14px inherit;outline:none;backdrop-filter:blur(10px)}
+.comment-input::placeholder{color:rgba(255,255,255,.75)}
+.circle-btn{width:46px;height:46px;border-radius:50%;border:none;background:rgba(255,255,255,.2);color:#fff;font-size:22px;cursor:pointer;backdrop-filter:blur(10px)}
+.circle-btn:active{transform:scale(.94)}
+.join{position:absolute;top:128px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.75);padding:8px 14px;border-radius:18px;font-size:12px;animation:fade 2.5s forwards;pointer-events:none}
+@keyframes fade{0%{opacity:0;transform:translate(-50%,-8px)}15%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-8px)}}
+.tap-hint{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.55);padding:14px 16px;border-radius:14px;font-size:14px;text-align:center;backdrop-filter:blur(10px)}
+.side{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:18px;padding:14px;min-width:0}
+.side h2{font-size:16px;margin-bottom:10px;color:#fff}
+.side p{font-size:13px;color:#bbb;line-height:1.5;margin-bottom:12px}
+.streams{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.stream{display:flex;gap:10px;align-items:center;padding:10px;border-radius:12px;background:#242424;cursor:pointer;border:1px solid transparent}
+.stream:hover{background:#2b2b2b}.stream.active{border-color:#4a90d9;background:#203247}
+.stream .thumb{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:24px;background:#333;flex-shrink:0}
+.stream .meta{min-width:0;flex:1}.stream .t{font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stream .s{font-size:12px;color:#aaa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.live-pill{font-size:10px;background:#d00;padding:2px 6px;border-radius:4px;font-weight:700}
+.panel{background:#242424;border-radius:12px;padding:12px;margin-bottom:12px}
+.panel h3{font-size:13px;color:#ddd;margin-bottom:8px}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:#1a1a1a;border-radius:10px;padding:10px;text-align:center}.stat b{display:block;font-size:18px;color:#fff}.stat span{font-size:11px;color:#aaa}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{background:#333;color:#fff;border:1px solid #444;padding:8px 10px;border-radius:10px;cursor:pointer;font-size:12px;font-weight:600}
+.btn:hover{background:#3b3b3b}.btn.primary{background:#4a90d9;border-color:#4a90d9}
+.log{font-size:12px;color:#bbb;line-height:1.5;max-height:160px;overflow:auto}.log div{padding:4px 0;border-bottom:1px dotted #333}
+@media (max-width:860px){.shell{grid-template-columns:1fr;max-width:560px}.side{order:2}}
+@media (max-width:420px){body{padding:8px}.phone{border-radius:20px}.comments{right:76px}.scene{font-size:96px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="phone">
+    <div class="live-view" id="liveView" onclick="tapHeart(event)">
+      <div class="scene" id="scene">🌆</div>
+      <div class="tap-hint" id="tapHint">Tap the stream to send hearts<br><span style="font-size:12px;color:#ddd">or use the heart button</span></div>
+      <div class="live-badge" id="liveBadge"><div class="live-dot"></div><span id="liveText">LIVE</span></div>
+      <div class="top-right">
+        <div class="pill-ui">👁 <span id="count">247</span></div>
+        <button class="pill-ui" style="cursor:pointer;border:none;color:#fff" onclick="event.stopPropagation();toggleReplay()" id="replayBtn">⟲ Replay</button>
+      </div>
+      <div class="broadcaster">
+        <div class="broadcaster-card">
+          <div class="avatar" id="bAvatar">📸</div>
+          <div style="min-width:0">
+            <div class="bname" id="bName">@sarah_travels</div>
+            <div class="bmeta" id="bMeta">Sunset over the city skyline</div>
+          </div>
+        </div>
+        <button class="follow" id="followBtn" onclick="event.stopPropagation();toggleFollow()">Follow</button>
+      </div>
+      <div class="hearts" id="hearts"></div>
+      <div class="comments" id="comments"></div>
+      <div class="controls" onclick="event.stopPropagation()">
+        <input class="comment-input" id="commentInput" placeholder="Say something..." maxlength="80" aria-label="Comment">
+        <button class="circle-btn" onclick="burstHeart()" title="Send hearts">❤️</button>
+        <button class="circle-btn" onclick="shareStream()" title="Share">↗</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="side">
+    <h2>Periscope</h2>
+    <p>Live mobile video, 2015–2021. Anyone could broadcast from their phone; viewers sent floating hearts and real-time comments. Twitter shut it down as live video moved into the main app.</p>
+
+    <div class="panel">
+      <h3>Live Channels</h3>
+      <div class="streams" id="streamList"></div>
+    </div>
+
+    <div class="panel">
+      <h3>Stream Stats</h3>
+      <div class="stat-grid">
+        <div class="stat"><b id="statHearts">0</b><span>Hearts you sent</span></div>
+        <div class="stat"><b id="statComments">0</b><span>Your comments</span></div>
+        <div class="stat"><b id="statFollows">0</b><span>Following</span></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Actions</h3>
+      <div class="row">
+        <button class="btn primary" onclick="burstHeart()">Heart burst</button>
+        <button class="btn" onclick="simulateJoin()">Invite viewer</button>
+        <button class="btn" onclick="shareStream()">Share stream</button>
+        <button class="btn" onclick="toggleReplay()" id="replayBtnSide">Watch replay</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Activity</h3>
+      <div class="log" id="log"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const streams=[
+  {id:'sky',name:'@sarah_travels',avatar:'📸',title:'Sunset over the city skyline',scene:'🌆',bg:'linear-gradient(135deg,#667eea 0%,#764ba2 100%)',viewers:247,live:true,tags:['travel','city']},
+  {id:'music',name:'@busker_jay',avatar:'🎸',title:'Street guitar session, requests open',scene:'🎸',bg:'linear-gradient(135deg,#f7971e 0%,#ffd200 100%)',viewers:812,live:true,tags:['music']},
+  {id:'food',name:'@nightmarket',avatar:'🍜',title:'Walking through the night market',scene:'🍜',bg:'linear-gradient(135deg,#ff5f6d 0%,#ffc371 100%)',viewers:1204,live:true,tags:['food']},
+  {id:'space',name:'@skywatch',avatar:'🔭',title:'Meteor shower replay from last night',scene:'🌌',bg:'linear-gradient(135deg,#141e30 0%,#243b55 100%)',viewers:98,live:false,tags:['science']}
+];
+let current=streams[0];
+let heartsSent=0, myComments=0, following=new Set();
+let comments=[];
+let replay=false;
+let hintHidden=false;
+const chatNames=['Lisa','James','Anna','Tom','Kate','Mina','Omar','Jess'];
+const chatLines=['This is so cool!','Love this 🎉','Where is this?','Amazing view!','Watching from NYC! 👋','Beautiful!','Keep it up!','Can you show more?'];
+
+function log(msg){const d=document.createElement('div');d.textContent=msg; $('log').prepend(d); while($('log').children.length>8) $('log').lastChild.remove();}
+function renderStreams(){
+  $('streamList').innerHTML=streams.map(s=>`<div class="stream ${s.id===current.id?'active':''}" onclick="switchStream('${s.id}')">
+    <div class="thumb" style="background:${s.bg}">${s.scene}</div>
+    <div class="meta"><div class="t">${esc(s.name)}</div><div class="s">${esc(s.title)}</div></div>
+    ${s.live?'<span class="live-pill">LIVE</span>':'<span class="live-pill" style="background:#4a90d9">REPLAY</span>'}
+  </div>`).join('');
+}
+function switchStream(id){
+  const s=streams.find(x=>x.id===id); if(!s||s.id===current.id) return;
+  current=s; replay=!s.live;
+  comments=[]; $('comments').innerHTML='';
+  $('scene').textContent=s.scene; $('liveView').style.background=s.bg;
+  $('bAvatar').textContent=s.avatar; $('bName').textContent=s.name; $('bMeta').textContent=s.title;
+  $('count').textContent=s.viewers;
+  updateLiveBadge();
+  renderStreams(); renderStats();
+  addComment('System', `Joined ${s.name}'s ${s.live?'live stream':'replay'}.`);
+  log(`Switched to ${s.name}`);
+  seedComments();
+}
+function updateLiveBadge(){
+  const live=current.live && !replay;
+  $('liveBadge').className='live-badge'+(live?'':' replay');
+  $('liveText').textContent=live?'LIVE':'REPLAY';
+  $('replayBtn').textContent=live?'⟲ Replay':'● Go Live';
+  $('replayBtnSide').textContent=live?'Watch replay':'Back to live';
+}
+function toggleReplay(){
+  if(!current.live){log('This channel is a replay only.'); addComment('System','This broadcast is replay-only.'); return;}
+  replay=!replay; updateLiveBadge();
+  addComment('System', replay?'Replay mode: chat is still open, but the moment has passed.':'You are back live.');
+  log(replay?'Entered replay mode':'Returned to live');
+}
+function toggleFollow(){
+  if(following.has(current.id)){following.delete(current.id); log(`Unfollowed ${current.name}`);} 
+  else {following.add(current.id); log(`Followed ${current.name}`); addComment('System',`You followed ${current.name}.`);} 
+  renderStats();
+}
+function renderStats(){
+  $('statHearts').textContent=heartsSent;
+  $('statComments').textContent=myComments;
+  $('statFollows').textContent=following.size;
+  const f=following.has(current.id);
+  $('followBtn').textContent=f?'Following':'Follow';
+  $('followBtn').className='follow'+(f?' following':'');
+}
+function addComment(author,text){
+  const feed=$('comments');
+  const d=document.createElement('div');
+  d.className='comment';
+  d.innerHTML=`<span class="author">${esc(author)}:</span><span>${esc(text)}</span>`;
+  feed.appendChild(d);
+  while(feed.children.length>5) feed.removeChild(feed.firstChild);
+}
+function sendHeart(){
+  heartsSent++; $('statHearts').textContent=heartsSent;
+  const c=$('hearts'); const h=document.createElement('div'); h.className='heart'; h.textContent=Math.random()>.15?'❤️':'💖';
+  h.style.left=(Math.random()*28)+'px'; h.style.setProperty('--drift',((Math.random()-.5)*90)+'px'); c.appendChild(h);
+  setTimeout(()=>h.remove(),2800);
+  if(!hintHidden){$('tapHint').style.display='none'; hintHidden=true;}
+}
+function tapHeart(e){ if(e.target.closest('.controls')||e.target.closest('.broadcaster')||e.target.closest('.top-right')) return; sendHeart(); }
+function burstHeart(){ for(let i=0;i<8;i++) setTimeout(sendHeart,i*70); log('Sent a heart burst'); }
+function shareStream(){ log(`Shared ${current.name}`); addComment('System','Share sheet opened (simulated). Link copied.'); }
+function simulateJoin(){
+  const n=chatNames[Math.floor(Math.random()*chatNames.length)];
+  const j=document.createElement('div'); j.className='join'; j.textContent=`${n} joined`; $('liveView').appendChild(j);
+  setTimeout(()=>j.remove(),2500);
+  current.viewers+=1; $('count').textContent=current.viewers;
+  log(`${n} joined`);
+}
+$('commentInput').addEventListener('keydown',e=>{
+  if(e.key==='Enter'){ const v=e.target.value.trim(); if(!v) return; addComment('You',v); myComments++; $('statComments').textContent=myComments; e.target.value=''; log('You commented'); }
+});
+function seedComments(){ ['Welcome to the stream!','Say hi in chat 👋','Tap for hearts!'].forEach((t,i)=>setTimeout(()=>addComment(current.name.replace('@',''),t), 250*i)); }
+setInterval(()=>{
+  if(replay) return;
+  const delta=Math.floor(Math.random()*9)-3; current.viewers=Math.max(20,current.viewers+delta); $('count').textContent=current.viewers;
+},5000);
+setInterval(()=>{
+  if(replay) { if(Math.random()>.7) addComment(chatNames[Math.floor(Math.random()*chatNames.length)], 'replay gang 👋'); return; }
+  if(Math.random()>.55) addComment(chatNames[Math.floor(Math.random()*chatNames.length)], chatLines[Math.floor(Math.random()*chatLines.length)]);
+},5500);
+setInterval(()=>{ if(Math.random()>.45 && !replay) sendHeart(); },1800);
+setInterval(()=>{ if(Math.random()>.65 && !replay) simulateJoin(); },12000);
+renderStreams(); updateLiveBadge(); renderStats(); seedComments(); log('Opened Periscope');
+</script>
+
+<div data-back-to-museum style="position:fixed;top:12px;left:12px;z-index:99999"><a href="../../index.html?skipIntro=1" onclick="event.preventDefault();window.location.href='../../index.html?skipIntro=1';" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:rgba(10,12,16,.82);color:#fff;text-decoration:none;font:600 13px/1 Arial,sans-serif;border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(6px);box-shadow:0 4px 16px rgba(0,0,0,.35)">← Back to Museum</a></div>
+</body>
+</html>
