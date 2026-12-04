@@ -12,11 +12,379 @@
 
 **Dead Internet Museum** is a browser-based 3D haunted museum built for **Kiroween 2026 (Resurrection category)**. Instead of showing static screenshots of dead platforms, it lets you walk through a haunted museum, click paintings/retro tech objects, and open **interactive HTML/CSS/JS exhibit recreations** of obsolete internet experiences.
 
-**Live demo:** [https://mariyamseemab.github.io/Dead-Internet-Museum/](https://mariyamseemab.github.io/Dead-Internet-Museum/)
-
-> **Project status:** Core museum is playable and deployed. Exhibit interactivity is being actively upgraded in batches so each picture/exhibit feels like an complete explorable app (not just a memorial page).
+| | |
+|---|---|
+| **Live Demo** | [mariyamseemab.github.io/Dead-Internet-Museum](https://mariyamseemab.github.io/Dead-Internet-Museum/) |
+| **Demo Video** | [YouTube walkthrough](https://youtu.be/VCe_v_sLLlU?si=3DfRiBYqmqvhU3h5) |
+| **Blog** | [AWS Builder post](https://builder.aws.com/content/3N0u0qRIkwrF1phygHYpNXBeg6e/i-turned-the-dead-internet-into-a-haunted-3d-museum-you-can-actually-explore) |
+| **Status** | Core museum playable and deployed; exhibit interactivity is actively being upgraded in batches |
+| **Run locally** | `npm install && npm run dev` |
+| **Build check** | `npm run typecheck && npm run build` |
 
 `#Kiroween` `#Kiroween2026` `#Resurrection` `#Kiro` `#KiroAI` `#SpecDrivenDevelopment` `#ThreeJS` `#WebGL` `#TypeScript` `#Vite` `#InteractiveMuseum` `#DeadInternet` `#Hackathon`
+
+---
+
+## Quick Navigation
+
+<details open>
+<summary><b>Jump to a section</b></summary>
+
+| Area | Links |
+|---|---|
+| **Start here** | [Project at a Glance](#project-at-a-glance) · [Try It Live](#try-it-live) · [Screenshots / Media](#screenshots--media) |
+| **Folder structure** | [Folder-by-Folder Structure](#folder-by-folder-structure) · [`.github/`](#github---ci-and-deployment) · [`.kiro/`](#kiro---kiro-workflow-artifacts) · [`docs/`](#docs---documentation-media-and-evidence) · [`public/`](#public---static-assets-served-as-is) · [`scripts/`](#scripts---utility-and-validation-scripts) · [`src/`](#src---application-source-code) · [Root files](#root-files) |
+| **How it works** | [Architecture](#architecture) · [Interactive Experience](#interactive-experience) · [Controls](#controls) · [Ghost Messages](#-ghost-messages) |
+| **Dev workflow** | [Prerequisites](#prerequisites) · [Local Development](#local-development) · [Tests / Build Checks](#tests--build-checks) · [Configuration & URLs](#configuration--urls) · [Deployment](#deployment) |
+| **Kiro & quality** | [Kiro Workflow Artifacts](#kiro--kiro-workflow-artifacts-top-level) · [Feature Status](#feature-status) · [Troubleshooting](#troubleshooting) |
+| **Reference** | [Content & Data Format](#content--data-format) · [Current Status / Known Gaps](#current-status--known-gaps) · [Third-party Notices](#third-party-notices) · [License](#license) |
+
+</details>
+
+---
+
+## Project at a Glance
+
+| Category | Details |
+|---|---|
+| **App type** | Browser-based 3D haunted museum (WebGL) |
+| **Frontend stack** | Three.js, TypeScript, Vite, troika-three-text |
+| **Core scene** | 4-room museum with paintings, retro tech objects, ghosts, minimap, day/night haunt mode |
+| **Exhibits** | `131` exhibit folders in `public/exhibits/` (each typically with `entry.html`) |
+| **Painting images** | `100` image files in `public/images/` |
+| **Metadata** | `public/metadata.json` drives painting frames/titles/descriptions |
+| **Audio** | Intro + ambience audio in `public/audio/` |
+| **Validation** | `npm run validate:exhibits` checks exhibit integrity; chained into `npm run build` |
+| **Deployment** | GitHub Pages via `.github/workflows/deploy.yml` and `npm run deploy` |
+| **Kiro artifacts** | Specs, steering, hooks, custom agent, prompts, notes in `.kiro/` |
+
+<details>
+<summary><b>Key npm scripts</b></summary>
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Start Vite dev server |
+| `npm run typecheck` | Run `tsc --noEmit` |
+| `npm run validate:exhibits` | Run `scripts/validate-exhibits.mjs` |
+| `npm run build` | Typecheck + validate exhibits + Vite production build |
+| `npm run preview` | Preview production build on port `5173` |
+| `npm run deploy` | Build and publish `dist/` with `gh-pages` |
+
+</details>
+
+---
+
+## Folder-by-Folder Structure
+
+> This section is the map of the repository. Each top-level folder is broken down by purpose, key files, and how it fits into the app.
+
+### Top-level overview
+
+```text
+Dead-Internet-Museum/
+├── .github/                 # GitHub Actions workflows (Pages deploy)
+├── .kiro/                   # Kiro specs, steering, hooks, agent, prompts, notes
+├── dist/                    # Build output (generated)
+├── docs/                    # Documentation, media, traceability, verification, planning notes
+├── node_modules/            # Installed dependencies (generated)
+├── public/                  # Static assets served by Vite (images, exhibits, audio, metadata)
+├── scripts/                 # Utility and validation scripts
+├── src/                     # TypeScript source for the 3D museum app
+├── .gitignore
+├── index.html               # App HTML shell + loading screen
+├── LICENSE
+├── package-lock.json
+├── package.json
+├── README.md
+├── tsconfig.json
+└── vite.config.ts
+```
+
+### Folder map
+
+| Folder | Purpose | Key contents | When to touch it |
+|---|---|---|---|
+| [`.github/`](#github---ci-and-deployment) | CI/CD automation | `workflows/deploy.yml` | Change GitHub Pages deployment behavior |
+| [`.kiro/`](#kiro---kiro-workflow-artifacts) | Kiro workflow artifacts | specs, steering, hooks, agent, prompts, notes | Update requirements/design/tasks/rules/hooks |
+| [`docs/`](#docs---documentation-media-and-evidence) | Human docs & evidence | media, traceability, verification, planning docs | Add screenshots, evidence, planning/reference docs |
+| [`public/`](#public---static-assets-served-as-is) | Static runtime assets | `exhibits/`, `images/`, `audio/`, `metadata.json` | Add/edit exhibits, images, audio, metadata |
+| [`scripts/`](#scripts---utility-and-validation-scripts) | Automation utilities | validation + generation/copy scripts | Validate exhibits or run helper scripts |
+| [`src/`](#src---application-source-code) | App source code | `main.ts`, `gallery.ts`, `controls.ts`, etc. | Change museum behavior, UI, rendering, mapping |
+| [Root files](#root-files) | Project config & entry | `index.html`, `package.json`, `vite.config.ts` | Build config, dependencies, app shell |
+
+---
+
+### `.github/` - CI and deployment
+
+<details open>
+<summary><b>Open folder details</b></summary>
+
+**Purpose:** Contains GitHub Actions workflow(s) for building and deploying the site.
+
+```text
+.github/
+└── workflows/
+    └── deploy.yml
+```
+
+| File | Role | Notes |
+|---|---|---|
+| `workflows/deploy.yml` | GitHub Pages deploy pipeline | Triggers on push to `main` and manual dispatch; runs `npm ci`, `npm run build`, uploads `dist/`, deploys Pages |
+
+**What the deploy workflow does:**
+1. Checks out the repo.
+2. Sets up Node.js 20 with npm cache.
+3. Installs dependencies with `npm ci`.
+4. Builds with `npm run build` (typecheck + exhibit validation + Vite build).
+5. Uploads `dist/` as Pages artifact and deploys.
+
+</details>
+
+---
+
+### `.kiro/` - Kiro workflow artifacts
+
+<details open>
+<summary><b>Open folder details</b></summary>
+
+**Purpose:** Stores Kiro workflow artifacts used to plan, guide, review, and scale development. These are committed artifacts/documentation of workflow, not automatic proof of every execution.
+
+```text
+.kiro/
+├── agents/
+│   └── exhibit-curator.md
+├── hooks/
+│   ├── exhibit-review-on-save.json
+│   ├── manifest-check-on-save.json
+│   └── typecheck-on-save.json
+├── notes/
+│   └── devlog.md
+├── prompts/
+│   └── prompt-templates.md
+├── specs/
+│   └── dead-internet-museum/
+│       ├── design.md
+│       ├── implementation.md
+│       ├── requirements.md
+│       └── tasks.md
+└── steering/
+    ├── development-guidelines.md
+    └── kiro-development-process.md
+```
+
+| Subfolder | Purpose | Key files |
+|---|---|---|
+| `agents/` | Custom Kiro agent definitions | `exhibit-curator.md` - research/build/wire/verify exhibit workflow |
+| `hooks/` | Save-time hook configs | typecheck on TS save, exhibit review on exhibit HTML save, manifest/mapping check on manifest/main save |
+| `notes/` | Process notes | `devlog.md` |
+| `prompts/` | Reusable prompt templates | `prompt-templates.md` |
+| `specs/dead-internet-museum/` | Spec-driven artifacts | `requirements.md`, `design.md`, `tasks.md`, `implementation.md` |
+| `steering/` | Project rules/guidelines | development guidelines + Kiro process/scope rules |
+
+> For full hook/agent/spec details, see [Kiro — Kiro Workflow Artifacts (Top-Level)](#kiro--kiro-workflow-artifacts-top-level).
+
+</details>
+
+---
+
+### `docs/` - Documentation, media, and evidence
+
+<details open>
+<summary><b>Open folder details</b></summary>
+
+**Purpose:** Project documentation, submission/evidence artifacts, and planning/reference notes.
+
+```text
+docs/
+├── media/
+│   ├── .gitkeep
+│   ├── README.md
+│   ├── back-to-museum.png
+│   ├── dusk-mode.png
+│   ├── exhibit-interactive.png
+│   ├── exhibit-prompt.png
+│   ├── mobile-controls.png
+│   └── museum-haunt.png
+├── BUILD_EXHIBITS_8_TO_18.md
+├── CREATE_ALL_100_EXHIBITS.md
+├── CREATE_FINAL_EXHIBITS_BATCH.txt
+├── CREATE_REMAINING_EXHIBITS.md
+├── DEAD_INTERNET_MUSEUM.md
+├── EXHIBITS_SUMMARY.md
+├── FINAL_EXHIBITS_UPDATE.md
+├── FINAL_STATUS_AND_NEXT_STEPS.md
+├── IMAGE-DOWNLOAD-LINKS.md
+├── traceability.md
+└── verification.md
+```
+
+| Path | Purpose |
+|---|---|
+| `media/` | Screenshots/media assets used by README or submission materials |
+| `traceability.md` | Requirement -> design -> task -> implementation -> verification mapping |
+| `verification.md` | Dated command results and manual smoke-test checklist/evidence |
+| `DEAD_INTERNET_MUSEUM.md` | Project overview/reference document |
+| `EXHIBITS_SUMMARY.md` | Exhibit inventory/summary notes |
+| `FINAL_STATUS_AND_NEXT_STEPS.md` | Status snapshot / next steps notes |
+| `IMAGE-DOWNLOAD-LINKS.md` | Image sourcing/reference links |
+| `BUILD_EXHIBITS_8_TO_18.md`, `CREATE_*` docs | Historical planning/generation notes for exhibit batches |
+
+</details>
+
+---
+
+### `public/` - Static assets served as-is
+
+<details open>
+<summary><b>Open folder details</b></summary>
+
+**Purpose:** Everything here is served statically by Vite. This is where exhibit pages, painting images, audio, and metadata live.
+
+```text
+public/
+├── audio/
+│   ├── nastelbom-halloween-halloween-music-623739.mp3
+│   └── placidplace-sinister-sound-effects-375770.mp3
+├── backgrounds/
+│   └── haunted-house-3d.html
+├── exhibits/
+│   ├── <exhibit-slug>/
+│   │   └── entry.html
+│   ├── ...
+│   ├── auto-exhibit.html
+│   └── template/
+├── images/
+│   ├── 001_geocities.jpg
+│   ├── ...
+│   └── 100_ustream_classic.jpg
+└── metadata.json
+```
+
+#### `public/` subfolder breakdown
+
+| Subfolder | What it contains | Used by | Notes |
+|---|---|---|---|
+| `audio/` | Intro/ambience/sting audio files | `src/main.ts` / audio setup | Browser autoplay requires user interaction |
+| `backgrounds/` | Intro/background HTML assets | Intro/loading experience | `haunted-house-3d.html` present |
+| `exhibits/` | Interactive exhibit recreations | Opened from museum prompt via `window.open` | **131 directories**; most contain `entry.html`; also includes `auto-exhibit.html` and `template/` |
+| `images/` | Painting/artwork image files | `metadata.json` + `src/frame.ts`/`image-fetcher.ts` | **100 files** currently |
+| `metadata.json` | Painting metadata records | `src/main.ts` loads it at runtime | Drives frame titles/descriptions/mapping inputs |
+
+<details>
+<summary><b>Exhibit folder convention</b></summary>
+
+| Item | Convention |
+|---|---|
+| Folder path | `public/exhibits/<slug>/` |
+| Main entry | `entry.html` |
+| Back link from `entry.html` | `../../index.html?skipIntro=1` |
+| Back link from `public/exhibits/*.html` | `../index.html?skipIntro=1` |
+| Preferred style | Self-contained HTML/CSS/JS, iframe-safe, responsive |
+
+</details>
+
+<details>
+<summary><b>Public asset quick counts (current workspace)</b></summary>
+
+| Path | Count |
+|---|---|
+| `public/exhibits/` directories | 131 |
+| `public/images/` files | 100 |
+| `public/audio/` files | 2 |
+| `public/backgrounds/` files | 1 |
+
+</details>
+
+</details>
+
+---
+
+### `scripts/` - Utility and validation scripts
+
+<details open>
+<summary><b>Open folder details</b></summary>
+
+**Purpose:** Helper scripts for validation, exhibit generation, and asset management.
+
+```text
+scripts/
+├── copy_images.ps1
+├── create-remaining-exhibits.ps1
+├── download_images.py
+├── generate-exhibits-batch.ps1
+└── validate-exhibits.mjs
+```
+
+| Script | Type | Purpose | Typical use |
+|---|---|---|---|
+| `validate-exhibits.mjs` | Node.js (ESM) | Validates exhibit integrity/mapping expectations | `npm run validate:exhibits` / part of build |
+| `generate-exhibits-batch.ps1` | PowerShell | Batch exhibit generation/helper workflow | Manual batch creation/updates |
+| `create-remaining-exhibits.ps1` | PowerShell | Creates remaining exhibits in bulk | Manual exhibit scaffolding |
+| `download_images.py` | Python | Downloads image assets | Manual asset acquisition |
+| `copy_images.ps1` | PowerShell | Copies/organizes image assets | Manual asset management |
+
+> **Note:** Some scripts are workflow helpers and may assume specific local inputs or manual review. Treat them as developer utilities, not guaranteed one-click pipelines for every environment.
+
+</details>
+
+---
+
+### `src/` - Application source code
+
+<details open>
+<summary><b>Open folder details</b></summary>
+
+**Purpose:** Main TypeScript source for the 3D museum, controls, exhibit wiring, and UI behavior.
+
+```text
+src/
+├── assets/
+│   ├── icon.svg
+│   ├── placeholder.png
+│   └── typescript.svg
+├── controls.ts
+├── exhibit-types.ts
+├── exhibit-viewer.ts
+├── frame.ts
+├── gallery.ts
+├── image-fetcher.ts
+├── main.ts
+└── types.d.ts
+```
+
+| File / Folder | Responsibility | Touch when... |
+|---|---|---|
+| `main.ts` | App bootstrap, metadata loading, exhibit mapping, raycasting, prompt UI, day/night loop, audio wiring | Changing core flow, mappings, interactions, overlays |
+| `gallery.ts` | Builds 3D rooms, walls/colliders, frames, decor, lights, ghosts, proximity points | Changing museum layout/visuals/collision/proximity |
+| `controls.ts` | Intro overlay, pointer lock, keyboard/mouse/mobile movement, minimap, plaques | Changing movement/controls/UI overlays |
+| `frame.ts` | Painting frame mesh, lazy texture loading, captions | Changing frame look/behavior/texture loading |
+| `image-fetcher.ts` | Image loading/cache/placeholder handling | Changing image loading/caching/fallbacks |
+| `exhibit-viewer.ts` | Exhibit viewer/modal utilities (present in codebase) | Changing viewer/modal behavior |
+| `exhibit-types.ts` | Exhibit-related type definitions | Changing exhibit data shapes/types |
+| `types.d.ts` | Shared types (`ArtworkMeta`, `Bounds`, `RectXZ`) | Changing shared type contracts |
+| `assets/` | Local static assets imported/bundled by source | Adding/updating local app assets |
+
+</details>
+
+---
+
+### Root files
+
+<details open>
+<summary><b>Open folder details</b></summary>
+
+| File | Purpose | Notes |
+|---|---|---|
+| `index.html` | App shell and loading screen | Mounts `#scene` canvas and loads `/src/main.ts` |
+| `package.json` | Scripts and dependencies | Build chains typecheck + exhibit validation + Vite build |
+| `package-lock.json` | Locked dependency graph | npm lockfile |
+| `tsconfig.json` | TypeScript compiler configuration | Used by `npm run typecheck` / build |
+| `vite.config.ts` | Vite config | Sets `base: '/Dead-Internet-Museum/'` and 3D asset includes |
+| `.gitignore` | Git ignore rules | Ignores `node_modules`, `dist`, logs, editor files, etc. |
+| `LICENSE` | MIT license | Project license |
+| `README.md` | You are here | Project documentation and folder map |
+
+</details>
 
 ---
 
@@ -28,25 +396,25 @@
 
 ```text
 .kiro/
-+-- agents/
-�   +-- exhibit-curator.md                 # Custom agent: research + build + wire + verify an exhibit
-+-- hooks/
-�   +-- exhibit-review-on-save.json        # PostFileSave agent review for exhibit HTML files
-�   +-- manifest-check-on-save.json        # PostFileSave agent check for manifest/metadata integrity
-�   +-- typecheck-on-save.json             # PostFileSave command: npm run typecheck
-+-- notes/
-�   +-- devlog.md                          # Factual process/audit notes
-+-- prompts/
-�   +-- prompt-templates.md                # Reusable prompt templates
-+-- specs/
-�   +-- dead-internet-museum/
-�       +-- requirements.md                # Requirements / acceptance criteria
-�       +-- design.md                      # Architecture and design decisions
-�       +-- tasks.md                       # Task plan and progress tracking
-�       +-- implementation.md              # Implementation plan / verification checklist
-+-- steering/
-    +-- development-guidelines.md          # TypeScript/Three.js/exhibit/haunted-theme rules
-    +-- kiro-development-process.md        # Scope rules + Kiro feature workflow
+├── agents/
+│   └── exhibit-curator.md                 # Custom agent: research + build + wire + verify an exhibit
+├── hooks/
+│   ├── exhibit-review-on-save.json        # PostFileSave agent review for exhibit HTML files
+│   ├── manifest-check-on-save.json        # PostFileSave agent check for manifest/metadata integrity
+│   └── typecheck-on-save.json             # PostFileSave command: npm run typecheck
+├── notes/
+│   └── devlog.md                          # Factual process/audit notes
+├── prompts/
+│   └── prompt-templates.md                # Reusable prompt templates
+├── specs/
+│   └── dead-internet-museum/
+│       ├── requirements.md                # Requirements / acceptance criteria
+│       ├── design.md                      # Architecture and design decisions
+│       ├── tasks.md                       # Task plan and progress tracking
+│       └── implementation.md              # Implementation plan / verification checklist
+└── steering/
+    ├── development-guidelines.md          # TypeScript/Three.js/exhibit/haunted-theme rules
+    └── kiro-development-process.md        # Scope rules + Kiro feature workflow
 ```
 
 ### What each layer does
@@ -56,13 +424,13 @@
 | **Specs** | `.kiro/specs/dead-internet-museum/requirements.md` | Numbered requirements and acceptance criteria | Defined what "done" means: 3D museum, exhibit mapping, interactive resurrection, haunted theme |
 | **Specs** | `.kiro/specs/dead-internet-museum/design.md` | Design/architecture decisions | Guided module boundaries (`main/gallery/controls/frame`), exhibit flow, and implementation choices |
 | **Specs** | `.kiro/specs/dead-internet-museum/tasks.md` | Task breakdown with progress/status | Tracked implementation work and known gaps; links tasks to requirements |
+| **Specs** | `.kiro/specs/dead-internet-museum/implementation.md` | Implementation phases/checklist | Tracks museum core, exhibit upgrades, validation, and docs |
 | **Steering** | `.kiro/steering/development-guidelines.md` | TS strictness, Three.js perf/disposal, exhibit authoring rules, haunted theme palette, pre-commit checks | Kept code/exhibits consistent across many files and agents |
 | **Steering** | `.kiro/steering/kiro-development-process.md` | Scope rules (dead internet tech only), Kiro feature workflow, exhibit-add workflow, key files | Prevented scope drift and enforced spec-first changes |
 | **Hook** | `.kiro/hooks/typecheck-on-save.json` | `PostFileSave` on `src/**/*.ts` -> runs `npm run typecheck` (120s timeout) | Fast feedback on TS regressions while editing source |
 | **Hook** | `.kiro/hooks/exhibit-review-on-save.json` | `PostFileSave` on `public/exhibits/**/*.html` -> agent review against exhibit rules | Checks self-contained HTML, era-accurate UI, real interaction, iframe/mobile compatibility, no copyrighted audio, mapping/manifest accuracy |
 | **Hook** | `.kiro/hooks/manifest-check-on-save.json` | `PostFileSave` on `src/main.ts` or `public/metadata.json` -> agent integrity check | Checks painting->folder mapping, manifest id/folder match, valid years, no placeholders, entry file exists |
-| **Custom agent configuration** | `.kiro/agents/exhibit-curator.md` | Kiro custom agent configuration with read/write/shell/web tools | Defines a workflow for researching facts, building a self-contained exhibit `entry.html`, wiring `customExhibitFolders`/`exhibitMap`, and running typecheck |
-| **Implementation plan** | `.kiro/specs/dead-internet-museum/implementation.md` | Implementation phases, acceptance criteria, and verification | Tracks museum core, exhibit upgrades, validation, and docs |
+| **Custom agent** | `.kiro/agents/exhibit-curator.md` | Kiro custom agent configuration with read/write/shell/web tools | Defines a workflow for researching facts, building a self-contained exhibit `entry.html`, wiring mappings, and running typecheck |
 | **Process note** | `.kiro/notes/devlog.md` | Kiro workflow and process notes | Documents the Kiro workflow artifacts and how to audit the spec-to-implementation trail |
 | **Prompt templates** | `.kiro/prompts/prompt-templates.md` | Reusable prompt templates for exhibit fixes, batch upgrades, and docs | Supports consistent Kiro-assisted development workflows |
 
@@ -74,32 +442,23 @@
 
 Example path: **Req 7 (Exhibit integrity)** -> `design.md` "Exhibit integrity check" -> `tasks.md` 7.1/7.2 -> `scripts/validate-exhibits.mjs`, `package.json` -> `npm run validate:exhibits` -> recorded in `docs/verification.md`.
 
-### Hook details (actual config)
-
 <details>
-<summary><b><code>typecheck-on-save.json</code></b> - command hook</summary>
+<summary><b>Hook details (actual config)</b></summary>
 
+#### `typecheck-on-save.json` - command hook
 - **Trigger:** `PostFileSave`
 - **Matcher:** `src[\\/].*\.ts$`
 - **Action:** command `npm run typecheck`
 - **Timeout:** 120s
 - **Purpose:** catch TypeScript errors immediately after source edits.
 
-</details>
-
-<details>
-<summary><b><code>exhibit-review-on-save.json</code></b> - agent hook</summary>
-
+#### `exhibit-review-on-save.json` - agent hook
 - **Trigger:** `PostFileSave`
 - **Matcher:** `public[\\/]exhibits[\\/].*\.html$`
 - **Action:** agent review against `.kiro/steering/development-guidelines.md`
 - **Checks:** self-contained inline CSS/JS, no external scripts; authentic platform look; at least one real core interaction; iframe/mobile safe; no copyrighted audio; mapped in `customExhibitFolders`/`techExhibitMap`; manifest facts accurate.
 
-</details>
-
-<details>
-<summary><b><code>manifest-check-on-save.json</code></b> - agent hook</summary>
-
+#### `manifest-check-on-save.json` - agent hook
 - **Trigger:** `PostFileSave`
 - **Matcher:** `(src[\\/]main\.ts|public[\\/]metadata\.json)$`
 - **Action:** agent verification against Requirement 6
@@ -107,10 +466,8 @@ Example path: **Req 7 (Exhibit integrity)** -> `design.md` "Exhibit integrity ch
 
 </details>
 
-### Custom agent: `exhibit-curator`
-
 <details>
-<summary><b>Workflow defined in <code>.kiro/agents/exhibit-curator.md</code></b></summary>
+<summary><b>Custom agent: <code>exhibit-curator</code></b></summary>
 
 **Input:** dead/obsolete internet platform name (e.g., "Netscape Navigator").
 
@@ -132,43 +489,7 @@ Example path: **Req 7 (Exhibit integrity)** -> `design.md` "Exhibit integrity ch
 
 ---
 
-## Contents
-
-- [.kiro — Kiro Workflow Artifacts](#kiro--kiro-workflow-artifacts-top-level)
-- [Blog & Demo](#blog--demo)
-- [Try it live](#try-it-live)
-- [Screenshots / Media](#screenshots--media)
-- [Feature status](#feature-status)
-- [Ghost Messages](#-ghost-messages)
-- [Interactive experience](#interactive-experience)
-- [Controls](#controls)
-- [Architecture](#architecture)
-- [Repository layout](#repository-layout)
-- [Prerequisites](#prerequisites)
-- [Local development](#local-development)
-- [Tests / build checks](#tests--build-checks)
-- [Configuration & URLs](#configuration--urls)
-- [Deployment](#deployment)
-- [Troubleshooting](#troubleshooting)
-- [How it was built with Kiro](#how-it-was-built-with-kiro)
-- [Content & data format](#content--data-format)
-- [Current status / known gaps](#current-status--known-gaps)
-- [Third-party notices](#third-party-notices)
-- [License](#license)
-
----
-
-## Blog & Demo
-
-> Replace placeholders when ready.
-
-- **Blog post:** [Your Blog Title Here](https://example.com/your-blog-post) <!-- TODO: replace with real blog URL -->
-- **YouTube demo:** [Watch the Demo](https://youtube.com/watch?v=YOUR_VIDEO_ID) <!-- TODO: replace with real YouTube URL -->
-- **Live demo:** [Dead Internet Museum](https://mariyamseemab.github.io/Dead-Internet-Museum/)
-
----
-
-## Try it live
+## Try It Live
 
 No account, API keys, or credentials required.
 
@@ -188,27 +509,36 @@ No account, API keys, or credentials required.
 
 ## Screenshots / Media
 
-> Add screenshots/GIFs/video thumbnail here for the hackathon submission. Suggested shots:
+**Demo video:** [Watch on YouTube](https://youtu.be/VCe_v_sLLlU?si=3DfRiBYqmqvhU3h5)  
+**Blog post:** [Read on AWS Builder Center](https://builder.aws.com/content/3N0u0qRIkwrF1phygHYpNXBeg6e/i-turned-the-dead-internet-into-a-haunted-3d-museum-you-can-actually-explore)
 
-| Museum (Haunt Mode) | Exhibit Prompt | Interactive Exhibit |
+| Landing Page | Museum (Haunt Mode) | Museum (Dusk Mode) |
 |---|---|---|
-| ![Museum screenshot placeholder](docs/media/museum-haunt.png) | ![Prompt screenshot placeholder](docs/media/exhibit-prompt.png) | ![Exhibit screenshot placeholder](docs/media/exhibit-interactive.png) |
+| ![Landing page](imgs/landing_page.PNG) | ![Museum haunt mode](imgs/museum_haunt%20mode.PNG) | ![Museum dusk mode](imgs/museum_duskmode.PNG) |
 
-| Mobile Controls | Day/Night Toggle | Back to Museum Flow |
+| Explore Prompt | Interactive Exhibit | Gallery Map |
 |---|---|---|
-| ![Mobile placeholder](docs/media/mobile-controls.png) | ![Dusk placeholder](docs/media/dusk-mode.png) | ![Back flow placeholder](docs/media/back-to-museum.png) |
+| ![Explore option](imgs/exploring_optio.PNG) | ![Picture working](imgs/picture_working.PNG) | ![Gallery map](imgs/gallery_map.PNG) |
 
-**Media checklist (for submission):**
-- [ ] Add `docs/media/` screenshots/GIFs
-- [ ] Add blog URL
-- [ ] Add YouTube demo URL
+| WASD Controls | Ghost Message |
+|---|---|
+| ![WASD controls](imgs/wasd%20control.PNG) | ![Ghost message](imgs/ghost_message.PNG) |
+
+<details>
+<summary><b>Media checklist</b></summary>
+
+- [x] Add screenshots from `imgs/`
+- [x] Add YouTube demo URL
+- [x] Add blog URL: [AWS Builder blog post](https://builder.aws.com/content/3N0u0qRIkwrF1phygHYpNXBeg6e/i-turned-the-dead-internet-into-a-haunted-3d-museum-you-can-actually-explore)
 - [ ] Add 30–60s gameplay GIF near top of README
+
+</details>
 
 ---
 
-## Feature status
+## Feature Status
 
-Status reflects what is currently implemented in the repo. “Verified locally” means checked by local code inspection/build/typecheck in this workspace; “In progress” means active batch upgrades are underway.
+Status reflects what is currently implemented in the repo. "Verified locally" means checked by local code inspection/build/typecheck in this workspace; "In progress" means active batch upgrades are underway.
 
 ### Core museum
 
@@ -228,21 +558,21 @@ Status reflects what is currently implemented in the repo. “Verified locally�
 
 | Area | Status | Notes |
 |---|---|---|
-| Exhibit library in `public/exhibits/` | ✅ Implemented | 100+ exhibit folders with `entry.html` pages |
+| Exhibit library in `public/exhibits/` | ✅ Implemented | 131 exhibit folders + `auto-exhibit.html` + `template/` |
 | Mapping fixes for metadata 75–99 | ✅ Implemented (local) | Rewired to matching interactive exhibits; added back links |
-| complete “app-like” upgrades across all exhibits | 🚧 In progress | 15 background batches launched; multiple batches completed, remaining batches still running |
-| Exhibit validation script/pipeline (`validate:exhibits`) | ⏳ Planned | Tracked in `.kiro/specs/dead-internet-museum/tasks.md` |
+| complete "app-like" upgrades across all exhibits | 🚧 In progress | Batch upgrades ongoing; review before calling any single exhibit final |
+| Exhibit validation script/pipeline (`validate:exhibits`) | ✅ Implemented | `scripts/validate-exhibits.mjs`; chained in `npm run build` |
 
 ### Known gaps / honest limitations
 
 - Some exhibits may still feel lightweight until all batch upgrades finish and are reviewed.
 - Some image filenames and metadata titles have legacy naming inconsistencies (mapping has been corrected where found).
-- Not every exhibit has been manually browser-tested complete in this session; build/typecheck have been run locally.
-- Legacy statue exhibit folders may still exist (see task plan).
+- Not every exhibit has been manually browser-tested end-to-end in this session; build/typecheck have been run locally.
+- Legacy/statue-era artifact cleanup may still be tracked in specs/tasks.
 
 ---
 
-## ?? Ghost Messages
+## 👻 Ghost Messages
 
 When you walk near a ghost in the museum, it whispers a different dead-technology message:
 
@@ -255,11 +585,11 @@ When you walk near a ghost in the museum, it whispers a different dead-technolog
 
 ---
 
-## Interactive experience
+## Interactive Experience
 
-### What makes it “Resurrection”
+### What makes it "Resurrection"
 
-Dead Internet Museum doesn’t just describe dead platforms—it **recreates them** as interactive mini-apps inside a 3D haunted museum.
+Dead Internet Museum doesn't just describe dead platforms—it **recreates them** as interactive mini-apps inside a 3D haunted museum.
 
 | Layer | Experience | Tech |
 |---|---|---|
@@ -290,7 +620,7 @@ Dead Internet Museum doesn’t just describe dead platforms—it **recreates the
 | **← Back to Museum** (in exhibit) | Return to museum with intro skipped |
 | **Esc** | Release pointer lock |
 | **Haunt / Dusk button** | Toggle atmosphere blend |
-| **Walk near ghost** | Shows a unique ghost-specific tech-themed message (different per ghost) |
+| **Walk near ghost** | Shows a unique ghost-specific tech-themed message |
 | **Click ghost** | Play horror sting |
 | **Mobile left joystick** | Move |
 | **Mobile right joystick** | Look |
@@ -328,7 +658,7 @@ Browser
 | `src/exhibit-types.ts` | Exhibit type definitions |
 | `src/types.d.ts` | Shared types (`ArtworkMeta`, `Bounds`, `RectXZ`) |
 
-### Public asset layout
+### Runtime asset layout
 
 | Path | Purpose |
 |---|---|
@@ -337,57 +667,7 @@ Browser
 | `public/exhibits/` | Interactive exhibit pages (`<slug>/entry.html`) |
 | `public/audio/` | Intro and ambience audio |
 | `public/backgrounds/` | Intro haunted background |
-| `public/models/`, `public/textures/` | 3D assets/textures |
-
----
-
-## Repository layout
-
-```text
-.
-├── .github/workflows/              # GitHub Actions deployment workflow(s)
-├── .kiro/                          # Kiro specs, steering, hooks, agents
-│   ├── agents/
-│   │   └── exhibit-curator.md
-│   ├── hooks/
-│   │   ├── exhibit-review-on-save.json
-│   │   ├── manifest-check-on-save.json
-│   │   └── typecheck-on-save.json
-│   ├── specs/dead-internet-museum/
-│   │   ├── requirements.md
-│   │   ├── design.md
-│   │   └── tasks.md
-│   └── steering/
-│       ├── development-guidelines.md
-│       └── kiro-development-process.md
-├── public/
-│   ├── audio/
-│   ├── backgrounds/
-│   ├── exhibits/                   # Interactive exhibit folders (entry.html)
-│   ├── images/                     # Painting images
-│   ├── models/
-│   ├── textures/
-│   └── metadata.json
-├── scripts/                        # Utility/generation scripts
-├── src/
-│   ├── assets/
-│   ├── controls.ts
-│   ├── exhibit-types.ts
-│   ├── exhibit-viewer.ts
-│   ├── frame.ts
-│   ├── gallery.ts
-│   ├── image-fetcher.ts
-│   ├── loaders.ts
-│   ├── main.ts
-│   ├── style.css
-│   ├── types.d.ts
-│   └── ui.ts
-├── index.html
-├── package.json
-├── tsconfig.json
-├── vite.config.ts
-└── README.md
-```
+| `index.html` | App shell/loading screen; loads `src/main.ts` |
 
 ---
 
@@ -403,7 +683,7 @@ No AWS account, no backend server, no API keys required for local run.
 
 ---
 
-## Local development
+## Local Development
 
 ```bash
 git clone https://github.com/MariyamSeemab/Dead-Internet-Museum.git
@@ -414,7 +694,8 @@ npm run dev
 
 Open the local URL printed by Vite (typically `http://localhost:5173/Dead-Internet-Museum/` because of the configured base path).
 
-### Quick local sanity check
+<details>
+<summary><b>Quick local sanity check</b></summary>
 
 1. Intro loads and Enter works.
 2. WASD/mouse movement works after pointer lock.
@@ -423,16 +704,19 @@ Open the local URL printed by Vite (typically `http://localhost:5173/Dead-Intern
 5. Exhibit interactions work (buttons/inputs/tabs/flows).
 6. **Back to Museum** returns to `index.html?skipIntro=1`.
 
+</details>
+
 ---
 
-## Tests / build checks
+## Tests / Build Checks
 
 No automated unit/E2E test suite is currently configured in `package.json`. Current validation commands:
 
 | Command | Purpose | Expected |
 |---|---|---|
 | `npm run typecheck` | TypeScript check (`tsc --noEmit`) | Pass |
-| `npm run build` | Production build (`vite build`) | Pass (chunk-size warning may appear) |
+| `npm run validate:exhibits` | Exhibit integrity/mapping validation | Pass |
+| `npm run build` | Typecheck + validate exhibits + production build | Pass (chunk-size warning may appear) |
 | `npm run preview` | Preview production build locally | Serves built app |
 
 Recommended before pushing:
@@ -470,8 +754,10 @@ npm run build
 
 ### GitHub Pages
 
-- Workflow files live in `.github/workflows/`.
-- Manual deploy script exists: `npm run deploy` (builds + publishes `dist/` via `gh-pages`).
+- Workflow file: `.github/workflows/deploy.yml`
+- Triggers: push to `main` or manual `workflow_dispatch`
+- Build command in CI: `npm run build`
+- Manual deploy script exists: `npm run deploy` (builds + publishes `dist/` via `gh-pages`)
 
 ### Production build
 
@@ -494,6 +780,7 @@ npm run preview
 | Controls feel stuck | Pointer lock state | Press `Esc` to unlock, click canvas to relock |
 | Mobile look/move not working | Touch controls not detected / viewport issue | Use mobile joysticks; refresh; ensure device width triggers mobile controls |
 | Some exhibits feel static | Batch upgrade still pending or exhibit not yet enhanced | Check latest batch status / rerun exhibit upgrade pass for that file |
+| Build fails on exhibit validation | Missing/invalid exhibit mapping or manifest issue | Run `npm run validate:exhibits` and follow script output; check `src/main.ts`, `public/metadata.json`, and exhibit folders |
 
 ---
 
@@ -505,7 +792,8 @@ This project includes Kiro workflow artifacts for planning, steering, quality ch
 - **Verification evidence:** [`docs/verification.md`](docs/verification.md) records dated command results and pending manual smoke-test checks.
 - **Process note:** [`.kiro/notes/devlog.md`](.kiro/notes/devlog.md) documents artifact scope and evidence limits.
 
-### Kiro artifacts in this repo
+<details>
+<summary><b>Kiro artifacts in this repo</b></summary>
 
 | Area | Path | How it helped |
 |---|---|---|
@@ -520,17 +808,11 @@ This project includes Kiro workflow artifacts for planning, steering, quality ch
 | **Traceability matrix** | `docs/traceability.md` | Makes requirement -> task -> file -> verification auditable |
 | **Verification evidence** | `docs/verification.md` | Records command results and pending smoke-test evidence |
 
-### How Kiro helped in practice
-
-- **Spec-driven structure:** requirements -> design -> tasks define the intended work and acceptance criteria for the Resurrection category.
-- **Consistency rules:** steering docs define exhibit/code conventions used across the codebase.
-- **Configured automation:** hooks and the `exhibit-curator` agent are committed as workflow artifacts for typecheck, manifest checks, exhibit review, and exhibit authoring.
-- **Batch/script assistance:** the repository also contains batch-generation/helper scripts in `scripts/` (for example `create-remaining-exhibits.ps1`, `generate-exhibits-batch.ps1`, `download_images.py`, `copy_images.ps1`) for exhibit and asset generation/management.
-- **Auditable trail:** traceability and verification docs map requirements, tasks, implementation files, and validation.
+</details>
 
 ---
 
-## Content & data format
+## Content & Data Format
 
 ### Painting metadata (`public/metadata.json`)
 
@@ -565,7 +847,7 @@ export type ArtworkMeta = {
 
 ---
 
-## Current status / known gaps
+## Current Status / Known Gaps
 
 Tracked in detail in `.kiro/specs/dead-internet-museum/tasks.md` and [`docs/verification.md`](docs/verification.md). Notable items:
 
@@ -573,11 +855,11 @@ Tracked in detail in `.kiro/specs/dead-internet-museum/tasks.md` and [`docs/veri
 - [x] Chain build pipeline: `tsc --noEmit && npm run validate:exhibits && vite build`
 - [x] Replace source-defined tech manifest placeholders and extend validation to `techExhibitMap`/`exhibitMap` (Task 6.3)
 - [ ] Run manual browser smoke tests and add screenshots/GIFs in `docs/media/` (record in `docs/verification.md`)
-- [ ] Add final blog/YouTube links for submission polish
+- [x] Add final blog/YouTube links for submission polish ([YouTube](https://youtu.be/VCe_v_sLLlU?si=3DfRiBYqmqvhU3h5) · [Blog](https://builder.aws.com/content/3N0u0qRIkwrF1phygHYpNXBeg6e/i-turned-the-dead-internet-into-a-haunted-3d-museum-you-can-actually-explore))
 
 ---
 
-## Third-party notices
+## Third-party Notices
 
 Main dependencies (see `package.json` for exact versions):
 
